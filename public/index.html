@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/brilliant_theme.css?v=20261015_05" />
+  <link rel="stylesheet" href="css/brilliant_theme.css?v=20261015_05" />
   <style>
     :root {
       --bg-app: #ffffff;
@@ -260,9 +260,23 @@
       updateUserScore();
       const grid = document.getElementById('coursesGrid');
       try {
-        const response = await fetch('/courses_manifest.json?t=' + Date.now());
-        if (!response.ok) throw new Error('Não foi possível carregar os cursos.');
-        const data = await response.json();
+        let data = null;
+        const candidateUrls = [
+          'courses_manifest.json?t=' + Date.now(),
+          './courses_manifest.json?t=' + Date.now(),
+          '../courses_manifest.json?t=' + Date.now(),
+          '/courses_manifest.json?t=' + Date.now()
+        ];
+        for (const url of candidateUrls) {
+          try {
+            const res = await fetch(url);
+            if (res.ok) {
+              data = await res.json();
+              break;
+            }
+          } catch (_) {}
+        }
+        if (!data) throw new Error('Não foi possível carregar os cursos.');
 
         if (!data.courses || data.courses.length === 0) {
           grid.innerHTML = `
