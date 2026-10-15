@@ -1,0 +1,77 @@
+# ==============================================================================
+# GitIgnore para Deploy Estático (Somente Front-end / Páginas Estáticas)
+# ==============================================================================
+
+# 1. Variáveis de ambiente e credenciais
+.env
+.env.*
+*.env
+
+# 2. Arquivos e Código Fonte Python (Backend / Scripts / Gerador)
+*.py
+src/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 3. Ambientes Virtuais Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# 4. Templates do Studio (Backoffice Flask / Gerador de Cursos)
+templates/
+
+# 5. Logs, depuração e arquivos temporários
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# 6. Caches de testes e analisadores
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# 7. Configurações de IDEs e Editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.cursor/
+.agents/
+
+# 8. Arquivos do Sistema Operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini

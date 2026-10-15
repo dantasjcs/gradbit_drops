@@ -1,0 +1,227 @@
+{
+  "lesson_id": "estudo-de-caso-estruturado",
+  "title": "Do Desafio à Estratégia: Estudo de Caso",
+  "description": "Acompanhe a resolução sistemática de um desafio logístico real, aplicando cada um dos quatro pilares do pensamento computacional em sequência lógica.",
+  "steps": [
+    {
+      "step_id": "step-1-visao-geral-desafio",
+      "step_type": "multiple_choice",
+      "title": "O Desafio da Distribuição",
+      "hook": "Uma central de distribuição precisa entregar dezenas de encomendas em uma cidade movimentada antes do fim do dia. Por onde começar quando o problema parece grande demais?",
+      "instruction": "Selecione a abordagem inicial mais produtiva para lidar com a complexidade antes de tentar qualquer entrega imediata.",
+      "initial_state_description": "Nenhuma alternativa selecionada. Um mapa estilizado exibe diversos pontos de entrega dispersos sem conexão aparente.",
+      "svg_specification": "viewBox='0 0 500 300'. Mapa urbano minimalista com malha cinza clara (#e2e8f0). Sede central indicada por um círculo azul ardósia (#334155) no centro (x: 250, y: 150). Ao redor, 12 marcadores circulares neutros (#64748b) espalhados irregularmente representam entregas pendentes. Linhas tênues sugerem ruas sem indicar rotas prontas.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Tentar traçar rotas individuais de improviso para cada veículo no momento da partida."
+        },
+        {
+          "id": "opt-2",
+          "label": "Dividir o desafio amplo em frentes menores e bem definidas antes da execução."
+        },
+        {
+          "id": "opt-3",
+          "label": "Ignorar restrições de trânsito e distância para enviar todos os veículos ao mesmo tempo."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-2 selecionada",
+      "correct_feedback": {
+        "title": "Abertura estruturada",
+        "explanation": "Diante de um sistema complexo, a fragmentação controlada permite examinar componentes específicos sem que o volume global de informações sobrecarregue a tomada de decisão."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno selecionou opt-1",
+          "feedback": {
+            "title": "Observe o impacto da improvisação",
+            "explanation": "Resolver um caso complexo ponto a ponto sem uma estrutura prévia costuma gerar caminhos duplicados e desperdício de recursos. Que atitude analítica organiza as variáveis antes da ação?"
+          }
+        },
+        {
+          "condition_description": "Aluno selecionou opt-3",
+          "feedback": {
+            "title": "Considere as restrições reais",
+            "explanation": "Desconsiderar os limites de capacidade e espaço tende a gerar congestionamento e entregas atrasadas. Como podemos estruturar o problema antes de despachar qualquer recurso?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reflita sobre o primeiro passo",
+        "explanation": "Pense no primeiro pilar estudado: qual técnica nos permite transformar um problema intrincado em partes que podemos manipular individualmente?"
+      }
+    },
+    {
+      "step_id": "step-2-decomposicao-logistica",
+      "step_type": "drag_match",
+      "title": "Primeiro Pilar: Decomposição",
+      "hook": "Desmembrar não é apenas separar aleatoriamente; é criar blocos de trabalho que possuem objetivos próprios e complementares.",
+      "instruction": "Arraste cada subproblema logístico até a respectiva área de responsabilidade operacional.",
+      "initial_state_description": "Três cartões de subproblemas repousam desemparelhados na base: 'Agrupar pacotes por peso e tamanho', 'Calcular distâncias e sentidos das vias', 'Definir disponibilidade de motoristas e veículos'. Três caixas de destino estão dispostas na tela: 'Gestão de Cargas', 'Planejamento de Trajeto', 'Alocação de Recursos'.",
+      "svg_specification": "viewBox='0 0 500 280'. Três contêineres retangulares dispostos verticalmente à direita com bordas suaves (#cbd5e1) e preenchimento cinza neutro (#f8fafc), rotulados como 'Gestão de Cargas', 'Planejamento de Trajeto' e 'Alocação de Recursos'. À esquerda, três blocos interativos arrastáveis (#e2e8f0) com texto legível.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Agrupar pacotes por peso e tamanho pareado com Gestão de Cargas; Calcular distâncias e sentidos das vias pareado com Planejamento de Trajeto; Definir disponibilidade de motoristas e veículos pareado com Alocação de Recursos",
+      "correct_feedback": {
+        "title": "Divisão cirúrgica",
+        "explanation": "Ao isolar carga, trajeto e frota, três problemas relativamente simples substituíram uma única questão confusa e inavegável."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno associou a gestão de frotas e motoristas ao trajeto físico",
+          "feedback": {
+            "title": "Diferencie recursos físicos de caminhos geográficos",
+            "explanation": "A malha viária e as ruas existem independentemente dos veículos. Qual subconjunto foca nas máquinas e condutores disponíveis para a tarefa?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Analise a natureza de cada demanda",
+        "explanation": "Verifique a qual esfera pertence cada atividade: ao que é transportado, por onde se transita ou a quem realiza o transporte."
+      }
+    },
+    {
+      "step_id": "step-3-padroes-de-entrega",
+      "step_type": "svg_interactive",
+      "title": "Segundo Pilar: Reconhecimento de Padrões",
+      "hook": "Mesmo quando os pedidos vêm de clientes distintos, comportamentos repetitivos no mapa revelam oportunidades de otimização.",
+      "instruction": "Selecione o critério de agrupamento que reúne as encomendas em lotes coesos, reduzindo idas e vindas desnecessárias.",
+      "initial_state_description": "No mapa esquemático, 8 pontos de entrega exibem dados de CEP e horário comercial. Um seletor de critério está na posição neutra ('Sem agrupamento'). Os pontos têm contorno escuro e miolo neutro.",
+      "svg_specification": "viewBox='0 0 500 300'. Grade territorial 4x4 dividida em quatro quadrantes suaves demarcados por linhas cinzas (#94a3b8). Oito nós circulares distribuem-se pelo plano: 4 concentrados no quadrante norte e 4 no quadrante sul. Abaixo do gráfico, três botões de rádio estáticos com estilos neutros (#475569) para seleção do critério: 'Ordem alfabética do destinatário', 'Proximidade geográfica por quadrante', 'Valor financeiro da nota fiscal'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "criterio_selecionado == 'Proximidade geográfica por quadrante'",
+      "correct_feedback": {
+        "title": "Padrão espacial identificado",
+        "explanation": "A regularidade espacial permite atender múltiplos destinos contíguos em um único deslocamento, eliminando travessias redundantes da cidade."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno selecionou critério de ordem alfabética",
+          "feedback": {
+            "title": "Avaliando a utilidade do padrão",
+            "explanation": "A ordem alfabética é um padrão textual, mas ela reflete a posição dos imóveis no espaço geográfico? Como os veículos se deslocam no mundo real?"
+          }
+        },
+        {
+          "condition_description": "Aluno selecionou critério por valor da nota",
+          "feedback": {
+            "title": "Prioridade versus percurso",
+            "explanation": "O valor monetário pode indicar seguro, mas reunir itens caros distantes entre si otimiza o gasto de combustível e tempo de percurso?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Busque correlações operacionais",
+        "explanation": "Procure a regularidade entre os pedidos que impacta diretamente a rota física dos veículos."
+      }
+    },
+    {
+      "step_id": "step-4-filtrando-o-essencial",
+      "step_type": "multiple_choice",
+      "title": "Terceiro Pilar: Abstração",
+      "hook": "Nem toda informação cadastrada em uma nota de entrega tem relevância para o cálculo da rota.",
+      "instruction": "Identifique a tupla de atributos que deve ser mantida para calcular o itinerário, descartando detalhes irrelevantes.",
+      "initial_state_description": "Três opções conceituais de filtragem de dados estão disponíveis para análise. Nenhuma opção está marcada.",
+      "svg_specification": "viewBox='0 0 500 240'. Representação vetorial limpa de uma etiqueta de encomenda dividida em duas colunas: à esquerda, campos em relevo cinza escuro (#334155) como 'Endereço', 'Coordenadas', 'Janela de Horário' e 'Volume'; à direita, campos atenuados (#94a3b8) como 'Cor da Embalagem', 'Nome do Fabricante', 'Mensagem de Presente'. Um ícone de funil neutro simboliza a filtragem.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Coordenadas do endereço, volume do pacote e janela permitida de horário."
+        },
+        {
+          "id": "opt-2",
+          "label": "Nome completo do comprador, cor da caixa externa e telefone secundário."
+        },
+        {
+          "id": "opt-3",
+          "label": "Método de pagamento do frete, mensagem de felicitações e marca do veículo."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-1 selecionada",
+      "correct_feedback": {
+        "title": "Filtro analítico preciso",
+        "explanation": "Ao ignorar detalhes que não afetam a geometria nem a capacidade do veículo, o modelo computacional torna-se leve, rápido e imune a distrações cadastrais."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno selecionou opt-2",
+          "feedback": {
+            "title": "Relevância para a rota",
+            "explanation": "A cor da caixa externa e o nome do comprador alteram a distância ou a cabotagem do veículo? O que é estritamente indispensável para guiar o trajeto?"
+          }
+        },
+        {
+          "condition_description": "Aluno selecionou opt-3",
+          "feedback": {
+            "title": "Informações administrativas versus físicas",
+            "explanation": "A forma como o frete foi pago tem peso sobre o itinerário viário? Isole apenas o que condiciona fisicamente a viagem."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Concentre-se no núcleo funcional",
+        "explanation": "Pergunte-se: quais dados, se removidos, tornariam fisicamente impossível determinar onde ir e quanto cabe no compartimento de carga?"
+      }
+    },
+    {
+      "step_id": "step-5-sequenciamento-do-itinerario",
+      "step_type": "drag_order",
+      "title": "Quarto Pilar: Algoritmo",
+      "hook": "Com os dados filtrados e agrupados, resta formalizar o procedimento passo a passo que qualquer entregador pode seguir sem ambiguidade.",
+      "instruction": "Ordene as ações em uma sequência estritamente lógica, desde a preparação dos lotes até o retorno à base.",
+      "initial_state_description": "Quatro cartões aparecem fora de ordem: 'Registrar confirmação e retornar à base central', 'Carregar o veículo respeitando a ordem inversa de entrega', 'Separar os pacotes do quadrante designado', 'Percorrer a rota visitando as paradas na ordem estabelecida'.",
+      "svg_specification": "viewBox='0 0 500 280'. Quatro baias horizontais de encaixe numeradas de 1 a 4 com linhas de fluxo cinza neutro (#64748b) indicando progressão contínua da esquerda para a direita ou de cima para baixo. Cores sóbrias e tipografia limpa sem indicativos prévios de solução.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "ordem exata: ['Separar os pacotes do quadrante designado', 'Carregar o veículo respeitando a ordem inversa de entrega', 'Percorrer a rota visitando as paradas na ordem estabelecida', 'Registrar confirmação e retornar à base central']",
+      "correct_feedback": {
+        "title": "Procedimento inequívoco",
+        "explanation": "Note a lógica física: carregar na ordem inversa permite que a primeira encomenda a ser entregue esteja imediatamente acessível na porta traseira do veículo, poupando tempo em cada parada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno colocou o carregamento antes da separação por quadrante",
+          "feedback": {
+            "title": "Pense nas dependências prévias",
+            "explanation": "É possível carregar o veículo na sequência correta antes de saber quais pacotes pertencem àquela rota específica? Qual etapa fornece a matéria-prima para o carregamento?"
+          }
+        },
+        {
+          "condition_description": "Aluno colocou o percurso antes do carregamento",
+          "feedback": {
+            "title": "Checagem de pré-requisitos",
+            "explanation": "O veículo pode iniciar o trajeto pelas ruas antes de receber a carga arrumada em seu compartimento?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Encadeamento causal",
+        "explanation": "Verifique quais ações dependem do término de uma etapa anterior para que possam ser executadas com sucesso."
+      }
+    },
+    {
+      "step_id": "step-6-sinfonia-dos-pilares",
+      "step_type": "conceptual_screen",
+      "title": "A Solução Integrada",
+      "hook": "Os quatro pilares não são passos isolados em caixas estanques, mas engrenagens que transformam incerteza em estratégia sólida.",
+      "instruction": "Examine como a cooperação entre os pilares solucionou o estudo de caso logístico e clique em Continuar para consolidar sua jornada.",
+      "initial_state_description": "Diagrama conceitual completo exibindo o fluxo contínuo: Decomposição, Reconhecimento de Padrões, Abstração e Algoritmo articulados em torno da logística de entrega.",
+      "svg_specification": "viewBox='0 0 500 320'. Diagrama esquemático circular contendo quatro nós interconectados por setas direcionais discretas (#475569). Nó 1: 'Decomposição' (ícone de bloco dividido em três cubos menores). Nó 2: 'Padrões' (dois grupos de círculos ordenados por quadrante). Nó 3: 'Abstração' (filtro retendo apenas coordenadas e dimensões). Nó 4: 'Algoritmo' (linha de rota linear sequenciada 1-2-3-Base). Ao centro, o texto sóbrio: 'Solução Estruturada'. Estilo editorial minimalista, fundo neutro (#f8fafc), sem cores saturadas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Pensamento computacional consolidado",
+        "explanation": "Você vivenciou como fragmentar o problema, detectar semelhanças, focar no essencial e estipular regras ordenadas permite resolver qualquer desafio prático com clareza e previsibilidade."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Avanço conceitual",
+        "explanation": "Observe a síntese das quatro etapas antes de avançar para a próxima fase."
+      }
+    }
+  ]
+}

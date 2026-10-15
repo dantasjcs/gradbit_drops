@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trilha de Aprendizagem | Drops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brilliant_theme.css?v=20261015_05" />
+  <style>
+    :root {
+      --bg-app: #ffffff;
+      --bg-surface: #f8fafc;
+      --border-subtle: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-interactive: #2563eb;
+      --accent-subtle: #eff6ff;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 50;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-nav-icon {
+      background: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      transition: all 150ms ease;
+      text-decoration: none;
+    }
+
+    .btn-nav-icon:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .catalog-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 24px 100px;
+    }
+
+    .course-header-box {
+      text-align: center;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .brand-badge {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #2563eb;
+    }
+
+    .course-badge-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #eff6ff;
+      color: #2563eb;
+      margin-bottom: 12px;
+      border: 1px solid #dbeafe;
+    }
+
+    .course-header-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .course-header-desc {
+      font-size: 1.02rem;
+      color: #64748b;
+      line-height: 1.6;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Trilha de Lições */
+    .lessons-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lesson-item-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 22px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .lesson-item-card.available {
+      cursor: pointer;
+    }
+
+    .lesson-item-card.available:hover {
+      transform: translateX(4px);
+      border-color: #2563eb;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+    }
+
+    .lesson-item-card.draft {
+      opacity: 0.65;
+      background: #fafafa;
+      cursor: default;
+    }
+
+    /* Ícone na esquerda do card: indica número ou conclusão */
+    .lesson-index-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #eff6ff;
+      color: #2563eb;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid #dbeafe;
+      transition: transform 150ms ease, background-color 150ms ease;
+    }
+
+    .lesson-index-circle.completed {
+      background: #f0fdf4 !important;
+      color: #16a34a !important;
+      border-color: #86efac !important;
+    }
+
+    .lesson-item-card.is-completed {
+      border-color: #e2e8f0;
+    }
+
+    .lesson-item-card.is-completed:hover {
+      border-color: #16a34a;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.1);
+    }
+
+    .lesson-item-card.draft .lesson-index-circle {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+    }
+
+    .lesson-main-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lesson-title-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 4px;
+      line-height: 1.35;
+    }
+
+    .lesson-summary-p {
+      font-size: 0.92rem;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .lesson-action-col {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .steps-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .btn-start-lesson {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      transition: all 150ms ease;
+    }
+
+    .lesson-item-card:hover .btn-start-lesson {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .btn-completed-arrow {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      font-weight: 700;
+      transition: color 150ms ease, transform 150ms ease;
+    }
+
+    .lesson-item-card:hover .btn-completed-arrow {
+      color: #16a34a;
+      transform: translateX(3px);
+    }
+
+    /* Marcador Discreto de Pontuação */
+    .user-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      border-radius: 9999px;
+      padding: 6px 14px;
+      color: #854d0e;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 1px 3px rgba(234, 179, 8, 0.12);
+      user-select: none;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .user-score-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(234, 179, 8, 0.18);
+    }
+
+    .user-score-badge svg {
+      color: #eab308;
+      fill: #fde047;
+      flex-shrink: 0;
+    }
+
+    .user-score-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      color: #713f12;
+      font-size: 0.95rem;
+    }
+
+    .user-score-unit {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #a16207;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Trilha Gamificada dos Pilares */
+    .pillars-trail-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 10px 0 60px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .trail-progress-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .trail-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .trail-progress-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(37, 99, 235, 0.35);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+    }
+
+    .trail-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .trail-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+      transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Nós da Trilha */
+    .pillar-stage-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 26px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      transition: all 180ms ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .pillar-stage-card.completed {
+      border-color: #86efac;
+      background: #ffffff;
+    }
+
+    .pillar-stage-card.completed:hover {
+      border-color: #16a34a;
+      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .pillar-stage-card.active {
+      border-color: #2563eb;
+      background: #f8fafc;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+    }
+
+    .pillar-stage-card.active:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.16);
+    }
+
+    .pillar-stage-card.locked {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .pillar-stage-card.locked:hover {
+      opacity: 0.8;
+      border-color: #cbd5e1;
+    }
+
+    .pillar-node-icon {
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      transition: transform 180ms ease;
+    }
+
+    .pillar-stage-card:hover:not(.locked) .pillar-node-icon {
+      transform: scale(1.06);
+    }
+
+    .pillar-node-icon.completed {
+      background: #f0fdf4;
+      color: #16a34a;
+      border: 2px solid #86efac;
+    }
+
+    .pillar-node-icon.active {
+      background: #eff6ff;
+      color: #2563eb;
+      border: 2px solid #2563eb;
+      animation: pulse-ring 2.5s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+
+    .pillar-node-icon.locked {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border: 2px solid #e2e8f0;
+    }
+
+    .pillar-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pillar-subtitle {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 4px;
+    }
+
+    .pillar-stage-card.completed .pillar-subtitle {
+      color: #16a34a;
+    }
+
+    .pillar-stage-card.locked .pillar-subtitle {
+      color: #94a3b8;
+    }
+
+    .pillar-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+
+    .pillar-concept {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+
+    .pillar-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pillar-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+
+    .pillar-status-badge.completed {
+      background: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+    }
+
+    .pillar-status-badge.active {
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+    }
+
+    .pillar-status-badge.locked {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .pillar-lessons-count {
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .trail-connector-line {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 32px;
+      margin: -14px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .trail-connector-pipe {
+      width: 4px;
+      height: 100%;
+      background: #cbd5e1;
+      border-radius: 2px;
+    }
+
+    .trail-connector-pipe.unlocked {
+      background: #2563eb;
+    }
+
+    .trail-connector-pipe.completed {
+      background: #16a34a;
+    }
+
+    @media (max-width: 600px) {
+      .catalog-container {
+        padding: 20px 16px 80px;
+      }
+      .course-header-title {
+        font-size: 1.7rem;
+      }
+      .lesson-item-card {
+        padding: 16px;
+        gap: 14px;
+      }
+      .pillar-stage-card {
+        padding: 16px;
+        gap: 14px;
+      }
+      .pillar-node-icon {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+      }
+      .steps-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Superior -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="courses.html" class="btn-nav-icon" id="btnBackToCourses" title="Voltar para os cursos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <div>
+        <a href="courses.html" style="text-decoration: none;">
+          <div class="brand-badge">Drops</div>
+        </a>
+        <div class="lesson-meta-title" id="navCourseTitle">Carregando trilha...</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <div class="user-score-badge" id="playerScoreBadge" title="Sua pontuação acumulada">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span class="user-score-value" id="userScoreValue">0</span>
+        <span class="user-score-unit">pts</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="catalog-container">
+    <header class="course-header-box" id="courseHeaderBox">
+      <div style="display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap;">
+        <div class="course-icon-box" id="courseHeaderIcon" style="width: 52px; height: 52px; border-radius: 14px; background: #eff6ff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #dbeafe;"></div>
+        <div style="flex: 1; min-width: 240px; text-align: left;">
+          <span class="course-badge-pill" id="courseSubject" style="display: none;"></span>
+          <h1 class="course-header-title" id="courseTitle" style="margin-top: 6px;">Carregando curso...</h1>
+          <p class="course-header-desc" id="courseDescription"></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Trilha de Lições -->
+    <div class="lessons-timeline" id="lessonsTimeline">
+      <div style="color: #64748b; font-size: 0.95rem; text-align: center; padding: 40px 0;">
+        Carregando lições da trilha...
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function getCompletedLessons() {
+      try {
+        return JSON.parse(localStorage.getItem('gradbit_completed_lessons') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateUserScore() {
+      const score = parseInt(localStorage.getItem('gradbit_player_score') || '0', 10);
+      const scoreEl = document.getElementById('userScoreValue');
+      if (scoreEl) {
+        scoreEl.textContent = (isNaN(score) ? 0 : score).toLocaleString('pt-BR');
+      }
+    }
+
+    // Sincroniza a pontuação automaticamente entre abas e quando lições terminam
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'gradbit_player_score' || !e.key) {
+        updateUserScore();
+      }
+    });
+
+    async function loadCourseLessons() {
+      updateUserScore();
+      const params = new URLSearchParams(window.location.search);
+      let courseId = params.get('id');
+
+      const navTitle = document.getElementById('navCourseTitle');
+      const courseSubject = document.getElementById('courseSubject');
+      const courseTitle = document.getElementById('courseTitle');
+      const courseDesc = document.getElementById('courseDescription');
+      const timeline = document.getElementById('lessonsTimeline');
+
+      const fromParam = params.get('from');
+      const btnBack = document.getElementById('btnBackToCourses');
+      if (btnBack && fromParam === 'pilares') {
+        btnBack.href = 'course.html?id=pilares-do-pensamento-computacional';
+        btnBack.title = 'Voltar para a Trilha dos Pilares';
+      }
+
+      try {
+        const response = await fetch('/courses_manifest.json?t=' + Date.now());
+        if (!response.ok) throw new Error('Falha ao carregar cursos.');
+        const data = await response.json();
+
+        const courses = data.courses || [];
+        if (courses.length === 0) {
+          timeline.innerHTML = `
+            <div style="background: #fff; padding: 40px 24px; border: 1.5px dashed #e2e8f0; border-radius: 16px; text-align: center;">
+              <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Nenhum curso cadastrado</h3>
+              <p style="color: #64748b; margin-bottom: 20px;">Retorne à listagem para explorar novos cursos disponíveis.</p>
+              <a href="courses.html" class="btn-primary" style="text-decoration: none; display: inline-block;">Ver Cursos</a>
+            </div>
+          `;
+          return;
+        }
+
+        let course = null;
+        if (courseId) {
+          course = courses.find(c => c.id === courseId);
+        }
+        if (!course) {
+          course = courses[0];
+          courseId = course.id;
+        }
+
+        // Se o curso faz parte de uma trilha pai, o botão voltar retorna para a trilha, não para a home
+        if (btnBack) {
+          if (course.parent_theme_id) {
+            btnBack.href = `course.html?id=${encodeURIComponent(course.parent_theme_id)}`;
+            const parentTheme = courses.find(c => c.id === course.parent_theme_id);
+            btnBack.title = parentTheme ? `Voltar para ${parentTheme.title}` : 'Voltar para a Trilha';
+          } else {
+            btnBack.href = 'courses.html';
+            btnBack.title = 'Voltar para os Cursos';
+          }
+        }
+
+        navTitle.textContent = course.title;
+        if (course.subject_id) {
+          courseSubject.textContent = course.subject_id.replace(/-/g, ' ').toUpperCase();
+          courseSubject.style.display = 'inline-block';
+        } else {
+          courseSubject.style.display = 'none';
+        }
+        courseTitle.textContent = course.title;
+        courseDesc.textContent = course.description || '';
+        const headerIcon = document.getElementById('courseHeaderIcon');
+        if (headerIcon) {
+          headerIcon.innerHTML = getCourseIconSvg(course);
+        }
+
+        timeline.innerHTML = '';
+        const completedLessons = getCompletedLessons();
+
+        // Se for a Trilha Mestra dos Pilares do Pensamento Computacional ou qualquer Tema
+        if (course.is_theme || course.is_master_track || course.id === 'pilares-do-pensamento-computacional') {
+          navTitle.textContent = course.title;
+          if (course.subject_id) {
+            courseSubject.textContent = course.subject_id.replace(/-/g, ' ').toUpperCase();
+            courseSubject.style.display = 'inline-block';
+          } else {
+            courseSubject.style.display = 'none';
+          }
+          courseTitle.textContent = course.title;
+          courseDesc.textContent = course.description || '';
+          if (headerIcon) {
+            headerIcon.innerHTML = `
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            `;
+          }
+          renderPillarsTrail(course, courses, completedLessons, timeline);
+          return;
+        }
+
+        const lessons = course.lessons || [];
+        lessons.forEach((lesson, index) => {
+          const isAvailable = lesson.is_generated !== false;
+          const lessonKey = `${course.id}/${lesson.id}`;
+          const isCompleted = isAvailable && completedLessons.includes(lessonKey);
+
+          const card = document.createElement(isAvailable ? 'a' : 'div');
+          card.className = `lesson-item-card ${isAvailable ? 'available' : 'draft'} ${isCompleted ? 'is-completed' : ''}`;
+
+          // Lição concluída permanece clicável para que o aluno possa refazê-la livremente
+          if (isAvailable) {
+            card.href = `lesson_host.html?course=${encodeURIComponent(course.id)}&lesson=${encodeURIComponent(lesson.id)}`;
+          }
+
+          // A conclusão é indicada pelo ícone na esquerda do card (sem botão de refazer e sem pill de concluído)
+          const indexCircleHtml = isCompleted
+            ? `
+              <div class="lesson-index-circle completed" title="Lição concluída (clique para praticar novamente)">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+            `
+            : `<div class="lesson-index-circle">${index + 1}</div>`;
+
+          let actionHtml = '';
+          if (!isAvailable) {
+            actionHtml = `<span style="font-size: 0.78rem; font-weight: 600; color: #94a3b8;">Em breve</span>`;
+          } else {
+            actionHtml = `<span class="steps-pill">${lesson.steps_count || 5} etapas</span>`;
+          }
+
+          card.innerHTML = `
+            ${indexCircleHtml}
+            <div class="lesson-main-info">
+              <h3 class="lesson-title-heading">${escapeHtml(lesson.title)}</h3>
+              <p class="lesson-summary-p">${escapeHtml(lesson.summary || '')}</p>
+            </div>
+            <div class="lesson-action-col">
+              ${actionHtml}
+            </div>
+          `;
+
+          timeline.appendChild(card);
+        });
+
+      } catch (err) {
+        console.error('Erro ao carregar trilha:', err);
+        timeline.innerHTML = `
+          <div style="background: #fff; padding: 24px; border: 1.5px solid #fecaca; border-radius: 12px; text-align: center;">
+            <p style="color: #b91c1c; font-weight: 700;">Erro ao carregar dados do curso</p>
+            <p style="color: #64748b; font-size: 0.9rem;">${escapeHtml(err.message)}</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderPillarsTrail(masterCourse, allCourses, completedLessons, container) {
+      container.innerHTML = '';
+      const pillars = masterCourse.pillars || [];
+
+      // 1. Mapeia o estado de cada pilar
+      let totalPillarsDone = 0;
+      let totalMasterLessons = 0;
+      let completedMasterLessons = 0;
+
+      const pillarStates = pillars.map((p, idx) => {
+        const subCourse = allCourses.find(c => c.id === p.course_id);
+        const lessons = subCourse ? (subCourse.lessons || []) : [];
+        const total = lessons.length;
+        const done = lessons.filter(l => completedLessons.includes(`${p.course_id}/${l.id}`)).length;
+        const isCompleted = total > 0 && done === total;
+        if (isCompleted) totalPillarsDone++;
+        totalMasterLessons += total;
+        completedMasterLessons += done;
+
+        return {
+          pillar: p,
+          subCourse,
+          total,
+          done,
+          isCompleted,
+          isUnlocked: false
+        };
+      });
+
+      // 2. Trava sequencial rigorosa:
+      // "Um novo so pode comecar quando o antigo terminar."
+      pillarStates.forEach((ps, idx) => {
+        if (idx === 0) {
+          ps.isUnlocked = true; // O primeiro pilar é a porta de entrada
+        } else {
+          ps.isUnlocked = pillarStates[idx - 1].isCompleted;
+        }
+      });
+
+      const progressPercent = totalMasterLessons > 0 ? Math.round((completedMasterLessons / totalMasterLessons) * 100) : 0;
+
+      // 3. Banner de Progresso Geral da Trilha
+      const banner = document.createElement('div');
+      banner.className = 'trail-progress-banner';
+      banner.innerHTML = `
+        <div class="trail-progress-header">
+          <div>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: #ffffff; margin: 0 0 4px;">
+              ${totalPillarsDone} de ${pillars.length} Cursos Concluídos
+            </h2>
+            <p style="font-size: 0.88rem; color: #94a3b8; margin: 0;">
+              ${completedMasterLessons} de ${totalMasterLessons} lições finalizadas (${progressPercent}%)
+            </p>
+          </div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 800; color: #38bdf8;">
+            ${progressPercent}%
+          </div>
+        </div>
+        <div class="trail-bar-track">
+          <div class="trail-bar-fill" style="width: ${progressPercent}%;"></div>
+        </div>
+      `;
+      container.appendChild(banner);
+
+      // 4. Trilha Gamificada com nós e conexões
+      const trailWrap = document.createElement('div');
+      trailWrap.className = 'pillars-trail-container';
+
+      pillarStates.forEach((ps, idx) => {
+        // Conector vertical entre etapas
+        if (idx > 0) {
+          const prevDone = pillarStates[idx - 1].isCompleted;
+          const connector = document.createElement('div');
+          connector.className = 'trail-connector-line';
+          connector.innerHTML = `<div class="trail-connector-pipe ${prevDone ? 'completed' : (ps.isUnlocked ? 'unlocked' : '')}"></div>`;
+          trailWrap.appendChild(connector);
+        }
+
+        const card = document.createElement(ps.isUnlocked ? 'a' : 'div');
+        const statusClass = ps.isCompleted ? 'completed' : (ps.isUnlocked ? 'active' : 'locked');
+        card.className = `pillar-stage-card ${statusClass}`;
+
+        if (ps.isUnlocked && ps.subCourse) {
+          card.href = `course.html?id=${encodeURIComponent(ps.subCourse.id)}`;
+          card.title = ps.isCompleted ? 'Curso concluído (clique para revisar)' : 'Curso desbloqueado (clique para acessar)';
+        } else {
+          card.style.cursor = 'not-allowed';
+          card.addEventListener('click', (e) => {
+            e.preventDefault();
+            const prevTitle = pillarStates[idx - 1]?.pillar.title || 'o curso anterior';
+            alert(`Curso Bloqueado!\n\nPara desbloquear este curso, conclua primeiro todas as lições de "${prevTitle}".`);
+          });
+        }
+
+        // Ícone do nó
+        let nodeIconHtml = '';
+        if (ps.isCompleted) {
+          nodeIconHtml = `
+            <div class="pillar-node-icon completed">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          `;
+        } else if (ps.isUnlocked) {
+          nodeIconHtml = `
+            <div class="pillar-node-icon active">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </div>
+          `;
+        } else {
+          nodeIconHtml = `
+            <div class="pillar-node-icon locked">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+          `;
+        }
+
+        // Badge de Status
+        let statusBadgeHtml = '';
+        if (ps.isCompleted) {
+          statusBadgeHtml = `<span class="pillar-status-badge completed">Concluído</span>`;
+        } else if (ps.isUnlocked) {
+          statusBadgeHtml = `<span class="pillar-status-badge active">${ps.done > 0 ? 'Em Andamento' : 'Disponível'}</span>`;
+        } else {
+          statusBadgeHtml = `<span class="pillar-status-badge locked">Bloqueado</span>`;
+        }
+
+        card.innerHTML = `
+          ${nodeIconHtml}
+          <div class="pillar-info">
+            <div class="pillar-subtitle">${escapeHtml(ps.pillar.subtitle || `Pilar ${idx + 1}`)}</div>
+            <h3 class="pillar-title">${escapeHtml(ps.pillar.title)}</h3>
+            <p class="pillar-concept">${escapeHtml(ps.pillar.concept || '')}</p>
+            <div class="pillar-meta-row">
+              ${statusBadgeHtml}
+              <span class="pillar-lessons-count">${ps.done} de ${ps.total} lições</span>
+            </div>
+          </div>
+          <div style="flex-shrink: 0;">
+            ${ps.isUnlocked ? `
+              <div style="width: 36px; height: 36px; border-radius: 50%; background: #eff6ff; display: flex; align-items: center; justify-content: center; color: #2563eb;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            ` : `
+              <div style="width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+            `}
+          </div>
+        `;
+
+        trailWrap.appendChild(card);
+      });
+
+      container.appendChild(trailWrap);
+    }
+
+    function getCourseIconSvg(course) {
+      if (course.icon_svg && course.icon_svg.trim().length > 0) {
+        return course.icon_svg;
+      }
+      const text = ((course.id || '') + ' ' + (course.title || '') + ' ' + (course.subject_id || '') + ' ' + (course.description || '')).toLowerCase();
+
+      // Eletrostática, Cargas Elétricas, Campo Elétrico, Física
+      if (text.includes('eletro') || text.includes('carga') || text.includes('campo') || text.includes('coulomb') || text.includes('eletricidade')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6.5" cy="12" r="4.5" fill="#eff6ff"></circle>
+            <line x1="6.5" y1="9.8" x2="6.5" y2="14.2"></line>
+            <line x1="4.3" y1="12" x2="8.7" y2="12"></line>
+            <circle cx="17.5" cy="12" r="4.5" fill="#eff6ff"></circle>
+            <line x1="15.3" y1="12" x2="19.7" y2="12"></line>
+            <path d="M12 9.5c.6.8 1 1.6 1 2.5s-.4 1.7-1 2.5" stroke="#93c5fd" stroke-width="1.8"></path>
+            <path d="M10 8c1.2 1.2 2 2.5 2 4s-.8 2.8-2 4" stroke="#bfdbfe" stroke-width="1.2"></path>
+          </svg>
+        `;
+      }
+
+      // Frações, Razões e Proporções
+      if (text.includes('fraç') || text.includes('fracao') || text.includes('parte') || text.includes('proporç')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M12 2.5 A9.5 9.5 0 0 1 21.5 12 L12 12 Z" fill="#2563eb" fill-opacity="0.25"></path>
+            <line x1="2.5" y1="12" x2="21.5" y2="12"></line>
+            <line x1="12" y1="2.5" x2="12" y2="21.5"></line>
+          </svg>
+        `;
+      }
+
+      // Geometria, Vetores, Espaço
+      if (text.includes('geom') || text.includes('vetor') || text.includes('ângul') || text.includes('triang')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 3 2 21 22 21"></polygon>
+            <circle cx="12" cy="14" r="3.5" fill="#eff6ff"></circle>
+          </svg>
+        `;
+      }
+
+      // Álgebra, Funções, Gráficos
+      if (text.includes('álgebr') || text.includes('algeb') || text.includes('funç') || text.includes('equaç') || text.includes('matemát')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="20" x2="21" y2="20"></line>
+            <line x1="4" y1="3" x2="4" y2="21"></line>
+            <path d="M4 16c4 0 6-12 10-12s4 6 7 6" stroke="#2563eb" stroke-width="2.2"></path>
+          </svg>
+        `;
+      }
+
+      // Lógica, Computação, Programação
+      if (text.includes('lógic') || text.includes('logic') || text.includes('comput') || text.includes('program') || text.includes('algorit') || text.includes('fatiar') || text.includes('padr') || text.includes('abstra')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <circle cx="9" cy="9" r="1.5" fill="#2563eb"></circle>
+            <circle cx="15" cy="15" r="1.5" fill="#2563eb"></circle>
+            <path d="M9 10.5v2a2 2 0 0 0 2 2h2.5"></path>
+          </svg>
+        `;
+      }
+
+      // Padrão Geral / Primeiros Princípios
+      return `
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"></ellipse>
+          <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"></ellipse>
+          <circle cx="12" cy="12" r="2.5" fill="#2563eb"></circle>
+        </svg>
+      `;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    loadCourseLessons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{
+  "lesson_id": "rastreamento-mental",
+  "title": "Rastreamento Mental: Testando no Papel",
+  "description": "Aprenda a atuar como o próprio executor de um algoritmo, simulando cada instrução passo a passo para identificar falhas lógicas antes da execução real.",
+  "steps": [
+    {
+      "step_id": "step-1-simulando-a-caixa",
+      "step_type": "multiple_choice",
+      "title": "O computador de papel",
+      "hook": "Antes de confiar cegamente em uma sequência de ordens, nossa mente pode atuar como o primeiro executor do plano.",
+      "instruction": "Acompanhe mentalmente as operações sobre a caixa de moedas e selecione qual será o valor final guardado.",
+      "initial_state_description": "Ilustração de uma caixa de moedas com valor inicial 2 e um bloco de notas contendo três instruções sequenciais pendentes de resolução.",
+      "svg_specification": "viewBox='0 0 500 320'. Fundo neutro suave (#f8fafc). No lado esquerdo, ilustração minimalista de uma caixa de madeira com visor numérico indicando 'Moedas: 2' em destaque (#334155). No lado direito, um cartão simulando bloco de notas pautado com três linhas legíveis: '1. Somar 3 moedas', '2. Dobrar o valor total da caixa', '3. Retirar 1 moeda'. Traços editoriais sóbrios (#64748b, #0ea5e9).",
+      "interaction_options": [
+        {
+          "id": "opt-9",
+          "label": "9 moedas"
+        },
+        {
+          "id": "opt-10",
+          "label": "10 moedas"
+        },
+        {
+          "id": "opt-7",
+          "label": "7 moedas"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-9 selecionado.",
+      "correct_feedback": {
+        "title": "Execução precisa",
+        "explanation": "Você atualizou o estado da caixa a cada passo isolado: iniciou com 2, somou 3 obtendo 5, dobrou chegando a 10 e subtraiu 1, restando exatamente 9 moedas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "opt-10 selecionado (esqueceu a subtração final)",
+          "feedback": {
+            "title": "Atenção ao encerramento",
+            "explanation": "Você realizou a duplicação com sucesso, mas observou a terceira instrução descrita no bloco de notas?"
+          }
+        },
+        {
+          "condition_description": "opt-7 selecionado (somou 2 em vez de dobrar)",
+          "feedback": {
+            "title": "Cuidado com a operação",
+            "explanation": "Dobrar uma quantidade significa multiplicar o valor acumulado por dois, e não adicionar duas unidades."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Siga a ordem estrita",
+        "explanation": "Calcule o resultado de uma linha e use unicamente esse novo valor para a linha seguinte."
+      }
+    },
+    {
+      "step_id": "step-2-tabela-de-rastreamento",
+      "step_type": "conceptual_screen",
+      "title": "O teste de mesa",
+      "hook": "Conforme os algoritmos ganham variáveis e decisões, confiar apenas na memória de trabalho torna os erros inevitáveis.",
+      "instruction": "Observe a estrutura de colunas do teste de mesa e compreenda como o registro isola o estado das variáveis antes de prosseguir.",
+      "initial_state_description": "Tabela de teste de mesa com cabeçalhos estruturados em Passo, Variáveis e Saída, exibindo um rastreamento limpo.",
+      "svg_specification": "viewBox='0 0 500 320'. Diagrama esquemático de uma tabela técnica (#ffffff) com bordas suaves (#e2e8f0). Colunas identificadas: 'Passo do Roteiro', 'Valor de X', 'Decisão / Ação'. Três linhas preenchidas de forma sequencial com tipografia clara (#1e293b, #475569), destacando como uma linha substitui o valor da linha anterior sem apagar o histórico de análise.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Método estabelecido",
+        "explanation": "Ao isolar cada variável em uma coluna e cada instante em uma linha, você impede que suposições prematuras contaminem o teste."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Compreensão de painel",
+        "explanation": "Examine a transição vertical dos valores para entender o fluxo de execução."
+      }
+    },
+    {
+      "step_id": "step-3-rastreando-bifurcacoes",
+      "step_type": "drag_match",
+      "title": "Rastreando bifurcações",
+      "hook": "Uma decisão condicional depende exclusivamente do valor que a variável carrega no instante exato do teste.",
+      "instruction": "Arraste cada momento da execução até o valor exato correspondente da variável Saldo ou toque no card e depois no slot correspondente.",
+      "initial_state_description": "Três cartões de momentos do algoritmo desemparelhados na área de seleção e três slots numéricos (10, 15, 20) vazios.",
+      "svg_specification": "viewBox='0 0 500 240'. Bloco de código simplificado no topo (#f1f5f9) exibindo o trecho: 'Início: Saldo = 10 | Linha 1: Saldo = Saldo + 5 | Linha 2: Se Saldo > 12 então Saldo = Saldo + 5 senão Saldo = Saldo - 2'. Abaixo, caixas organizadas com tipografia de alto contraste para o emparelhamento tátil.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Momento Inicial emparelhado com 10; Após Linha 1 emparelhado com 15; Ao final da Linha 2 emparelhado com 20.",
+      "correct_feedback": {
+        "title": "Avaliação lógica correta",
+        "explanation": "Ao chegar na bifurcação, o Saldo já valia 15. Como 15 é maior que 12, apenas o ramo verdadeiro foi acionado, somando mais 5 e resultando em 20."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Final da Linha 2 emparelhado com 13 (executou o ramo senão)",
+          "feedback": {
+            "title": "Teste o critério atual",
+            "explanation": "Qual era o valor de Saldo imediatamente antes de entrar no 'Se'? O teste 15 > 12 resultou em verdadeiro ou falso?"
+          }
+        },
+        {
+          "condition_description": "Após Linha 1 emparelhado com 10",
+          "feedback": {
+            "title": "Efeito da instrução",
+            "explanation": "A instrução 'Saldo = Saldo + 5' modifica ativamente o valor prévio da variável."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Acompanhe a linha do tempo",
+        "explanation": "Verifique o valor acumulado imediatamente antes de cada operação para garantir a correspondência correta."
+      }
+    },
+    {
+      "step_id": "step-4-o-instante-da-parada",
+      "step_type": "fill_in_the_blank",
+      "title": "O instante da parada",
+      "hook": "Em uma repetição, o valor que encerra o ciclo nem sempre é o limite estrito do teste, mas o valor real que tornou o teste falso.",
+      "instruction": "Rastreie o laço no papel: 'Pontos começa em 1. Enquanto Pontos < 6, repita: Pontos = Pontos + 2'. Digite o valor final de Pontos ao terminar.",
+      "initial_state_description": "Campo de resposta numérica vazio sob um cartão demonstrativo do laço e uma folha de anotações com ciclos em branco.",
+      "svg_specification": "viewBox='0 0 500 260'. Cartão conceitual em azul escuro (#0f172a) com texto nítido em branco contendo o algoritmo em destaque. Ao lado, representação esquemática de uma seta circular indicando reavaliação de condição, com uma barreira indicando a saída do laço.",
+      "interaction_options": [],
+      "fill_blank_target": "7",
+      "correct_condition": "Valor digitado igual a 7.",
+      "correct_feedback": {
+        "title": "Percepção refinada",
+        "explanation": "No último ciclo válido, Pontos era 5 (5 < 6 é verdadeiro), recebendo mais 2 e passando a valer 7. Foi o valor 7 que fez o teste falhar e encerrou o ciclo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno respondeu 5",
+          "feedback": {
+            "title": "Verifique a última repetição",
+            "explanation": "Quando Pontos chegou a 5, o teste '5 < 6' era verdadeiro. O bloco interno foi executado mais uma vez antes de parar?"
+          }
+        },
+        {
+          "condition_description": "aluno respondeu 6",
+          "feedback": {
+            "title": "Observe o incremento",
+            "explanation": "A variável avança somando de 2 em 2 unidades a partir de 1. Ela passa em algum momento pelo valor 6?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Rastreie cada ciclo",
+        "explanation": "Anote os valores de Pontos em cada volta: 1, 3, 5... e avalie em qual número exato a condição 'menor que 6' é rompida."
+      }
+    },
+    {
+      "step_id": "step-5-caca-ao-erro-sutil",
+      "step_type": "multiple_choice",
+      "title": "O deslize do contador",
+      "hook": "Muitos erros lógicos não travam o sistema: eles apenas entregam um resultado silenciosamente divergente do planejado.",
+      "instruction": "Um programador queria soar um alarme exatamente 4 vezes. Analise o código e selecione quantos toques soarão na realidade.",
+      "initial_state_description": "Opções de múltipla escolha sob o algoritmo: 'Toques = 0. Enquanto Toques <= 4 faça: soar alarme; Toques = Toques + 1'. Nenhuma opção pré-selecionada.",
+      "svg_specification": "viewBox='0 0 500 280'. Ilustração minimalista de um sino de alarme em cinza ardósia (#334155). Ao lado, caixa de código destacando o operador de comparação '<=' em contraste neutro (#0284c7). Linha do tempo horizontal marcando os valores assumidos por Toques: 0, 1, 2, 3, 4.",
+      "interaction_options": [
+        {
+          "id": "opt-4-toques",
+          "label": "4 toques"
+        },
+        {
+          "id": "opt-5-toques",
+          "label": "5 toques"
+        },
+        {
+          "id": "opt-3-toques",
+          "label": "3 toques"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-5-toques selecionado.",
+      "correct_feedback": {
+        "title": "Deslize clássico identificado",
+        "explanation": "Como o contador começou em 0 e foi até 4 inclusive, o alarme tocou nos estados 0, 1, 2, 3 e 4, totalizando 5 execuções. O teste no papel revelou o erro de um por um."
+      },
+      "common_errors": [
+        {
+          "condition_description": "opt-4-toques selecionado",
+          "feedback": {
+            "title": "Conte a largada",
+            "explanation": "Se o contador iniciou em zero, quantas rodadas acontecem entre zero e quatro quando utilizamos 'menor ou igual'?"
+          }
+        },
+        {
+          "condition_description": "opt-3-toques selecionado",
+          "feedback": {
+            "title": "Observe o sinal",
+            "explanation": "O teste utiliza 'menor ou igual', o que significa que o valor quatro também entra na contagem ativa."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Faça a contagem nos dedos",
+        "explanation": "Liste cada valor assumido por Toques em que o alarme foi acionado e conte o total de elementos da lista."
+      }
+    },
+    {
+      "step_id": "step-6-o-metodo-do-teste-manual",
+      "step_type": "drag_order",
+      "title": "O método de rastreamento",
+      "hook": "Testar com rigor exige disciplina mental: seguir uma rotina sistemática impede que intuições precipitadas enganem a análise.",
+      "instruction": "Ordene as ações de um teste de mesa metódico, da preparação inicial ao encerramento da verificação.",
+      "initial_state_description": "Quatro cards de ações metodológicas dispostos em ordem embaralhada, aguardando ordenação sequencial vertical.",
+      "svg_specification": "viewBox='0 0 500 220'. Quatro cartões retangulares estilizados (#f8fafc com borda #cbd5e1), contendo ícones sutis de prancheta, seta de avanço, caneta e verificação final, dispostos para reorganização vertical fluida.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "ordem pós-teste: ['item-iniciar', 'item-executar', 'item-registrar', 'item-verificar'] ou ordem pré-teste (laço enquanto): ['item-iniciar', 'item-verificar', 'item-executar', 'item-registrar']",
+      "correct_feedback": {
+        "title": "Procedimento consolidado",
+        "explanation": "Primeiro estabelecemos os valores de largada, depois processamos a instrução vigente, registramos a mudança de estado e checamos o critério de parada (ou pré-testamos o laço como no Enquanto)."
+      },
+      "common_errors": [
+        {
+          "condition_description": "item-registrar colocado antes de item-executar",
+          "feedback": {
+            "title": "Causa antes do efeito",
+            "explanation": "É possível registrar uma alteração na tabela antes de ter lido e processado a instrução que gera essa alteração?"
+          }
+        },
+        {
+          "condition_description": "item-iniciar não colocado na primeira posição",
+          "feedback": {
+            "title": "Ponto de partida",
+            "explanation": "Antes de qualquer cálculo ocorrer, qual é a primeira providência para saber o estado das variáveis?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no ciclo de trabalho",
+        "explanation": "Organize as etapas respeitando o fluxo natural de preparar a mesa, rodar a regra, anotar o resultado e checar o término."
+      }
+    }
+  ]
+}

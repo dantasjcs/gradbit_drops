@@ -1,0 +1,256 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-10-15T12:00:00Z",
+  "subjects": [
+    {
+      "id": "pensamento-computacional",
+      "title": "Pensamento Computacional",
+      "description": "Desenvolva o raciocínio estruturado, a capacidade de decomposição e o design algorítmico para solucionar grandes problemas."
+    }
+  ],
+  "courses": [
+    {
+      "id": "pilares-do-pensamento-computacional",
+      "subject_id": "pensamento-computacional",
+      "title": "Pensamento Computacional",
+      "description": "Aprenda a analisar problemas, reconhecer padrões, focar no essencial e estruturar soluções passo a passo.",
+      "icon_svg": "",
+      "is_theme": true,
+      "pillars": [
+        {
+          "course_id": "decomposicao-fatiar-problemas",
+          "title": "Decomposição: A Arte de Fatiar Problemas",
+          "subtitle": "Curso 1",
+          "concept": "Dividir um desafio complexo em partes menores e gerenciáveis para eliminar a sobrecarga mental."
+        },
+        {
+          "course_id": "reconhecimento-de-padroes",
+          "title": "Reconhecimento de Padrões: Regularidades",
+          "subtitle": "Curso 2",
+          "concept": "Identificar repetições, ritmos e similaridades estruturais para antecipar comportamentos."
+        },
+        {
+          "course_id": "abstracao-foco-no-essencial",
+          "title": "Abstração: Focando no Essencial",
+          "subtitle": "Curso 3",
+          "concept": "Filtrar ruídos e detalhes irrelevantes para construir modelos conceituais precisos."
+        },
+        {
+          "course_id": "algoritmos-o-roteiro-da-solucao",
+          "title": "Algoritmos: O Roteiro da Solução",
+          "subtitle": "Curso 4",
+          "concept": "Projetar instruções precisas, ordenadas e sem ambiguidade para guiar resoluções confiáveis."
+        },
+        {
+          "course_id": "pensamento-computacional-na-pratica",
+          "title": "Pensamento Computacional na Prática",
+          "subtitle": "Curso 5",
+          "concept": "Harmonizar os conceitos para enfrentar cenários complexos do cotidiano e do mundo real."
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "decomposicao-fatiar-problemas",
+      "parent_theme_id": "pilares-do-pensamento-computacional",
+      "is_subcourse": true,
+      "subject_id": "pensamento-computacional",
+      "title": "Decomposição: A Arte de Fatiar Problemas",
+      "description": "Aprenda a desmontar tarefas complexas em partes menores e gerenciáveis a partir de analogias cotidianas.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "o-desafio-do-todo",
+          "title": "O Desafio do Quarto Bagunçado",
+          "summary": "Compreenda intuitivamente como grandes desafios se tornam simples e administráveis quando deixamos de tentar resolvê-los de uma só vez.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "identificando-fronteiras",
+          "title": "Fronteiras Naturais: Onde Cortar o Problema",
+          "summary": "Aprenda a identificar pontos de corte naturais em problemas complexos para isolar subproblemas totalmente independentes.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "ordem-e-dependencias",
+          "title": "O Que Vem Primeiro? Dependências",
+          "summary": "Descubra como identificar quais tarefas exigem pré-requisitos obrigatórios antes de começarem, evitando retrabalho e bloqueios.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "remontando-a-solucao",
+          "title": "Recomposição: Da Parte ao Todo",
+          "summary": "Aprenda a juntar os resultados de cada fração resolvida para garantir a solução coerente e funcional do desafio original.",
+          "steps_count": 5,
+          "is_generated": true
+        }
+      ]
+    },
+    {
+      "id": "reconhecimento-de-padroes",
+      "parent_theme_id": "pilares-do-pensamento-computacional",
+      "is_subcourse": true,
+      "subject_id": "pensamento-computacional",
+      "title": "Reconhecimento de Padrões: Enxergando Regularidades",
+      "description": "Identifique repetições, ritmos e similaridades estruturais para antecipar comportamentos e poupar esforço.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "ritmos-cotidianos",
+          "title": "O Ritmo das Coisas: Pistas Escondidas",
+          "summary": "Explorar regularidades no cotidiano, como sinais de trânsito e músicas, para perceber que a repetição gera previsibilidade.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "ciclos-e-sequencias",
+          "title": "Ciclos e Sequências Previsíveis",
+          "summary": "Descubra como identificar blocos de repetição e regras internas para antecipar com precisão o próximo elemento de uma sequência.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "classificacao-por-afinidade",
+          "title": "Classificação por Características Comuns",
+          "summary": "Descubra como agrupar elementos com aparências distintas sob um mesmo critério funcional para aplicar uma solução única a problemas variados.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "quebra-de-padrao",
+          "title": "A Exceção que Confirma a Regra",
+          "summary": "Aprenda a detectar desvios e anomalias quando um elemento não segue a lógica esperada de um conjunto.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "generalizacao-indutiva",
+          "title": "Generalização: Transformando Padrões em Regras",
+          "summary": "Aprenda a formular uma lei geral a partir da observação de instâncias repetidas para resolver casos ainda não vistos sem precisar desenhar um a um.",
+          "steps_count": 6,
+          "is_generated": true
+        }
+      ]
+    },
+    {
+      "id": "abstracao-foco-no-essencial",
+      "parent_theme_id": "pilares-do-pensamento-computacional",
+      "is_subcourse": true,
+      "subject_id": "pensamento-computacional",
+      "title": "Abstração: Focando no Essencial",
+      "description": "Filtre ruídos e detalhes irrelevantes para construir modelos conceituais precisos e funcionais.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "o-mapa-do-metro",
+          "title": "O Mapa do Metrô: Ignorar para Compreender",
+          "summary": "Compreenda por que um diagrama esquemático sem curvas geográficas reais é muito mais eficiente para navegar nos trilhos do que um mapa com excesso de detalhes.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "sinal-vs-ruido",
+          "title": "Filtrando Detalhes: O Que Importa Agora?",
+          "summary": "Aprenda a distinguir quais atributos são indispensáveis e quais são mero ruído para alcançar um objetivo específico.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "construindo-modelos",
+          "title": "Modelos Conceituais: Representando a Realidade",
+          "summary": "Aprenda a construir representações simplificadas de elementos do mundo real, isolando suas propriedades fundamentais para resolver problemas específicos.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "niveis-de-detalhe",
+          "title": "Zoom Conceitual: Camadas de Abstração",
+          "summary": "Aprenda a transitar com precisão entre visões panorâmicas de alto nível e visões analíticas detalhadas de acordo com o problema a ser resolvido.",
+          "steps_count": 5,
+          "is_generated": true
+        }
+      ]
+    },
+    {
+      "id": "algoritmos-o-roteiro-da-solucao",
+      "parent_theme_id": "pilares-do-pensamento-computacional",
+      "is_subcourse": true,
+      "subject_id": "pensamento-computacional",
+      "title": "Algoritmos: O Roteiro da Solução",
+      "description": "Projete instruções precisas, ordenadas e sem ambiguidade para guiar resoluções confiáveis.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "receita-sem-duvidas",
+          "title": "A Receita Perfeita: Adeus Ambiguidade",
+          "summary": "Perceber como instruções vagas levam a erros e como a clareza descritiva garante o mesmo resultado a cada execução.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "sequenciamento-rigoroso",
+          "title": "Passo a Passo: A Consequência da Ordem",
+          "summary": "Investigar como a alteração na ordem das etapas modifica fundamentalmente o resultado final de qualquer processo ou algoritmo.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "bifurcacoes-e-condicoes",
+          "title": "Bifurcações: Se Isto, Então Aquilo",
+          "summary": "Descubra como algoritmos tomam decisões inteligentes testando critérios que podem ser verdadeiros ou falsos em cenários mutáveis.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "repeticao-com-criterio",
+          "title": "Repetições Controladas: Laços e Paradas",
+          "summary": "Automatize tarefas reiteradas estabelecendo condições explícitas para o encerramento seguro de cada ciclo.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "rastreamento-mental",
+          "title": "Rastreamento Mental: Testando no Papel",
+          "summary": "Aprenda a atuar como o próprio executor de um algoritmo, simulando cada instrução passo a passo para identificar falhas lógicas antes da execução real.",
+          "steps_count": 6,
+          "is_generated": true
+        }
+      ]
+    },
+    {
+      "id": "pensamento-computacional-na-pratica",
+      "parent_theme_id": "pilares-do-pensamento-computacional",
+      "is_subcourse": true,
+      "subject_id": "pensamento-computacional",
+      "title": "Pensamento Computacional na Prática",
+      "description": "Harmonize os quatro pilares para enfrentar cenários complexos do cotidiano e do universo digital.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "orquestracao-dos-pilares",
+          "title": "A Conexão dos Quatro Pilares",
+          "summary": "Descubra como dividir problemas, reconhecer padrões, focar no essencial e criar passos ordenados atuam juntos para solucionar desafios reais.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "estudo-de-caso-estruturado",
+          "title": "Do Desafio à Estratégia: Estudo de Caso",
+          "summary": "Acompanhe a resolução sistemática de um desafio logístico real, aplicando cada um dos quatro pilares do pensamento computacional em sequência lógica.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "avaliacao-e-elegancia",
+          "title": "Refinamento: O Raciocínio Elegante",
+          "summary": "Aprenda a comparar diferentes soluções funcionais para o mesmo desafio avaliando clareza, economia de passos e adaptabilidade diante de mudanças.",
+          "steps_count": 5,
+          "is_generated": true
+        }
+      ]
+    }
+  ]
+}

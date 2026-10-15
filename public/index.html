@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cursos Interativos | Drops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brilliant_theme.css?v=20261015_05" />
+  <style>
+    :root {
+      --bg-app: #ffffff;
+      --bg-surface: #f8fafc;
+      --border-subtle: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-interactive: #2563eb;
+      --accent-subtle: #eff6ff;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    .catalog-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 100px;
+    }
+
+    .catalog-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .user-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      border-radius: 9999px;
+      padding: 6px 14px;
+      color: #854d0e;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 1px 3px rgba(234, 179, 8, 0.12);
+      user-select: none;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .user-score-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(234, 179, 8, 0.18);
+    }
+
+    .user-score-badge svg {
+      color: #eab308;
+      fill: #fde047;
+      flex-shrink: 0;
+    }
+
+    .user-score-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      color: #713f12;
+      font-size: 0.95rem;
+    }
+
+    .user-score-unit {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #a16207;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .catalog-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+      margin: 0 0 12px;
+      line-height: 1.22;
+    }
+
+    .catalog-subtitle {
+      font-size: 1.08rem;
+      color: #64748b;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Grid de Cursos Limpo e Minimalista */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 26px 26px 28px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: #2563eb;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.1);
+    }
+
+    .brand-badge {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #2563eb;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .course-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      flex-shrink: 0;
+      border: 1px solid #dbeafe;
+      transition: transform 180ms ease;
+    }
+
+    .course-card:hover .course-icon-box {
+      transform: scale(1.05);
+    }
+
+    .course-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .course-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 10px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .course-desc {
+      font-size: 0.94rem;
+      color: #64748b;
+      line-height: 1.55;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .catalog-container {
+        padding: 24px 16px 80px;
+      }
+      .catalog-title {
+        font-size: 1.8rem;
+      }
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Superior Limpo -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-badge">Drops</div>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <div class="user-score-badge" id="playerScoreBadge" title="Sua pontuação acumulada">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span class="user-score-value" id="userScoreValue">0</span>
+        <span class="user-score-unit">pts</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteudo Principal -->
+  <main class="catalog-container">
+    <header class="catalog-header">
+      <h1 class="catalog-title">Domine o que é difícil em minutos</h1>
+      <p class="catalog-subtitle">
+        Desafios visuais e práticos que transformam ideias complexas em intuição pura. Sem decoreba, direto ao ponto.
+      </p>
+    </header>
+
+    <!-- Grid de Cursos Minimalista -->
+    <div class="courses-grid" id="coursesGrid">
+      <div style="color: #64748b; font-size: 0.95rem; grid-column: 1 / -1; padding: 40px 0; text-align: center;">
+        Carregando cursos disponíveis...
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function updateUserScore() {
+      const score = parseInt(localStorage.getItem('gradbit_player_score') || '0', 10);
+      const scoreEl = document.getElementById('userScoreValue');
+      if (scoreEl) {
+        scoreEl.textContent = (isNaN(score) ? 0 : score).toLocaleString('pt-BR');
+      }
+    }
+
+    // Sincroniza a pontuação automaticamente entre abas e quando lições terminam
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'gradbit_player_score' || !e.key) {
+        updateUserScore();
+      }
+    });
+
+    async function loadCatalog() {
+      updateUserScore();
+      const grid = document.getElementById('coursesGrid');
+      try {
+        const response = await fetch('/courses_manifest.json?t=' + Date.now());
+        if (!response.ok) throw new Error('Não foi possível carregar os cursos.');
+        const data = await response.json();
+
+        if (!data.courses || data.courses.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column: 1 / -1; background: #fff; padding: 48px 24px; border: 1.5px dashed #e2e8f0; border-radius: 16px; text-align: center;">
+              <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Nenhum curso disponível no momento</h3>
+              <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 0;">Novos cursos estão sendo preparados e estarão disponíveis em breve.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = '';
+        // Exibe apenas os temas/cursos de nível superior (cursos individuais pertencem a um tema)
+        const topLevelCourses = data.courses.filter(course => !course.is_subcourse && !course.parent_theme_id);
+
+        if (topLevelCourses.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column: 1 / -1; background: #fff; padding: 48px 24px; border: 1.5px dashed #e2e8f0; border-radius: 16px; text-align: center;">
+              <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Nenhum curso disponível no momento</h3>
+              <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 0;">Novos cursos estão sendo preparados e estarão disponíveis em breve.</p>
+            </div>
+          `;
+          return;
+        }
+
+        topLevelCourses.forEach(course => {
+          const card = document.createElement('a');
+          card.href = `course.html?id=${encodeURIComponent(course.id)}`;
+          card.className = 'course-card';
+
+          const iconSvg = getCourseIconSvg(course);
+          const badgeText = course.subject_id ? course.subject_id.replace(/-/g, ' ').toUpperCase() : 'CURSO';
+
+          card.innerHTML = `
+            <div class="card-top-row">
+              <div class="course-icon-box">${iconSvg}</div>
+              ${badgeText && badgeText !== 'TEMA' ? `<span class="course-badge">${escapeHtml(badgeText)}</span>` : ''}
+            </div>
+            <h2 class="course-title">${escapeHtml(course.title)}</h2>
+            <p class="course-desc">${escapeHtml(course.description || '')}</p>
+          `;
+
+          grid.appendChild(card);
+        });
+
+      } catch (err) {
+        console.error('Erro ao carregar cursos:', err);
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; background: #fff; padding: 28px; border: 1.5px solid #fecaca; border-radius: 14px; text-align: center;">
+            <p style="color: #b91c1c; font-weight: 700; font-size: 1.05rem; margin-bottom: 6px;">Falha ao carregar cursos</p>
+            <p style="color: #64748b; font-size: 0.9rem;">${escapeHtml(err.message)}</p>
+          </div>
+        `;
+      }
+    }
+
+    function getCourseIconSvg(course) {
+      if (course.icon_svg && course.icon_svg.trim().length > 0) {
+        return course.icon_svg;
+      }
+      const text = ((course.id || '') + ' ' + (course.title || '') + ' ' + (course.subject_id || '') + ' ' + (course.description || '')).toLowerCase();
+
+      // Eletrostática, Cargas Elétricas, Campo Elétrico, Física
+      if (text.includes('eletro') || text.includes('carga') || text.includes('campo') || text.includes('coulomb') || text.includes('eletricidade')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6.5" cy="12" r="4.5" fill="#eff6ff"></circle>
+            <line x1="6.5" y1="9.8" x2="6.5" y2="14.2"></line>
+            <line x1="4.3" y1="12" x2="8.7" y2="12"></line>
+            <circle cx="17.5" cy="12" r="4.5" fill="#eff6ff"></circle>
+            <line x1="15.3" y1="12" x2="19.7" y2="12"></line>
+            <path d="M12 9.5c.6.8 1 1.6 1 2.5s-.4 1.7-1 2.5" stroke="#93c5fd" stroke-width="1.8"></path>
+            <path d="M10 8c1.2 1.2 2 2.5 2 4s-.8 2.8-2 4" stroke="#bfdbfe" stroke-width="1.2"></path>
+          </svg>
+        `;
+      }
+
+      // Frações, Razões e Proporções
+      if (text.includes('fraç') || text.includes('fracao') || text.includes('parte') || text.includes('proporç')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M12 2.5 A9.5 9.5 0 0 1 21.5 12 L12 12 Z" fill="#2563eb" fill-opacity="0.25"></path>
+            <line x1="2.5" y1="12" x2="21.5" y2="12"></line>
+            <line x1="12" y1="2.5" x2="12" y2="21.5"></line>
+          </svg>
+        `;
+      }
+
+      // Geometria, Vetores, Espaço
+      if (text.includes('geom') || text.includes('vetor') || text.includes('ângul') || text.includes('triang')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 3 2 21 22 21"></polygon>
+            <circle cx="12" cy="14" r="3.5" fill="#eff6ff"></circle>
+          </svg>
+        `;
+      }
+
+      // Álgebra, Funções, Gráficos
+      if (text.includes('álgebr') || text.includes('algeb') || text.includes('funç') || text.includes('equaç') || text.includes('matemát')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="20" x2="21" y2="20"></line>
+            <line x1="4" y1="3" x2="4" y2="21"></line>
+            <path d="M4 16c4 0 6-12 10-12s4 6 7 6" stroke="#2563eb" stroke-width="2.2"></path>
+          </svg>
+        `;
+      }
+
+      // Lógica, Computação, Programação
+      if (text.includes('lógic') || text.includes('logic') || text.includes('comput') || text.includes('program') || text.includes('algorit') || text.includes('fatiar') || text.includes('padr') || text.includes('abstra')) {
+        return `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <circle cx="9" cy="9" r="1.5" fill="#2563eb"></circle>
+            <circle cx="15" cy="15" r="1.5" fill="#2563eb"></circle>
+            <path d="M9 10.5v2a2 2 0 0 0 2 2h2.5"></path>
+          </svg>
+        `;
+      }
+
+      // Padrão Geral / Primeiros Princípios
+      return `
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"></ellipse>
+          <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"></ellipse>
+          <circle cx="12" cy="12" r="2.5" fill="#2563eb"></circle>
+        </svg>
+      `;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    loadCatalog();
+  </script>
+</body>
+</html>
