@@ -173,11 +173,52 @@ class LessonEngine {
     }
   }
 
+  cleanInstruction(text) {
+    if (!text || typeof text !== 'string') return '';
+    let cleaned = text
+      // Remove jargões de prompt que vazam para a interface
+      .replace(/diagrama\s+editorial/gi, 'diagrama')
+      .replace(/ilustra[çc][ãa]o\s+editorial(\s+flat)?/gi, 'ilustração')
+      .replace(/estilo\s+editorial(\s+flat)?/gi, '')
+      .replace(/infogr[áa]fico\s+editorial/gi, 'infográfico')
+      // Remove ordens mecânicas repetitivas de clicar em Continuar
+      .replace(/\s*(?:e\s+)?clique\s+em\s+["']?Continuar["']?(?:\s+para\s+[^.!?]+)?/gi, '')
+      .replace(/\s*para\s+avançar\s*,?\s*clique\s+em\s+["']?Continuar["']?/gi, '')
+      .trim();
+
+    cleaned = cleaned.replace(/[,;]\s*$/, '.').replace(/\.{2,}/g, '.').trim();
+    if (cleaned && !/[.!?]$/.test(cleaned)) {
+      cleaned += '.';
+    }
+    return cleaned;
+  }
+
   loadStep(idx) {
     if (idx >= this.steps.length) {
       this.finishLesson();
       return;
     }
+
+    // Garante que qualquer nova tela da lição inicie rigorosamente no topo da página
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    const stage = document.querySelector('.main-stage');
+    if (stage) stage.scrollTop = 0;
+    if (this.dom.stepCardContainer) this.dom.stepCardContainer.scrollTop = 0;
+
+    // Garante que seleções de texto nativas ou marcas residuais não vazem para o próximo passo
+    try {
+      if (window.getSelection) {
+        window.getSelection().removeAllRanges();
+      }
+    } catch (e) {}
+
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    });
 
     this.currentStepIdx = idx;
     this.isStepAnswered = false;
@@ -197,12 +238,13 @@ class LessonEngine {
     card.className = 'step-card';
 
     // Cabecalho
+    const cleanedInstruction = this.cleanInstruction(step.instruction);
     const header = document.createElement('div');
     header.className = 'step-header';
     header.innerHTML = `
       <div class="step-tag">${this.formatStepType(step.stepType)}</div>
       <h2 class="step-hook">${step.hook || step.title}</h2>
-      <p class="step-instruction">${step.instruction || ''}</p>
+      ${cleanedInstruction ? `<p class="step-instruction">${cleanedInstruction}</p>` : ''}
     `;
     card.appendChild(header);
 
@@ -237,7 +279,9 @@ class LessonEngine {
 
     // Executa a funcao de renderizacao do passo
     try {
+      let interactionHandledDuringEvent = false;
       const onInteractCallback = (newState) => {
+        interactionHandledDuringEvent = true;
         this.currentState = { ...this.currentState, ...newState };
       };
 
@@ -246,16 +290,35 @@ class LessonEngine {
       }
 
       // Safety Fallback: delegação resiliente de clique em cards de opções, hotspots e botões de quiz
+      // Só atua caso o próprio elemento não tenha manipulado o evento (evita double-toggle em multi_select e conflito de hotspots)
       viewport.addEventListener('click', (e) => {
+        if (interactionHandledDuringEvent) {
+          interactionHandledDuringEvent = false;
+          return;
+        }
+
         // Hotspots no SVG
         const hotspot = e.target.closest('.hotspot-zone');
         if (hotspot) {
           const spotId = hotspot.getAttribute('data-hotspot-id') || hotspot.dataset.id || hotspot.id;
           if (spotId) {
-            this.currentState.selectedHotspot = spotId;
-            viewport.querySelectorAll('.hotspot-zone').forEach(h => h.classList.remove('selected'));
-            hotspot.classList.add('selected');
+            const isMultiHotspot = Array.isArray(this.currentState.selectedHotspots);
+            if (isMultiHotspot) {
+              const idx = this.currentState.selectedHotspots.indexOf(spotId);
+              if (idx >= 0) {
+                this.currentState.selectedHotspots.splice(idx, 1);
+                hotspot.classList.remove('selected');
+              } else {
+                this.currentState.selectedHotspots.push(spotId);
+                hotspot.classList.add('selected');
+              }
+            } else {
+              this.currentState.selectedHotspot = spotId;
+              viewport.querySelectorAll('.hotspot-zone').forEach(h => h.classList.remove('selected'));
+              hotspot.classList.add('selected');
+            }
             if (window.audioEngine) window.audioEngine.playClick();
+            return;
           }
         }
 
@@ -266,7 +329,7 @@ class LessonEngine {
           const parentSlot = formulaToken.closest('.formula-slot');
           if (parentSlot) {
             const slotId = parentSlot.getAttribute('data-slot-id');
-            if (slotId && this.currentState.slots) {
+            if (slotId && this.currentState.slots && typeof this.currentState.slots === 'object' && !Array.isArray(this.currentState.slots)) {
               this.currentState.slots[slotId] = null;
               parentSlot.classList.remove('occupied');
               const pool = viewport.querySelector('.formula-tokens-pool');
@@ -289,7 +352,7 @@ class LessonEngine {
         if (formulaSlot && this.currentState.selectedFormulaToken) {
           const slotId = formulaSlot.getAttribute('data-slot-id');
           if (slotId) {
-            if (!this.currentState.slots) this.currentState.slots = {};
+            if (!this.currentState.slots || Array.isArray(this.currentState.slots)) this.currentState.slots = {};
             this.currentState.slots[slotId] = this.currentState.selectedFormulaToken;
             formulaSlot.classList.add('occupied');
             const selectedEl = viewport.querySelector('.formula-tokens-pool .formula-token.selected');
@@ -314,13 +377,22 @@ class LessonEngine {
               if (!Array.isArray(this.currentState.selectedOptions)) {
                 this.currentState.selectedOptions = [];
               }
-              const idx = this.currentState.selectedOptions.indexOf(optId);
-              if (idx >= 0) {
-                this.currentState.selectedOptions.splice(idx, 1);
-                optionCard.classList.remove('selected');
-              } else {
+              const alreadySelected = optionCard.classList.contains('selected');
+              const inState = this.currentState.selectedOptions.includes(optId);
+              if (alreadySelected && !inState) {
                 this.currentState.selectedOptions.push(optId);
-                optionCard.classList.add('selected');
+              } else if (!alreadySelected && inState) {
+                const idx = this.currentState.selectedOptions.indexOf(optId);
+                if (idx >= 0) this.currentState.selectedOptions.splice(idx, 1);
+              } else {
+                const idx = this.currentState.selectedOptions.indexOf(optId);
+                if (idx >= 0) {
+                  this.currentState.selectedOptions.splice(idx, 1);
+                  optionCard.classList.remove('selected');
+                } else {
+                  this.currentState.selectedOptions.push(optId);
+                  optionCard.classList.add('selected');
+                }
               }
               if (window.audioEngine) window.audioEngine.playClick();
             } else {
@@ -426,6 +498,14 @@ class LessonEngine {
         if (fallbackId) {
           this.currentState.selectedOption = fallbackId;
         }
+      }
+    }
+
+    // Safety Fallback: Garante sincronização de input_value se houver campo de texto preenchido
+    if (currentViewport) {
+      const inputEl = currentViewport.querySelector('input[type="text"], input[type="number"], input:not([type])');
+      if (inputEl && inputEl.value !== undefined && inputEl.value !== '') {
+        this.currentState.input_value = inputEl.value;
       }
     }
 

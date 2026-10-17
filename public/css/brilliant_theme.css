@@ -1037,16 +1037,19 @@ body {
 .hotspot-zone:hover circle,
 .hotspot-zone:hover path,
 .hotspot-zone:hover rect {
-  filter: brightness(1.15) drop-shadow(0 0 8px rgba(37, 99, 235, 0.45));
+  filter: brightness(1.04);
 }
 
 .hotspot-zone.selected circle,
 .hotspot-zone.selected path,
-.hotspot-zone.selected rect {
+.hotspot-zone.selected rect,
+circle.hotspot-zone.selected,
+path.hotspot-zone.selected,
+rect.hotspot-zone.selected {
   stroke: var(--accent-interactive, #2563eb) !important;
   stroke-width: 3.5px !important;
   fill: #eff6ff !important;
-  filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.6)) !important;
+  filter: none !important;
 }
 
 /* ==========================================================================
@@ -1656,12 +1659,12 @@ body {
 /* Em SVGs, NUNCA usar scale() no hover para evitar saltos e tremores por colisão de coordenadas e DPI do monitor */
 svg .interactive-piece:hover {
   transform: none !important;
-  filter: brightness(1.08) drop-shadow(0 2px 6px rgba(37, 99, 235, 0.18));
+  filter: brightness(1.04);
 }
 
 svg .interactive-piece:active {
   transform: none !important;
-  filter: brightness(0.95);
+  filter: brightness(0.96);
 }
 
 /* Para elementos HTML comuns que usem a classe */
@@ -1669,7 +1672,7 @@ svg .interactive-piece:active {
 button.interactive-piece:hover,
 div.interactive-piece:hover {
   transform: translateY(-1px);
-  filter: drop-shadow(0 3px 8px rgba(37, 99, 235, 0.12));
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
 .snap-animation {
@@ -2589,7 +2592,7 @@ div.interactive-piece:hover {
 .hotspot-zone:hover circle.hotspot-visual,
 .hotspot-zone:hover rect.hotspot-visual,
 .hotspot-zone:hover path.hotspot-visual {
-  filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.5));
+  filter: brightness(1.04);
 }
 
 .hotspot-zone.selected circle.hotspot-visual,
@@ -2598,7 +2601,7 @@ div.interactive-piece:hover {
   fill: #2563eb !important;
   stroke: #ffffff !important;
   stroke-width: 3px !important;
-  filter: drop-shadow(0 0 12px rgba(37, 99, 235, 0.65)) !important;
+  filter: none !important;
 }
 
 .hotspot-touch-area {

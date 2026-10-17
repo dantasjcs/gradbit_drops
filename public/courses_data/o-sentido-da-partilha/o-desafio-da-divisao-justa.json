@@ -123,7 +123,7 @@
       "step_type": "conceptual_screen",
       "title": "O nascimento da fração",
       "hook": "A palavra fração vem do latim fractio, que significa quebrar. Mas a matemática exige que essa quebra seja perfeita.",
-      "instruction": "Examine a relação de equilíbrio na ilustração e clique em Continuar para consolidar este princípio fundamental.",
+      "instruction": "Observe o equilíbrio na balança para consolidar este princípio fundamental da partilha justa.",
       "initial_state_description": "Ilustração editorial rica de uma balança de precisão antiga equilibrando dois pedaços de pão com massas idênticas sobre uma bancada elegante.",
       "svg_specification": "viewBox='0 0 500 300'. Ilustração Editorial Flat de alta fidelidade: balança de dois pratos em metal dourado (#b45309 e #d97706) com base sólida (#1e293b). No prato esquerdo, metade de um pão artesanal dourado (#d97706); no prato direito, a outra metade perfeitamente simétrica (#d97706). O fiel da balança aponta para o centro exato em 90 graus. Fundo com arco geométrico sutil em tom neutro (#e2e8f0) e sombras de projeção em camadas planas (#0f172a15).",
       "interaction_options": [],

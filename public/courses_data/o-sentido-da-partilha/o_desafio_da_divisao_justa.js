@@ -629,7 +629,7 @@ return {
       title: "O nascimento da fração",
       pedagogicalIntent: "Compreender que o conceito formal de fração nasce da necessidade humana de medir grandezas através de subunidades rigorosamente idênticas.",
       hook: "A palavra fração vem do latim fractio, que significa quebrar. Mas a matemática exige que essa quebra seja perfeita.",
-      instruction: "Examine a relação de equilíbrio na ilustração e clique em Continuar para consolidar este princípio fundamental.",
+      instruction: "Observe o equilíbrio na balança para consolidar este princípio fundamental da partilha justa.",
       fillBlankTarget: "",
       initialState: {},
       render: function(containerEl, state, onInteract, helpers) {

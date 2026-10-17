@@ -1,0 +1,259 @@
+{
+  "lesson_id": "conexoes-com-taxas-e-porcentagens",
+  "title": "Três Roupas para a Mesma Quantidade",
+  "description": "Descubra como frações, números com vírgula e porcentagens representam exatamente a mesma quantidade em situações práticas do dia a dia.",
+  "steps": [
+    {
+      "step_id": "step-1-bateria-meio-a-meio",
+      "pedagogical_intent": "Perceber visualmente que a metade de algo composto por 100 pedacinhos equivale a 50 partes de 100.",
+      "why_this_mechanic": "A múltipla escolha reflexiva ancorada em uma ilustração clara permite um acolhimento amigável é um quick win imediato, sem atrito mecânico desnecessário.",
+      "step_type": "multiple_choice",
+      "title": "A Bateria do Celular",
+      "hook": "Quando a bateria do seu celular marca exatamente a metade da barra, quanta energia ainda resta?",
+      "instruction": "Pense no marcador completo como um bloco feito de 100 quadradinhos iguais de energia.",
+      "initial_state_description": "Ilustração de um smartphone exibindo a barra de bateria preenchida com exatamente 50 de 100 pequenos blocos, com opções de resposta abaixo desmarcadas.",
+      "svg_specification": "viewBox='0 0 500 240'. Smartphone estilizado no centro com cantos arredondados (rx='20', preenchimento '#1e293b'). Tela interna com fundo '#0f172a'. No centro da tela, uma barra de bateria retangular de 300x60 com contorno '#334155' e cantos arredondados rx='8'. A barra é subdividida em 100 micropedaços verticais finos, com os primeiros 50 preenchidos em tom ciano brilhante '#06b6d4' e os 50 restantes em cinza escuro '#1e293b'. Na base do celular, um conector de carregamento estilizado.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "50 quadradinhos de um total de 100"
+        },
+        {
+          "id": "opt-2",
+          "label": "25 quadradinhos de um total de 100"
+        },
+        {
+          "id": "opt-3",
+          "label": "10 quadradinhos de um total de 100"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Metade exata",
+        "explanation": "Se o total é dividido em 100 pedaços iguais, ficar com a metade significa ter exatamente 50 desses pedaços. Essa relação é a chave de tudo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno selecionou 25 de 100",
+          "feedback": {
+            "title": "Ajuste a partilha",
+            "explanation": "Pense em dividir 100 moedas de 1 real igualmente entre duas pessoas. Quantas moedas cada uma recebe?"
+          }
+        },
+        {
+          "condition_description": "aluno selecionou 10 de 100",
+          "feedback": {
+            "title": "Olhe para a barra",
+            "explanation": "10 pedaços de 100 representam apenas uma fatia fina do início. A barra mostrada está cheia até a metade exata."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Conte com calma",
+        "explanation": "Se o tanque inteiro tem 100 unidades, qual é o valor numérico que divide esse total em duas partes idênticas?"
+      }
+    },
+    {
+      "step_id": "step-2-por-cento-ao-vivo",
+      "pedagogical_intent": "Conectar a expressão 'por cento' diretamente com a contagem de quadradinhos em uma grade de 100 partes.",
+      "why_this_mechanic": "A manipulação tátil contínua da alça de preenchimento permite sentir na pele como cada quadradinho preenchido altera a contagem centesimal sem mistérios.",
+      "step_type": "svg_interactive",
+      "title": "Construindo o Por Cento",
+      "hook": "A palavra porcentagem significa apenas isto: quantas partes você pega para cada grupo de 100.",
+      "instruction": "Arraste o marcador circular da barra para preencher exatamente um quarto da placa de 100 blocos.",
+      "initial_state_description": "Uma grade de 10x10 com 100 blocos quadrados cinzas neutros. Uma barra de ajuste na base com manípulo arrastável posicionado em 0 blocos. Nenhum bloco colorido no início.",
+      "svg_specification": "viewBox='0 0 500 320'. Grade quadrada de 200x200 no centro superior (x='150', y='20') contendo 10 linhas e 10 colunas de quadradinhos com preenchimento '#334155' e espaçamento de 1px. Abaixo da grade, uma trilha horizontal de 300px com um manípulo circular arrastável de raio 14px em azul royal '#2563eb'. Ao arrastar o manípulo no SVG, os blocos da grade são preenchidos linha por linha em azul '#3b82f6' e um mostrador simples acima da trilha exibe apenas o número de blocos selecionados (ex: '25 blocos de 100'). Sem mudar de cor para verde ao atingir a resposta.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "currentFilledBlocks === 25",
+      "correct_feedback": {
+        "title": "Um quarto descoberto",
+        "explanation": "Você dividiu 100 em 4 partes iguais de 25. Pegar 1/4 da placa é exatamente o mesmo que pegar 25 de cada 100, ou seja, 25%."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno parou em 50 blocos",
+          "feedback": {
+            "title": "Metade ou um quarto?",
+            "explanation": "50 blocos representam metade da placa. O desafio pede apenas um quarto, que é a metade da metade."
+          }
+        },
+        {
+          "condition_description": "aluno parou em 10 ou 20 blocos",
+          "feedback": {
+            "title": "Divida em quatro lotes",
+            "explanation": "Se você repartir 100 quadradinhos em quatro montes exatamente iguais, quantos quadradinhos ficam em cada monte?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique o número de blocos",
+        "explanation": "Lembre-se: um quarto significa repartir o total de 100 em 4 fatias iguais e escolher uma delas."
+      }
+    },
+    {
+      "step_id": "step-3-o-jeito-das-moedas",
+      "pedagogical_intent": "Compreender que números com vírgula representam frações de um inteiro, usando a intuição natural do dinheiro.",
+      "why_this_mechanic": "A múltipla escolha confronta o equívoco comum de achar que números com vírgula pertencem a um universo separado das frações comuns.",
+      "step_type": "multiple_choice",
+      "title": "A Linguagem do Bolso",
+      "hook": "Você usa números decimais todos os dias quando olha o preço de um lanche ou conta moedas.",
+      "instruction": "Pense em uma moeda de 50 centavos comparada com uma nota inteira de 1 real.",
+      "initial_state_description": "Ilustração de uma moeda de 50 centavos ao lado de uma cédula de 1 real, acompanhada de três afirmações comparativas.",
+      "svg_specification": "viewBox='0 0 500 220'. No lado esquerdo (x='120', y='110'), desenho de uma moeda circular prateada de raio 45px com relevo metálico e a inscrição '50' em traço limpo. No lado direito (x='340', y='110'), representação estilizada de uma cédula retangular de 160x80 com cantos arredondados, preenchimento verde-oliva suave '#047857' e número '1' no centro. Entre eles, um pequeno símbolo de equivalência sutil.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "50 centavos são metade de 1 real, o que podemos escrever como 0,50 ou 1/2"
+        },
+        {
+          "id": "opt-2",
+          "label": "50 centavos valem cinco vezes mais que 1 real inteiro"
+        },
+        {
+          "id": "opt-3",
+          "label": "50 centavos não possuem nenhuma relação com frações"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Conexão imediata",
+        "explanation": "Centavos vêm de cem: são 50 partes de 100 centavos que formam 1 real. Por isso, 0,50 é a mesma coisa que 50/100, que simplificado é 1/2."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno achou que 50 centavos valem cinco vezes mais",
+          "feedback": {
+            "title": "Observe o tamanho da quantia",
+            "explanation": "Precisa de duas moedas de 50 centavos para formar apenas uma nota de 1 real. Logo, a moeda é menor do que a nota inteira."
+          }
+        },
+        {
+          "condition_description": "aluno marcou que decimais não têm relação com frações",
+          "feedback": {
+            "title": "Pense na palavra centavo",
+            "explanation": "Cem centavos formam um real inteiro. Cada centavo é a centésima parte da nota. Isso é pura fração!"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Compare as quantias",
+        "explanation": "Quantas moedas de 50 centavos você precisa juntar para pagar exatamente 1 real?"
+      }
+    },
+    {
+      "step_id": "step-4-o-guarda-roupa-matematico",
+      "pedagogical_intent": "Formalizar conceitualmente que fração, número com vírgula e porcentagem são três representações visuais da mesma grandeza física.",
+      "why_this_mechanic": "A tela conceitual com ilustração visual elegante organiza a teoria na mente do estudante após três experiências práticas sucessivas, consolidando o vocabulário sem distração.",
+      "step_type": "conceptual_screen",
+      "title": "Três Roupas, o Mesmo Tamanho",
+      "hook": "Uma pessoa continua com a mesma altura quando troca de camisa. Com os números acontece a mesma coisa!",
+      "instruction": "Observe o diagrama e perceba como uma mesma porção pode ser descrita com três símbolos diferentes.",
+      "initial_state_description": "Diagrama com três cartões conectados por linhas de fluxo a um disco central dividido em quatro fatias com uma fatia destacada.",
+      "svg_specification": "viewBox='0 0 500 280'. No centro superior (x='250', y='80'), um disco circular de raio 45px dividido em 4 quartos: 3 quartos em cinza neutro '#334155' e 1 quarto destacado em laranja quente '#f59e0b'. Abaixo do disco, três cartões retangulares estilizados de 120x80 dispostos lado a lado com sombras sólidas. Cartão da esquerda (x='50', y='160', preenchimento '#1e293b'): etiqueta superior 'FRAÇÃO' e texto central grande '1/4'. Cartão do meio (x='190', y='160', preenchimento '#1e293b'): etiqueta superior 'DECIMAL' e texto central grande '0,25'. Cartão da direita (x='330', y='160', preenchimento '#1e293b'): etiqueta superior 'PORCENTO' e texto central grande '25%'. Linhas conectoras suaves em '#64748b' ligam o setor colorido aos três cartões.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Síntese visual",
+        "explanation": "A fração foca na divisão em pedaços (1 de 4). O decimal foca no sistema de base dez (25 centésimos). A porcentagem foca no padrão de 100 (25 por cento). Todos apontam para a mesma quantidade de torta!"
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe os três nomes",
+        "explanation": "Repare que 1/4, 0,25 e 25% estão todos conectados à mesma fatia da figura."
+      }
+    },
+    {
+      "step_id": "step-5-unindo-as-roupas",
+      "pedagogical_intent": "Praticar o emparelhamento direto entre frações fundamentais e suas respectivas porcentagens através de correspondência tátil.",
+      "why_this_mechanic": "O pareamento tátil (drag_match) com 3 correspondências exige que o estudante teste mentalmente as pontes de conversão sem sobrecarga cognitiva.",
+      "step_type": "drag_match",
+      "title": "Conectando os Pares",
+      "hook": "Agora que você conhece os disfarces, vamos reunir os pares que têm exatamente o mesmo valor.",
+      "instruction": "Arraste cada fração até a porcentagem equivalente ou toque em um card e depois no slot correspondente para emparelhar.",
+      "initial_state_description": "Três cartões de fração (1/2, 1/10 e 3/4) disponíveis na bandeja de cartões é três recipientes de destino com porcentagens (50%, 10%, 75%) vazios.",
+      "svg_specification": "viewBox='0 0 500 240'. Layout com duas colunas verticais nítidas. Coluna da esquerda com 3 cartões arrastáveis de cantos arredondados contendo '1/2', '1/10' e '3/4'. Coluna da direita com 3 caixas de encaixe receptoras identificadas de forma limpa com '50%', '10%' e '75%'. Paleta sólida com cartões em ardósia '#1e293b', texto nítido em branco e linhas de contorno em ciano suave '#0891b2'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "match_pairs: {'1/2': '50%', '1/10': '10%', '3/4': '75%'}",
+      "correct_feedback": {
+        "title": "Pares perfeitos",
+        "explanation": "1/2 é metade (50 de 100), 1/10 é uma fatia de dez (10 de 100) e 3/4 são três quartos (75 de 100). Você dominou as equivalências mais usadas no mundo!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno conectou 1/10 com 50% ou 75%",
+          "feedback": {
+            "title": "Pense em dividir por 10",
+            "explanation": "Se você tem 100 figurinhas e divide em 10 pacotinhos iguais, quantas figurinhas ficam em cada pacotinho?"
+          }
+        },
+        {
+          "condition_description": "aluno trocou 3/4 por 10%",
+          "feedback": {
+            "title": "Três fatias de quatro",
+            "explanation": "Lembre-se: um quarto é 25%. Se juntarmos três quartos (25 + 25 + 25), quanto temos no total?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique as parcelas de 100",
+        "explanation": "Pense sempre em quantas partes de 100 cada fração representa ao todo."
+      }
+    },
+    {
+      "step_id": "step-6-o-desafio-da-barra-de-chocolate",
+      "pedagogical_intent": "Aplicar a equivalência entre fração, decimal e porcentagem em um problema prático de partilha.",
+      "why_this_mechanic": "A múltipla escolha reflexiva com uma situação-problema concreta testa a consolidação do aprendizado sem ambiguidades de digitação.",
+      "step_type": "multiple_choice",
+      "title": "Quem Comeu Mais?",
+      "hook": "Dois amigos compraram barras de chocolate idênticas. Veja a conversa deles:",
+      "instruction": "Lucas disse: 'Eu comi 0,5 da minha barra!'. Marina disse: 'Eu comi 50% da minha!'. Quem comeu mais chocolate?",
+      "initial_state_description": "Ilustração de duas barras de chocolate de mesmo tamanho: a de Lucas com 5 de 10 quadradinhos destacados e a de Marina com a metade exata destacada.",
+      "svg_specification": "viewBox='0 0 500 240'. Duas barras de chocolate lado a lado (cor de cacau '#78350f'). Barra esquerda com rótulo 'Lucas (0,5)' dividida em 10 quadradinhos com 5 destacados em dourado. Barra direita com rótulo 'Marina (50%)' dividida em 2 metades grandes com 1 metade destacada no mesmo tom dourado. Ambas mostram preenchimento idêntico de metade da área total.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Os dois comeram exatamente a mesma quantidade"
+        },
+        {
+          "id": "opt-2",
+          "label": "Marina comeu mais porque 50 é maior que 0,5"
+        },
+        {
+          "id": "opt-3",
+          "label": "Lucas comeu mais porque decimais valem mais que porcentagens"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Mestres do disfarce",
+        "explanation": "0,5 significa 5 décimos (metade da barra). 50% significa 50 centésimos (também metade da barra). Os números parecem diferentes à primeira vista, mas o tamanho do pedaço na vida real é rigorosamente o mesmo!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno achou que Marina comeu mais por causa do número 50",
+          "feedback": {
+            "title": "Atenção ao símbolo de porcentagem",
+            "explanation": "O número 50 não está sozinho: ele vem acompanhado de %, que significa 'de cada 100'. 50 pedaços de 100 é metade de tudo!"
+          }
+        },
+        {
+          "condition_description": "aluno achou que decimais são maiores que porcentagens",
+          "feedback": {
+            "title": "Olhe as figuras das barras",
+            "explanation": "Observe a área dourada de cada chocolate na ilustração. Uma barra parece ter mais chocolate colorido do que a outra?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Compare as porções",
+        "explanation": "Lembre-se do que descobrimos: tanto 0,5 quanto 50% representam a fração 1/2 de qualquer coisa inteira."
+      }
+    }
+  ]
+}

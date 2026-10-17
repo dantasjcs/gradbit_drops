@@ -1,0 +1,219 @@
+{
+  "lesson_id": "a-balanca-da-multiplicacao",
+  "title": "A Balança da Multiplicação",
+  "description": "Descubra como multiplicar o número de cima e o de baixo pelo mesmo valor mantém a sua porção exatamente do mesmo tamanho.",
+  "steps": [
+    {
+      "step_id": "step-1-fatiar-barra",
+      "pedagogical_intent": "Perceber visualmente e de forma tátil que subdividir cada pedaço de uma barra ao meio dobra tanto os pedaços que temos quanto o total de divisões.",
+      "why_this_mechanic": "A manipulação direta de uma lâmina de corte permite ao estudante sentir a ação física de fatiar: a quantidade total de matéria não muda, mas a contagem de pedaços dobra simultaneamente.",
+      "step_type": "svg_interactive",
+      "title": "Dividindo os pedaços ao meio",
+      "hook": "Imagine que você tem 1 pedaço de uma barra de chocolate dividida em 3 partes iguais. E se cortarmos cada uma dessas partes ao meio?",
+      "instruction": "Arraste a lâmina horizontal para cortar a barra e veja o que acontece com a quantidade de pedaços destacados e com o total da barra.",
+      "initial_state_description": "A barra retangular está dividida verticalmente em 3 partes iguais, com 1 parte colorida (1/3). A lâmina de corte horizontal está posicionada no topo da barra, sem ainda cortar.",
+      "svg_specification": "viewBox='0 0 500 300'. Uma barra de chocolate retangular centralizada (largura 360, altura 120, x=70, y=80, rx=8, cor #f1f5f9, borda #334155). A barra está dividida em 3 colunas iguais. A primeira coluna está preenchida com azul suave (#3b82f6). Uma linha horizontal com uma alça circular (#0f172a) no lado direito funciona como lâmina arrastável verticalmente. Quando puxada para o centro da barra (y=140), uma linha pontilhada se torna contínua e divide as 3 colunas em 6 pedaços menores (2 coloridos de um total de 6).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "bladePosition >= 130 && bladePosition <= 150",
+      "correct_feedback": {
+        "title": "Corte perfeito",
+        "explanation": "Observe com atenção: antes tínhamos 1 pedaço de 3. Agora temos 2 pedaços de 6. A quantidade de chocolate que você vai comer continua rigorosamente a mesma."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou a lâmina antes de atingir o corte completo ao meio.",
+          "feedback": {
+            "title": "Puxe um pouco mais",
+            "explanation": "Puxe a lâmina até o centro da barra para que todos os pedaços fiquem divididos em duas metades perfeitamente iguais."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste o corte",
+        "explanation": "Posicione a lâmina bem no meio da barra para fatiar todos os pedaços de forma idêntica."
+      }
+    },
+    {
+      "step_id": "step-2-contando-o-efeito",
+      "pedagogical_intent": "Conectar a ação geométrica de corte à operação aritmética de multiplicação tanto no numerador quanto no denominador.",
+      "why_this_mechanic": "O preenchimento numérico foca a atenção na relação numérica decorrente do corte visual visto no passo anterior, consolidando a contagem sem distrações.",
+      "step_type": "fill_in_the_blank",
+      "title": "Contando os novos pedaços",
+      "hook": "Quando cortamos cada um dos 3 pedaços em 2 partes iguais, o que aconteceu com os números da nossa fração?",
+      "instruction": "Se começamos com 1 pedaço pintado de um total de 3, digite quantos pedaços pintados temos agora após o corte ao meio.",
+      "initial_state_description": "A barra de chocolate dividida em 6 pedaços iguais (sendo 2 pintados) é exibida no topo, com o campo de digitação aguardando a contagem.",
+      "svg_specification": "viewBox='0 0 500 240'. Barra de chocolate dividida em uma grade 2x3 (6 blocos iguais). Os 2 blocos da primeira coluna estão coloridos em tom azul (#3b82f6) e os outros 4 blocos em tom neutro (#e2e8f0). Abaixo da barra, duas legendas mostram: 'Antes: 1 de 3' e 'Depois: ? de 6'.",
+      "interaction_options": [],
+      "fill_blank_target": "2",
+      "correct_condition": "userInput === '2'",
+      "correct_feedback": {
+        "title": "Exatamente isso",
+        "explanation": "Como cada pedaço virou 2, multiplicamos tanto a parte pintada por 2 (1 × 2 = 2) quanto o total por 2 (3 × 2 = 6). Ficamos com 2 pedaços de 6."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante digitou 6 (o total de pedaços em vez dos pedaços pintados).",
+          "feedback": {
+            "title": "Atenção aos destacados",
+            "explanation": "O número 6 representa todas as partes da barra. Quantas dessas partes estão coloridas em azul?"
+          }
+        },
+        {
+          "condition_description": "Estudante digitou 1 (o valor antes do corte).",
+          "feedback": {
+            "title": "Conte após a divisão",
+            "explanation": "O pedaço único original foi cortado ao meio. Em quantas partes coloridas menores ele se transformou?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a imagem",
+        "explanation": "Conte apenas os quadradinhos coloridos que resultaram da divisão da barra."
+      }
+    },
+    {
+      "step_id": "step-3-a-regra-de-ouro",
+      "pedagogical_intent": "Formalizar conceitualmente o princípio da equivalência: multiplicar numerador e denominador pelo mesmo número preserva a proporção total.",
+      "why_this_mechanic": "Uma tela conceitual com ilustração rica estilo editorial flat ancora o conceito de equilíbrio sem sobrecarregar o aluno com tarefas mecânicas neste instante de síntese.",
+      "step_type": "conceptual_screen",
+      "title": "A regra do equilíbrio",
+      "hook": "Multiplicar em cima e embaixo pelo mesmo número é como trocar uma nota por várias moedas de mesmo valor total.",
+      "instruction": "Observe como multiplicar os dois termos pelo mesmo fator mantém a balança da porção em perfeito equilíbrio.",
+      "initial_state_description": "Ilustração editorial de uma balança de pratos equilibrada contendo de um lado uma fatia grande (1/3) e do outro lado duas fatias menores idênticas (2/6), acompanhada de setas de multiplicação simétricas.",
+      "svg_specification": "viewBox='0 0 500 320'. Estilo Editorial Flat. Balança de dois pratos estilizada em tons de ardósia (#1e293b e #475569) sobre base sólida (#0f172a). Prato esquerdo contém um retângulo único com a etiqueta '1/3' preenchido em azul (#3b82f6). Prato direito contém dois retângulos menores que juntos têm exatamente a mesma área, com a etiqueta '2/6'. No centro, setas curvas mostram '× 2' conectando 1 a 2 e '× 2' conectando 3 a 6. O ponteiro central aponta precisamente para o centro neutro, indicando peso e porção rigorosamente iguais.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Princípio compreendido",
+        "explanation": "Ao multiplicar o número de cima e o de baixo pelo mesmíssimo valor, você muda o tamanho dos pedaços, mas a quantidade total que você segura continua inalterada."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe o esquema",
+        "explanation": "Veja como a balança permanece reta quando o mesmo multiplicador atua em cima e embaixo."
+      }
+    },
+    {
+      "step_id": "step-4-quebrando-a-balanca",
+      "pedagogical_intent": "Desconstruir o equívoco comum de multiplicar apenas um dos termos da fração, revelando como isso distorce a quantidade real.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta diretamente o erro mental de alterar apenas o numerador ou apenas o denominador, exigindo julgamento crítico sobre o efeito na porção.",
+      "step_type": "multiple_choice",
+      "title": "E se multiplicarmos só um lado?",
+      "hook": "O que aconteceria se a gente multiplicasse apenas o número de cima por 3, esquecendo de mexer no número de baixo?",
+      "instruction": "Pense no que significa mexer apenas no número de partes que você pega, mantendo a divisão da barra igual.",
+      "initial_state_description": "Três alternativas conceituais são apresentadas para análise, sem seleção prévia.",
+      "svg_specification": "viewBox='0 0 500 240'. Uma balança com prato esquerdo inclinado para baixo, desequilibrada. No prato inclinado há 3 barras destacadas (3/3), enquanto no outro lado há apenas 1 barra de 3 (1/3). Uma seta vermelha suave com aviso de interrogação destaca a perda de equilíbrio entre as quantidades.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A quantidade de chocolate aumenta, porque agora pegamos 3 pedaços do mesmo tamanho original."
+        },
+        {
+          "id": "opt-2",
+          "label": "A quantidade continua igual, pois mudar números em frações nunca altera o valor."
+        },
+        {
+          "id": "opt-3",
+          "label": "A quantidade diminui, pois os pedaços ficaram menores."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Excelente raciocínio",
+        "explanation": "Perfeito. Se multiplicamos apenas em cima, pegamos 3 pedaços grandes em vez de 1, triplicando a porção. Para a porção continuar igual, teríamos que fatiar a barra inteira em pedaços 3 vezes menores também."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante escolheu a opção 2, acreditando que números não afetam o valor.",
+          "feedback": {
+            "title": "Pense nos pedaços reais",
+            "explanation": "Se você tinha 1 pedaço grande na mão e de repente pega 3 pedaços daquele mesmo tamanho, você continua com a mesma comida?"
+          }
+        },
+        {
+          "condition_description": "Estudante escolheu a opção 3, confundindo numerador com aumento do denominador.",
+          "feedback": {
+            "title": "Quem ficou menor?",
+            "explanation": "Nós não mexemos no número de baixo, então o tamanho de cada fatia não encolheu. Só pegamos mais fatias."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise com cuidado",
+        "explanation": "Lembre-se: o número de cima diz quantos pedaços você tem. Se ele aumenta sozinho, o que acontece com o seu prato?"
+      }
+    },
+    {
+      "step_id": "step-5-emparelhando-equivalencias",
+      "pedagogical_intent": "Reconhecer e conectar frações equivalentes geradas pela multiplicação simultânea por 2, 3 e 4.",
+      "why_this_mechanic": "O pareamento tátil consolida a habilidade de identificar o fator multiplicador comum compartilhado entre o numerador e o denominador em diferentes representações.",
+      "step_type": "drag_match",
+      "title": "Encontrando os pares perfeitos",
+      "hook": "Toda fração tem irmãs gêmeas que parecem diferentes por fora, mas valem exatamente a mesma porção.",
+      "instruction": "Arraste cada fração da coluna esquerda até a sua equivalente da coluna direita que foi multiplicada pelo mesmo fator.",
+      "initial_state_description": "Três cartões de frações simples à esquerda (1/2, 2/3, 3/5) aguardando conexão com seus pares multiplicados à direita (4/6, 2/4, 9/15) em ordem mista.",
+      "svg_specification": "viewBox='0 0 500 280'. Diagrama limpo com 3 pares de conectores estilizados em cinza e azul ardósia (#334155, #64748b). Cada slot tem cantos arredondados (rx=8) e bordas suaves. Pequenos diagramas em miniatura ao lado de cada fração mostram visualmente as barras proporcionais com cores idênticas (#3b82f6) comprovando o mesmo preenchimento.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "matches['1/2'] === '2/4' && matches['2/3'] === '4/6' && matches['3/5'] === '9/15'",
+      "correct_feedback": {
+        "title": "Pares em equilíbrio",
+        "explanation": "Veja como cada par mantém o segredo: 1/2 multiplicou por 2 (virou 2/4), 2/3 multiplicou por 2 (virou 4/6) e 3/5 multiplicou por 3 (virou 9/15). Todos preservam o mesmo pedaço."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante associou 2/3 com 2/4 por terem o número 2 em comum.",
+          "feedback": {
+            "title": "Verifique a multiplicação",
+            "explanation": "Para uma fração ser equivalente, você precisa multiplicar em cima e embaixo pelo MESMO número. Em 2/3, se multiplicarmos por 2 em cima e embaixo, quanto obtemos?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe o fator de multiplicação",
+        "explanation": "Descubra qual número multiplicou o valor de cima e veja se ele multiplicou exatamente o valor de baixo."
+      }
+    },
+    {
+      "step_id": "step-6-o-grande-desafio",
+      "pedagogical_intent": "Aplicar de forma autônoma o princípio da multiplicação simultânea para completar uma fração equivalente com denominador ampliado.",
+      "why_this_mechanic": "O preenchimento numérico final funciona como verificação ativa de domínio: o estudante precisa deduzir o multiplicador oculto no denominador e aplicá-lo com sucesso no numerador.",
+      "step_type": "fill_in_the_blank",
+      "title": "Descobrindo o valor que falta",
+      "hook": "Você quer dividir uma torta em 20 pedaços iguais, mas quer comer exatamente a mesma quantidade que 3 fatias de uma torta cortada em 4 pedaços (3/4).",
+      "instruction": "Descubra por qual número o 4 foi multiplicado para chegar a 20 e digite quantos pedaços da nova torta você deve pegar.",
+      "initial_state_description": "A igualdade '3/4 = [ ? ] / 20' é apresentada com ilustrações circulares de apoio mostrando as duas tortas cortadas com a mesma área sombreada.",
+      "svg_specification": "viewBox='0 0 500 220'. No centro, duas tortas circulares alinhadas horizontalmente. A torta da esquerda está dividida em 4 setores com 3 pintados de dourado suave (#f59e0b). A torta da direita está dividida em 20 fatias finas. Abaixo da primeira torta está a fração '3/4'. Abaixo da segunda está '? / 20'. Uma seta curva no denominador indica '× 5' conectando o 4 ao 20.",
+      "interaction_options": [],
+      "fill_blank_target": "15",
+      "correct_condition": "userInput === '15'",
+      "correct_feedback": {
+        "title": "Domínio completo da balança",
+        "explanation": "Sensacional. Como o número de fatias totais aumentou 5 vezes (4 × 5 = 20), você precisa de 5 vezes mais pedaços (3 × 5 = 15) para ter a mesma porção de torta."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante somou 16 (diferença entre 4 e 20) ao numerador obtendo 19.",
+          "feedback": {
+            "title": "Multiplicação, não soma",
+            "explanation": "Lembre-se da nossa balança: nós cortamos os pedaços multiplicando, e não somando fatias soltas. Quantas vezes o 4 cabe dentro do 20?"
+          }
+        },
+        {
+          "condition_description": "Estudante respondeu 5 (o multiplicador em vez do novo numerador).",
+          "feedback": {
+            "title": "Quase lá",
+            "explanation": "Você descobriu que o fator de corte é 5. Agora multiplique o número de cima (3) por esse mesmo 5."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no equilíbrio",
+        "explanation": "Descubra quantas vezes o 4 foi multiplicado para virar 20 e multiplique o número 3 por esse mesmo valor."
+      }
+    }
+  ]
+}

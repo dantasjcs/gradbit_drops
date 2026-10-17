@@ -1,0 +1,181 @@
+{
+  "lesson_id": "a-unidade-recomposta",
+  "title": "A Unidade Recomposta",
+  "description": "Descubra o que acontece ao reunir todas as fatias de uma partilha justa e compreenda como as partes reconstroem exatamente um inteiro completo.",
+  "steps": [
+    {
+      "step_id": "step-1-reunindo-os-quartos",
+      "pedagogical_intent": "Compreender intuitivamente que ao reunir todos os pedaços previamente divididos o espaço vazio desaparece e o objeto inicial reaparece integralmente sem sobras nem faltas.",
+      "why_this_mechanic": "O ato de tocar nas fatias dispersas para preencher os vazios da assadeira estabelece uma conexão tátil direta entre reposição de partes e fechamento da superfície.",
+      "step_type": "svg_interactive",
+      "title": "Juntando os pedaços",
+      "hook": "Uma torta acabou de ser fatiada em 4 partes rigorosamente iguais, mas alguns pedaços foram afastados da assadeira.",
+      "instruction": "Toque nas fatias que estão fora da assadeira para trazê-las de volta até cobrir toda a forma.",
+      "initial_state_description": "Uma assadeira circular exibe 1 fatia encaixada no quadrante superior esquerdo e 3 fatias soltas na bancada ao lado.",
+      "svg_specification": "viewBox 0 0 500 320. A esquerda, uma assadeira circular de contorno cinza escuro (#334155) com raio de 100px centrada em (160, 160). O quadrante superior esquerdo possui uma fatia cor ambar (#f59e0b) preenchendo 90 graus. Três quadrantes permanecem em cinza claro tracejado (#e2e8f0). A direita, sobre uma bancada suave (#f8fafc), repousam as outras 3 fatias idênticas em cor ambar (#f59e0b) com bordas bem definidas, aguardando clique para transladar e ocupar os espaços vazios.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "totalSlicesInPan === 4",
+      "correct_feedback": {
+        "title": "A assadeira está completa",
+        "explanation": "Ao reunir os 4 quartos na mesma forma, todo o espaço vazio foi preenchido. As partes somadas voltaram a ser a mesma torta inteira do início."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante recolocou apenas 1 ou 2 fatias e tentou verificar a resposta.",
+          "feedback": {
+            "title": "Ainda restam lacunas",
+            "explanation": "Observe as áreas vazias na assadeira. O que ainda falta para que a forma volte a conter a unidade completa?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a superfície",
+        "explanation": "Continue encaixando as fatias até que nenhuma área da assadeira fique desocupada."
+      }
+    },
+    {
+      "step_id": "step-2-o-contador-de-partes",
+      "pedagogical_intent": "Relacionar a quantidade numérica de partes necessárias para preencher o inteiro com o valor do denominador.",
+      "why_this_mechanic": "A digitacao ativa do número exato de partes selecionadas obriga o estudante a coordenar o total de fatias existentes com o total necessário para restaurar o todo.",
+      "step_type": "fill_in_the_blank",
+      "title": "Contando para completar",
+      "hook": "Agora a nossa torta foi cortada em 6 fatias iguais. Cada fatia individual representa um sexto da torta.",
+      "instruction": "Digite quantas dessas fatias são necessárias para recompor a torta inteira sem deixar nenhuma fatia de fora.",
+      "initial_state_description": "Uma assadeira dividida em 6 setores circulares idênticos demarcados por linhas finas, com todas as 6 fatias desenhadas do lado de fora.",
+      "svg_specification": "viewBox 0 0 500 240. Ao centro, ilustração editorial flat de uma forma redonda dividida em 6 setores radiais perfeitos de 60 graus cada (#cbd5e1). Ao redor da forma, estão distribuidas 6 fatias triangulares de torta em tom ambar dourado (#f59e0b) com rótulos discretos indicando 1/6 em tipografia limpa.",
+      "interaction_options": [],
+      "fill_blank_target": "6",
+      "correct_condition": "userInputValue.trim() === '6'",
+      "correct_feedback": {
+        "title": "Contagem exata",
+        "explanation": "Se o denominador indica que o todo foi repartido em 6 partes iguais, precisamos reunir exatamente essas 6 partes para termos a unidade de volta."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante digitou 1 pensando na torta inteira.",
+          "feedback": {
+            "title": "Pense nas fatias individuais",
+            "explanation": "O resultado final é de fato 1 torta, mas quantas fatias menores de um sexto precisamos contar e juntar para alcançar esse inteiro?"
+          }
+        },
+        {
+          "condition_description": "O estudante digitou um número menor como 5.",
+          "feedback": {
+            "title": "Ficaria faltando um pedaço",
+            "explanation": "Se juntarmos apenas 5 fatias de uma torta que foi dividida em 6, a assadeira ficará totalmente cheia ou restará uma lacuna?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise a partilha",
+        "explanation": "Lembre-se de que a torta foi repartida em 6 porções equivalentes. Quantas dessas porções você precisa pegar para ter tudo de volta?"
+      }
+    },
+    {
+      "step_id": "step-3-o-padrao-invariante",
+      "pedagogical_intent": "Perceber indutivamente que qualquer fração cujo numerador é igual ao denominador representa rigorosamente a mesma quantidade total: uma unidade completa.",
+      "why_this_mechanic": "O pareamento físico entre diferentes divisões completas é a mesma representação de unidade consolida o padrão de igualdade independentemente do número de cortes.",
+      "step_type": "drag_match",
+      "title": "O mesmo inteiro em cortes diferentes",
+      "hook": "Não importa se cortamos a torta em 3, 5 ou 8 pedaços: pegar todos os pedaços sempre produz o mesmo resultado.",
+      "instruction": "Arraste cada representação fracionária até a quantidade correspondente de inteiros que ela forma ao reunir todas as suas partes.",
+      "initial_state_description": "Três cartões com as frações 3/3, 5/5 e 8/8 estão na coluna esquerda desemparelhados de três recipientes na coluna direita indicando 1 unidade inteira.",
+      "svg_specification": "viewBox 0 0 500 280. Disposição em duas colunas. Na esquerda, 3 cartões com cantos arredondados contendo os símbolos numéricos 3 sobre 3, 5 sobre 5 e 8 sobre 8 em azul marinho (#1e293b). Na direita, 3 ilustrações de formas circulares completas e preenchidas em ambar (#f59e0b) com rótulo legivel indicando 1 inteiro completo em cada uma.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "matches['3/3'] === 'inteiro-1' && matches['5/5'] === 'inteiro-2' && matches['8/8'] === 'inteiro-3'",
+      "correct_feedback": {
+        "title": "Padrão reconhecido com clareza",
+        "explanation": "Três terços, cinco quintos ou oito oitavos preenchem exatamente a mesma assadeira. Ter todas as partes cortadas é ter a unidade por inteiro."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante hesitou em associar 8/8 a 1 inteiro completo.",
+          "feedback": {
+            "title": "Reflita sobre o tamanho dos pedaços",
+            "explanation": "Em 8 fatias, cada fatia individual é menor, mas ao recolher todas as 8 fatias juntas, quanta torta você obtém no total?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique as correspondências",
+        "explanation": "Considere o que acontece quando o numerador indica que pegamos todas as partes apontadas pelo denominador."
+      }
+    },
+    {
+      "step_id": "step-4-formalizacao-da-unidade",
+      "pedagogical_intent": "Sintetizar o princípio fundamental de equivalência: quando o numerador se iguala ao denominador, a fração é equivalente ao número 1.",
+      "why_this_mechanic": "A tela conceitual com ilustração rica em estilo editorial proporciona uma pausa contemplativa essencial para consolidar a dedução antes da aplicacao prática final.",
+      "step_type": "conceptual_screen",
+      "title": "A equivalência ao número 1",
+      "hook": "Quando a quantidade de partes escolhidas atinge o total de partes em que o objeto foi dividido, a fração se transforma novamente no número 1.",
+      "instruction": "Observe a ilustração e compreenda a relação fundamental antes de prosseguir.",
+      "initial_state_description": "Uma ilustração vetorial detalhada exibe uma balança de dois pratos perfeitamente equilibrada com uma torta inteira de um lado é quatro fatias de um quarto do outro.",
+      "svg_specification": "viewBox 0 0 500 320. Estilo Editorial Flat em camadas. Ao centro, uma balança de pratos com base sólida em ardósia (#0f172a) e haste em aço escovado (#64748b). No prato esquerdo, repousa 1 torta circular inteira dourada (#f59e0b) sobre um prato de cerâmica branca (#f8fafc) com a legenda '1 inteiro'. No prato direito, perfeitamente alinhado na mesma altura, estão dispostas 4 fatias de um quarto (#f59e0b) ligeiramente separadas por fendas radiais, com a legenda '4/4'. Um símbolo sutil de igualdade em cinza neutro (#334155) conecta visualmente os dois lados.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Síntese consolidada",
+        "explanation": "Numerador igual ao denominador significa que você tem em maos a totalidade das partes. Essa totalidade é exatamente a unidade completa."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Avance quando estiver pronto",
+        "explanation": "Clique em Continuar para consolidar sua descoberta."
+      }
+    },
+    {
+      "step_id": "step-5-desconstruindo-o-mito-do-tamanho",
+      "pedagogical_intent": "Desconstruir a concepção erronea comum de que uma fração com números maiores como 10/10 representa mais comida ou maior quantidade do que 2/2.",
+      "why_this_mechanic": "O confronto socrático por múltipla escolha força o estudante a separar a contagem de cortes da massa total recomposta, superando a ilusão perceptual dos números altos.",
+      "step_type": "multiple_choice",
+      "title": "Comparando porções totais",
+      "hook": "Duas pessoas compraram tortas exatamente do mesmo tamanho. A primeira cortou a sua em 2 partes e comeu 2/2. A segunda cortou a sua em 10 partes e comeu 10/10.",
+      "instruction": "Com base no que aprendemos sobre a recomposição da unidade, quem consumiu a maior quantidade total de torta?",
+      "initial_state_description": "Dois círculos idênticos são mostrados lado a lado: um dividido em 2 metades é o outro em 10 fatias estreitas, ambos totalmente preenchidos.",
+      "svg_specification": "viewBox 0 0 500 220. Ilustração comparativa limpa. A esquerda, um círculo de raio 60px dividido ao meio por uma linha vertical fina, preenchido em ambar (#f59e0b) com o rótulo '2/2'. A direita, um círculo idêntico de raio 60px dividido em 10 setores angulares estreitos, igualmente preenchido na mesma cor com o rótulo '10/10'. Abaixo de ambos, uma régua de proporção idêntica confirma que ambos possuem a mesma área de superfície.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A segunda pessoa, porque o número 10 e cinco vezes maior do que 2."
+        },
+        {
+          "id": "opt-2",
+          "label": "Ambas consumiram exatamente a mesma quantidade, pois cada uma comeu 1 torta inteira."
+        },
+        {
+          "id": "opt-3",
+          "label": "A primeira pessoa, porque cada pedaço cortado era visivelmente mais largo."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Domínio conceitual perfeito",
+        "explanation": "Embora a segunda pessoa tenha feito mais cortes, cada uma de suas fatias era proporcionalmente menor. Ao comer todas as fatias, ambas comeram exatamente a unidade inteira."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante selecionou a opção baseada no tamanho nominal do número 10.",
+          "feedback": {
+            "title": "Atenção à quantidade total",
+            "explanation": "Ter mais fatias significa que cada uma delas ficou menor. Se juntamos todas as fatias cortadas, alguma torta sobrou ou faltou em relação à torta original?"
+          }
+        },
+        {
+          "condition_description": "O estudante considerou apenas a largura da fatia individual da primeira pessoa.",
+          "feedback": {
+            "title": "Considere o conjunto completo",
+            "explanation": "A primeira pessoa tinha pedaços maiores, mas possuía apenas 2 deles. A segunda tinha pedaços menores, mas possuía 10. Juntando todas as partes de cada uma, o que acontece com a assadeira inteira?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na recomposição",
+        "explanation": "Lembre-se de que tanto 2/2 quanto 10/10 significam que todas as partes cortadas foram reunidas de volta."
+      }
+    }
+  ]
+}

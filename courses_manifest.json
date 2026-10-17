@@ -311,24 +311,24 @@
         },
         {
           "id": "o-papel-das-partes-iguais",
-          "title": "O Papel das Partes Iguais",
-          "summary": "Entenda por que todas as fatias precisam ter rigorosamente o mesmo tamanho e descubra o que o número de baixo (denominador) indica.",
+          "title": "O Papel das Partes Iguais e o Denominador",
+          "summary": "Descubra por que a igualdade das partes é indispensável para criar uma medida confiável e compreenda a função fundamental do denominador na representação de frações.",
           "steps_count": 5,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "contando-os-pedacos",
           "title": "Contando os Pedaços Selecionados",
-          "summary": "Descubra como o número de cima (numerador) conta quantas fatias você pegou e monte suas primeiras frações sem complicação.",
+          "summary": "Descubra como o número superior da fração registra a quantidade exata de partes selecionadas e compreenda a anatomia completa de uma partilha justa.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "a-unidade-recomposta",
           "title": "A Unidade Recomposta",
-          "summary": "O que acontece quando você junta todas as fatias cortadas? Veja na prática como a fração volta a formar 1 inteiro completo.",
+          "summary": "Descubra o que acontece ao reunir todas as fatias de uma partilha justa e compreenda como as partes reconstroem exatamente um inteiro completo.",
           "steps_count": 5,
-          "is_generated": false
+          "is_generated": true
         }
       ],
       "is_subcourse": true,
@@ -344,37 +344,37 @@
         {
           "id": "mesma-quantidade-cortes-diferentes",
           "title": "Mesma Quantidade, Cortes Diferentes",
-          "summary": "Veja como 1 metade de uma pizza é exatamente a mesma quantidade que 2 quartos, mudando apenas o jeito de cortar.",
+          "summary": "Descubra como uma metade de uma pizza representa exatamente a mesma quantidade que dois quartos, mudando apenas o jeito de cortar.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "a-balanca-da-multiplicacao",
           "title": "A Balança da Multiplicação",
-          "summary": "Descubra o truque de multiplicar o número de cima e o de baixo pelo mesmo valor sem alterar o tamanho do seu pedaço.",
+          "summary": "Descubra como multiplicar o número de cima e o de baixo pelo mesmo valor mantém a sua porção exatamente do mesmo tamanho.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "simplificacao-e-formas-irredutiveis",
-          "title": "Agrupando e Simplificando",
-          "summary": "O caminho de volta: junte pedacinhos pequenos em fatias maiores para achar a fração mais simples e elegante.",
+          "title": "Juntando Pedaços: A Arte de Simplificar",
+          "summary": "Descubra o caminho de volta: como juntar pedacinhos pequenos em fatias maiores para encontrar a fração mais simples e elegante.",
           "steps_count": 5,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "fracoes-na-reta-numerica",
-          "title": "Frações na Reta Numérica",
-          "summary": "Saia dos desenhos de pizza e veja onde cada fração mora entre o 0 e o 1 em uma régua ou linha no chão.",
+          "title": "O Endereço das Frações na Reta",
+          "summary": "Descubra como levar as fatias de pizza para uma fita métrica e encontre a posição exata de cada fração entre o 0 e o 1.",
           "steps_count": 7,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "o-dilema-de-quem-e-maior",
           "title": "O Dilema de Quem É Maior",
-          "summary": "Qual pedaço é maior: 1/3 ou 1/8? Entenda por que um número maior embaixo significa uma fatia menor para você comer.",
+          "summary": "Descubra por que uma fatia de 1/3 é muito maior que uma fatia de 1/8 e desfaça de vez a pegadinha dos números no prato.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         }
       ],
       "is_subcourse": true,
@@ -389,24 +389,24 @@
       "lessons": [
         {
           "id": "quando-uma-unidade-nao-basta",
-          "title": "Quando Uma Unidade Não Basta",
-          "summary": "Você pediu pizza com a turma e uma só não deu: descubra como representar fatias quando você precisa de mais de 1 pizza inteira.",
+          "title": "Quando Uma Pizza Não Chega",
+          "summary": "Descubra como representar fatias e quantidades quando uma única pizza inteira não é suficiente para a turma.",
           "steps_count": 5,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "construindo-a-fracao-impropria",
-          "title": "Construindo Frações Maiores que 1",
-          "summary": "Continue contando fatias mesmo depois de acabar a primeira pizza e entenda por que o número de cima pode ser maior que o de baixo.",
+          "title": "Passando de Uma Pizza Inteira",
+          "summary": "Descubra como continuar contando pedaços mesmo depois de esvaziar a primeira caixa e compreenda por que o número de cima pode superar o de baixo.",
           "steps_count": 5,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "a-linguagem-dos-numeros-mistos",
           "title": "A Linguagem dos Números Mistos",
-          "summary": "Fale de dois jeitos: dizendo o total de fatias soltas ou dizendo quantas pizzas inteiras mais os pedacinhos que sobraram.",
+          "summary": "Aprenda a descrever a mesma quantidade de duas formas práticas: contando todas as fatias soltas ou reunindo as pizzas inteiras com os pedaços que restaram.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         }
       ],
       "is_subcourse": true,
@@ -422,30 +422,30 @@
         {
           "id": "juntando-pedacos-do-mesmo-tamanho",
           "title": "Juntando Pedaços do Mesmo Tamanho",
-          "summary": "Some e subtraia fatias que têm o mesmo tamanho e entenda por que você só mexe no número de cima, mantendo o de baixo quieto.",
+          "summary": "Descubra como somar e subtrair pedaços de tamanhos iguais e entenda por que o número de baixo nunca muda nessa conta.",
           "steps_count": 5,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "o-conflito-das-escalas-diferentes",
-          "title": "O Conflito de Fatias Diferentes",
-          "summary": "Por que não dá para somar metade de uma pizza com um terço de outra direto? Veja a confusão de tentar juntar pedaços desiguais.",
+          "title": "O Dilema dos Pedaços Diferentes",
+          "summary": "Descubra por que não podemos simplesmente juntar pedaços de tamanhos diferentes e entenda a confusão de tentar somar metade com um terço.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "a-busca-pela-grade-comum",
           "title": "A Busca pelo Mesmo Tamanho",
-          "summary": "Use malhas visuais para refatiar os pedaços diferentes até que todos fiquem do mesmo tamanho antes de somar.",
+          "summary": "Descubra como refatiar pedaços de tamanhos diferentes usando grades visuais para que todos fiquem idênticos antes de somar.",
           "steps_count": 7,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "consolidando-a-adicao-e-subtracao",
-          "title": "Regra Geral de Soma e Subtração",
+          "title": "O Segredo do Denominador Comum",
           "summary": "Descubra como somar e subtrair qualquer fração entendendo passo a passo o segredo do denominador comum.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         }
       ],
       "is_subcourse": true,
@@ -461,37 +461,37 @@
         {
           "id": "fracao-como-operador-de-quantidade",
           "title": "Fração de Uma Quantidade",
-          "summary": "Quanto é 2/3 de um pacote com 12 figurinhas? Aprenda a calcular pedaços de um grupo de objetos sem complicação.",
+          "summary": "Descubra como encontrar pedaços de um grupo de objetos usando o pacote de figurinhas como guia prático.",
           "steps_count": 5,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "fatiando-a-fatia-o-modelo-de-area",
           "title": "Fatiando a Fatia: Multiplicação",
-          "summary": "O que acontece quando você pega metade de 1/3 de uma barra de chocolate? Veja por que multiplicar frações é fatiar a fatia.",
+          "summary": "Descubra o que acontece quando pegamos metade de um terço de uma barra de chocolate e compreenda por que multiplicar frações significa fatiar pedaços.",
           "steps_count": 7,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "quantas-vezes-cabe-a-pergunta-da-divisao",
-          "title": "Quantas Vezes Cabe? A Divisão",
-          "summary": "Mude o jeito de ver a divisão: descubra quantas fatias pequenas de 1/4 cabem dentro de uma metade inteira.",
+          "title": "Quantas Vezes Cabe? O Segredo da Divisão",
+          "summary": "Descubra uma nova forma de enxergar a divisão ao investigar quantas fatias de um quarto cabem perfeitamente dentro de uma metade inteira.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "o-misterio-do-inverso-revelado",
           "title": "O Segredo de Virar de Ponta-Cabeça",
-          "summary": "Descubra por que dividir por uma fração é o mesmo que virar a segunda fração de cabeça para baixo e multiplicar.",
+          "summary": "Descubra por que dividir por uma fração é o mesmo que inverter a segunda fração e realizar uma multiplicação direta.",
           "steps_count": 7,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "conexoes-com-taxas-e-porcentagens",
-          "title": "Conexões com Porcentagens e Decimais",
-          "summary": "Veja como frações (como 1/2), números com vírgula (como 0,5) e porcentagens (como 50%) são só jeitos diferentes de mostrar a mesma quantidade.",
+          "title": "Três Roupas para a Mesma Quantidade",
+          "summary": "Descubra como frações, números com vírgula e porcentagens representam exatamente a mesma quantidade em situações práticas do dia a dia.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         }
       ],
       "is_subcourse": true,

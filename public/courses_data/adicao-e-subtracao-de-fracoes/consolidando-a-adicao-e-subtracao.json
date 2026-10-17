@@ -1,0 +1,242 @@
+{
+  "lesson_id": "consolidando-a-adicao-e-subtracao",
+  "title": "O Segredo do Denominador Comum",
+  "description": "Descubra como somar e subtrair qualquer fração entendendo passo a passo o segredo do denominador comum.",
+  "steps": [
+    {
+      "step_id": "step-1-o-ponto-de-partida",
+      "pedagogical_intent": "Ativar a intuição prévia de que pedaços de tamanhos diferentes só podem ser somados quando cortados em uma medida comum que sirva para ambos.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta o estudante imediatamente com o dilema prático de juntar metades e terços de uma barra de chocolate sem recorrer a regras prontas.",
+      "step_type": "multiple_choice",
+      "title": "O encontro de pedaços diferentes",
+      "hook": "Imagine que você ganhou meia barra de chocolate é um amigo lhe deu mais um terço de outra barra idêntica.",
+      "instruction": "Se tentarmos simplesmente juntar 1 pedaço com outro 1 pedaço sem refatiar, qual é o problema imediato?",
+      "initial_state_description": "Nenhuma opção selecionada. No topo, ilustração de duas barras idênticas: uma cortada ao meio com 1 metade destacada, outra cortada em 3 partes iguais com 1 terço destacado.",
+      "svg_specification": "viewBox='0 0 500 240'. Barra A em y=40, largura 360, altura 50, dividida em 2 blocos de 180px com cantos arredondados, primeiro bloco preenchido em azul suave (#3b82f6), segundo em cinza neutro (#e2e8f0). Barra B em y=120, largura 360, altura 50, dividida em 3 blocos de 120px, primeiro bloco preenchido em âmbar suave (#f59e0b), os outros dois em cinza (#e2e8f0). Linhas de corte nítidas em cinza escuro (#334155).",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O total seria 2 pedaços, mas esses pedaços têm tamanhos desiguais e não formam uma fração clara da barra inteira."
+        },
+        {
+          "id": "opt-2",
+          "label": "Basta somar os números de baixo e dizer que temos dois quintos da barra."
+        },
+        {
+          "id": "opt-3",
+          "label": "Não há problema algum, pois qualquer pedaço de chocolate tem sempre a mesma massa."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Percepção certeira",
+        "explanation": "Contar pedaços só faz sentido quando todos os pedaços são do mesmo tamanho. Para dizer que fração temos no total, precisamos que ambas as barras compartilhem a mesma divisão de base."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno supôs que somar numeradores e denominadores (1/2 + 1/3 = 2/5) é válido.",
+          "feedback": {
+            "title": "Observe o tamanho real",
+            "explanation": "Meia barra já é metade de tudo. Se juntarmos mais um terço, o resultado deve ser maior que a metade. Dois quintos é menor do que metade. Como juntar algo resultaria em menos do que já tínhamos?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no formato das fatias",
+        "explanation": "Lembre-se de que o número de baixo dá o nome e o tamanho da fatia. Podemos somar fatias que não têm o mesmo tamanho sem antes padronizá-las?"
+      }
+    },
+    {
+      "step_id": "step-2-procurando-o-corte-comum",
+      "pedagogical_intent": "Deduzir ativamente que o novo número de divisões precisa ser um múltiplo comum tanto de 2 quanto de 3 para que nenhuma fatia seja quebrada de forma irregular.",
+      "why_this_mechanic": "A ordenação causal de etapas mentais exige que o jovem estruture a lógica de investigação antes de aplicar qualquer conta, compreendendo o motivo do denominador comum.",
+      "step_type": "drag_order",
+      "title": "A sequência do refatiamento",
+      "hook": "Para transformar fatias de tamanho 2 e de tamanho 3 em pedacinhos perfeitamente iguais, precisamos seguir uma ordem lógica.",
+      "instruction": "Ordene as ações mentais do início ao fim para descobrir o tamanho de corte perfeito.",
+      "initial_state_description": "Quatro cartões embaralhados em ordem aleatória.",
+      "svg_specification": "viewBox='0 0 500 120'. Esquema visual com três caixas conceituais conectadas por setas horizontais minimalistas (#94a3b8). Ícones de partição com marcas de divisão em cinza (#64748b) e realce em azul (#2563eb).",
+      "interaction_options": [
+        {
+          "id": "step-ord-1",
+          "label": "Identificar os tamanhos originais dos pedaços (fatias de 2 e fatias de 3)."
+        },
+        {
+          "id": "step-ord-2",
+          "label": "Listar números de divisões que servem simultaneamente para ambos (como 6 ou 12)."
+        },
+        {
+          "id": "step-ord-3",
+          "label": "Cortar cada barra nesse novo total compartilhado de pedacinhos idênticos."
+        },
+        {
+          "id": "step-ord-4",
+          "label": "Juntar as novas fatias iguais contando apenas quantas temos no total."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "currentOrder === ['step-ord-1', 'step-ord-2', 'step-ord-3', 'step-ord-4']",
+      "correct_feedback": {
+        "title": "Raciocínio impecável",
+        "explanation": "Primeiro reconhecemos as medidas diferentes, encontramos uma partição que caiba em ambas sem sobras, cortamos as barras nessa mesma medida e só então contamos os pedaços iguais."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno colocou a contagem final antes do corte comum.",
+          "feedback": {
+            "title": "Atenção à ordem prática",
+            "explanation": "Será que conseguimos contar pedaços padronizados antes mesmo de realizar o corte comum nas barras?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Siga o fluxo natural",
+        "explanation": "Pense nas ações de um cozinheiro na bancada: o que você precisa verificar e preparar antes de poder misturar e contar as porções?"
+      }
+    },
+    {
+      "step_id": "step-3-multiplicando-sem-mudar-o-valor",
+      "pedagogical_intent": "Compreender que ao multiplicar o número de baixo por um fator, o número de cima deve ser multiplicado pelo mesmo valor para manter a quantidade de chocolate intacta.",
+      "why_this_mechanic": "A entrada direta de valor numérico força o aluno a calcular ativamente a equivalência de pedaços da meia barra quando ela é redividida em 6 partes.",
+      "step_type": "fill_in_the_blank",
+      "title": "Mantendo a mesma porção",
+      "hook": "Decidimos fatiar a barra inteira em 6 pedacinhos iguais. A sua metade original agora foi dividida em pedaços menores.",
+      "instruction": "Se o número de divisões dobrou e triplicou até virar 6, quantas dessas 6 partes equivalem exatamente à sua 1 metade original?",
+      "initial_state_description": "Caixa de preenchimento numérica vazia. Acima, diagrama mostrando a transição de 1 barra dividida em 2 partes para a mesma barra subdividida em 6 partes iguais.",
+      "svg_specification": "viewBox='0 0 500 200'. Duas réguas horizontais alinhadas. Topo: barra de 360px dividida ao meio, lado esquerdo preenchido em azul (#3b82f6) rotulado como '1/2'. Base: mesma barra de 360px dividida em 6 blocos de 60px cada, com linhas verticais tracejadas mostrando o alinhamento exato da metade. Cantos arredondados, cores sóbrias de apoio (#f1f5f9, #cbd5e1).",
+      "interaction_options": [],
+      "fill_blank_target": "3",
+      "correct_condition": "userInput.trim() === '3'",
+      "correct_feedback": {
+        "title": "Exatamente isso",
+        "explanation": "Como cada metade foi cortada em 3 pedacinhos menores, ficamos com 3 pedaços de um total de 6. A quantidade total de chocolate continua rigorosamente a mesma: 1 metade é exatamente igual a 3 sextos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno digitou 1 ou 2.",
+          "feedback": {
+            "title": "Verifique o alinhamento visual",
+            "explanation": "Se a barra inteira tem 6 pedaços iguais, quantos desses pedaços preenchem exatamente a primeira metade dela?"
+          }
+        },
+        {
+          "condition_description": "Aluno digitou 6.",
+          "feedback": {
+            "title": "Isso seria a barra inteira",
+            "explanation": "Se você escolher 6 pedacinhos de 6, você terá a barra completa. Nós queremos apenas cobrir a metade que você já possuía."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na equivalência",
+        "explanation": "Se 1 barra inteira vale 6 pedacinhos, quantos pedacinhos correspondem a exatamente metade dessa barra?"
+      }
+    },
+    {
+      "step_id": "step-4-a-regra-de-ouro-em-sintese",
+      "pedagogical_intent": "Formalizar conceitualmente o princípio universal: para somar ou subtrair frações, converte-se cada uma para o mesmo denominador e opera-se apenas com a quantidade de pedaços (numeradores).",
+      "why_this_mechanic": "Uma tela conceitual com ilustração visual elegante oferece o respiro cognitivo necessário para consolidar a ponte entre o corte geométrico e o procedimento numérico.",
+      "step_type": "conceptual_screen",
+      "title": "A regra de ouro das frações",
+      "hook": "Quando os pedaços têm o mesmo tamanho, somar e subtrair torna-se tão simples quanto contar laranjas em uma cesta.",
+      "instruction": "Observe o esquema de conversão antes de colocar a regra em prática em novos desafios.",
+      "initial_state_description": "Tela conceitual com infográfico visual em estilo editorial flat ilustrando as três etapas universais: igualar o tamanho, ajustar os pedaços e operar apenas com as quantidades.",
+      "svg_specification": "viewBox='0 0 500 280'. Composição editorial em três painéis horizontais elegantes: Painel 1 com duas frações de bases diferentes (1/2 e 1/3) recebendo setas de transformação. Painel 2 central mostrando as frações convertidas com o mesmo denominador compartilhado (3/6 e 2/6). Painel 3 à direita com a soma final (5/6). Paleta sóbria: fundo de cartões em ardósia suave (#f8fafc), bordas finas (#e2e8f0), destaques em azul (#2563eb) e âmbar (#d97706), texto tipográfico limpo.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Você percebeu que nunca alteramos o número de baixo na hora de somar ou subtrair pedaços iguais: ele apenas dá o nome do tamanho da fatia."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe com atenção",
+        "explanation": "Análise como o número inferior apenas nomeia o tamanho da partição, enquanto o número superior diz quantos pedaços estamos somando ou retirando."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-da-subtracao",
+      "pedagogical_intent": "Transferir com segurança a intuição do denominador comum para a operação de subtração, desconstruindo o erro de subtrair denominadores.",
+      "why_this_mechanic": "A múltipla escolha investigativa permite confrontar diretamente o raciocínio na operação de retirada com frações que já possuem tamanhos diferentes.",
+      "step_type": "multiple_choice",
+      "title": "Retirando pedaços desiguais",
+      "hook": "Você tem 3 quartos de uma torta e precisa dar 1 metade da torta para o seu colega.",
+      "instruction": "Para calcular quanta torta sobra para você, qual é o procedimento correto usando o denominador comum?",
+      "initial_state_description": "Nenhuma opção selecionada. Acima, ilustração em estilo flat de uma torta circular dividida em 4 fatias (3 presentes) ao lado de um gabarito de metade da torta.",
+      "svg_specification": "viewBox='0 0 500 220'. Disco circular à esquerda com raio 70 centrado em (150, 110), dividido em 4 setores de 90 graus: 3 preenchidos em tom âmbar quente (#f59e0b) e 1 vazio com borda tracejada (#cbd5e1). À direita em (350, 110), semicírculo sombreado em azul claro (#93c5fd) indicando a porção de 1/2 que precisa ser retirada. Linha divisória neutra no centro.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Subtrair os números de cima e de baixo diretamente, obtendo dois meios (2/2)."
+        },
+        {
+          "id": "opt-2",
+          "label": "Transformar 1 metade em 2 quartos e então fazer 3 quartos menos 2 quartos, restando 1 quarto."
+        },
+        {
+          "id": "opt-3",
+          "label": "Transformar tudo em fatias de 8 pedaços, pois é proibido usar 4 como denominador comum."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Brilhante aplicação",
+        "explanation": "Como 1 metade equivale perfeitamente a 2 quartos, o número 4 já serve como tamanho comum. Subtrair 2 quartos de 3 quartos deixa exatamente 1 quarto de torta."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno escolheu subtrair topo com topo e base com base (3-1)/(4-2) = 2/2.",
+          "feedback": {
+            "title": "Análise o resultado prático",
+            "explanation": "Se tínhamos menos de uma torta inteira (apenas 3 quartos) e demos um pedaço embora, como poderíamos terminar com 2 meios, que é uma torta inteira completa?"
+          }
+        },
+        {
+          "condition_description": "Aluno acreditou que o 4 não poderia ser o próprio denominador comum.",
+          "feedback": {
+            "title": "Aproveite os cortes existentes",
+            "explanation": "Se o número 4 já é múltiplo de 2, não precisamos fatiar ainda mais a torta que já está em quartos. Basta ajustar a metade para quartos."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Lembre-se do mesmo tamanho",
+        "explanation": "Expresse ambas as quantidades com o mesmo tamanho de fatia antes de subtrair os pedaços."
+      }
+    },
+    {
+      "step_id": "step-6-montando-a-estrutura-geral",
+      "pedagogical_intent": "Consolidar a síntese formal da regra geral de soma e subtração de frações organizando as variáveis nos seus devidos papéis estruturais.",
+      "why_this_mechanic": "O montador de fórmulas permite ao estudante encaixar os componentes da relação recém-deduzida sem o atrito de digitação livre, solidificando a lei matemática descoberta.",
+      "step_type": "formula_builder",
+      "title": "A síntese da operação",
+      "hook": "Agora que você desvendou o segredo, vamos montar a estrutura que funciona para qualquer soma de fatias já padronizadas.",
+      "instruction": "Preencha a expressão para demonstrar o que acontece ao somar duas frações que já compartilham o mesmo número de baixo.",
+      "initial_state_description": "Três slots vazios na expressão: [slot-1]/d + [slot-2]/d = [slot-3]/d. Banco de fichas contendo: 'a', 'b', '(a + b)', '(a × b)', '2d'.",
+      "svg_specification": "viewBox='0 0 500 140'. Diagrama vetorial limpo com molduras retangulares suaves para os slots de encaixe sobre fundo cinza neutro (#f8fafc). Sinais de adição (+) e igualdade (=) em tipografia encorpada na cor ardósia (#1e293b).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slots['slot-1'] === 'a' && slots['slot-2'] === 'b' && slots['slot-3'] === '(a + b)'",
+      "correct_feedback": {
+        "title": "Conclusão definitiva",
+        "explanation": "Perfeito! Quando os pedaços têm o mesmo tamanho compartilhado (d), a conta ocorre exclusivamente na quantidade de pedaços: somamos a quantidade a com a quantidade b, e o tamanho d continua exatamente o mesmo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno tentou colocar 2d no denominador ou multiplicar as quantidades.",
+          "feedback": {
+            "title": "Pense no nome da fatia",
+            "explanation": "Lembre-se: se juntamos 2 fatias de pizza com 3 fatias de pizza, continuamos tendo fatias de pizza, e não fatias em dobro. O tamanho da partição nunca se altera na soma."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a quantidade versus o tamanho",
+        "explanation": "Identifique quais fichas representam a quantidade de pedaços que estamos juntando e qual elemento apenas preserva a medida comum."
+      }
+    }
+  ]
+}
