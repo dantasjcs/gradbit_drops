@@ -305,9 +305,9 @@
         {
           "id": "o-desafio-da-divisao-justa",
           "title": "O Desafio da Divisão Justa",
-          "summary": "O que acontece quando dividimos um pão ou chocolate entre amigos? Descubra por que pedaços desiguais geram briga e não funcionam como fração.",
+          "summary": "Compreenda por que pedaços desiguais geram conflitos e descubra a condição indispensável para que partes divididas formem uma fração matemática real.",
           "steps_count": 5,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "o-papel-das-partes-iguais",
