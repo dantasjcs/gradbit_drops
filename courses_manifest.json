@@ -13,7 +13,7 @@
       "id": "fracoes-fundamentais",
       "title": "Frações",
       "subject_id": "matemática",
-      "description": "Uma jornada completa pelos fundamentos das frações construída estritamente por primeiros princípios. Da partilha intuitiva do cotidiano às operações algébricas e relações proporcionais, cada conceito é descoberto indutivamente sem memorização passiva de regras.",
+      "description": "Uma aventura interativa para descobrir o que são frações a partir de situações reais. Divida pizzas, fatie barras de chocolate, compare pedaços e descubra os segredos das operações passo a passo, sem decorar regras sem sentido.",
       "icon_svg": "",
       "is_theme": true,
       "pillars": [
@@ -21,31 +21,31 @@
           "course_id": "o-sentido-da-partilha",
           "title": "O Sentido da Partilha e a Unidade",
           "subtitle": "Curso 1",
-          "concept": "Compreensão da fração como divisão equitativa de uma totalidade contínua ou discreta, estabelecendo os papéis conceituais de numerador e denominador."
+          "concept": "Divida pizzas e chocolates em partes exatamente iguais e entenda de vez o que os números de cima e de baixo realmente mostram."
         },
         {
           "course_id": "equivalencia-e-comparacao",
           "title": "Equivalência e Comparação",
           "subtitle": "Curso 2",
-          "concept": "Investigação da proporcionalidade geométrica para compreender frações equivalentes, simplificação e a ordem de grandeza na reta numérica."
+          "concept": "Descubra por que 2 quartos de pizza é a mesma coisa que 1 metade e aprenda a simplificar fatias e colocá-las em ordem numa reta."
         },
         {
           "course_id": "alem-da-unidade",
-          "title": "Além da Unidade: Impróprias e Mistos",
+          "title": "Além da Unidade: Passando de 1 Inteiro",
           "subtitle": "Curso 3",
-          "concept": "Expansão da reta numérica para valores superiores a um inteiro, desmistificando frações impróprias e números mistos por meio de agregações contínuas."
+          "concept": "E quando a gente come mais de uma pizza inteira? Entenda as frações que passam de 1 e como misturar números inteiros com pedaços."
         },
         {
           "course_id": "adicao-e-subtracao-de-fracoes",
-          "title": "Adição e Subtração Fundamentadas",
+          "title": "Somando e Subtraindo Frações",
           "subtitle": "Curso 4",
-          "concept": "Construção lógica da junção e retirada de partes fracionárias, partindo da homogeneidade de pedaços até a descoberta do denominador comum."
+          "concept": "Aprenda a juntar e tirar fatias: primeiro com pedaços do mesmo tamanho e depois descobrindo como juntar fatias diferentes sem errar."
         },
         {
           "course_id": "multiplicacao-e-divisao-de-fracoes",
-          "title": "Multiplicação, Divisão e Operadores",
+          "title": "Multiplicando e Dividindo Frações",
           "subtitle": "Curso 5",
-          "concept": "Compreensão de frações como operadores de escala, explorando áreas bidimensionais para o produto e repartição/inversão lógica para a divisão."
+          "concept": "Descubra o que significa pegar 'metade de um terço' (fatiar a fatia) e por que dividir frações parece mágica ao virar o número de ponta-cabeça."
         }
       ],
       "lessons": []
@@ -299,34 +299,34 @@
       "id": "o-sentido-da-partilha",
       "subject_id": "matemática",
       "title": "O Sentido da Partilha e a Unidade",
-      "description": "Compreensão da fração como divisão equitativa de uma totalidade contínua ou discreta, estabelecendo os papéis conceituais de numerador e denominador.",
+      "description": "Divida pizzas e chocolates em partes exatamente iguais e entenda de vez o que os números de cima e de baixo realmente mostram.",
       "icon_svg": "",
       "lessons": [
         {
           "id": "o-desafio-da-divisao-justa",
           "title": "O Desafio da Divisão Justa",
-          "summary": "Exploracao cotidiana de dividir um pao ou uma barra de chocolate igualmente entre pessoas, descobrindo por que partes desiguais quebram a ideia de justica e unidade.",
+          "summary": "O que acontece quando dividimos um pão ou chocolate entre amigos? Descubra por que pedaços desiguais geram briga e não funcionam como fração.",
           "steps_count": 5,
           "is_generated": false
         },
         {
           "id": "o-papel-das-partes-iguais",
           "title": "O Papel das Partes Iguais",
-          "summary": "Definicao intuitiva de denominador como o numero de pedacos congruentes em que a unidade inteira foi fatiada.",
+          "summary": "Entenda por que todas as fatias precisam ter rigorosamente o mesmo tamanho e descubra o que o número de baixo (denominador) indica.",
           "steps_count": 5,
           "is_generated": false
         },
         {
           "id": "contando-os-pedacos",
           "title": "Contando os Pedaços Selecionados",
-          "summary": "Introducao do numerador como a contagem ativa de partes fatiadas, formalizando a notacao a sobre b sem recorrer a terminologias pedantes.",
+          "summary": "Descubra como o número de cima (numerador) conta quantas fatias você pegou e monte suas primeiras frações sem complicação.",
           "steps_count": 6,
           "is_generated": false
         },
         {
           "id": "a-unidade-recomposta",
           "title": "A Unidade Recomposta",
-          "summary": "Investigacao de casos onde o numerador iguala o denominador, descobrindo visualmente que reunir todas as partes restaura o inteiro.",
+          "summary": "O que acontece quando você junta todas as fatias cortadas? Veja na prática como a fração volta a formar 1 inteiro completo.",
           "steps_count": 5,
           "is_generated": false
         }
@@ -338,41 +338,41 @@
       "id": "equivalencia-e-comparacao",
       "subject_id": "matemática",
       "title": "Equivalência e Comparação",
-      "description": "Investigação da proporcionalidade geométrica para compreender frações equivalentes, simplificação e a ordem de grandeza na reta numérica.",
+      "description": "Descubra por que 2 quartos de pizza é a mesma coisa que 1 metade e aprenda a simplificar fatias e colocá-las em ordem numa reta.",
       "icon_svg": "",
       "lessons": [
         {
           "id": "mesma-quantidade-cortes-diferentes",
           "title": "Mesma Quantidade, Cortes Diferentes",
-          "summary": "Observacao tatil de que cortar uma metade em dois pedacos menores gera dois quartos sem alterar a area total preenchida.",
+          "summary": "Veja como 1 metade de uma pizza é exatamente a mesma quantidade que 2 quartos, mudando apenas o jeito de cortar.",
           "steps_count": 6,
           "is_generated": false
         },
         {
           "id": "a-balanca-da-multiplicacao",
           "title": "A Balança da Multiplicação",
-          "summary": "Deducao indutiva de que multiplicar numerador e denominador pelo mesmo fator preserva rigorosamente a razao fundamental.",
+          "summary": "Descubra o truque de multiplicar o número de cima e o de baixo pelo mesmo valor sem alterar o tamanho do seu pedaço.",
           "steps_count": 6,
           "is_generated": false
         },
         {
           "id": "simplificacao-e-formas-irredutiveis",
-          "title": "Agrupamento e Simplificação",
-          "summary": "Caminho inverso da equivalencia: reagrupar pequenas particulas em blocos maiores para encontrar a expressao mais simples e elegante de uma fracao.",
+          "title": "Agrupando e Simplificando",
+          "summary": "O caminho de volta: junte pedacinhos pequenos em fatias maiores para achar a fração mais simples e elegante.",
           "steps_count": 5,
           "is_generated": false
         },
         {
           "id": "fracoes-na-reta-numerica",
-          "title": "Posicionamento na Reta Numérica",
-          "summary": "Transicao da representacao de areas para o espaco unidimensional continuo, fixando a nocao de fracao como uma medida precisa entre zero e um.",
+          "title": "Frações na Reta Numérica",
+          "summary": "Saia dos desenhos de pizza e veja onde cada fração mora entre o 0 e o 1 em uma régua ou linha no chão.",
           "steps_count": 7,
           "is_generated": false
         },
         {
           "id": "o-dilema-de-quem-e-maior",
           "title": "O Dilema de Quem É Maior",
-          "summary": "Comparacao de grandezas fracionarias com denominadores iguais e distintos, construindo a necessidade logica de uma base comum de comparacao.",
+          "summary": "Qual pedaço é maior: 1/3 ou 1/8? Entenda por que um número maior embaixo significa uma fatia menor para você comer.",
           "steps_count": 6,
           "is_generated": false
         }
@@ -383,28 +383,28 @@
     {
       "id": "alem-da-unidade",
       "subject_id": "matemática",
-      "title": "Além da Unidade: Impróprias e Mistos",
-      "description": "Expansão da reta numérica para valores superiores a um inteiro, desmistificando frações impróprias e números mistos por meio de agregações contínuas.",
+      "title": "Além da Unidade: Passando de 1 Inteiro",
+      "description": "E quando uma pizza inteira não dá para todo mundo? Entenda as frações que passam de 1 e como misturar números inteiros com pedaços.",
       "icon_svg": "",
       "lessons": [
         {
           "id": "quando-uma-unidade-nao-basta",
           "title": "Quando Uma Unidade Não Basta",
-          "summary": "Problema contextualizado de alimentar um grupo que consome mais de uma unidade inteira de alimento, motivando a existencia de fracoes maiores que um.",
+          "summary": "Você pediu pizza com a turma e uma só não deu: descubra como representar fatias quando você precisa de mais de 1 pizza inteira.",
           "steps_count": 5,
           "is_generated": false
         },
         {
           "id": "construindo-a-fracao-impropria",
-          "title": "Construindo a Fração Imprópria",
-          "summary": "Contagem continua de pedacos unitarios que ultrapassam o denominador de partida, normalizando expressoes onde o numerador supera o denominador.",
+          "title": "Construindo Frações Maiores que 1",
+          "summary": "Continue contando fatias mesmo depois de acabar a primeira pizza e entenda por que o número de cima pode ser maior que o de baixo.",
           "steps_count": 5,
           "is_generated": false
         },
         {
           "id": "a-linguagem-dos-numeros-mistos",
           "title": "A Linguagem dos Números Mistos",
-          "summary": "Decomposicao de quantidades em blocos inteiros consolidados mais o residuo fracionario, transitando livremente entre formatos mistos e improprios.",
+          "summary": "Fale de dois jeitos: dizendo o total de fatias soltas ou dizendo quantas pizzas inteiras mais os pedacinhos que sobraram.",
           "steps_count": 6,
           "is_generated": false
         }
@@ -415,35 +415,35 @@
     {
       "id": "adicao-e-subtracao-de-fracoes",
       "subject_id": "matemática",
-      "title": "Adição e Subtração Fundamentadas",
-      "description": "Construção lógica da junção e retirada de partes fracionárias, partindo da homogeneidade de pedaços até a descoberta do denominador comum.",
+      "title": "Somando e Subtraindo Frações",
+      "description": "Aprenda a juntar e tirar fatias: primeiro com pedaços do mesmo tamanho e depois descobrindo como juntar fatias diferentes sem errar.",
       "icon_svg": "",
       "lessons": [
         {
           "id": "juntando-pedacos-do-mesmo-tamanho",
           "title": "Juntando Pedaços do Mesmo Tamanho",
-          "summary": "Adicao e subtracao intuitiva de fracoes com denominadores identicos, observando por que apenas o numerador se altera na operacao.",
+          "summary": "Some e subtraia fatias que têm o mesmo tamanho e entenda por que você só mexe no número de cima, mantendo o de baixo quieto.",
           "steps_count": 5,
           "is_generated": false
         },
         {
           "id": "o-conflito-das-escalas-diferentes",
-          "title": "O Conflito das Escalas Diferentes",
-          "summary": "Experimento mental revelando a impossibilidade aritmetica direta de somar fatias de dimensoes distintas sem antes unificar a escala de corte.",
+          "title": "O Conflito de Fatias Diferentes",
+          "summary": "Por que não dá para somar metade de uma pizza com um terço de outra direto? Veja a confusão de tentar juntar pedaços desiguais.",
           "steps_count": 6,
           "is_generated": false
         },
         {
           "id": "a-busca-pela-grade-comum",
-          "title": "A Busca pela Grade Comum",
-          "summary": "Uso de malhas geometricas sobrepostas para descobrir visualmente uma subdivisao compartilhada antes de qualquer formalizacao de minimo multiplo comum.",
+          "title": "A Busca pelo Mesmo Tamanho",
+          "summary": "Use malhas visuais para refatiar os pedaços diferentes até que todos fiquem do mesmo tamanho antes de somar.",
           "steps_count": 7,
           "is_generated": false
         },
         {
           "id": "consolidando-a-adicao-e-subtracao",
-          "title": "Consolidando Adição e Subtração",
-          "summary": "Sintese do algoritmo geral de adicao e subtracao como consequencia natural da busca pela unidade de medida comum.",
+          "title": "Regra Geral de Soma e Subtração",
+          "summary": "Descubra como somar e subtrair qualquer fração entendendo passo a passo o segredo do denominador comum.",
           "steps_count": 6,
           "is_generated": false
         }
@@ -454,42 +454,42 @@
     {
       "id": "multiplicacao-e-divisao-de-fracoes",
       "subject_id": "matemática",
-      "title": "Multiplicação, Divisão e Operadores",
-      "description": "Compreensão de frações como operadores de escala, explorando áreas bidimensionais para o produto e repartição/inversão lógica para a divisão.",
+      "title": "Multiplicando e Dividindo Frações",
+      "description": "Descubra o que significa pegar 'metade de um terço' (fatiar a fatia) e por que dividir frações parece mágica ao virar o número de ponta-cabeça.",
       "icon_svg": "",
       "lessons": [
         {
           "id": "fracao-como-operador-de-quantidade",
           "title": "Fração de Uma Quantidade",
-          "summary": "Determinacao de uma parte fracionaria sobre colecoes discretas de objetos, vinculando a palavra de a uma acao de divisao seguida de multiplicacao.",
+          "summary": "Quanto é 2/3 de um pacote com 12 figurinhas? Aprenda a calcular pedaços de um grupo de objetos sem complicação.",
           "steps_count": 5,
           "is_generated": false
         },
         {
           "id": "fatiando-a-fatia-o-modelo-de-area",
-          "title": "Fatiando a Fatia: O Modelo de Área",
-          "summary": "Construcao da multiplicacao fracao por fracao atraves da sobreposicao de faixas ortogonais em um quadrado unitario, deduzindo o produto dos termos.",
+          "title": "Fatiando a Fatia: Multiplicação",
+          "summary": "O que acontece quando você pega metade de 1/3 de uma barra de chocolate? Veja por que multiplicar frações é fatiar a fatia.",
           "steps_count": 7,
           "is_generated": false
         },
         {
           "id": "quantas-vezes-cabe-a-pergunta-da-divisao",
-          "title": "Quantas Vezes Cabe? A Pergunta da Divisão",
-          "summary": "Reinterpretacao da divisao como contagem de repeticoes: investigar quantas vezes uma fracao pequena cabe dentro de uma porcao maior.",
+          "title": "Quantas Vezes Cabe? A Divisão",
+          "summary": "Mude o jeito de ver a divisão: descubra quantas fatias pequenas de 1/4 cabem dentro de uma metade inteira.",
           "steps_count": 6,
           "is_generated": false
         },
         {
           "id": "o-misterio-do-inverso-revelado",
-          "title": "O Mistério do Inverso Revelado",
-          "summary": "Deducao logica de por que dividir por uma fracao equivale estritamente a multiplicar pelo seu reciproco, eliminando o dogma da regra sem explicacao.",
+          "title": "O Segredo de Virar de Ponta-Cabeça",
+          "summary": "Descubra por que dividir por uma fração é o mesmo que virar a segunda fração de cabeça para baixo e multiplicar.",
           "steps_count": 7,
           "is_generated": false
         },
         {
           "id": "conexoes-com-taxas-e-porcentagens",
-          "title": "Conexões com Taxas e Porcentagens",
-          "summary": "Integracao final das fracoes com representacoes decimais e centesimais, fechando a compreensao de razao universal aplicavel a ciencias e financas.",
+          "title": "Conexões com Porcentagens e Decimais",
+          "summary": "Veja como frações (como 1/2), números com vírgula (como 0,5) e porcentagens (como 50%) são só jeitos diferentes de mostrar a mesma quantidade.",
           "steps_count": 6,
           "is_generated": false
         }
@@ -548,7 +548,7 @@
     {
       "id": "fracoes-fundamentais",
       "title": "Frações",
-      "description": "Uma jornada completa pelos fundamentos das frações construída estritamente por primeiros princípios. Da partilha intuitiva do cotidiano às operações algébricas e relações proporcionais, cada conceito é descoberto indutivamente sem memorização passiva de regras.",
+      "description": "Uma aventura interativa para descobrir o que são frações a partir de situações reais. Divida pizzas, fatie barras de chocolate, compare pedaços e descubra os segredos das operações passo a passo, sem decorar regras sem sentido.",
       "subject_id": "matemática",
       "icon_svg": "",
       "course_ids": [
@@ -563,31 +563,31 @@
           "course_id": "o-sentido-da-partilha",
           "title": "O Sentido da Partilha e a Unidade",
           "subtitle": "Curso 1",
-          "concept": "Compreensão da fração como divisão equitativa de uma totalidade contínua ou discreta, estabelecendo os papéis conceituais de numerador e denominador."
+          "concept": "Divida pizzas e chocolates em partes exatamente iguais e entenda de vez o que os números de cima e de baixo realmente mostram."
         },
         {
           "course_id": "equivalencia-e-comparacao",
           "title": "Equivalência e Comparação",
           "subtitle": "Curso 2",
-          "concept": "Investigação da proporcionalidade geométrica para compreender frações equivalentes, simplificação e a ordem de grandeza na reta numérica."
+          "concept": "Descubra por que 2 quartos de pizza é a mesma coisa que 1 metade e aprenda a simplificar fatias e colocá-las em ordem numa reta."
         },
         {
           "course_id": "alem-da-unidade",
-          "title": "Além da Unidade: Impróprias e Mistos",
+          "title": "Além da Unidade: Passando de 1 Inteiro",
           "subtitle": "Curso 3",
-          "concept": "Expansão da reta numérica para valores superiores a um inteiro, desmistificando frações impróprias e números mistos por meio de agregações contínuas."
+          "concept": "E quando a gente come mais de uma pizza inteira? Entenda as frações que passam de 1 e como misturar números inteiros com pedaços."
         },
         {
           "course_id": "adicao-e-subtracao-de-fracoes",
-          "title": "Adição e Subtração Fundamentadas",
+          "title": "Somando e Subtraindo Frações",
           "subtitle": "Curso 4",
-          "concept": "Construção lógica da junção e retirada de partes fracionárias, partindo da homogeneidade de pedaços até a descoberta do denominador comum."
+          "concept": "Aprenda a juntar e tirar fatias: primeiro com pedaços do mesmo tamanho e depois descobrindo como juntar fatias diferentes sem errar."
         },
         {
           "course_id": "multiplicacao-e-divisao-de-fracoes",
-          "title": "Multiplicação, Divisão e Operadores",
+          "title": "Multiplicando e Dividindo Frações",
           "subtitle": "Curso 5",
-          "concept": "Compreensão de frações como operadores de escala, explorando áreas bidimensionais para o produto e repartição/inversão lógica para a divisão."
+          "concept": "Descubra o que significa pegar 'metade de um terço' (fatiar a fatia) e por que dividir frações parece mágica ao virar o número de ponta-cabeça."
         }
       ]
     }
