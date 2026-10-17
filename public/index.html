@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <title>Cursos Interativos | Drops</title>
+  <script>
+    (function() {
+      try {
+        const theme = localStorage.getItem('gradbit_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/brilliant_theme.css?v=20261016_01" />
+  <link rel="stylesheet" href="css/brilliant_theme.css?v=20261016_02" />
   <style>
     :root {
       --bg-app: #ffffff;
@@ -21,8 +29,8 @@
     }
 
     body {
-      background-color: #ffffff;
-      color: #0f172a;
+      background-color: var(--bg-app);
+      color: var(--text-main);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       margin: 0;
       padding: 0;
@@ -87,14 +95,14 @@
       font-size: 2.3rem;
       font-weight: 800;
       letter-spacing: -0.025em;
-      color: #0f172a;
+      color: var(--text-main);
       margin: 0 0 12px;
       line-height: 1.22;
     }
 
     .catalog-subtitle {
       font-size: 1.08rem;
-      color: #64748b;
+      color: var(--text-muted);
       max-width: 620px;
       margin: 0 auto;
       line-height: 1.6;
@@ -110,20 +118,20 @@
     .course-card {
       display: flex;
       flex-direction: column;
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
       border-radius: 18px;
       padding: 26px 26px 28px;
       text-decoration: none;
       color: inherit;
       transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
     }
 
     .course-card:hover {
       transform: translateY(-4px);
-      border-color: #2563eb;
+      border-color: var(--accent-interactive);
       box-shadow: 0 12px 28px rgba(37, 99, 235, 0.1);
     }
 
@@ -133,7 +141,7 @@
       font-size: 0.9rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #2563eb;
+      color: var(--accent-interactive);
     }
 
     .card-top-row {
@@ -148,13 +156,13 @@
       width: 48px;
       height: 48px;
       border-radius: 12px;
-      background: #eff6ff;
+      background: var(--accent-interactive-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #2563eb;
+      color: var(--accent-interactive);
       flex-shrink: 0;
-      border: 1px solid #dbeafe;
+      border: 1px solid var(--border-subtle);
       transition: transform 180ms ease;
     }
 
@@ -169,14 +177,14 @@
       letter-spacing: 0.05em;
       padding: 4px 10px;
       border-radius: 9999px;
-      background: #f1f5f9;
-      color: #475569;
+      background: var(--bg-surface);
+      color: var(--text-muted);
     }
 
     .course-title {
       font-size: 1.25rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--text-main);
       margin: 0 0 10px;
       line-height: 1.35;
       letter-spacing: -0.01em;
@@ -184,7 +192,7 @@
 
     .course-desc {
       font-size: 0.94rem;
-      color: #64748b;
+      color: var(--text-muted);
       line-height: 1.55;
       margin: 0;
       display: -webkit-box;
@@ -221,6 +229,12 @@
         <span class="user-score-value" id="userScoreValue">0</span>
         <span class="user-score-unit">pts</span>
       </div>
+      <button class="btn-settings-gear" id="btnSettingsGear" aria-label="Configurações" title="Configurações">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -235,7 +249,7 @@
 
     <!-- Grid de Cursos Minimalista -->
     <div class="courses-grid" id="coursesGrid">
-      <div style="color: #64748b; font-size: 0.95rem; grid-column: 1 / -1; padding: 40px 0; text-align: center;">
+      <div style="color: var(--text-muted); font-size: 0.95rem; grid-column: 1 / -1; padding: 40px 0; text-align: center;">
         Carregando cursos disponíveis...
       </div>
     </div>
@@ -255,6 +269,12 @@
       if (e.key === 'gradbit_player_score' || !e.key) {
         updateUserScore();
       }
+    });
+
+    // Quando o progresso é zerado pelo modal de configurações
+    window.addEventListener('gradbit_progress_cleared', () => {
+      updateUserScore();
+      loadCatalog();
     });
 
     async function loadCatalog() {
@@ -281,9 +301,9 @@
 
         if (!data.courses || data.courses.length === 0) {
           grid.innerHTML = `
-            <div style="grid-column: 1 / -1; background: #fff; padding: 48px 24px; border: 1.5px dashed #e2e8f0; border-radius: 16px; text-align: center;">
-              <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Nenhum curso disponível no momento</h3>
-              <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 0;">Novos cursos estão sendo preparados e estarão disponíveis em breve.</p>
+            <div style="grid-column: 1 / -1; background: var(--bg-card); padding: 48px 24px; border: 1.5px dashed var(--border-subtle); border-radius: 16px; text-align: center;">
+              <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Nenhum curso disponível no momento</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0;">Novos cursos estão sendo preparados e estarão disponíveis em breve.</p>
             </div>
           `;
           return;
@@ -295,9 +315,9 @@
 
         if (topLevelCourses.length === 0) {
           grid.innerHTML = `
-            <div style="grid-column: 1 / -1; background: #fff; padding: 48px 24px; border: 1.5px dashed #e2e8f0; border-radius: 16px; text-align: center;">
-              <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Nenhum curso disponível no momento</h3>
-              <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 0;">Novos cursos estão sendo preparados e estarão disponíveis em breve.</p>
+            <div style="grid-column: 1 / -1; background: var(--bg-card); padding: 48px 24px; border: 1.5px dashed var(--border-subtle); border-radius: 16px; text-align: center;">
+              <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Nenhum curso disponível no momento</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0;">Novos cursos estão sendo preparados e estarão disponíveis em breve.</p>
             </div>
           `;
           return;
@@ -326,9 +346,9 @@
       } catch (err) {
         console.error('Erro ao carregar cursos:', err);
         grid.innerHTML = `
-          <div style="grid-column: 1 / -1; background: #fff; padding: 28px; border: 1.5px solid #fecaca; border-radius: 14px; text-align: center;">
+          <div style="grid-column: 1 / -1; background: var(--bg-card); padding: 28px; border: 1.5px solid #fecaca; border-radius: 14px; text-align: center;">
             <p style="color: #b91c1c; font-weight: 700; font-size: 1.05rem; margin-bottom: 6px;">Falha ao carregar cursos</p>
-            <p style="color: #64748b; font-size: 0.9rem;">${escapeHtml(err.message)}</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">${escapeHtml(err.message)}</p>
           </div>
         `;
       }
@@ -422,5 +442,7 @@
 
     loadCatalog();
   </script>
+  <script src="js/audio_engine.js"></script>
+  <script src="js/settings_modal.js"></script>
 </body>
 </html>

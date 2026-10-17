@@ -2,12 +2,26 @@
  * Web Audio Engine Procedural para Cursos Interativos (Estilo Brilliant).
  * Sons sintetizados em tempo real via Web Audio API.
  * Zero arquivos de audio externos, zero latencia, funciona 100% offline.
+ * Suporta controle fino de volume mestre e persistência em localStorage.
  */
 
 class AudioEngine {
   constructor() {
     this.ctx = null;
-    this.isMuted = false;
+    this.masterGain = null;
+
+    // Recupera volume salvo (0.0 a 1.0) - padrao 0.8
+    let savedVolume = 0.8;
+    try {
+      const stored = localStorage.getItem('gradbit_volume');
+      if (stored !== null) {
+        const parsed = parseFloat(stored);
+        if (!isNaN(parsed)) savedVolume = Math.max(0, Math.min(1, parsed));
+      }
+    } catch (e) {}
+
+    this.volume = savedVolume;
+    this.isMuted = this.volume <= 0.001;
   }
 
   // Inicializa o AudioContext sob interacao do usuario (requisito dos navegadores modernos)
@@ -16,6 +30,9 @@ class AudioEngine {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
         this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime);
+        this.masterGain.connect(this.ctx.destination);
       }
     }
     if (this.ctx && this.ctx.state === 'suspended') {
@@ -23,12 +40,41 @@ class AudioEngine {
     }
   }
 
+  getDestination() {
+    return this.masterGain || (this.ctx ? this.ctx.destination : null);
+  }
+
+  getVolume() {
+    return this.volume;
+  }
+
+  setVolume(newVal) {
+    const clamped = Math.max(0, Math.min(1, parseFloat(newVal) || 0));
+    this.volume = clamped;
+    this.isMuted = this.volume <= 0.001;
+    try {
+      localStorage.setItem('gradbit_volume', String(this.volume));
+    } catch (e) {}
+
+    if (this.ctx && this.masterGain) {
+      this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime);
+    }
+  }
+
+  toggleMute() {
+    this.isMuted = !this.isMuted;
+    if (this.ctx && this.masterGain) {
+      this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime);
+    }
+    return this.isMuted;
+  }
+
   /**
    * Clique suave e tátil para interações em SVGs, fatiamentos, toggles e cards.
    * Tom senoidal curto (800Hz -> 400Hz em 25ms com decaimento exponencial).
    */
   playClick() {
-    if (this.isMuted) return;
+    if (this.isMuted || this.volume <= 0.001) return;
     this.init();
     if (!this.ctx) return;
 
@@ -45,7 +91,7 @@ class AudioEngine {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
 
       osc.connect(gain);
-      gain.connect(this.ctx.destination);
+      gain.connect(this.getDestination());
 
       osc.start(now);
       osc.stop(now + 0.028);
@@ -59,7 +105,7 @@ class AudioEngine {
    * Arpejo suave ascendente de 3 notas em acorde maior (F5 -> A5 -> C6).
    */
   playCorrect() {
-    if (this.isMuted) return;
+    if (this.isMuted || this.volume <= 0.001) return;
     this.init();
     if (!this.ctx) return;
 
@@ -79,7 +125,7 @@ class AudioEngine {
         gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.28);
 
         osc.connect(gain);
-        gain.connect(this.ctx.destination);
+        gain.connect(this.getDestination());
 
         osc.start(noteTime);
         osc.stop(noteTime + 0.3);
@@ -94,7 +140,7 @@ class AudioEngine {
    * Dois tons suaves descendentes (Eb4 -> C4), instigantes e nunca punitivos.
    */
   playError() {
-    if (this.isMuted) return;
+    if (this.isMuted || this.volume <= 0.001) return;
     this.init();
     if (!this.ctx) return;
 
@@ -114,7 +160,7 @@ class AudioEngine {
         gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.22);
 
         osc.connect(gain);
-        gain.connect(this.ctx.destination);
+        gain.connect(this.getDestination());
 
         osc.start(noteTime);
         osc.stop(noteTime + 0.25);
@@ -128,7 +174,7 @@ class AudioEngine {
    * Som de toque / agarrar (pointerdown em controles da simulação).
    */
   playGrab() {
-    if (this.isMuted) return;
+    if (this.isMuted || this.volume <= 0.001) return;
     this.init();
     if (!this.ctx) return;
 
@@ -145,7 +191,7 @@ class AudioEngine {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
 
       osc.connect(gain);
-      gain.connect(this.ctx.destination);
+      gain.connect(this.getDestination());
 
       osc.start(now);
       osc.stop(now + 0.022);
@@ -156,7 +202,7 @@ class AudioEngine {
    * Som de soltar / desacoplamento (pointerup).
    */
   playRelease() {
-    if (this.isMuted) return;
+    if (this.isMuted || this.volume <= 0.001) return;
     this.init();
     if (!this.ctx) return;
 
@@ -173,7 +219,7 @@ class AudioEngine {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
 
       osc.connect(gain);
-      gain.connect(this.ctx.destination);
+      gain.connect(this.getDestination());
 
       osc.start(now);
       osc.stop(now + 0.028);
@@ -185,13 +231,12 @@ class AudioEngine {
    * Feedback mecânico tátil satisfatório estilo Brilliant.
    */
   playSnap() {
-    if (this.isMuted) return;
+    if (this.isMuted || this.volume <= 0.001) return;
     this.init();
     if (!this.ctx) return;
 
     try {
       const now = this.ctx.currentTime;
-      // Duplo clique rápido para simular o 'snap' magnético
       [0, 0.02].forEach((delay, idx) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
@@ -205,7 +250,7 @@ class AudioEngine {
         gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.02);
 
         osc.connect(gain);
-        gain.connect(this.ctx.destination);
+        gain.connect(this.getDestination());
 
         osc.start(now + delay);
         osc.stop(now + delay + 0.025);
@@ -217,7 +262,7 @@ class AudioEngine {
    * Clique discreto ao arrastar o slider a cada step ou distância percorrida.
    */
   playStepTick() {
-    if (this.isMuted) return;
+    if (this.isMuted || this.volume <= 0.001) return;
     this.init();
     if (!this.ctx) return;
 
@@ -234,16 +279,11 @@ class AudioEngine {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.012);
 
       osc.connect(gain);
-      gain.connect(this.ctx.destination);
+      gain.connect(this.getDestination());
 
       osc.start(now);
       osc.stop(now + 0.014);
     } catch (e) {}
-  }
-
-  toggleMute() {
-    this.isMuted = !this.isMuted;
-    return this.isMuted;
   }
 }
 

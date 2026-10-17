@@ -123,6 +123,14 @@ class LessonEngine {
       }
     });
 
+    window.addEventListener('gradbit_score_updated', () => {
+      this.updateUserScoreDisplay();
+    });
+
+    window.addEventListener('gradbit_progress_cleared', () => {
+      this.updateUserScoreDisplay();
+    });
+
     // Inicializa o placar discreto no topo da lição
     this.updateUserScoreDisplay();
   }
