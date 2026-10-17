@@ -87,7 +87,7 @@ class AudioEngine {
       osc.frequency.setValueAtTime(800, now);
       osc.frequency.exponentialRampToValueAtTime(320, now + 0.025);
 
-      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.setValueAtTime(0.12, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
 
       osc.connect(gain);
@@ -121,7 +121,7 @@ class AudioEngine {
         osc.type = 'triangle'; // Timbre quente e orgânico
         osc.frequency.setValueAtTime(freq, noteTime);
 
-        gain.gain.setValueAtTime(0.12, noteTime);
+        gain.gain.setValueAtTime(0.18, noteTime);
         gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.28);
 
         osc.connect(gain);
@@ -156,7 +156,7 @@ class AudioEngine {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, noteTime);
 
-        gain.gain.setValueAtTime(0.10, noteTime);
+        gain.gain.setValueAtTime(0.15, noteTime);
         gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.22);
 
         osc.connect(gain);
@@ -187,7 +187,7 @@ class AudioEngine {
       osc.frequency.setValueAtTime(520, now);
       osc.frequency.exponentialRampToValueAtTime(320, now + 0.02);
 
-      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.setValueAtTime(0.09, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
 
       osc.connect(gain);
@@ -215,7 +215,7 @@ class AudioEngine {
       osc.frequency.setValueAtTime(360, now);
       osc.frequency.exponentialRampToValueAtTime(220, now + 0.025);
 
-      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.setValueAtTime(0.075, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
 
       osc.connect(gain);
@@ -246,7 +246,7 @@ class AudioEngine {
         osc.frequency.setValueAtTime(freq, now + delay);
         osc.frequency.exponentialRampToValueAtTime(freq * 0.7, now + delay + 0.02);
 
-        gain.gain.setValueAtTime(0.09, now + delay);
+        gain.gain.setValueAtTime(0.135, now + delay);
         gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.02);
 
         osc.connect(gain);
@@ -275,7 +275,7 @@ class AudioEngine {
       osc.frequency.setValueAtTime(1100, now);
       osc.frequency.exponentialRampToValueAtTime(600, now + 0.012);
 
-      gain.gain.setValueAtTime(0.03, now);
+      gain.gain.setValueAtTime(0.045, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.012);
 
       osc.connect(gain);
