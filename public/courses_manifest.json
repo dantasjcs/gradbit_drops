@@ -10,13 +10,44 @@
   ],
   "courses": [
     {
-      "id": "matematica",
-      "title": "Matemática",
+      "id": "fracoes-fundamentais",
+      "title": "Frações",
       "subject_id": "matemática",
-      "description": "",
-      "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"3\" y1=\"20\" x2=\"21\" y2=\"20\"></line><line x1=\"4\" y1=\"3\" x2=\"4\" y2=\"21\"></line><path d=\"M4 16c4 0 6-12 10-12s4 6 7 6\" stroke=\"#2563eb\" stroke-width=\"2.2\"></path></svg>",
+      "description": "Uma jornada completa pelos fundamentos das frações construída estritamente por primeiros princípios. Da partilha intuitiva do cotidiano às operações algébricas e relações proporcionais, cada conceito é descoberto indutivamente sem memorização passiva de regras.",
+      "icon_svg": "",
       "is_theme": true,
-      "pillars": [],
+      "pillars": [
+        {
+          "course_id": "o-sentido-da-partilha",
+          "title": "O Sentido da Partilha e a Unidade",
+          "subtitle": "Curso 1",
+          "concept": "Compreensão da fração como divisão equitativa de uma totalidade contínua ou discreta, estabelecendo os papéis conceituais de numerador e denominador."
+        },
+        {
+          "course_id": "equivalencia-e-comparacao",
+          "title": "Equivalência e Comparação",
+          "subtitle": "Curso 2",
+          "concept": "Investigação da proporcionalidade geométrica para compreender frações equivalentes, simplificação e a ordem de grandeza na reta numérica."
+        },
+        {
+          "course_id": "alem-da-unidade",
+          "title": "Além da Unidade: Impróprias e Mistos",
+          "subtitle": "Curso 3",
+          "concept": "Expansão da reta numérica para valores superiores a um inteiro, desmistificando frações impróprias e números mistos por meio de agregações contínuas."
+        },
+        {
+          "course_id": "adicao-e-subtracao-de-fracoes",
+          "title": "Adição e Subtração Fundamentadas",
+          "subtitle": "Curso 4",
+          "concept": "Construção lógica da junção e retirada de partes fracionárias, partindo da homogeneidade de pedaços até a descoberta do denominador comum."
+        },
+        {
+          "course_id": "multiplicacao-e-divisao-de-fracoes",
+          "title": "Multiplicação, Divisão e Operadores",
+          "subtitle": "Curso 5",
+          "concept": "Compreensão de frações como operadores de escala, explorando áreas bidimensionais para o produto e repartição/inversão lógica para a divisão."
+        }
+      ],
       "lessons": []
     },
     {
@@ -263,6 +294,208 @@
         }
       ],
       "track_id": "pilares-do-pensamento-computacional"
+    },
+    {
+      "id": "o-sentido-da-partilha",
+      "subject_id": "matemática",
+      "title": "O Sentido da Partilha e a Unidade",
+      "description": "Compreensão da fração como divisão equitativa de uma totalidade contínua ou discreta, estabelecendo os papéis conceituais de numerador e denominador.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "o-desafio-da-divisao-justa",
+          "title": "O Desafio da Divisão Justa",
+          "summary": "Exploracao cotidiana de dividir um pao ou uma barra de chocolate igualmente entre pessoas, descobrindo por que partes desiguais quebram a ideia de justica e unidade.",
+          "steps_count": 5,
+          "is_generated": false
+        },
+        {
+          "id": "o-papel-das-partes-iguais",
+          "title": "O Papel das Partes Iguais",
+          "summary": "Definicao intuitiva de denominador como o numero de pedacos congruentes em que a unidade inteira foi fatiada.",
+          "steps_count": 5,
+          "is_generated": false
+        },
+        {
+          "id": "contando-os-pedacos",
+          "title": "Contando os Pedaços Selecionados",
+          "summary": "Introducao do numerador como a contagem ativa de partes fatiadas, formalizando a notacao a sobre b sem recorrer a terminologias pedantes.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "a-unidade-recomposta",
+          "title": "A Unidade Recomposta",
+          "summary": "Investigacao de casos onde o numerador iguala o denominador, descobrindo visualmente que reunir todas as partes restaura o inteiro.",
+          "steps_count": 5,
+          "is_generated": false
+        }
+      ],
+      "is_subcourse": true,
+      "parent_theme_id": "fracoes-fundamentais"
+    },
+    {
+      "id": "equivalencia-e-comparacao",
+      "subject_id": "matemática",
+      "title": "Equivalência e Comparação",
+      "description": "Investigação da proporcionalidade geométrica para compreender frações equivalentes, simplificação e a ordem de grandeza na reta numérica.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "mesma-quantidade-cortes-diferentes",
+          "title": "Mesma Quantidade, Cortes Diferentes",
+          "summary": "Observacao tatil de que cortar uma metade em dois pedacos menores gera dois quartos sem alterar a area total preenchida.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "a-balanca-da-multiplicacao",
+          "title": "A Balança da Multiplicação",
+          "summary": "Deducao indutiva de que multiplicar numerador e denominador pelo mesmo fator preserva rigorosamente a razao fundamental.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "simplificacao-e-formas-irredutiveis",
+          "title": "Agrupamento e Simplificação",
+          "summary": "Caminho inverso da equivalencia: reagrupar pequenas particulas em blocos maiores para encontrar a expressao mais simples e elegante de uma fracao.",
+          "steps_count": 5,
+          "is_generated": false
+        },
+        {
+          "id": "fracoes-na-reta-numerica",
+          "title": "Posicionamento na Reta Numérica",
+          "summary": "Transicao da representacao de areas para o espaco unidimensional continuo, fixando a nocao de fracao como uma medida precisa entre zero e um.",
+          "steps_count": 7,
+          "is_generated": false
+        },
+        {
+          "id": "o-dilema-de-quem-e-maior",
+          "title": "O Dilema de Quem É Maior",
+          "summary": "Comparacao de grandezas fracionarias com denominadores iguais e distintos, construindo a necessidade logica de uma base comum de comparacao.",
+          "steps_count": 6,
+          "is_generated": false
+        }
+      ],
+      "is_subcourse": true,
+      "parent_theme_id": "fracoes-fundamentais"
+    },
+    {
+      "id": "alem-da-unidade",
+      "subject_id": "matemática",
+      "title": "Além da Unidade: Impróprias e Mistos",
+      "description": "Expansão da reta numérica para valores superiores a um inteiro, desmistificando frações impróprias e números mistos por meio de agregações contínuas.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "quando-uma-unidade-nao-basta",
+          "title": "Quando Uma Unidade Não Basta",
+          "summary": "Problema contextualizado de alimentar um grupo que consome mais de uma unidade inteira de alimento, motivando a existencia de fracoes maiores que um.",
+          "steps_count": 5,
+          "is_generated": false
+        },
+        {
+          "id": "construindo-a-fracao-impropria",
+          "title": "Construindo a Fração Imprópria",
+          "summary": "Contagem continua de pedacos unitarios que ultrapassam o denominador de partida, normalizando expressoes onde o numerador supera o denominador.",
+          "steps_count": 5,
+          "is_generated": false
+        },
+        {
+          "id": "a-linguagem-dos-numeros-mistos",
+          "title": "A Linguagem dos Números Mistos",
+          "summary": "Decomposicao de quantidades em blocos inteiros consolidados mais o residuo fracionario, transitando livremente entre formatos mistos e improprios.",
+          "steps_count": 6,
+          "is_generated": false
+        }
+      ],
+      "is_subcourse": true,
+      "parent_theme_id": "fracoes-fundamentais"
+    },
+    {
+      "id": "adicao-e-subtracao-de-fracoes",
+      "subject_id": "matemática",
+      "title": "Adição e Subtração Fundamentadas",
+      "description": "Construção lógica da junção e retirada de partes fracionárias, partindo da homogeneidade de pedaços até a descoberta do denominador comum.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "juntando-pedacos-do-mesmo-tamanho",
+          "title": "Juntando Pedaços do Mesmo Tamanho",
+          "summary": "Adicao e subtracao intuitiva de fracoes com denominadores identicos, observando por que apenas o numerador se altera na operacao.",
+          "steps_count": 5,
+          "is_generated": false
+        },
+        {
+          "id": "o-conflito-das-escalas-diferentes",
+          "title": "O Conflito das Escalas Diferentes",
+          "summary": "Experimento mental revelando a impossibilidade aritmetica direta de somar fatias de dimensoes distintas sem antes unificar a escala de corte.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "a-busca-pela-grade-comum",
+          "title": "A Busca pela Grade Comum",
+          "summary": "Uso de malhas geometricas sobrepostas para descobrir visualmente uma subdivisao compartilhada antes de qualquer formalizacao de minimo multiplo comum.",
+          "steps_count": 7,
+          "is_generated": false
+        },
+        {
+          "id": "consolidando-a-adicao-e-subtracao",
+          "title": "Consolidando Adição e Subtração",
+          "summary": "Sintese do algoritmo geral de adicao e subtracao como consequencia natural da busca pela unidade de medida comum.",
+          "steps_count": 6,
+          "is_generated": false
+        }
+      ],
+      "is_subcourse": true,
+      "parent_theme_id": "fracoes-fundamentais"
+    },
+    {
+      "id": "multiplicacao-e-divisao-de-fracoes",
+      "subject_id": "matemática",
+      "title": "Multiplicação, Divisão e Operadores",
+      "description": "Compreensão de frações como operadores de escala, explorando áreas bidimensionais para o produto e repartição/inversão lógica para a divisão.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "fracao-como-operador-de-quantidade",
+          "title": "Fração de Uma Quantidade",
+          "summary": "Determinacao de uma parte fracionaria sobre colecoes discretas de objetos, vinculando a palavra de a uma acao de divisao seguida de multiplicacao.",
+          "steps_count": 5,
+          "is_generated": false
+        },
+        {
+          "id": "fatiando-a-fatia-o-modelo-de-area",
+          "title": "Fatiando a Fatia: O Modelo de Área",
+          "summary": "Construcao da multiplicacao fracao por fracao atraves da sobreposicao de faixas ortogonais em um quadrado unitario, deduzindo o produto dos termos.",
+          "steps_count": 7,
+          "is_generated": false
+        },
+        {
+          "id": "quantas-vezes-cabe-a-pergunta-da-divisao",
+          "title": "Quantas Vezes Cabe? A Pergunta da Divisão",
+          "summary": "Reinterpretacao da divisao como contagem de repeticoes: investigar quantas vezes uma fracao pequena cabe dentro de uma porcao maior.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "o-misterio-do-inverso-revelado",
+          "title": "O Mistério do Inverso Revelado",
+          "summary": "Deducao logica de por que dividir por uma fracao equivale estritamente a multiplicar pelo seu reciproco, eliminando o dogma da regra sem explicacao.",
+          "steps_count": 7,
+          "is_generated": false
+        },
+        {
+          "id": "conexoes-com-taxas-e-porcentagens",
+          "title": "Conexões com Taxas e Porcentagens",
+          "summary": "Integracao final das fracoes com representacoes decimais e centesimais, fechando a compreensao de razao universal aplicavel a ciencias e financas.",
+          "steps_count": 6,
+          "is_generated": false
+        }
+      ],
+      "is_subcourse": true,
+      "parent_theme_id": "fracoes-fundamentais"
     }
   ],
   "tracks": [
@@ -313,13 +546,50 @@
       ]
     },
     {
-      "id": "matematica",
-      "title": "Matemática",
-      "description": "",
+      "id": "fracoes-fundamentais",
+      "title": "Frações",
+      "description": "Uma jornada completa pelos fundamentos das frações construída estritamente por primeiros princípios. Da partilha intuitiva do cotidiano às operações algébricas e relações proporcionais, cada conceito é descoberto indutivamente sem memorização passiva de regras.",
       "subject_id": "matemática",
-      "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"3\" y1=\"20\" x2=\"21\" y2=\"20\"></line><line x1=\"4\" y1=\"3\" x2=\"4\" y2=\"21\"></line><path d=\"M4 16c4 0 6-12 10-12s4 6 7 6\" stroke=\"#2563eb\" stroke-width=\"2.2\"></path></svg>",
-      "course_ids": [],
-      "pillars": []
+      "icon_svg": "",
+      "course_ids": [
+        "o-sentido-da-partilha",
+        "equivalencia-e-comparacao",
+        "alem-da-unidade",
+        "adicao-e-subtracao-de-fracoes",
+        "multiplicacao-e-divisao-de-fracoes"
+      ],
+      "pillars": [
+        {
+          "course_id": "o-sentido-da-partilha",
+          "title": "O Sentido da Partilha e a Unidade",
+          "subtitle": "Curso 1",
+          "concept": "Compreensão da fração como divisão equitativa de uma totalidade contínua ou discreta, estabelecendo os papéis conceituais de numerador e denominador."
+        },
+        {
+          "course_id": "equivalencia-e-comparacao",
+          "title": "Equivalência e Comparação",
+          "subtitle": "Curso 2",
+          "concept": "Investigação da proporcionalidade geométrica para compreender frações equivalentes, simplificação e a ordem de grandeza na reta numérica."
+        },
+        {
+          "course_id": "alem-da-unidade",
+          "title": "Além da Unidade: Impróprias e Mistos",
+          "subtitle": "Curso 3",
+          "concept": "Expansão da reta numérica para valores superiores a um inteiro, desmistificando frações impróprias e números mistos por meio de agregações contínuas."
+        },
+        {
+          "course_id": "adicao-e-subtracao-de-fracoes",
+          "title": "Adição e Subtração Fundamentadas",
+          "subtitle": "Curso 4",
+          "concept": "Construção lógica da junção e retirada de partes fracionárias, partindo da homogeneidade de pedaços até a descoberta do denominador comum."
+        },
+        {
+          "course_id": "multiplicacao-e-divisao-de-fracoes",
+          "title": "Multiplicação, Divisão e Operadores",
+          "subtitle": "Curso 5",
+          "concept": "Compreensão de frações como operadores de escala, explorando áreas bidimensionais para o produto e repartição/inversão lógica para a divisão."
+        }
+      ]
     }
   ]
 }
