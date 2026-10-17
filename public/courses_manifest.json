@@ -21,31 +21,31 @@
           "course_id": "decomposicao-fatiar-problemas",
           "title": "Decomposição: A Arte de Fatiar Problemas",
           "subtitle": "Curso 1",
-          "concept": "Dividir um desafio complexo em partes menores e gerenciáveis para eliminar a sobrecarga mental."
+          "concept": "Aprenda a desmontar tarefas complexas em partes menores e gerenciáveis a partir de analogias cotidianas."
         },
         {
           "course_id": "reconhecimento-de-padroes",
-          "title": "Reconhecimento de Padrões: Regularidades",
+          "title": "Reconhecimento de Padrões: Enxergando Regularidades",
           "subtitle": "Curso 2",
-          "concept": "Identificar repetições, ritmos e similaridades estruturais para antecipar comportamentos."
+          "concept": "Identifique repetições, ritmos e similaridades estruturais para antecipar comportamentos e poupar esforço."
         },
         {
           "course_id": "abstracao-foco-no-essencial",
           "title": "Abstração: Focando no Essencial",
           "subtitle": "Curso 3",
-          "concept": "Filtrar ruídos e detalhes irrelevantes para construir modelos conceituais precisos."
+          "concept": "Filtre ruídos e detalhes irrelevantes para construir modelos conceituais precisos e funcionais."
         },
         {
           "course_id": "algoritmos-o-roteiro-da-solucao",
           "title": "Algoritmos: O Roteiro da Solução",
           "subtitle": "Curso 4",
-          "concept": "Projetar instruções precisas, ordenadas e sem ambiguidade para guiar resoluções confiáveis."
+          "concept": "Projete instruções precisas, ordenadas e sem ambiguidade para guiar resoluções confiáveis."
         },
         {
           "course_id": "pensamento-computacional-na-pratica",
           "title": "Pensamento Computacional na Prática",
           "subtitle": "Curso 5",
-          "concept": "Harmonizar os conceitos para enfrentar cenários complexos do cotidiano e do mundo real."
+          "concept": "Harmonize os quatro pilares para enfrentar cenários complexos do cotidiano e do universo digital."
         }
       ],
       "lessons": []
@@ -87,7 +87,8 @@
           "steps_count": 5,
           "is_generated": true
         }
-      ]
+      ],
+      "track_id": "pilares-do-pensamento-computacional"
     },
     {
       "id": "reconhecimento-de-padroes",
@@ -249,6 +250,55 @@
           "summary": "Aprenda a comparar diferentes soluções funcionais para o mesmo desafio avaliando clareza, economia de passos e adaptabilidade diante de mudanças.",
           "steps_count": 5,
           "is_generated": true
+        }
+      ],
+      "track_id": "pilares-do-pensamento-computacional"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "pilares-do-pensamento-computacional",
+      "title": "Pensamento Computacional",
+      "description": "Aprenda a analisar problemas, reconhecer padrões, focar no essencial e estruturar soluções passo a passo.",
+      "subject_id": "pensamento-computacional",
+      "icon_svg": "",
+      "course_ids": [
+        "decomposicao-fatiar-problemas",
+        "reconhecimento-de-padroes",
+        "abstracao-foco-no-essencial",
+        "algoritmos-o-roteiro-da-solucao",
+        "pensamento-computacional-na-pratica"
+      ],
+      "pillars": [
+        {
+          "course_id": "decomposicao-fatiar-problemas",
+          "title": "Decomposição: A Arte de Fatiar Problemas",
+          "subtitle": "Curso 1",
+          "concept": "Aprenda a desmontar tarefas complexas em partes menores e gerenciáveis a partir de analogias cotidianas."
+        },
+        {
+          "course_id": "reconhecimento-de-padroes",
+          "title": "Reconhecimento de Padrões: Enxergando Regularidades",
+          "subtitle": "Curso 2",
+          "concept": "Identifique repetições, ritmos e similaridades estruturais para antecipar comportamentos e poupar esforço."
+        },
+        {
+          "course_id": "abstracao-foco-no-essencial",
+          "title": "Abstração: Focando no Essencial",
+          "subtitle": "Curso 3",
+          "concept": "Filtre ruídos e detalhes irrelevantes para construir modelos conceituais precisos e funcionais."
+        },
+        {
+          "course_id": "algoritmos-o-roteiro-da-solucao",
+          "title": "Algoritmos: O Roteiro da Solução",
+          "subtitle": "Curso 4",
+          "concept": "Projete instruções precisas, ordenadas e sem ambiguidade para guiar resoluções confiáveis."
+        },
+        {
+          "course_id": "pensamento-computacional-na-pratica",
+          "title": "Pensamento Computacional na Prática",
+          "subtitle": "Curso 5",
+          "concept": "Harmonize os quatro pilares para enfrentar cenários complexos do cotidiano e do universo digital."
         }
       ]
     }

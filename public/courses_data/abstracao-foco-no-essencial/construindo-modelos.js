@@ -90,17 +90,23 @@ function selectOpt(optId) {
   helpers.playSound('click');
   state.selectedOption = optId;
   onInteract(Object.assign({}, state, { selectedOption: optId }));
+  grid.querySelectorAll('.option-card').forEach(b => {
+    if (b.getAttribute('data-opt-id') === optId) {
+      b.classList.add('selected');
+    } else {
+      b.classList.remove('selected');
+    }
+  });
 }
 
 options.forEach(opt => {
   const btn = document.createElement('button');
   btn.type = 'button';
+  btn.setAttribute('data-opt-id', opt.id);
   btn.className = 'option-card' + (state.selectedOption === opt.id ? ' selected' : '');
   btn.innerHTML = '<span class="option-indicator"></span><span class="option-text">' + opt.text + '</span>';
   btn.addEventListener('click', () => {
     selectOpt(opt.id);
-    grid.querySelectorAll('.option-card').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
   });
   grid.appendChild(btn);
 });
@@ -185,7 +191,7 @@ items.forEach(item => {
   const badgeStroke = isSel ? '#ffffff' : '#cbd5e1';
 
   cardsSvg += `
-    <g class="interactive-piece" data-id="${item.id}" style="cursor:pointer; transition: transform 0.2s ease;">
+    <g class="interactive-piece" data-id="${item.id}" style="cursor:pointer; transition: filter 0.2s ease;">
       <rect x="${item.x}" y="${item.y}" width="114" height="96" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
       <circle cx="${item.x + 94}" cy="${item.y + 20}" r="8" fill="${badgeFill}" stroke="${badgeStroke}" stroke-width="2"/>
       <text x="${item.x + 57}" y="${item.y + 46}" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="${textFill}" text-anchor="middle" dominant-baseline="central">${item.l1}</text>

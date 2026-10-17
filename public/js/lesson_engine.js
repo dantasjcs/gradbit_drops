@@ -173,6 +173,8 @@ class LessonEngine {
 
     this.currentStepIdx = idx;
     this.isStepAnswered = false;
+    this.currentStepErrorCount = 0;
+    this.shouldAdvanceOnError = false;
     this.updateStepper();
     this.hideFeedbackDrawer();
 
@@ -235,6 +237,94 @@ class LessonEngine {
         step.render(viewport, this.currentState, onInteractCallback, this.helpers);
       }
 
+      // Safety Fallback: delegação resiliente de clique em cards de opções, hotspots e botões de quiz
+      viewport.addEventListener('click', (e) => {
+        // Hotspots no SVG
+        const hotspot = e.target.closest('.hotspot-zone');
+        if (hotspot) {
+          const spotId = hotspot.getAttribute('data-hotspot-id') || hotspot.dataset.id || hotspot.id;
+          if (spotId) {
+            this.currentState.selectedHotspot = spotId;
+            viewport.querySelectorAll('.hotspot-zone').forEach(h => h.classList.remove('selected'));
+            hotspot.classList.add('selected');
+            if (window.audioEngine) window.audioEngine.playClick();
+          }
+        }
+
+        // Fichas do Montador de Fórmulas (Tap-to-Place e Desencaixe)
+        const formulaToken = e.target.closest('.formula-token');
+        if (formulaToken) {
+          const tokenId = formulaToken.getAttribute('data-token-id') || formulaToken.dataset.id || formulaToken.textContent.trim();
+          const parentSlot = formulaToken.closest('.formula-slot');
+          if (parentSlot) {
+            const slotId = parentSlot.getAttribute('data-slot-id');
+            if (slotId && this.currentState.slots) {
+              this.currentState.slots[slotId] = null;
+              parentSlot.classList.remove('occupied');
+              const pool = viewport.querySelector('.formula-tokens-pool');
+              if (pool && !pool.contains(formulaToken)) {
+                pool.appendChild(formulaToken);
+              }
+              if (window.audioEngine) window.audioEngine.playRelease();
+              return;
+            }
+          }
+          viewport.querySelectorAll('.formula-tokens-pool .formula-token').forEach(t => t.classList.remove('selected'));
+          formulaToken.classList.add('selected');
+          this.currentState.selectedFormulaToken = tokenId;
+          if (window.audioEngine) window.audioEngine.playGrab();
+          return;
+        }
+
+        // Slot Receptor de Fórmula
+        const formulaSlot = e.target.closest('.formula-slot');
+        if (formulaSlot && this.currentState.selectedFormulaToken) {
+          const slotId = formulaSlot.getAttribute('data-slot-id');
+          if (slotId) {
+            if (!this.currentState.slots) this.currentState.slots = {};
+            this.currentState.slots[slotId] = this.currentState.selectedFormulaToken;
+            formulaSlot.classList.add('occupied');
+            const selectedEl = viewport.querySelector('.formula-tokens-pool .formula-token.selected');
+            if (selectedEl) {
+              selectedEl.classList.remove('selected');
+              formulaSlot.innerHTML = '';
+              formulaSlot.appendChild(selectedEl);
+            }
+            this.currentState.selectedFormulaToken = null;
+            if (window.audioEngine) window.audioEngine.playSnap();
+            return;
+          }
+        }
+
+        // Cards de opções
+        const optionCard = e.target.closest('.option-card, .tf-card');
+        if (optionCard && optionCard.parentElement) {
+          const optId = optionCard.getAttribute('data-opt-id') || optionCard.getAttribute('data-opt') || optionCard.dataset.id;
+          if (optId) {
+            const isMulti = step.stepType === 'multi_select' || optionCard.classList.contains('multi') || !!optionCard.closest('.options-grid.multi');
+            if (isMulti) {
+              if (!Array.isArray(this.currentState.selectedOptions)) {
+                this.currentState.selectedOptions = [];
+              }
+              const idx = this.currentState.selectedOptions.indexOf(optId);
+              if (idx >= 0) {
+                this.currentState.selectedOptions.splice(idx, 1);
+                optionCard.classList.remove('selected');
+              } else {
+                this.currentState.selectedOptions.push(optId);
+                optionCard.classList.add('selected');
+              }
+              if (window.audioEngine) window.audioEngine.playClick();
+            } else {
+              this.currentState.selectedOption = optId;
+              optionCard.parentElement.querySelectorAll('.option-card, .tf-card').forEach(b => b.classList.remove('selected'));
+              optionCard.classList.add('selected');
+              if (window.audioEngine) window.audioEngine.playClick();
+            }
+          }
+        }
+      });
+
       // Garante vinculação direta de evento Enter em todos os inputs de texto presentes ou dinâmicos
       const attachEnterCheck = () => {
         viewport.querySelectorAll('input, textarea').forEach(inp => {
@@ -267,7 +357,14 @@ class LessonEngine {
       'multiple_choice': 'Desafio Conceitual',
       'fill_in_the_blank': 'Complete a Relação',
       'true_false': 'Verdadeiro ou Falso',
-      'conceptual_screen': 'Princípio Fundamental'
+      'conceptual_screen': 'Princípio Fundamental',
+      'drag_match': 'Pareamento Conceitual',
+      'drag_order': 'Sequenciamento',
+      'multi_select': 'Múltipla Seleção',
+      'categorize_buckets': 'Classificação em Categorias',
+      'hotspot_click': 'Identificação Visual',
+      'before_after_slider': 'Comparação Visual',
+      'formula_builder': 'Montador de Fórmulas'
     };
     return map[type] || 'Atividade';
   }
@@ -280,6 +377,19 @@ class LessonEngine {
     }
     if (step.isInformative === true || step.isConceptual === true) {
       return true;
+    }
+    return false;
+  }
+
+  isTextInputStep(step) {
+    if (!step) return false;
+    const type = String(step.stepType || '').toLowerCase().trim();
+    if (type === 'fill_in_the_blank') return true;
+    const vp = document.getElementById(`viewport-${step.stepId}`);
+    if (vp) {
+      const hasInput = vp.querySelector('input[type="text"], input[type="number"], input:not([type]), textarea');
+      const hasOptions = vp.querySelector('.options-grid, .option-card, .tf-card, .match-board, .buckets-board, .comparison-container, .formula-board');
+      if (hasInput && !hasOptions) return true;
     }
     return false;
   }
@@ -299,6 +409,18 @@ class LessonEngine {
       return;
     }
 
+    // Safety Fallback: Garante sincronização de selectedOption se algum card estiver visualmente selecionado
+    const currentViewport = document.getElementById(`viewport-${step.stepId}`);
+    if (currentViewport && (!this.currentState.selectedOption || this.currentState.selectedOption === null)) {
+      const selectedEl = currentViewport.querySelector('.option-card.selected, .tf-card.selected, [aria-selected="true"]');
+      if (selectedEl) {
+        const fallbackId = selectedEl.getAttribute('data-opt-id') || selectedEl.getAttribute('data-opt') || selectedEl.dataset.id;
+        if (fallbackId) {
+          this.currentState.selectedOption = fallbackId;
+        }
+      }
+    }
+
     // Executa a validacao maiêutica
     let result = { isCorrect: false, title: 'Revise sua lógica', message: 'Observe os detalhes da simulação.' };
     try {
@@ -314,11 +436,40 @@ class LessonEngine {
     if (result.isCorrect) {
       window.audioEngine.playCorrect();
       this.isStepAnswered = true;
+      this.shouldAdvanceOnError = false;
       this.telemetry.completeStep(this.currentState);
       this.showFeedbackDrawer(true, result.title, result.message, 'Continuar');
     } else {
       window.audioEngine.playError();
-      this.showFeedbackDrawer(false, result.title, result.message, 'Tentar Novamente');
+      const isTextInput = this.isTextInputStep(step);
+      if (isTextInput) {
+        this.currentStepErrorCount = (this.currentStepErrorCount || 0) + 1;
+      }
+
+      const shouldAdvance = Boolean(
+        result.advance || 
+        result.advanceOnError || 
+        (isTextInput && this.currentStepErrorCount >= 3)
+      );
+
+      if (shouldAdvance) {
+        this.shouldAdvanceOnError = true;
+        this.isStepAnswered = true;
+        this.telemetry.completeStep(this.currentState);
+
+        let finalTitle = result.title || 'Resposta Correta';
+        let finalMessage = result.message || '';
+
+        // Se a mensagem ainda não revela explicitamente o gabarito e temos fillBlankTarget
+        if (step.fillBlankTarget && !finalMessage.toLowerCase().includes(String(step.fillBlankTarget).toLowerCase())) {
+          finalMessage = `A resposta correta é: ${step.fillBlankTarget}. ${finalMessage}`.trim();
+        }
+
+        this.showFeedbackDrawer(false, finalTitle, finalMessage, 'Continuar');
+      } else {
+        this.shouldAdvanceOnError = false;
+        this.showFeedbackDrawer(false, result.title, result.message, 'Tentar Novamente');
+      }
     }
   }
 
@@ -367,7 +518,8 @@ class LessonEngine {
 
   handleFeedbackAction() {
     this.hideFeedbackDrawer();
-    if (this.isCurrentEvaluationCorrect) {
+    if (this.isCurrentEvaluationCorrect || this.shouldAdvanceOnError) {
+      this.shouldAdvanceOnError = false;
       this.loadStep(this.currentStepIdx + 1);
     } else {
       // Permite ao aluno interagir novamente com foco reflexivo
