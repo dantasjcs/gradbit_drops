@@ -766,7 +766,7 @@
         courseDesc.textContent = course.description || '';
         const headerIcon = document.getElementById('courseHeaderIcon');
         if (headerIcon) {
-          headerIcon.innerHTML = getCourseIconSvg(course);
+          headerIcon.innerHTML = getCourseIconSvg(course, courses);
         }
 
         timeline.innerHTML = '';
@@ -774,22 +774,6 @@
 
         // Se for a Trilha Mestra dos Pilares do Pensamento Computacional ou qualquer Tema
         if (course.is_theme || course.is_master_track || course.id === 'pilares-do-pensamento-computacional') {
-          navTitle.textContent = course.title;
-          if (course.subject_id) {
-            courseSubject.textContent = course.subject_id.replace(/-/g, ' ').toUpperCase();
-            courseSubject.style.display = 'inline-block';
-          } else {
-            courseSubject.style.display = 'none';
-          }
-          courseTitle.textContent = course.title;
-          courseDesc.textContent = course.description || '';
-          if (headerIcon) {
-            headerIcon.innerHTML = `
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            `;
-          }
           renderPillarsTrail(course, courses, completedLessons, timeline);
           return;
         }
@@ -1019,9 +1003,16 @@
       container.appendChild(trailWrap);
     }
 
-    function getCourseIconSvg(course) {
+    function getCourseIconSvg(course, allCourses = []) {
+      if (!course) return '';
       if (course.icon_svg && course.icon_svg.trim().length > 0) {
         return course.icon_svg;
+      }
+      if (course.parent_theme_id && Array.isArray(allCourses)) {
+        const parent = allCourses.find(c => c.id === course.parent_theme_id);
+        if (parent && parent.icon_svg && parent.icon_svg.trim().length > 0) {
+          return parent.icon_svg;
+        }
       }
       const text = ((course.id || '') + ' ' + (course.title || '') + ' ' + (course.subject_id || '') + ' ' + (course.description || '')).toLowerCase();
 

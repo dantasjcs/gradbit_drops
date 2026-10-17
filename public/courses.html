@@ -328,7 +328,7 @@
           card.href = `course.html?id=${encodeURIComponent(course.id)}`;
           card.className = 'course-card';
 
-          const iconSvg = getCourseIconSvg(course);
+          const iconSvg = getCourseIconSvg(course, data.courses);
           const badgeText = course.subject_id ? course.subject_id.replace(/-/g, ' ').toUpperCase() : 'CURSO';
 
           card.innerHTML = `
@@ -354,9 +354,16 @@
       }
     }
 
-    function getCourseIconSvg(course) {
+    function getCourseIconSvg(course, allCourses = []) {
+      if (!course) return '';
       if (course.icon_svg && course.icon_svg.trim().length > 0) {
         return course.icon_svg;
+      }
+      if (course.parent_theme_id && Array.isArray(allCourses)) {
+        const parent = allCourses.find(c => c.id === course.parent_theme_id);
+        if (parent && parent.icon_svg && parent.icon_svg.trim().length > 0) {
+          return parent.icon_svg;
+        }
       }
       const text = ((course.id || '') + ' ' + (course.title || '') + ' ' + (course.subject_id || '') + ' ' + (course.description || '')).toLowerCase();
 
