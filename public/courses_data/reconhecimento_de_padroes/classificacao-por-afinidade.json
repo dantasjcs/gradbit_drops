@@ -1,0 +1,168 @@
+{
+  "lesson_id": "classificacao-por-afinidade",
+  "title": "Classificação por Características Comuns",
+  "description": "Descubra como agrupar elementos com aparências distintas sob um mesmo critério funcional para aplicar uma solução única a problemas variados.",
+  "steps": [
+    {
+      "step_id": "step-1-organizacao-intuitiva",
+      "step_type": "svg_interactive",
+      "title": "O desafio da gaveta",
+      "hook": "Quando guardamos ferramentas ou utensílios, raramente olhamos para a cor de cada peça. O que realmente define onde cada objeto deve ficar?",
+      "instruction": "Arraste os três objetos da bancada para os dois compartimentos da caixa organizadora de acordo com o que eles fazem no papel: criar traços ou remover marcas.",
+      "initial_state_description": "Três itens sobre uma bancada neutra: uma caneta esferográfica azul, um lápis de grafite hexagonal e uma borracha retangular macia. Abaixo, dois recipientes vazios com rótulos funcionais discretos: 'Instrumentos de Marcação' e 'Instrumentos de Remoção'. Nenhum item está dentro dos recipientes.",
+      "svg_specification": "viewBox='0 0 500 320'. Fundo suave cinza #f8fafc. Na metade superior (y: 20 a 110), três itens desenhados em estilo vetorial com contornos cinza-escuro: caneta (x: 60), lápis (x: 210) e borracha (x: 360). Na metade inferior, duas caixas retangulares (largura: 200, altura: 130) em tons neutros de ardósia (#e2e8f0 com borda #94a3b8), centradas em x: 30 e x: 270. Rótulos sutis em tipografia sans-serif legível: 'Criar Marcas' e 'Remover Marcas'. Elementos arrastáveis com cursor 'grab'. Sem destaques coloridos ou indicadores de sucesso prematuros.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "caneta e lápis posicionados na caixa 'Criar Marcas', e borracha posicionada na caixa 'Remover Marcas'.",
+      "correct_feedback": {
+        "title": "Critério funcional identificado",
+        "explanation": "Embora a caneta use tinta líquida e o lápis use grafite sólido, ambos compartilham a mesma função: registrar traços. Agrupar pela utilidade permite tratar itens diferentes sob uma mesma categoria prática."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Separou caneta e lápis em recipientes diferentes devido à composição física.",
+          "feedback": {
+            "title": "Aparência versus função",
+            "explanation": "Observe a finalidade de cada ferramenta quando entra em contato com o papel. O lápis e a caneta realizam tarefas opostas ou produzem o mesmo resultado prático?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Avalie o propósito",
+        "explanation": "Analise o efeito que cada um desses instrumentos provoca sobre a superfície de uma folha de caderno."
+      }
+    },
+    {
+      "step_id": "step-2-multiplos-criterios",
+      "step_type": "multiple_choice",
+      "title": "A escolha da régua",
+      "hook": "Um mesmo grupo de objetos pode ser organizado de maneiras completamente diferentes. O segredo está na pergunta que fazemos.",
+      "instruction": "Considere estes quatro veículos: bicicleta de carga, caminhão elétrico, motocicleta de entrega e trem de carga. Qual critério agrupa a bicicleta e a motocicleta na mesma categoria, excluindo o trem e o caminhão?",
+      "initial_state_description": "Quatro cartões neutros exibem ilustrações dos quatro veículos, com quatro opções de alternativas de múltipla escolha abaixo.",
+      "svg_specification": "viewBox='0 0 500 240'. Fundo #f8fafc. Quatro cartões vetoriais alinhados horizontalmente (x: 20, 140, 260, 380; largura: 100, altura: 120): bicicleta, moto, caminhão e trem. Linhas limpas em cinza-escuro e detalhes em azul neutro (#3b82f6). Nenhum texto explicativo polui a área do desenho, mantendo o gráfico limpo e direto para celulares.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Tipo de carga transportada"
+        },
+        {
+          "id": "opt-2",
+          "label": "Número de rodas do veículo"
+        },
+        {
+          "id": "opt-3",
+          "label": "Fonte de energia do motor"
+        },
+        {
+          "id": "opt-4",
+          "label": "Velocidade máxima de deslocamento"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-2",
+      "correct_feedback": {
+        "title": "Propriedade comum isolada",
+        "explanation": "Tanto a bicicleta quanto a motocicleta possuem exatamente duas rodas, enquanto o caminhão e o trem contam com múltiplos eixos. A quantidade de rodas foi o atributo estrutural que uniu os dois itens sob uma regra precisa."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Selecionou fonte de energia do motor.",
+          "feedback": {
+            "title": "Verifique a generalização",
+            "explanation": "Uma bicicleta convencional de carga utiliza a força muscular humana, enquanto uma motocicleta usa combustão ou bateria. Esse critério mantém os dois no mesmo grupo?"
+          }
+        },
+        {
+          "condition_description": "Selecionou tipo de carga transportada.",
+          "feedback": {
+            "title": "Observe a escala",
+            "explanation": "Tanto a bicicleta quanto o trem podem carregar pacotes comerciais. O que diferencia fisicamente a estrutura dos dois veículos de menor porte?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Busque a característica comum",
+        "explanation": "Identifique qual propriedade visível pertence rigorosamente à bicicleta e à motocicleta ao mesmo tempo, mas não está presente nos outros dois meios de transporte."
+      }
+    },
+    {
+      "step_id": "step-3-sintese-abstracao",
+      "step_type": "conceptual_screen",
+      "title": "Da semelhança à regra geral",
+      "hook": "Quando agrupamos elementos por suas afinidades essenciais, deixamos de lado os detalhes irrelevantes.",
+      "instruction": "Observe o diagrama e compreenda como a identificação de um atributo compartilhado permite criar uma única instrução para múltiplos casos antes de prosseguir.",
+      "initial_state_description": "Diagrama conceitual demonstrando três objetos diversos (carta em papel, e-mail e mensagem de voz) convergindo para uma mesma caixa de processamento rotulada como 'Comunicação com o Usuário'.",
+      "svg_specification": "viewBox='0 0 500 260'. Fundo neutro #f8fafc. Três blocos de entrada à esquerda (x: 40; y: 30, 105, 180) representando formatos de dados distintos: envelope de papel, ícone de correio eletrônico e onda sonora. Três setas sólidas cinza-ardósia (#64748b) convergem para um bloco central único (x: 280, y: 70; largura: 180, altura: 110) com preenchimento cinza-claro (#e2e8f0) e texto legível: 'Canal de Mensagem -> Notificar Destinatário'. Elementos estáticos e elegantes.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Generalização consolidada",
+        "explanation": "Ao focar na característica comum de enviar uma informação, um sistema não precisa criar uma rotina diferente para cada formato; basta aplicar a regra geral do canal de comunicação."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Atenção ao fluxo",
+        "explanation": "Observe atentamente como diferentes origens recebem o mesmo tratamento funcional quando compartilham o mesmo propósito."
+      }
+    },
+    {
+      "step_id": "step-4-regra-unica-em-acao",
+      "step_type": "svg_interactive",
+      "title": "Aplicando uma regra única",
+      "hook": "Em vez de criar uma regra para cada item, podemos testar uma propriedade comum a todos.",
+      "instruction": "Ajuste o filtro da esteira para selecionar apenas os recipientes que conseguem reter líquidos sem vazamento por baixo.",
+      "initial_state_description": "Três recipientes sobre a esteira: uma caneca de cerâmica sem tampa, um cesto de vime trançado e uma garrafa de vidro aberta. O seletor do filtro está desligado no nível zero.",
+      "svg_specification": "viewBox='0 0 500 300'. Fundo #f8fafc. Esteira transportadora na horizontal (y: 190 a 210) em cinza-escuro (#334155). Três objetos sobre a esteira: caneca (x: 70), cesto furado (x: 210) e garrafa (x: 350). No canto superior direito, um controle deslizante de 2 posições discretas: 'Material Poroso / Aberto' e 'Fundo Impermeável Contínuo'. Os objetos têm contornos neutros e não mudam de cor durante o deslizamento.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slider ajustado na posição 'Fundo Impermeável Contínuo', selecionando caneca e garrafa.",
+      "correct_feedback": {
+        "title": "Classificação funcional precisa",
+        "explanation": "Tanto a caneca de cerâmica quanto a garrafa de vidro possuem base vedada e contínua, permitindo armazenar líquidos, mesmo que suas alturas e formatos de bocal sejam totalmente diferentes."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Ajustou para a posição de material poroso.",
+          "feedback": {
+            "title": "Pense no comportamento do líquido",
+            "explanation": "Se despejarmos água em um cesto trançado com pequenas aberturas, o líquido permanecerá armazenado ou escorrerá pelas frestas?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Examine a propriedade física",
+        "explanation": "Qual dos critérios de fundo garante que o líquido não passe para fora do recipiente?"
+      }
+    },
+    {
+      "step_id": "step-5-desafio-identificacao",
+      "step_type": "fill_in_the_blank",
+      "title": "O nome da categoria",
+      "hook": "Nomear a afinidade é o passo final para transformar itens isolados em uma classe poderosa.",
+      "instruction": "Observe os elementos: violão, piano, harpa e violino. Digite a palavra que define a característica estrutural que todos compartilham para emitir som.",
+      "initial_state_description": "Quatro ilustrações nítidas mostram os quatro instrumentos musicais com ênfase sutil nos fios esticados em cada corpo acústico. Abaixo, um campo de texto aberto com a frase: 'Todos produzem som através de ________ esticadas.'.",
+      "svg_specification": "viewBox='0 0 500 240'. Fundo #f8fafc. Quatro silhuetas estilizadas alinhadas (x: 30, 150, 270, 390; y: 40; tamanho 90x130) em tons de ardósia (#475569): braço de violão com trastes e linhas finas, cordas internas de piano de cauda, coluna de harpa com linhas verticais, corpo de violino com cordas. Sem pistas visuais em cores de acerto.",
+      "interaction_options": [],
+      "fill_blank_target": "cordas",
+      "correct_condition": "resposta do estudante normalizada igual a 'cordas' ou 'corda'.",
+      "correct_feedback": {
+        "title": "Abstração concluída com sucesso",
+        "explanation": "Mesmo que o piano use teclas e martelos, a harpa seja dedilhada diretamente e o violino use um arco, a vibração primordial vem das cordas. Essa afinidade define a família dos instrumentos de cordas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Digitou 'madeira' ou 'teclas'.",
+          "feedback": {
+            "title": "Verifique a generalidade",
+            "explanation": "O violino e a harpa possuem teclas? O que realmente vibra em alta frequência para produzir as notas musicais em todos esses quatro instrumentos?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Elemento gerador comum",
+        "explanation": "Pense no componente físico tensionado que existe dentro de um piano e no braço de um violão que entra em vibração para produzir música."
+      }
+    }
+  ]
+}

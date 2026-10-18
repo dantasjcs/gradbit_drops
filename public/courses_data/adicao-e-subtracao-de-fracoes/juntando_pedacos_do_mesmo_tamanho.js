@@ -873,12 +873,12 @@ function rebuildUI() {
     btn.style.minWidth = '54px';
     btn.style.height = '48px';
     btn.style.padding = '0 16px';
-    btn.style.background = isSelected ? '#eff6ff' : '#ffffff';
-    btn.style.border = isSelected ? '2px solid #2563eb' : '2px solid #cbd5e1';
+    btn.style.background = isSelected ? '#2563eb' : '#ffffff';
+    btn.style.border = isSelected ? '2px solid #1d4ed8' : '2px solid #cbd5e1';
     btn.style.borderRadius = '10px';
     btn.style.fontSize = '1.2rem';
     btn.style.fontWeight = '700';
-    btn.style.color = isSelected ? '#1e40af' : '#0f172a';
+    btn.style.color = isSelected ? '#ffffff' : '#0f172a';
     btn.style.cursor = 'pointer';
     btn.textContent = tok.label;
 

@@ -1,0 +1,264 @@
+{
+  "lesson_id": "fatiando-a-fatia-o-modelo-de-area",
+  "title": "Fatiando a Fatia: Multiplicação",
+  "description": "Descubra o que acontece quando pegamos metade de um terço de uma barra de chocolate e compreenda por que multiplicar frações significa fatiar pedaços.",
+  "steps": [
+    {
+      "step_id": "step-1-barra-em-tercos",
+      "pedagogical_intent": "Reconhecer visualmente a fração unitária 1/3 em uma barra contínua de chocolate antes de qualquer subdivisão posterior.",
+      "why_this_mechanic": "O hotspot_click permite que o estudante escolha ativamente a fatia correspondente a um terço da barra sem distrações numéricas, estabelecendo uma vitória rápida e intuitiva.",
+      "step_type": "hotspot_click",
+      "title": "A primeira fatia",
+      "hook": "Imagine que você tem uma barra de chocolate inteira e quer dividi-la igualmente entre três amigos.",
+      "instruction": "Toque na primeira coluna para destacar exatamente um terço da barra.",
+      "initial_state_description": "Barra de chocolate retangular dividida em 3 colunas verticais iguais, todas em tom marrom neutro sem destaque.",
+      "svg_specification": "viewBox='0 0 500 320'. Retângulo centralizado representando uma barra de chocolate com cantos arredondados (x='70', y='60', width='360', height='200', rx='12', fill='#78350f'). Três colunas verticais com linhas divisórias nítidas (stroke='#451a03', stroke-width='4'). Cada coluna possui largura de 120px e áreas de toque transparentes com IDs 'col-1', 'col-2' e 'col-3'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'col-1'",
+      "correct_feedback": {
+        "title": "Pedaço identificado",
+        "explanation": "Você isolou uma das três colunas iguais da barra inteira. Esse pedaço representa exatamente 1/3 do total."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedHotspot === 'col-2' || selectedHotspot === 'col-3'",
+          "feedback": {
+            "title": "Observe a posição pedida",
+            "explanation": "Cada coluna realmente vale um terço, mas localize a primeira coluna à esquerda da barra."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Atenção ao toque",
+        "explanation": "Toque na primeira seção da barra de chocolate para selecionar a fatia correspondente."
+      }
+    },
+    {
+      "step_id": "step-2-fatiando-ao-meio",
+      "pedagogical_intent": "Vivenciar fisicamente o ato de repartir uma fatia pré-existente ao meio por meio de um corte horizontal.",
+      "why_this_mechanic": "A manipulação tátil direta da linha de corte demonstra que cortar a fatia de 1/3 ao meio afeta a estrutura de toda a barra para manter partes comparáveis.",
+      "step_type": "svg_interactive",
+      "title": "Cortando a fatia ao meio",
+      "hook": "Você guardou a sua coluna de 1/3 da barra, mas agora decidiu comer apenas a metade desse pedaço.",
+      "instruction": "Arraste a lâmina de corte pela barra de chocolate até dividi-la exatamente ao meio na horizontal.",
+      "initial_state_description": "A barra está com o primeiro terço destacado. Uma linha horizontal pontilhada com um puxador circular está parada no topo da barra (y=60).",
+      "svg_specification": "viewBox='0 0 500 320'. Barra com 3 colunas (x='70', y='60', width='360', height='200', rx='12', fill='#78350f'). A primeira coluna está iluminada em tom dourado suave (#d97706). Uma linha horizontal com puxador circular neutro (#38bdf8, r='12') pode ser arrastada verticalmente de y=60 até y=260. A posição de equilíbrio e corte médio fica em y=160 (tolerância de +/- 10px). Nenhuma mudança de cor ocorre durante o arraste.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "cutterY >= 150 && cutterY <= 170",
+      "correct_feedback": {
+        "title": "Fatia repartida",
+        "explanation": "Ao passar o corte pelo meio da barra, o seu pedaço de 1/3 foi dividido em duas metades perfeitamente iguais."
+      },
+      "common_errors": [
+        {
+          "condition_description": "cutterY < 150",
+          "feedback": {
+            "title": "Corte muito alto",
+            "explanation": "A lâmina parou antes do ponto central. Onde fica a linha exata que divide a altura da barra em duas metades?"
+          }
+        },
+        {
+          "condition_description": "cutterY > 170",
+          "feedback": {
+            "title": "Corte muito baixo",
+            "explanation": "A lâmina ultrapassou o centro. Ajuste o corte para que a parte superior e a inferior tenham o mesmo tamanho."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste a posição",
+        "explanation": "Posicione o manípulo horizontal no centro exato da altura da barra de chocolate."
+      }
+    },
+    {
+      "step_id": "step-3-contando-o-todo",
+      "pedagogical_intent": "Perceber indutivamente que o novo pedaço obtido (1/2 de 1/3) corresponde a 1 de 6 partes iguais da barra inteira, deduzindo a relação 2 × 3 = 6.",
+      "why_this_mechanic": "A digitação direta do valor numérico exige que o aluno conte ativamente as divisões criadas pela grade, consolidando a fração resultante do todo sem fornecer alternativas de chute.",
+      "step_type": "fill_in_the_blank",
+      "title": "Quantos pedacinhos no total?",
+      "hook": "O corte horizontal atravessou a barra inteira para que todos os pedaços continuassem do mesmo tamanho.",
+      "instruction": "Observe a nova grade da barra e digite em quantas partes iguais o chocolate inteiro ficou dividido.",
+      "initial_state_description": "Barra dividida em 3 colunas verticais e 2 linhas horizontais, formando uma grade com 6 quadradinhos iguais. O quadradinho superior esquerdo está destacado.",
+      "svg_specification": "viewBox='0 0 500 320'. Barra retangular (x='70', y='60', width='360', height='200', rx='12', fill='#78350f'). Grade visível: 3 colunas e 2 linhas formando 6 células idênticas de 120x100px cada. A célula superior esquerda tem preenchimento caramelo (#f59e0b) com contorno nítido. As outras 5 células têm tom cacau (#92400e).",
+      "interaction_options": [],
+      "fill_blank_target": "6",
+      "correct_condition": "fillBlankValue.trim() === '6'",
+      "correct_feedback": {
+        "title": "Padrão descoberto",
+        "explanation": "Teníamos 3 colunas e fizemos 2 linhas horizontais: 2 vezes 3 resultou em 6 pedacinhos idênticos. Aquele pedaço que você vai comer é exatamente 1 de 6 partes da barra inteira: 1/6."
+      },
+      "common_errors": [
+        {
+          "condition_description": "fillBlankValue.trim() === '5'",
+          "feedback": {
+            "title": "Conte com atenção",
+            "explanation": "Não deixe de contar o pedacinho destacado junto com os outros. Quantos quadradinhos existem na barra completa?"
+          }
+        },
+        {
+          "condition_description": "fillBlankValue.trim() === '3'",
+          "feedback": {
+            "title": "Observe o novo corte",
+            "explanation": "Antes do corte horizontal eram 3 pedaços grandes. Agora que cada um foi cortado ao meio, quantas partes temos no total?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique a grade",
+        "explanation": "Multiplique o número de colunas pelo número de linhas para descobrir o total de quadradinhos formados."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-modelo-area",
+      "pedagogical_intent": "Formalizar conceitualmente que 'de' significa multiplicação em matemática e que multiplicar frações corresponde à sobreposição de fatias no modelo retangular.",
+      "why_this_mechanic": "Uma tela conceitual acompanhada de ilustração editorial rica ancora a transição entre o chocolate concreto e a linguagem matemática formal, permitindo reflexão sem a pressão de testes mecânicos.",
+      "step_type": "conceptual_screen",
+      "title": "Fatiar a fatia é multiplicar",
+      "hook": "Quando você calcula metade de um terço, está encontrando uma fração de outra fração.",
+      "instruction": "Acompanhe como a sobreposição das duas divisões revela naturalmente o resultado da multiplicação.",
+      "initial_state_description": "Diagrama no estilo editorial flat ilustrando um papel quadriculado elegante com a barra de chocolate dividida em colunas azuis e linhas amarelas, destacando o cruzamento verde.",
+      "svg_specification": "viewBox='0 0 500 320'. Fundo suave em tom ardósia (#0f172a). Ao centro, prancheta de desenho minimalista (#1e293b, rx='16') com um retângulo luminoso (x='100', y='70', width='300', height='180', rx='8', fill='#334155'). Três faixas verticais representam 1/3 com transparência azulada (#38bdf8, opacity='0.4'). Uma faixa horizontal representa 1/2 com transparência âmbar (#fbbf24, opacity='0.4'). O retângulo de interseção superior esquerdo brilha em verde esmeralda (#34d399). Rótulos minimalistas e legíveis: '1/3 da largura' e '1/2 da altura'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito integrado",
+        "explanation": "Na linguagem matemática, 'metade de um terço' escreve-se como 1/2 × 1/3. O numerador multiplica o numerador (1 × 1 = 1) e o denominador multiplica o denominador (2 × 3 = 6)."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Reflexão visual",
+        "explanation": "Observe atentamente a área de encontro das duas cores antes de continuar."
+      }
+    },
+    {
+      "step_id": "step-5-o-paradoxo-do-tamanho",
+      "pedagogical_intent": "Desconstruir o erro conceitual clássico de que 'multiplicar sempre faz o número aumentar', demonstrando que multiplicar por uma fração própria reduz o valor.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta diretamente a intuição equivocada herdada dos números naturais, obrigando o estudante a comparar grandezas reais.",
+      "step_type": "multiple_choice",
+      "title": "O resultado cresceu ou diminuiu?",
+      "hook": "Com números inteiros, multiplicar costuma aumentar o resultado (como 2 × 3 = 6). Mas olhe o que aconteceu com o seu chocolate.",
+      "instruction": "Ao pegar 1/2 de 1/3 da barra, o pedaço final que você comeu (1/6) ficou maior ou menor do que o 1/3 inicial?",
+      "initial_state_description": "Duas fatias desenhadas lado a lado para comparação: uma coluna inteira de 1/3 e um quadradinho de 1/6.",
+      "svg_specification": "viewBox='0 0 500 240'. Fundo limpo (#f8fafc). Lado esquerdo: fatia original de 1/3 (width='80', height='160', rx='8', fill='#92400e') com texto explicativo '1/3 da barra'. Lado direito: pedacinho final de 1/6 (width='80', height='80', rx='8', fill='#f59e0b') com texto '1/6 da barra'. Uma balança estilizada minimalista conecta as duas representações visuais.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Ficou menor, pois tiramos apenas uma fração de um pedaço que já era pequeno."
+        },
+        {
+          "id": "opt-2",
+          "label": "Ficou maior, porque multiplicar sempre gera uma quantidade maior que o início."
+        },
+        {
+          "id": "opt-3",
+          "label": "Permaneceu do mesmo tamanho, apenas mudou o formato visual do corte."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Quebra de paradigma",
+        "explanation": "Exatamente. Quando você multiplica por um número menor que 1 (como 1/2), você está pegando uma parte do número, logo o resultado final fica menor do que a fatia de onde você partiu."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Lembre-se do chocolate",
+            "explanation": "Pense no pedaço que você colocou na boca: comer metade de uma fatia dá mais chocolate ou menos chocolate do que a fatia inteira?"
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Compare as áreas",
+            "explanation": "Observe as duas fatias no desenho: a primeira tem o dobro da altura da segunda. O tamanho real não pode ser igual."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no pedaço real",
+        "explanation": "Avalie se comer uma fração de uma fatia resulta em mais ou em menos comida."
+      }
+    },
+    {
+      "step_id": "step-6-construindo-a-regra",
+      "pedagogical_intent": "Sintetizar a fórmula da multiplicação de frações encaixando os termos deduzidos a partir do corte do chocolate nos slots correspondentes.",
+      "why_this_mechanic": "O formula_builder consolida a sintaxe matemática formal sem exigir digitação de teclado, garantindo que o estudante relacione numeradores e denominadores às ações de fatiar.",
+      "step_type": "formula_builder",
+      "title": "Montando a conta da fatia",
+      "hook": "Tudo o que fizemos com a barra de chocolate pode ser expresso em uma única igualdade matemática.",
+      "instruction": "Encaixe as fichas numéricas nos espaços para representar que metade de um terço resulta em um sexto.",
+      "initial_state_description": "Três fichas soltas na bandeja (1, 6 e 1) e uma estrutura de fração vazia: [slot-1]/[slot-2] = [slot-3]/6 a partir de 1/2 × 1/3.",
+      "svg_specification": "viewBox='0 0 500 220'. Painel editorial minimalista (#0f172a). No centro, equação com cartões de encaixe: '(1 / 2) × (1 / 3) = [slot-numerador] / [slot-denominador]'. Bandeja inferior (#1e293b, rx='10') contendo quatro fichas arrastáveis com cantos arredondados: '1', '6', '5' e '2'. Cores de alto contraste e fontes limpas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slots['slot-numerador'] === '1' && slots['slot-denominador'] === '6'",
+      "correct_feedback": {
+        "title": "Equação perfeita",
+        "explanation": "No alto: 1 × 1 = 1 (você pegou 1 pedacinho). Embaixo: 2 × 3 = 6 (a barra inteira foi repartida em 6 pedacinhos). A fórmula simplesmente conta as fatias da grade."
+      },
+      "common_errors": [
+        {
+          "condition_description": "slots['slot-denominador'] === '5'",
+          "feedback": {
+            "title": "Cuidado com a soma",
+            "explanation": "Você somou 2 + 3 em vez de multiplicar. Lembre-se da grade: 2 linhas de 3 colunas resultam em quantos pedaços ao todo?"
+          }
+        },
+        {
+          "condition_description": "slots['slot-numerador'] === '2'",
+          "feedback": {
+            "title": "Verifique o numerador",
+            "explanation": "Quantos daqueles 6 quadradinhos ficaram coloridos para você comer?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise a grade",
+        "explanation": "Lembre-se de que o numerador indica os pedaços escolhidos e o denominador indica o total de divisões da barra."
+      }
+    },
+    {
+      "step_id": "step-7-novo-desafio-proporcional",
+      "pedagogical_intent": "Transferir o modelo mental de fatiar a fatia para uma nova situação fracionária (1/2 de 1/4) comprovando a autonomia do raciocínio.",
+      "why_this_mechanic": "O pareamento arrastável conecta cada expressão verbal à sua representação geométrica e ao seu resultado numérico, fechando a lição com consolidação ativa.",
+      "step_type": "drag_match",
+      "title": "Conectando novas fatias",
+      "hook": "Agora que você desvendou o segredo da grade, imagine que a barra foi cortada em quatro colunas e você pegou metade de uma delas.",
+      "instruction": "Arraste cada descrição para o cartão com o seu resultado correspondente.",
+      "initial_state_description": "Três cartões de expressões fracionárias à esquerda desemparelhados de três cartões de resultados à direita em posições embaralhadas.",
+      "svg_specification": "viewBox='0 0 500 280'. Layout de duas colunas com cartões em cantos arredondados (#f1f5f9, stroke='#cbd5e1', stroke-width='2'). Lado esquerdo (origem): 'Metade de um terço (1/2 × 1/3)', 'Metade de um quarto (1/2 × 1/4)', 'Metade de metade (1/2 × 1/2)'. Lado direito (alvos): '1/4 da barra', '1/8 da barra', '1/6 da barra'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "matches['Metade de um terço (1/2 × 1/3)'] === '1/6 da barra' && matches['Metade de um quarto (1/2 × 1/4)'] === '1/8 da barra' && matches['Metade de metade (1/2 × 1/2)'] === '1/4 da barra'",
+      "correct_feedback": {
+        "title": "Domínio absoluto",
+        "explanation": "Você percebeu o princípio geral: fatiar em 4 e depois cortar ao meio cria 8 partes iguais (1/8). Multiplicar frações nada mais é do que descobrir o tamanho do pedaço quando fatiamos uma fatia existente."
+      },
+      "common_errors": [
+        {
+          "condition_description": "matches['Metade de um quarto (1/2 × 1/4)'] === '1/6 da barra'",
+          "feedback": {
+            "title": "Pense nas novas colunas",
+            "explanation": "Se a barra já tinha 4 colunas iguais e cada uma foi partida em 2, quantas fatias teremos no chocolate inteiro?"
+          }
+        },
+        {
+          "condition_description": "matches['Metade de metade (1/2 × 1/2)'] === '1/8 da barra'",
+          "feedback": {
+            "title": "Conte as divisões de 2 em 2",
+            "explanation": "Dividir em 2 colunas e depois em 2 linhas cria quantas partes na barra inteira?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Multiplique os denominadores",
+        "explanation": "Lembre-se de calcular o número total de quadradinhos multiplicando a quantidade de colunas pela quantidade de linhas de cada caso."
+      }
+    }
+  ]
+}

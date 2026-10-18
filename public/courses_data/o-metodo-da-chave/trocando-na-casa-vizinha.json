@@ -1,0 +1,247 @@
+{
+  "lesson_id": "trocando-na-casa-vizinha",
+  "title": "Trocando na Casa Vizinha",
+  "description": "Descubra como desmanchar as centenas que sobram em dezenas para que a partilha continue sem travar.",
+  "steps": [
+    {
+      "step_id": "step-1-sobra-de-centenas",
+      "pedagogical_intent": "Vivenciar o impasse natural da divisão quando sobram centenas inteiras que não podem ser distribuídas igualmente sem desmanche.",
+      "why_this_mechanic": "A manipulação tátil de arrastar placas de centena diretamente para os recipientes permite ao aluno constatar fisicamente que uma placa inteira sobra no centro, criando a necessidade real do desmanche sem recorrer a regras abstratas.",
+      "step_type": "svg_interactive",
+      "title": "A sobra no cofre",
+      "hook": "Temos 5 placas de 100 reais para guardar igualmente em 2 cofres.",
+      "instruction": "Arraste o máximo de placas de 100 que conseguir em quantidades iguais para dentro de cada cofre.",
+      "initial_state_description": "Cinco placas quadradas representando 100 reais repousam no centro da bancada. Abaixo estão desenhados dois cofres vazios.",
+      "svg_specification": "viewBox 0 0 500 320. No topo e centro, cinco blocos quadrados azuis (representando placas de 100) alinhados horizontalmente com valores '100'. Na parte inferior, dois compartimentos retangulares com cantos arredondados rotulados como 'Cofre A' e 'Cofre B'. O aluno pode arrastar as placas diretamente com o dedo ou mouse para dentro das caixas dos cofres. Não há sliders externos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "cofreA.length === 2 && cofreB.length === 2 && centro.length === 1",
+      "correct_feedback": {
+        "title": "Divisão inicial perfeita",
+        "explanation": "Cada cofre recebeu 200 reais. Restou exatamente 1 placa de 100 no centro que não pode ir inteira para nenhum dos dois sem causar injustiça."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno colocou 3 placas em um cofre e 2 em outro",
+          "feedback": {
+            "title": "Quantidades desiguais",
+            "explanation": "Um dos cofres ficou com mais dinheiro do que o outro. Como podemos manter a partilha justa com peças inteiras de 100?"
+          }
+        },
+        {
+          "condition_description": "aluno colocou apenas 1 placa em cada cofre deixando 3 no centro",
+          "feedback": {
+            "title": "Ainda cabem placas inteiras",
+            "explanation": "Ainda existem placas de 100 suficientes no centro para dar mais uma a cada cofre de forma igual."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Distribua igualmente",
+        "explanation": "Coloque a mesma quantidade de placas de 100 em cada cofre até que o que sobrar no meio não dê mais para dividir por igual."
+      }
+    },
+    {
+      "step_id": "step-2-o-dilema-da-centena",
+      "pedagogical_intent": "Perceber que uma centena não precisa ficar bloqueada ou ser descartada: ela pode mudar de formato para continuar sendo distribuída.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta concepções erradas comuns (como achar que o cálculo acabou na sobra ou que a peça foi perdida) e direciona o foco para o valor equivalente da moeda menor.",
+      "step_type": "multiple_choice",
+      "title": "O destino da sobra",
+      "hook": "Uma placa de 100 ficou no meio do caminho entre os dois cofres.",
+      "instruction": "O que podemos fazer com essa placa de 100 para conseguir dividi-la igualmente entre os 2 cofres?",
+      "initial_state_description": "Card interativo mostrando uma ilustração da placa de 100 com um ponto de interrogação entre os dois cofres já preenchidos com 200 cada.",
+      "svg_specification": "viewBox 0 0 500 220. Ilustração em estilo vetorial limpo: à esquerda e à direita dois cofres contendo duas placas azuis de 100 cada. No centro, uma placa de 100 flutuando sob um suave foco de luz circular, com setas pontilhadas sugerindo desdobramento.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Ignorar a placa restante e encerrar a conta deixando 100 de lado."
+        },
+        {
+          "id": "opt-2",
+          "label": "Colocar a placa inteira em qualquer um dos cofres mesmo ficando desigual."
+        },
+        {
+          "id": "opt-3",
+          "label": "Trocar a placa de 100 por 10 barras de 10 reais para continuar a partilha."
+        },
+        {
+          "id": "opt-4",
+          "label": "Multiplicar a placa por dois para que cada cofre receba outra centena."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Transformação fundamental",
+        "explanation": "Cem reais continuam sendo cem reais, mas em barras de 10 temos peças menores que podem ser distribuídas com facilidade entre os dois lados."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "O valor ainda pode ser repartido",
+            "explanation": "Se ainda temos 100 reais inteiros é duas pessoas para receber, será que precisamos desistir antes de tentar cédulas menores?"
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Partilha justa",
+            "explanation": "Na divisão exata, nenhum cofre pode receber mais do que o outro enquanto houver uma forma de repartir o valor restante."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no sistema de trocas",
+        "explanation": "Como podemos mudar a forma da nota de 100 sem alterar o seu valor total?"
+      }
+    },
+    {
+      "step_id": "step-3-desmanchando-a-centena",
+      "pedagogical_intent": "Construir a equivalência visual direta entre 1 placa de centena e 10 barras de dezena através de uma ação transformadora.",
+      "why_this_mechanic": "A mecânica interativa de arrastar a placa de 100 para a bancada de troca e vê-la se fragmentar imediatamente em 10 dezenas fixa a conservação do valor na memória muscular do estudante.",
+      "step_type": "svg_interactive",
+      "title": "A mesa de câmbio",
+      "hook": "Hora de transformar a peça grande em peças menores.",
+      "instruction": "Arraste a placa de 100 para o círculo central de troca para desmanchá-la em dezenas.",
+      "initial_state_description": "Uma única placa azul de 100 repousa sobre uma base à esquerda. No centro há uma área demarcada com brilho suave rotulada 'Mesa de Troca'.",
+      "svg_specification": "viewBox 0 0 500 280. À esquerda, a placa quadrada azul '100'. No centro, uma área circular com borda pontilhada suave '#94a3b8' e ícone sutil de setas em ciclo. Ao arrastar a placa para o centro, a placa se dissolve suavemente e se reorganiza em 10 barras verticais douradas, cada uma identificada com '10'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "trocaRealizada === true",
+      "correct_feedback": {
+        "title": "Desmanche concluído",
+        "explanation": "Uma centena se abriu em exatamente 10 dezenas. O valor total continua rigorosamente o mesmo: 10 vezes 10 é igual a 100."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno soltou a placa fora da área circular de troca",
+          "feedback": {
+            "title": "Posicione na mesa",
+            "explanation": "Leve a placa de 100 até o círculo de troca no centro da bancada para liberar as barras de dez."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Faça a troca",
+        "explanation": "Arraste a placa de 100 até a área demarcada para transformá-la em 10 barras menores."
+      }
+    },
+    {
+      "step_id": "step-4-distribuindo-as-dezenas",
+      "pedagogical_intent": "Concluir a distribuição das dezenas recém-obtidas, percebendo que a sobra da ordem maior alimenta a ordem menor.",
+      "why_this_mechanic": "Distribuir fisicamente as 10 dezenas entre os dois cofres comprova que a partilha que parecia travada agora se resolve de forma equilibrada e elegante.",
+      "step_type": "svg_interactive",
+      "title": "Repartindo as dezenas",
+      "hook": "As 10 barras de dez estão prontas na bancada.",
+      "instruction": "Distribua igualmente todas as 10 barras entre o Cofre A e o Cofre B.",
+      "initial_state_description": "Dez barras verticais de dezena repousam no centro da tela. Abaixo estão os dois cofres, cada um já guardando seus 200 reais da primeira etapa.",
+      "svg_specification": "viewBox 0 0 500 320. No centro superior, 10 barras douradas com rótulo '10'. Na parte inferior, dois cofres retangulares ('Cofre A' e 'Cofre B'), já exibindo discretamente no fundo as duas placas de 100 recebidas antes. O aluno arrasta as barras de 10 diretamente para os cofres. Não há sliders.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "barrasCofreA === 5 && barrasCofreB === 5",
+      "correct_feedback": {
+        "title": "Divisão concluída com sucesso",
+        "explanation": "Cada cofre recebeu 5 barras de 10, ou seja, 50 reais. Somando com os 200 que já tinham, cada um ficou exatamente com 250 reais."
+      },
+      "common_errors": [
+        {
+          "condition_description": "barrasCofreA !== barrasCofreB",
+          "feedback": {
+            "title": "Quantidades desiguais de barras",
+            "explanation": "Um dos cofres recebeu mais barras de dezena do que o outro. Conte quantas barras cada um tem para manter a divisão justa."
+          }
+        },
+        {
+          "condition_description": "barrasRestantes > 0",
+          "feedback": {
+            "title": "Ainda restam barras",
+            "explanation": "Todas as 10 barras de dezena podem ser divididas igualmente entre os 2 cofres sem sobrar nada no meio."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Equilibre as barras",
+        "explanation": "Distribua as 10 dezenas igualmente: metade para o primeiro cofre e metade para o segundo."
+      }
+    },
+    {
+      "step_id": "step-5-o-olhar-da-chave",
+      "pedagogical_intent": "Conectar a experiência prática de troca com o algoritmo formal da chave, entendendo por que o resto da centena desce ao lado do algarismo das dezenas.",
+      "why_this_mechanic": "A tela conceitual com ilustração em estilo plano editorial sintetiza o raciocínio sem atrito interativo forçado, mostrando a ponte visual entre o material dourado e a escrita da conta armada.",
+      "step_type": "conceptual_screen",
+      "title": "O segredo do número que escorrega",
+      "hook": "No papel, desmanchar uma centena parece mágica, mas é pura troca.",
+      "instruction": "Observe como a sobra de 1 centena se junta com as dezenas vizinhas na estrutura da divisão.",
+      "initial_state_description": "Diagrama conceitual completo mostrando a conta armada 520 dividido por 2, destacando a sobra 1 ao lado do algarismo 2 formando 12 dezenas.",
+      "svg_specification": "viewBox 0 0 500 300. Estilo editorial minimalista com tons ardósia (#1e293b), azul (#2563eb) e dourado (#f59e0b). À esquerda, o desenho esquemático de 1 placa de 100 se abrindo com uma seta curva para se juntar a 2 barrinhas de 10. À direita, a conta armada tradicional dentro do traço da chave: 5 dividido por 2 dá 2 e sobra 1; o 2 da dezena desce ao lado do 1, formando visualmente '12 dezenas'. Rótulos explicativos nítidos e limpos com tipografia de alta legibilidade.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "true",
+      "correct_feedback": {
+        "title": "Entendimento consolidado",
+        "explanation": "Quando um número 'desce' na conta armada, estamos apenas pegando as dezenas que já existiam e juntando com as 10 dezenas que vieram da centena desmanchada."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Avançar",
+        "explanation": "Compreenda como o resto da centena vira dezena antes de seguir."
+      }
+    },
+    {
+      "step_id": "step-6-juntando-as-sobras",
+      "pedagogical_intent": "Consolidar a capacidade de calcular o total de dezenas prontas para partilha somando as dezenas desmanchadas com as dezenas que já existiam.",
+      "why_this_mechanic": "Uma questão de múltipla escolha reflexiva com distratores focados em erros conceituais comuns (esquecer de somar as dezenas originais ou somar valores brutos em vez de contagens de peças) testa se o modelo mental da troca foi plenamente interiorizado.",
+      "step_type": "multiple_choice",
+      "title": "O próximo passo do cálculo",
+      "hook": "Imagine que você está dividindo 740 reais igualmente entre 3 pessoas.",
+      "instruction": "Depois de dar 2 centenas para cada pessoa, sobrou 1 placa de 100 no centro. Se você desmanchar essa placa e juntá-la com as 4 notas de 10 que já tínhamos no número 740, quantas notas de 10 você terá no total para continuar a partilha?",
+      "initial_state_description": "Card interativo mostrando uma ilustração da placa de 100 desmanchando-se em direção a um grupo com 4 notas de 10.",
+      "svg_specification": "viewBox 0 0 500 200. Ilustração plana moderna: 1 placa de 100 com seta de desdobramento apontando para 10 barras de dezena douradas, que se alinham ao lado de 4 barras de dezena já existentes destacadas em azul suave. Rótulo acima: '10 dezenas da troca + 4 dezenas originais'.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "5 notas de 10, somando apenas a placa (1) com as notas existentes (4)."
+        },
+        {
+          "id": "opt-2",
+          "label": "10 notas de 10, contando apenas a centena que foi desmanchada."
+        },
+        {
+          "id": "opt-3",
+          "label": "14 notas de 10, reunindo as 10 novas dezenas com as 4 que já existiam."
+        },
+        {
+          "id": "opt-4",
+          "label": "40 notas de 10, multiplicando o 4 original por 10."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Raciocínio perfeito",
+        "explanation": "A placa que sobrou virou 10 notas de dez. Juntando com as 4 notas que já faziam parte do número 740, ficamos com 14 notas de 10 para dividir entre as 3 pessoas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "Lembre-se do valor da centena",
+            "explanation": "A placa que sobrou vale 100 reais, ou seja, ela se desmancha em 10 notas de dez, e não em apenas 1 nota."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Não se esqueça das notas que já existiam",
+            "explanation": "A troca gerou 10 notas de dezena, mas o número 740 já tinha 4 notas de dez esperando na sua própria casa."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no total de dezenas",
+        "explanation": "Quantas dezenas saem de uma centena inteira? Some esse resultado com as 4 dezenas que já tínhamos no início."
+      }
+    }
+  ]
+}

@@ -1214,9 +1214,9 @@ function renderAll() {
     btn.style.fontWeight = '700';
     btn.style.cursor = isUsed ? 'default' : 'pointer';
     btn.style.opacity = isUsed ? '0.35' : '1';
-    btn.style.background = isSelected ? '#eff6ff' : '#ffffff';
-    btn.style.border = isSelected ? '2px solid #2563eb' : '2px solid #cbd5e1';
-    btn.style.color = isSelected ? '#1e40af' : '#0f172a';
+    btn.style.background = isSelected ? '#2563eb' : '#ffffff';
+    btn.style.border = isSelected ? '2px solid #1d4ed8' : '2px solid #cbd5e1';
+    btn.style.color = isSelected ? '#ffffff' : '#0f172a';
 
     btn.addEventListener('click', () => {
       if (isUsed) return;

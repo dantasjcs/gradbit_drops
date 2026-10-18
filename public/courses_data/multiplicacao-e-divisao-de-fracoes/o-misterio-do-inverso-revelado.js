@@ -802,14 +802,15 @@ function renderFormulaBuilder() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'formula-token' + (state.selectedToken === tok.id ? ' selected' : '');
+    const isSelected = state.selectedToken === tok.id;
     btn.style.minWidth = '54px';
     btn.style.height = '48px';
-    btn.style.background = state.selectedToken === tok.id ? '#eff6ff' : '#ffffff';
-    btn.style.border = state.selectedToken === tok.id ? '2px solid #2563eb' : '2px solid #cbd5e1';
+    btn.style.background = isSelected ? '#2563eb' : '#ffffff';
+    btn.style.border = isSelected ? '2px solid #1d4ed8' : '2px solid #cbd5e1';
     btn.style.borderRadius = '10px';
     btn.style.fontSize = '20px';
     btn.style.fontWeight = '700';
-    btn.style.color = '#0f172a';
+    btn.style.color = isSelected ? '#ffffff' : '#0f172a';
     btn.style.cursor = 'pointer';
     btn.textContent = tok.label;
 

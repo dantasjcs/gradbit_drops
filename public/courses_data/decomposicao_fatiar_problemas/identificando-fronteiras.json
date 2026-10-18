@@ -1,0 +1,200 @@
+{
+  "lesson_id": "identificando-fronteiras",
+  "title": "Fronteiras Naturais: Onde Cortar o Problema",
+  "description": "Aprenda a identificar pontos de corte naturais em problemas complexos para isolar subproblemas totalmente independentes.",
+  "steps": [
+    {
+      "step_id": "step-1-linhas-de-corte",
+      "step_type": "multiple_choice",
+      "title": "O ponto exato da divisão",
+      "hook": "Quando você decide arrumar uma mesa repleta de materiais, por onde faz mais sentido começar a separar?",
+      "instruction": "Analise o conjunto de itens espalhados e escolha qual critério divide a mesa em duas partes que não interferem uma na outra.",
+      "initial_state_description": "Três opções de corte para arrumar materiais escolares e embalagens de lanche espalhados sobre uma bancada.",
+      "svg_specification": "viewBox 0 0 500 300. Fundo neutro suave (#f8fafc). Ilustração esquemática de uma bancada de trabalho retangular (#e2e8f0) contendo dois grupos visíveis misturados: três cadernos com canetas (#3b82f6) e duas embalagens plásticas com restos de comida (#f97316). Linhas tracejadas sutis sugerem três hipóteses de agrupamento para o estudante avaliar mentalmente.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Separar os objetos pela cor predominante da capa ou rótulo."
+        },
+        {
+          "id": "opt-2",
+          "label": "Separar os materiais de estudo dos resíduos de lanche a serem descartados."
+        },
+        {
+          "id": "opt-3",
+          "label": "Dividir a mesa exatamente ao meio por uma linha reta geométrica imaginária."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-2",
+      "correct_feedback": {
+        "title": "Fronteira com propósito claro",
+        "explanation": "Separar materiais de estudo de resíduos de comida cria duas tarefas com destinos e naturezas completamente distintos: uma vai para o lixo e a outra vai para a estante. O corte não é arbitrário, ele respeita o que cada parte realmente é."
+      },
+      "common_errors": [
+        {
+          "condition_description": "opt-1",
+          "feedback": {
+            "title": "Critério superficial",
+            "explanation": "Agrupar pela cor pode juntar uma embalagem suja de suco com um caderno de anotações da mesma tonalidade. Esse critério resolve a destinação final de cada item de forma autônoma?"
+          }
+        },
+        {
+          "condition_description": "opt-3",
+          "feedback": {
+            "title": "Corte puramente espacial",
+            "explanation": "Traçar uma linha no meio da mesa deixará metade do lixo e metade dos cadernos de cada lado. Isso cria dois subproblemas menores ou apenas repete a confusão em duas metades?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Busque a independência",
+        "explanation": "Procure uma divisão em que resolver uma das partes não exija mexer na outra parte ao mesmo tempo."
+      }
+    },
+    {
+      "step_id": "step-2-isolando-componentes",
+      "step_type": "svg_interactive",
+      "title": "Traçando a divisória de isolamento",
+      "hook": "Dois grupos de tarefas só estão bem separados quando o progresso de um não esbarra no progresso do outro.",
+      "instruction": "Arraste a barra divisória vertical neutra para a posição entre os blocos que separa perfeitamente a preparação dos ingredientes das tarefas de limpeza da bancada.",
+      "initial_state_description": "A barra divisória está posicionada no extremo esquerdo (posição 0 de 4 posições discretas). Quatro blocos de tarefas estão alinhados em sequência: Bloco 1 (Higienizar tomates), Bloco 2 (Picar cebolas), Bloco 3 (Guardar tábuas usadas), Bloco 4 (Passar pano na bancada).",
+      "svg_specification": "viewBox 0 0 500 320. Trilho horizontal cinza (#cbd5e1) com 4 estações marcadas sutilmente. Quatro cartões alinhados com texto legível: Cartão 1 'Higienizar tomates', Cartão 2 'Picar cebolas', Cartão 3 'Guardar tábuas', Cartão 4 'Secar bancada'. Um cursor deslizante vertical de tom grafite neutro (#475569) que pode ser arrastado pelo estudante entre as posições 0, 1, 2, 3 e 4. Cores estritamente neutras em todo o manuseio, sem pistas verdes ou efeitos luminosos prévios.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slider_position == 2",
+      "correct_feedback": {
+        "title": "Subproblemas isolados",
+        "explanation": "Você identificou a fronteira natural: à esquerda estão todas as etapas de preparo dos alimentos; à direita, todas as etapas de fechamento e higienização do ambiente. As duas partes funcionam como blocos inteiros com objetivos consistentes."
+      },
+      "common_errors": [
+        {
+          "condition_description": "slider_position == 1",
+          "feedback": {
+            "title": "Corte antes da hora",
+            "explanation": "Deixar o preparo de cebolas junto com as rotinas de limpeza mistura tarefas de cozinhar com tarefas de faxina. Ambas as etapas de ingredientes pertencem ao mesmo objetivo imediato?"
+          }
+        },
+        {
+          "condition_description": "slider_position == 3",
+          "feedback": {
+            "title": "Mistura residual",
+            "explanation": "Incluir 'Guardar tábuas' no grupo dos ingredientes faz sentido, sendo que a preparação já encerrou e essa já é uma tarefa de arrumação?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe o objetivo de cada bloco",
+        "explanation": "Agrupe as tarefas de modo que um grupo cuide exclusivamente da montagem da receita e o outro grupo cuide da organização da cozinha."
+      }
+    },
+    {
+      "step_id": "step-3-o-teste-da-dependencia",
+      "step_type": "true_false",
+      "title": "O teste da independência",
+      "hook": "Como saber se o corte foi feito no lugar certo sem precisar executar o plano inteiro primeiro?",
+      "instruction": "Avalie a afirmação a seguir sobre a relação entre partes bem decompostas.",
+      "initial_state_description": "Um diagrama esquemático mostra dois módulos A e B com uma barreira espessa e transparente entre eles, sem fios de ligação cruzada.",
+      "svg_specification": "viewBox 0 0 500 260. Fundo neutro (#f8fafc). Dois retângulos arredondados representando Módulo A ('Montar cardápio') e Módulo B ('Lavar louça'). Entre eles, uma parede divisória pontilhada em grafite (#64748b). Setas internas mostram que cada módulo resolve seus próprios passos internamente, sem setas que cruzem de A para B.",
+      "interaction_options": [
+        {
+          "id": "opt-verdadeiro",
+          "label": "Verdadeiro"
+        },
+        {
+          "id": "opt-falso",
+          "label": "Falso"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-verdadeiro",
+      "correct_feedback": {
+        "title": "Independência revelada",
+        "explanation": "Se duas tarefas podem ser executadas por duas pessoas diferentes sem que uma precise parar para pedir instruções constantes à outra, você encontrou uma fronteira natural e autônoma."
+      },
+      "common_errors": [
+        {
+          "condition_description": "opt-falso",
+          "feedback": {
+            "title": "Pense na comunicação entre as partes",
+            "explanation": "Se uma parte depender a cada segundo das decisões tomadas dentro da outra, podemos dizer que elas foram realmente separadas em problemas menores e independentes?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Considere o acoplamento",
+        "explanation": "Uma boa divisão busca minimizar a dependência mútua entre as partes separadas."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-fronteiras-naturais",
+      "step_type": "conceptual_screen",
+      "title": "O que define uma fronteira natural",
+      "hook": "Cortar um problema não é passar uma lâmina qualquer sobre uma lista: é encontrar as juntas onde as peças já se articulam.",
+      "instruction": "Observe o diagrama de conexões e compreenda por que os cortes devem sempre passar onde existem menos ligações entre as partes.",
+      "initial_state_description": "Diagrama conceitual com dois agrupamentos densos de nós interconectados, unidos por uma única ponte central.",
+      "svg_specification": "viewBox 0 0 500 320. Fundo neutro (#f8fafc). Grupo 1 à esquerda com 4 círculos conectados fortemente entre si por linhas densas cinzas (#94a3b8). Grupo 2 à direita com 4 círculos fortemente conectados entre si. Entre o Grupo 1 e o Grupo 2, existe apenas uma única linha de conexão central. Uma linha vertical vermelha sutil tracejada corta exatamente essa conexão única, com uma etiqueta elegante de texto 'Linha de Corte Ideal: mínimo entrelaçamento'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Compreensão consolidada",
+        "explanation": "Ao cortar onde há poucas conexões, transformamos um problema emaranhado em dois blocos compactos que podem ser resolvidos quase isoladamente."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Atenção ao diagrama",
+        "explanation": "Observe a quantidade de conexões cortadas em cada região para entender o princípio do isolamento."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-da-bicicleta",
+      "step_type": "multiple_choice",
+      "title": "Diagnosticando um mecanismo",
+      "hook": "Uma bicicleta apresenta dois problemas: a corrente está caindo e o pneu traseiro está murcho.",
+      "instruction": "Identifique como decompor esse conserto em duas frentes com fronteiras autônomas.",
+      "initial_state_description": "Ilustração esquemática de uma bicicleta destacando o sistema de transmissão (pedais, coroa e corrente) e o sistema de rolagem (roda e câmara de ar).",
+      "svg_specification": "viewBox 0 0 500 300. Fundo neutro (#f8fafc). Silhueta linear técnica de uma bicicleta em traço fino (#64748b). Duas áreas destacadas com molduras retangulares neutras: Área 1 delimita o sistema de tração (pedivela, corrente e catraca); Área 2 delimita o aro com o pneu e o bico da válvula de ar.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Tratar a tensão da corrente e a pressão do pneu como dois subsistemas separados, pois consertar um não altera a estrutura mecânica do outro."
+        },
+        {
+          "id": "opt-2",
+          "label": "Tentar resolver tudo simultaneamente, pois ambos os componentes estão localizados na metade traseira da bicicleta."
+        },
+        {
+          "id": "opt-3",
+          "label": "Desmontar o guidão e a roda dianteira primeiro para reduzir o peso total da bicicleta durante a análise."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-1",
+      "correct_feedback": {
+        "title": "Sistemas desacoplados",
+        "explanation": "A transmissão de força e a retenção de ar são funções com regras físicas distintas. Isolar o reparo da corrente do enchimento da câmara permite solucionar cada falha com ferramentas e procedimentos independentes."
+      },
+      "common_errors": [
+        {
+          "condition_description": "opt-2",
+          "feedback": {
+            "title": "Proximidade não significa dependência",
+            "explanation": "Embora a corrente e a roda traseira estejam perto uma da outra no espaço, a calibragem do ar depende do ajuste dos elos da corrente?"
+          }
+        },
+        {
+          "condition_description": "opt-3",
+          "feedback": {
+            "title": "Desvio do foco",
+            "explanation": "Mexer em partes que já funcionam perfeitamente cria novos problemas em vez de delimitar e isolar o defeito existente."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Isole a causa de cada falha",
+        "explanation": "Procure a divisão que trata cada função mecânica de modo autocontido, sem intervenções desnecessárias."
+      }
+    }
+  ]
+}

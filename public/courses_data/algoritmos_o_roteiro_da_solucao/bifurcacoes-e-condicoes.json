@@ -1,0 +1,231 @@
+{
+  "lesson_id": "bifurcacoes-e-condicoes",
+  "title": "Bifurcações: Se Isto, Então Aquilo",
+  "description": "Descubra como algoritmos tomam decisões inteligentes testando critérios que podem ser verdadeiros ou falsos em cenários mutáveis.",
+  "steps": [
+    {
+      "step_id": "step-1-o-limite-da-linha-reta",
+      "step_type": "svg_interactive",
+      "title": "Quando o caminho muda",
+      "hook": "Uma lista fixa de passos funciona muito bem quando o mundo nunca muda. Mas e quando surge um imprevisto?",
+      "instruction": "Alterne a chave do sensor entre 'Pista Seca' e 'Chuva' para observar o que acontece com o veículo ao seguir sempre a mesma instrução fixa de velocidade máxima.",
+      "initial_state_description": "O sensor está inicialmente na posição 'Pista Seca', com o veículo movendo-se em velocidade de cruzeiro normal sem desvios.",
+      "svg_specification": "viewBox '0 0 500 300'. Uma pista esquemática horizontal cinza (#475569) atravessa a tela. Um veículo estilizado em azul (#2563eb) percorre a pista. No topo, uma chave seletora mecânica neutra (#64748b) alterna entre duas posições: 'Pista Seca' e 'Chuva'. Ao alternar para 'Chuva', gotas de chuva esquemáticas surgem e uma poça surge na pista, fazendo o veículo derrapar se mantiver a velocidade original.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "O estudante alternou o estado do sensor para 'Chuva' e observou a falha do plano fixo.",
+      "correct_feedback": {
+        "title": "Cenários variáveis exigem flexibilidade",
+        "explanation": "Executar rigorosamente os mesmos comandos sem verificar o estado do ambiente pode levar a falhas críticas. Precisamos ensinar o algoritmo a fazer uma checagem antes de agir."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O aluno manteve o sensor em pista seca sem experimentar a variação climática.",
+          "feedback": {
+            "title": "Investigue o imprevisto",
+            "explanation": "O que acontece com um motorista que mantém a mesma aceleração quando a pista de repente fica molhada? Alterne o interruptor para testar esse cenário."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Explore as condições",
+        "explanation": "Clique na chave seletora para mudar o estado do ambiente e verifique a consequência sobre o trajeto."
+      }
+    },
+    {
+      "step_id": "step-2-a-pergunta-binaria",
+      "step_type": "multiple_choice",
+      "title": "Avaliando uma afirmação",
+      "hook": "Para tomar uma decisão sem ambiguidades, a pergunta feita pelo algoritmo só pode admitir duas respostas absolutas.",
+      "instruction": "Analise as perguntas abaixo e escolha aquela que um computador consegue avaliar diretamente como estritamente verdadeira ou falsa, sem margem para opiniões.",
+      "initial_state_description": "Quatro opções de perguntas são exibidas em cartões neutros sem seleção prévia.",
+      "svg_specification": "viewBox '0 0 500 240'. No centro, uma balança lógica esquemática em cinza (#64748b) com dois pratos simétricos: um marcado com 'Verdadeiro' e outro com 'Falso'. No topo, um ponto de interrogação estilizado e minimalista.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O dia está agradável para um passeio?"
+        },
+        {
+          "id": "opt-2",
+          "label": "O trânsito está muito estressante?"
+        },
+        {
+          "id": "opt-3",
+          "label": "O sensor de umidade acusa valor maior que 80%?"
+        },
+        {
+          "id": "opt-4",
+          "label": "A comida servida está saborosa?"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-3",
+      "correct_feedback": {
+        "title": "Critério objetivo identificado",
+        "explanation": "Afirmações como 'o dia está agradável' ou 'a comida está saborosa' dependem de gosto pessoal e interpretação subjetiva. Já uma comparação numérica direta só pode ter dois desfechos irrefutáveis: sim ou não."
+      },
+      "common_errors": [
+        {
+          "condition_description": "opt-1",
+          "feedback": {
+            "title": "Cuidado com a subjetividade",
+            "explanation": "O que é agradável para uma pessoa que gosta de calor pode ser desconfortável para quem prefere frio. Como um circuito eletrônico decidiria isso sem uma régua clara?"
+          }
+        },
+        {
+          "condition_description": "opt-2",
+          "feedback": {
+            "title": "Critérios vagos geram dúvidas",
+            "explanation": "Definir o que é 'estressante' varia de motorista para motorista. Que tipo de dado mensurável permitiria responder com certeza absoluta?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Busque precisão matemática",
+        "explanation": "Procure a alternativa que compara valores concretos que podem ser medidos por instrumentos, sem depender de juízos humanos."
+      }
+    },
+    {
+      "step_id": "step-3-anatomia-da-bifurcacao",
+      "step_type": "conceptual_screen",
+      "title": "A estrutura Se-Então-Senão",
+      "hook": "Uma bifurcação não cria dois mundos paralelos ao mesmo tempo; ela escolhe exatamente uma entre duas trilhas possíveis.",
+      "instruction": "Observe o diagrama da bifurcação lógica e compreenda como a avaliação de uma condição direciona o fluxo para caminhos mutuamente exclusivos antes de prosseguir.",
+      "initial_state_description": "Diagrama de fluxo limpo e estático pronto para análise.",
+      "svg_specification": "viewBox '0 0 500 320'. No topo, um bloco retangular neutro 'Início do Passo'. Uma linha vertical desce até um losango de decisão (#334155) com a inscrição 'Condição é Verdadeira?'. Do vértice direito sai um ramo 'SIM' que leva à ação 'Acelerar com Cautela' (#2563eb). Do vértice esquerdo sai um ramo 'NÃO' que leva à ação 'Manter Velocidade Padrão' (#0284c7). Ambos os ramos convergem abaixo para um ponto único 'Continuar Rota', demonstrando a reunião do fluxo.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Fluxo compreendido",
+        "explanation": "Quando a condição é verdadeira, o caminho do 'Então' é percorrido e o do 'Senão' é ignorado. Se a condição for falsa, ocorre o oposto. Jamais os dois caminhos acontecem simultaneamente."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Siga as linhas",
+        "explanation": "Note como o losango divide o caminho em duas alternativas excludentes dependendo da resposta."
+      }
+    },
+    {
+      "step_id": "step-4-ajustando-a-bifurcacao",
+      "step_type": "svg_interactive",
+      "title": "O termostato inteligente",
+      "hook": "Uma estufa de plantas precisa manter sua temperatura sempre em patamares seguros.",
+      "instruction": "Arraste o marcador de limite de temperatura no painel para definir a regra correta: o sistema deve acionar o resfriamento apenas se a temperatura medida ultrapassar 28 graus.",
+      "initial_state_description": "O limitador do termostato está inicialmente ajustado para 15 graus, fazendo o ventilador resfriar a estufa mesmo quando a temperatura ambiente está agradável em 22 graus.",
+      "svg_specification": "viewBox '0 0 500 300'. À esquerda, uma estufa com mudas verdes e um termômetro vertical graduado de 10 a 40 graus. À direita, um controle de limiar com uma linha horizontal arrastável em cinza neutro (#475569) e um mostrador digital com o valor do limite. Ao lado, um ventilador estilizado que indica visualmente seu estado (parado ou girando) dependendo da relação entre a temperatura da estufa (fixada em 25 graus no teste) e o limite configurado.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "O valor de limite ajustado pelo aluno está exatamente em 28 graus (com margem de 1 grau).",
+      "correct_feedback": {
+        "title": "Regra calibrada com sucesso",
+        "explanation": "Ao colocar o ponto de teste em 28 graus, qualquer medição igual ou inferior resulta em 'Falso' para a ordem de resfriamento, preservando a temperatura ideal sem desperdício de energia."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O aluno ajustou o limite para um valor menor que a temperatura atual de 25 graus.",
+          "feedback": {
+            "title": "Acionamento precoce",
+            "explanation": "Com o limite abaixo de 25 graus, a afirmação 'a temperatura passou de 28 graus' já seria dada como verdadeira mesmo com a estufa fria? Releia o objetivo da regra."
+          }
+        },
+        {
+          "condition_description": "O aluno ajustou o limite acima de 35 graus.",
+          "feedback": {
+            "title": "Alerta tardio",
+            "explanation": "Se o alarme só disparar acima de 35 graus, o que acontecerá com as plantas sensíveis que sofrem com temperaturas acima de 28 graus?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique o número no mostrador",
+        "explanation": "Mova o seletor até que o número de comparação corresponda exatamente ao requisito estipulado na instrução."
+      }
+    },
+    {
+      "step_id": "step-5-o-caso-esquecido",
+      "step_type": "multiple_choice",
+      "title": "O perigo do caminho ausente",
+      "hook": "O que acontece quando dizemos o que fazer se algo for verdade, mas esquecemos completamente de dizer o que fazer se for falso?",
+      "instruction": "Considere o algoritmo: 'Se a cancela do estacionamento detectar um cartão válido, então levante a cancela'. Um carro com cartão inválido se aproxima. Qual é o problema fundamental desta instrução?",
+      "initial_state_description": "Três cartões de análise crítica são apresentados sem seleção.",
+      "svg_specification": "viewBox '0 0 500 240'. Uma cancela de estacionamento em posição levantada (#64748b), com uma linha tracejada indicando incerteza. Um carro aguarda em frente a um leitor de cartão com luz neutra apagada.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A cancela quebra porque não sabe ler cartões."
+        },
+        {
+          "id": "opt-2",
+          "label": "O sistema não tem nenhuma instrução explícita sobre o que fazer no caso contrário, podendo travar ou manter o estado anterior indefinidamente."
+        },
+        {
+          "id": "opt-3",
+          "label": "O algoritmo automaticamente chama a polícia quando o cartão falha."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-2",
+      "correct_feedback": {
+        "title": "A importância da cláusula Senão",
+        "explanation": "Computadores não inferem intenções humanas. Se você não especificar o que acontece quando o critério é falso, o sistema simplesmente não sabe como proceder ou permanece no último estado conhecido."
+      },
+      "common_errors": [
+        {
+          "condition_description": "opt-3",
+          "feedback": {
+            "title": "Computadores não adivinham",
+            "explanation": "Um computador pode tomar uma atitude drástica como chamar a polícia por conta própria se ninguém programou essa instrução específica?"
+          }
+        },
+        {
+          "condition_description": "opt-1",
+          "feedback": {
+            "title": "Falha lógica, não mecânica",
+            "explanation": "O leitor lê o cartão perfeitamente e identifica que ele é inválido. A questão é: o que o texto do algoritmo ordenou fazer com essa constatação?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na lacuna da regra",
+        "explanation": "Observe que a regra só ofereceu um caminho para o caso verdadeiro. O que ficou faltando para o caso oposto?"
+      }
+    },
+    {
+      "step_id": "step-6-construindo-o-fluxo-completo",
+      "step_type": "drag_order",
+      "title": "Montando a decisão completa",
+      "hook": "Uma decisão lógica completa conecta teste, ramificação positiva e ramificação negativa em uma ordem irretocável.",
+      "instruction": "Organize as etapas da tomada de decisão de um robô aspirador na sequência lógica correta, do primeiro estímulo até o desfecho da ação.",
+      "initial_state_description": "Os quatro blocos de instrução iniciam fora de ordem: ['Executar desvio de rota', 'Continuar em linha reta', 'Sensor detecta obstáculo a menos de 10 cm?', 'Ler o sensor de proximidade'].",
+      "svg_specification": "viewBox '0 0 500 280'. Uma representação esquemática do robô circular (#1e293b) com um feixe cônico frontal cinza (#94a3b8) que representa a área de leitura dos sensores. Quatro encaixes verticais numerados de 1 a 4 aguardam os blocos lógicos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "ordem exata: ['item-ler-sensor', 'item-testar-condicao', 'item-desvio-se-verdadeiro', 'item-linha-reta-senao']",
+      "correct_feedback": {
+        "title": "Cadeia decisória impecável",
+        "explanation": "Primeiro coletamos a informação do ambiente. Em seguida, comparamos a informação com o critério pré-determinado. Por fim, executamos a resposta correspondente conforme o resultado tenha sido verdadeiro ou falso."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante colocou a ação de desvio antes da checagem do sensor.",
+          "feedback": {
+            "title": "Ação antes da verificação",
+            "explanation": "É possível reagir a um obstáculo antes mesmo de consultar o sensor para saber se há algo no caminho?"
+          }
+        },
+        {
+          "condition_description": "O estudante colocou a pergunta condicional antes de realizar a leitura do sensor.",
+          "feedback": {
+            "title": "Dados necessários para testar",
+            "explanation": "Para responder se a distância é menor que 10 cm, precisamos ter em mãos o valor medido pelo sensor primeiro."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Siga o fluxo natural da percepção",
+        "explanation": "Lembre-se da ordem natural: primeiro observar o fato, depois testar a condição e finalmente escolher qual ramificação seguir."
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "lesson_id": "checagem-de-nivel-mecanica",
+  "title": "Desafio de Maestria da Partilha",
+  "description": "Coloque a prova seu olhar sobre grupos, restos e reconstrucoes em desafios rapidos.",
+  "steps": [
+    {
+      "step_id": "step-1-partilha-ativa",
+      "pedagogical_intent": "Ativar a intuição básica de repartir igualmente itens discretos e identificar a sobra natural que impede uma nova rodada completa.",
+      "why_this_mechanic": "Arrastar diretamente os lotes de cartas para os montes permite ao estudante vivenciar fisicamente o momento exato em que a partilha empaca por falta de itens suficientes para todos os montes.",
+      "step_type": "svg_interactive",
+      "title": "Distribuindo na Mesa de Jogo",
+      "hook": "Uma nova partida vai comecar com 23 cartas na mesa e 4 jogadores esperando.",
+      "instruction": "Arraste as cartas da pilha central para os 4 montes até distribuir o maximo possível em partes iguais.",
+      "initial_state_description": "Pilha central com 23 cartas no centro do tabuleiro. Quatro montes circulares vazios nas posições superior, inferior, esquerda e direita. Contador de cartas por monte zerado.",
+      "svg_specification": "viewBox 0 0 500 340. Fundo em tom ardoria suave #f8fafc. No centro (250, 170), uma pilha com 23 cartas ilustradas com bordas #cbd5e1 e preenchimento #ffffff. Em volta, quatro recipientes circulares identificados como Jogador 1, 2, 3 e 4, cada um com raio 42, borda tracejada #94a3b8 e preenchimento #f1f5f9. Uma alca interativa central permite arrastar uma carta por vez ou lotes para os montes. Cada monte exibe um marcador numérico discreto de cartas recebidas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "monte1 === 5 && monte2 === 5 && monte3 === 5 && monte4 === 5 && cartasRestantes === 3",
+      "correct_feedback": {
+        "title": "Partilha justa alcançada",
+        "explanation": "Cada jogador recebeu exatamente 5 cartas. As 3 que ficaram na mesa não são suficientes para dar mais uma a cada um dos 4 jogadores sem criar injustica."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante distribui 6 cartas para alguns jogadores e 5 para outros, esvaziando a pilha.",
+          "feedback": {
+            "title": "Montes desiguais",
+            "explanation": "Se um monte tiver 6 e outro tiver 5, a partilha não foi igualitaria. Quantas cartas completas e iguais conseguimos dar para os quatro ao mesmo tempo?"
+          }
+        },
+        {
+          "condition_description": "Estudante coloca apenas 4 cartas em cada monte e deixa 7 na sobra.",
+          "feedback": {
+            "title": "Ainda da para repartir",
+            "explanation": "Observe as 7 cartas que sobraram no centro. Se temos 4 jogadores, essas sobras não seriam suficientes para entregar mais uma rodada completa?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste os montes",
+        "explanation": "Distribua as cartas de modo que todos os 4 montes recebam exatamente a mesma quantia e a sobra seja menor do que 4."
+      }
+    },
+    {
+      "step_id": "step-2-o-resto-impossivel",
+      "pedagogical_intent": "Reconhecer que qualquer divisão cujo resto seja igual ou maior que o divisor esta incompleta.",
+      "why_this_mechanic": "A questao de múltipla escolha confronta diretamente a concepção incorreta de aceitar restos maiores que o divisor, exigindo julgamento crítico sobre um procedimento reportado por outro aluno.",
+      "step_type": "multiple_choice",
+      "title": "O Relatorio de Partilha",
+      "hook": "Em um jogo de tabuleiro, Lucas tentou dividir 31 moedas entre 4 caixas e anotou: cada caixa recebeu 6 moedas e sobraram 7 moedas.",
+      "instruction": "Análise a afirmacao de Lucas e aponte o motivo pelo qual essa conta esta incompleta.",
+      "initial_state_description": "Card de pergunta com quatro opções conceituais listadas abaixo de um esquema gráfico com 4 caixas com 6 moedas é um montinho isolado com 7 moedas.",
+      "svg_specification": "viewBox 0 0 500 240. Painel cinza neutro #f1f5f9 com cantos arredondados rx=12. Quatro caixas azuis (#2563eb com opacidade 0.15 e bordas #2563eb) alinhadas horizontalmente, cada uma com o rótulo 6 moedas. A direita, uma bandeja destacada em tom ambar suave contendo o rótulo Sobra: 7 moedas.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A conta esta correta, pois 6 vezes 4 moedas da 24, e com mais 7 fecha em 31 moedas."
+        },
+        {
+          "id": "opt-2",
+          "label": "Ele errou apenas a soma final, pois 31 e um número que não pode ser dividido por 4."
+        },
+        {
+          "id": "opt-3",
+          "label": "A sobra de 7 moedas é maior que 4 caixas, permitindo entregar mais uma moeda para cada caixa."
+        },
+        {
+          "id": "opt-4",
+          "label": "Ele deveria ter colocado 8 moedas em cada caixa para não sobrar nenhuma moeda."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Olhar clinico afiado",
+        "explanation": "A sobra nunca pode ser igual ou maior que o número de caixas. Se sobraram 7 moedas e ha 4 caixas, ainda era possível dar mais 1 moeda para cada caixa, ficando 7 em cada e restando apenas 3."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante seleciona opt-1 por achar que bater a soma original valida a divisão.",
+          "feedback": {
+            "title": "Atenção a regra da partilha maxima",
+            "explanation": "A recomposição matemática fecha em 31, mas a distribuicao parou antes da hora. Se sobraram 7 moedas na mesa, não dava para colocar mais uma em cada uma das 4 caixas?"
+          }
+        },
+        {
+          "condition_description": "Estudante seleciona opt-4 acreditando que sempre é possível divisão exata.",
+          "feedback": {
+            "title": "Verifique o total necessário",
+            "explanation": "Se colocassemos 8 moedas nas 4 caixas, precisariamos de 8 vezes 4, que são 32 moedas. Mas Lucas tinha apenas 31 moedas."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no tamanho da sobra",
+        "explanation": "Lembre-se da regra de ouro: se a sobra for grande o bastante para atender a todas as caixas mais uma vez, a partilha ainda não chegou ao fim."
+      }
+    },
+    {
+      "step_id": "step-3-reconstrucao-do-bau",
+      "pedagogical_intent": "Aplicar o princípio da recomposição para deduzir o total original a partir do tamanho dos grupos, da quantidade de grupos e do resto.",
+      "why_this_mechanic": "O manipulador direto com mostrador numérico integra a visualizacao dos blocos agrupados com a soma da sobra, consolidando o salto da recomposição.",
+      "step_type": "svg_interactive",
+      "title": "O Bau Trancado",
+      "hook": "Um bau guardava um lote secreto de pedras preciosas. Elas foram organizadas em 5 saquinhos com 8 pedras cada, e restaram 3 pedras soltas.",
+      "instruction": "Mova o cursor da esteira de recomposição até marcar a quantidade exata de pedras que estavam dentro do bau.",
+      "initial_state_description": "Cinco saquinhos fechados exibindo o número 8 e um prato ao lado com 3 pedras soltas. Uma esteira numerada com cursor interativo apontando para 30.",
+      "svg_specification": "viewBox 0 0 500 280. No topo, 5 sacos desenhados em vetor plano estilizado (#3b82f6), cada um com a inscricao 8. Ao lado, um pratinho de madeira (#d97706) com 3 pedras vermelhas (#ef4444). Na parte inferior, uma esteira horizontal graduada de 30 a 50 com um cursor arrastavel azul (#1e40af, raio 14) que atualiza o painel digital superior.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderValue === 43",
+      "correct_feedback": {
+        "title": "Total reconstruido com exatidão",
+        "explanation": "Cinco grupos de 8 pedras totalizam 40 pedras. Juntando as 3 pedras que ficaram soltas na sobra, o total original no bau era de 43 pedras."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante posiciona em 40, esquecendo de somar a sobra.",
+          "feedback": {
+            "title": "Não esqueca dos soltos",
+            "explanation": "Cinco vezes 8 explica as pedras guardadas nos sacos. Onde foram parar as 3 pedras que ficaram soltas no pratinho?"
+          }
+        },
+        {
+          "condition_description": "Estudante posiciona em 48 somando 8 no lugar de 3.",
+          "feedback": {
+            "title": "Verifique o valor da sobra",
+            "explanation": "Temos 5 sacos de 8 pedras, não 6. A sobra que não coube em um novo saco foi de apenas 3 pedras."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Junte grupos e restos",
+        "explanation": "Multiplique a quantidade de sacos pelas pedras em cada um e adicione as pedras que sobraram."
+      }
+    },
+    {
+      "step_id": "step-4-saltos-de-dez",
+      "pedagogical_intent": "Aplicar a estrategia de distribuir dezenas inteiras antes das unidades para otimizar partilhas de quantidades maiores.",
+      "why_this_mechanic": "Ao entregar envelopes fechados de 10 diretamente para as caixas, o estudante visualiza a economia de esforco mental e compreende a mecanica dos saltos antes do rateio de unidades.",
+      "step_type": "svg_interactive",
+      "title": "Distribuicao com Pacotes",
+      "hook": "Temos 74 figurinhas para dividir entre 3 amigos: 7 envelopes fechados com 10 cada e 4 figurinhas soltas.",
+      "instruction": "Arraste os envelopes de 10 da bandeja para entregar o maximo possível de pacotes inteiros e iguais para os 3 amigos.",
+      "initial_state_description": "Bandeja superior com 7 envelopes marcados com '10' e 4 figurinhas soltas marcadas com '1'. Três bandejas receptoras abaixo (Amigo A, B e C) vazias.",
+      "svg_specification": "viewBox 0 0 500 320. Fundo em tom suave #f8fafc. Topo com 7 retângulos amarelos representados como envelopes (#f59e0b, 34x24 px) marcados com '10' e 4 círculos pequenos (#10b981) marcados com '1'. Abaixo, 3 caixas receptoras cinza (#e2e8f0, rx=10) com rótulos Amigo 1, Amigo 2 e Amigo 3. Os envelopes podem ser arrastados diretamente para as caixas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "amigo1Pacotes === 2 && amigo2Pacotes === 2 && amigo3Pacotes === 2 && envelopesRestantes === 1",
+      "correct_feedback": {
+        "title": "Saltos bem calculados",
+        "explanation": "Cada amigo recebeu 2 pacotes de 10 (20 figurinhas cada). Sobrou 1 pacote fechado de 10, que podera agora ser aberto e somado as 4 figurinhas soltas para a próxima etapa."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante entrega 3 pacotes para um e 2 para os outros.",
+          "feedback": {
+            "title": "Mantenha a igualdade nos pacotes",
+            "explanation": "Para a distribuicao ser justa, todos os amigos devem receber a mesma quantidade de pacotes de 10."
+          }
+        },
+        {
+          "condition_description": "Estudante coloca apenas 1 pacote em cada amigo deixando 4 sobrando.",
+          "feedback": {
+            "title": "Ainda sobram muitos pacotes",
+            "explanation": "Se sobraram 4 envelopes de 10 na mesa e temos 3 amigos, não é possível entregar mais um pacote para cada um?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste os envelopes",
+        "explanation": "Entregue a mesma quantidade de envelopes de 10 para os três amigos sem que sobrem 3 ou mais envelopes na mesa."
+      }
+    },
+    {
+      "step_id": "step-5-conectar-as-recomposicoes",
+      "pedagogical_intent": "Consolidar a relação estrutural entre grupos formados, sobra e total através do pareamento ativo de expressoes.",
+      "why_this_mechanic": "O emparelhamento tátil (drag_match) exige conectar situações descritas em grupos e restos com seus respectivos totais globais, sintetizando os padrões vistos em telas anteriores.",
+      "step_type": "drag_match",
+      "title": "Pareando Situações e Totais",
+      "hook": "Diferentes mesas terminaram suas divisões. Cada situação corresponde a uma quantidade inicial exata de itens.",
+      "instruction": "Arraste cada situação até o valor total original correspondente.",
+      "initial_state_description": "Quatro cards de situações na coluna esquerda desemparelhados de quatro caixas de totais na coluna direita.",
+      "svg_specification": "viewBox 0 0 500 280. Disposição de duas colunas harmoniosas no estilo editorial flat. Coluna esquerda com 4 cartões cinza claro (#f1f5f9) de cantos arredondados: '4 grupos de 7 com sobra 2', '6 grupos de 5 com sobra 4', '3 grupos de 9 com sobra 1', '5 grupos de 6 com sobra 0'. Coluna direita com 4 slots neutros (#e2e8f0) contendo os valores: '30', '28', '34', '30' embaralhados.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "matchMap['4 grupos de 7 com sobra 2'] === '30' && matchMap['6 grupos de 5 com sobra 4'] === '34' && matchMap['3 grupos de 9 com sobra 1'] === '28' && matchMap['5 grupos de 6 com sobra 0'] === '30_exato'",
+      "correct_feedback": {
+        "title": "Conexões impecaveis",
+        "explanation": "Você reconstruiu com precisão cada total: multiplicando o número de grupos pelo seu tamanho e acrescentando a sobra final."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante inverte os pares de 30 e 34.",
+          "feedback": {
+            "title": "Revise as multiplicacoes",
+            "explanation": "Calcule passo a passo: 6 grupos de 5 resulta em 30. Com mais 4 na sobra, para quanto vai esse total?"
+          }
+        },
+        {
+          "condition_description": "Estudante conecta 4 grupos de 7 a 28, esquecendo a sobra 2.",
+          "feedback": {
+            "title": "A sobra precisa entrar na conta",
+            "explanation": "Quatro vezes 7 da 28. Mas havia 2 itens restantes na mesa. Some-os ao 28 para encontrar o valor correto."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na regra da recomposição",
+        "explanation": "Calcule o total de itens dentro dos grupos e depois some as fichas que ficaram soltas."
+      }
+    },
+    {
+      "step_id": "step-6-o-limite-da-sobra",
+      "pedagogical_intent": "Formalizar indutivamente que o maior resto possível em qualquer divisão é exatamente uma unidade menor que o divisor.",
+      "why_this_mechanic": "A questao de reflexao maiêutica desconstroi o equivoco de achar que a sobra pode ser igual ao divisor ou que não ha limite maximo para o resto.",
+      "step_type": "multiple_choice",
+      "title": "O Maior Resto Possível",
+      "hook": "Imagine que você esta dividindo um punhado enorme de balas igualmente entre 8 colegas.",
+      "instruction": "Qual e o maior número de balas que pode sobrar na mesa quando a divisão terminar?",
+      "initial_state_description": "Ilustração no topo com 8 pratinhos vazios dispostos em círculo é uma interrogação no centro. Quatro opções conceituais listadas abaixo.",
+      "svg_specification": "viewBox 0 0 500 220. Oito pequenos pratos ilustrados em tons neutros (#cbd5e1, rx=8) organizados em semicirculo ao redor de uma mesa central de madeira clara (#fed7aa). No centro, um balao socrático azul com icone de duvida.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Podem sobrar 8 balas, pois ha exatamente 8 colegas para recebe-las."
+        },
+        {
+          "id": "opt-2",
+          "label": "O maior resto possível e 7 balas, pois se sobrassem 8 poderiamos dar mais uma para cada colega."
+        },
+        {
+          "id": "opt-3",
+          "label": "Não existe limite para a sobra, desde que o número total inicial de balas seja bem grande."
+        },
+        {
+          "id": "opt-4",
+          "label": "O maior resto possível e 1 bala, porque a divisão sempre busca sobrar o minimo."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Domínio absoluto do limite",
+        "explanation": "Exatamente. Se sobrassem 8 balas para 8 colegas, a partilha não estaria encerrada: cada um ganharia mais uma bala e a sobra seria zero. Por isso, a maior sobra possível para 8 caixas e sempre 7."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante seleciona opt-1 acreditando que o resto pode empatar com o divisor.",
+          "feedback": {
+            "title": "Pense no que aconteceria com 8 balas",
+            "explanation": "Se sobraram 8 balas e temos 8 colegas na sua frente, você guardaria essas balas ou entregaria mais uma para cada um?"
+          }
+        },
+        {
+          "condition_description": "Estudante escolhe opt-3 achando que o tamanho do dividendo determina o tamanho da sobra.",
+          "feedback": {
+            "title": "O que manda e o número de grupos",
+            "explanation": "Mesmo que você tenha 10 mil balas, se esta distribuindo entre 8 colegas, nunca podera sobrar 8 ou mais, pois mais uma rodada inteira seria distribuida."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Avalie o momento de parar",
+        "explanation": "Lembre-se: a distribuicao só empaca quando a quantidade de itens na mesa for menor do que o número de pessoas que esperam."
+      }
+    },
+    {
+      "step_id": "step-7-sintese-de-maestria",
+      "pedagogical_intent": "Sintetizar as três leis fundamentais da mecanica de repartir (partilha equitativa, limite estrito do resto e formula da recomposição).",
+      "why_this_mechanic": "Uma tela conceitual panoramica com ilustração vetorial no estilo editorial flat consolida a jornada inteira sem o atrito de testes adicionais, celebrando a conquista do nivel de domínio.",
+      "step_type": "conceptual_screen",
+      "title": "A Engrenagem da Partilha",
+      "hook": "Você decifrou todos os segredos de como repartir, controlar sobras e reconstruir totais com precisão.",
+      "instruction": "Observe como os três princípios fundamentais se conectam para formar o mecanismo completo da divisão.",
+      "initial_state_description": "Infografico editorial ilustrando a relação entre total, grupos formados, caixas receptoras e sobra, com layout harmonioso.",
+      "svg_specification": "viewBox 0 0 500 320. Ilustração editorial flat de alta precisão. No centro, uma balança de madeira polida e metal (#334155, #94a3b8) apoiada sobre base sólida. No prato esquerdo, um bloco unico marcado como 'Total (Dividendo)'. No prato direito, varios blocos idênticos agrupados marcados como 'Grupos × Caixas' somados a um pequeno peso dourado marcado como 'Resto (< Caixas)'. Paleta em tons ardoria (#1e293b), azul royal (#2563eb) e toques em ambar (#f59e0b). Vetores limpos com sombras de deslocamento.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "true",
+      "correct_feedback": {
+        "title": "Mestre da partilha",
+        "explanation": "Você compreendeu que repartir não e apenas fazer contas de cabeca, mas entender uma lei universal de equilíbrio: formar grupos iguais, respeitar o teto do resto e reconstruir o total quando quiser."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Avance para consolidar",
+        "explanation": "Aprecie a relação entre os grupos e o resto antes de concluir o curso."
+      }
+    }
+  ]
+}

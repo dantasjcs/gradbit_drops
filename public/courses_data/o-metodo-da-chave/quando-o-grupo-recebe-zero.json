@@ -1,0 +1,265 @@
+{
+  "lesson_id": "quando-o-grupo-recebe-zero",
+  "title": "Quando o Grupo Recebe Zero",
+  "description": "Descubra o que fazer com calma quando as peças da rodada não são suficientes para dar uma inteira para cada um na partilha.",
+  "steps": [
+    {
+      "step_id": "step-1-a-rodada-que-trava",
+      "pedagogical_intent": "Vivenciar concretamente o dilema de tentar partilhar peças quando a quantidade disponível é menor que o número de participantes, percebendo que ninguém pode receber uma peça inteira.",
+      "why_this_mechanic": "A manipulação tátil direta permite que o estudante sinta o impasse nas mãos: ao tentar arrastar 2 barras de dezena para 3 caixas, ele constata empiricamente a impossibilidade física de entregar 1 barra completa para cada caixa sem quebrar.",
+      "step_type": "svg_interactive",
+      "title": "A rodada que parece travar",
+      "hook": "Imagine que você está organizando 3 estojos e sobram exatamente 2 barras de dezena para distribuir entre eles.",
+      "instruction": "Tente arrastar as barras de dezena da bancada central para colocar uma em cada estojo.",
+      "initial_state_description": "Três estojos vazios alinhados horizontalmente na base e 2 barras de dezenas na bancada superior central. O sistema ainda não realizou nenhuma tentativa de entrega.",
+      "svg_specification": "viewBox='0 0 500 320'. Fundo neutro suave #f8fafc. Na parte superior, uma bancada cinza-ardósia (#e2e8f0, rx='8') com 2 barras verticais azuis (#2563eb, rx='4', largura 28px, altura 80px) representando dezenas com divisões discretas gravadas. Na parte inferior, 3 estojos abertos com bordas arredondadas e contorno tracejado (#94a3b8, preenchimento #ffffff), rotulados como 'Estojo 1', 'Estojo 2' e 'Estojo 3'. As barras possuem alça tátil central arrastável via PointerEvents diretamente para os estojos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "userAttemptedDistribution === true && unallocatedBarsCount === 2",
+      "correct_feedback": {
+        "title": "Impasse constatado",
+        "explanation": "Temos 2 barras para 3 estojos. Se déssemos uma para o primeiro é uma para o segundo, o terceiro ficaria sem nada, quebrando a regra de dar exatamente o mesmo para todos. Portanto, nesta rodada de dezenas, cada estojo recebe rigorosamente zero barras inteiras."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O aluno tenta forçar a entrega desigual deixando um estojo vazio.",
+          "feedback": {
+            "title": "Todos recebem igual",
+            "explanation": "Na nossa partilha, a regra de ouro é a justiça total: todos os estojos precisam ganhar a mesma quantia nesta rodada. Se não há peças suficientes para todos levarem pelo menos uma, quantas peças inteiras cada um consegue levar?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a quantidade",
+        "explanation": "Conte as barras disponíveis e o número de estojos. É possível entregar uma barra inteira para cada estojo sem faltar para ninguém?"
+      }
+    },
+    {
+      "step_id": "step-2-o-registro-do-zero",
+      "pedagogical_intent": "Formalizar que receber 'nada' em uma ordem decimal específica não é um erro ou motivo de pânico, mas sim um valor numérico real que deve ser registrado como 0.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta o impulso comum de ignorar a rodada ou pular a casa decimal, forçando o estudante a escolher conscientemente o registro correto da quantidade recebida.",
+      "step_type": "multiple_choice",
+      "title": "Registrando a rodada",
+      "hook": "Quando cada estojo não recebe nenhuma barra inteira de dezena, precisamos anotar exatamente o que aconteceu.",
+      "instruction": "Qual número representa com precisão quantas barras de dezena cada um dos 3 estojos acabou de ganhar?",
+      "initial_state_description": "Nenhuma alternativa selecionada. Quatro opções de cartões verticais neutros.",
+      "svg_specification": "viewBox='0 0 500 240'. Fundo #f8fafc. Desenho vetorial estilizado de uma prancheta de anotações (#ffffff, contorno #cbd5e1, sombra sólida #94a3b8) com um marcador de chave de divisão. Ao lado, os 3 estojos com o símbolo '0' desenhado em contorno suave acima de cada um, indicando ganho nulo de barras inteiras.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Não anotamos nada e pulamos direto para as moedas"
+        },
+        {
+          "id": "opt-2",
+          "label": "Anotamos 1 porque quase deu para completar"
+        },
+        {
+          "id": "opt-3",
+          "label": "Anotamos 0 na posição das dezenas"
+        },
+        {
+          "id": "opt-4",
+          "label": "Anotamos 2 porque sobraram 2 barras na mesa"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Registro preciso",
+        "explanation": "Se cada estojo recebeu zero barras de dezena nesta etapa, o resultado da rodada é 0. Registrar o zero garante que a casa das dezenas não fique vazia nem desapareça da conta."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Selecionou opt-1 (pular sem anotar).",
+          "feedback": {
+            "title": "O perigo do espaço vazio",
+            "explanation": "Se você simplesmente pular essa casa sem anotar nada, o que acontece com a posição dos próximos números que você for calcular? Pense no valor de 205 comparado a 25."
+          }
+        },
+        {
+          "condition_description": "Selecionou opt-4 (anotou o que sobrou).",
+          "feedback": {
+            "title": "O que cada um ganhou?",
+            "explanation": "O número embaixo da chave sempre responde à pergunta: 'quanto cada participante recebeu nesta rodada?'. Os 2 que sobraram ainda estão na mesa, não foram entregues a cada estojo."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no ganho de cada um",
+        "explanation": "Lembre-se da pergunta fundamental da chave: quantas barras completas entraram em CADA estojo nesta rodada?"
+      }
+    },
+    {
+      "step_id": "step-3-o-guardiao-da-posicao",
+      "pedagogical_intent": "Compreender o papel do zero como guardião posicional que impede que ordens de grandeza colapsem (a diferença vital entre centenas e dezenas).",
+      "why_this_mechanic": "A tela conceitual com ilustração detalhada no estilo editorial flat consolida a intuição visual do valor posicional, preparando a mente do estudante para a troca sem sobrecarga mecânica.",
+      "step_type": "conceptual_screen",
+      "title": "O guardião da ordem",
+      "hook": "Esquecer de anotar o zero transforma duzentos e poucos em apenas vinte e poucos.",
+      "instruction": "Observe como o zero atua como uma âncora que mantém as centenas no lugar certo.",
+      "initial_state_description": "Tela conceitual pronta para visualização, apresentando diagrama posicional comparativo.",
+      "svg_specification": "viewBox='0 0 500 300'. Ilustração vetorial limpa em estilo editorial flat. No lado esquerdo, um cartão escuro (#1e293b, rx='12') exibindo o número '604' com destaque no algarismo central '0' em dourado âmbar (#f59e0b). Três colunas indicam 'Centena (6)', 'Dezena (0)' e 'Unidade (4)'. No lado direito, um cartão com alerta suave (#fee2e2, contorno #ef4444, rx='12') mostrando o número '64' com uma seta de interrogação indicando o colapso: sem a âncora do zero, o 6 que valia seiscentas unidades virou apenas sessenta.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "A âncora numérica",
+        "explanation": "O zero não é apenas 'ausência': na escrita dos números, ele é um escudo que impede que a centena caia para o lugar da dezena."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Compreensão da posição",
+        "explanation": "Observe a ilustração e compreenda a função do zero como marcador posicional antes de avançar."
+      }
+    },
+    {
+      "step_id": "step-4-a-troca-salvadora",
+      "pedagogical_intent": "Conectar a etapa de receber zero dezenas com a técnica já aprendida de desmanchar as barras restantes na casa vizinha (unidades).",
+      "why_this_mechanic": "Manipulação direta interativa: ao tocar no botão de desmanchar, as 2 barras que não puderam ser entregues inteiras se convertem em 20 cubinhos, que se somam às unidades já existentes, tornando a continuidade da conta natural e palpável.",
+      "step_type": "svg_interactive",
+      "title": "Desmanchando para continuar",
+      "hook": "O zero das dezenas já está anotado na chave. Mas o que faremos com as 2 barras de dezena que continuam na mesa?",
+      "instruction": "Acione o conversor para desmanchar as 2 barras em cubinhos soltos e juntar com as 4 moedas que já estavam esperando.",
+      "initial_state_description": "Na mesa central estão 2 barras azuis (dezenas) e 4 cubinhos amarelos (unidades). Um botão central tátil 'Desmanchar barras' está ativo.",
+      "svg_specification": "viewBox='0 0 500 320'. Fundo #f8fafc. Mesa central (#f1f5f9, contorno #cbd5e1, rx='12'). À esquerda da mesa, 2 barras azuis verticais (#2563eb, 10 cada). À direita da mesa, 4 pequenos cubos âmbar (#f59e0b, 1 unidade cada). No centro da mesa, um botão tátil em relevo (#0f172a, texto branco 'Desmanchar Dezenas', rx='8'). Ao acionar o botão, as 2 barras se fragmentam suavemente em 20 pequenos cubos que se juntam aos 4 cubos existentes, totalizando 24 cubos organizados em grade.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "barsDisassembled === true && totalUnitsReady === 24",
+      "correct_feedback": {
+        "title": "Caminho livre",
+        "explanation": "Exatamente! Como não conseguimos dar nenhuma barra inteira, anotamos 0 nas dezenas e trocamos as 2 barras por 20 unidades. Agora temos 24 unidades prontas para serem divididas igualmente entre os 3 estojos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante tenta arrastar unidades antes de desmanchar as barras.",
+          "feedback": {
+            "title": "Primeiro transforme tudo na mesma peça",
+            "explanation": "Para conseguir repartir tudo com justiça, precisamos transformar as dezenas restantes em cubinhos soltos."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Desmanche as barras",
+        "explanation": "Toque no botão para transformar as 2 dezenas restantes em 20 unidades soltas."
+      }
+    },
+    {
+      "step_id": "step-5-localizando-o-zero-na-chave",
+      "pedagogical_intent": "Reconhecer o momento exato em que o zero é grafado no algoritmo tradicional da chave, desmistificando o procedimento escrito.",
+      "why_this_mechanic": "O hotspot_click exige que o estudante identifique visualmente a posição do quociente onde o zero deve ser registrado, reforçando a relação entre o objeto concreto e a notação formal.",
+      "step_type": "hotspot_click",
+      "title": "Onde o zero se apoia",
+      "hook": "Veja a montagem da conta no papel: dividimos 6 centenas por 3 e deu 2 centenas. Em seguida, descemos o algarismo 2 das dezenas.",
+      "instruction": "Toque na posição sob a chave onde o resultado desta rodada das dezenas precisa ser registrado.",
+      "initial_state_description": "Diagrama da divisão de 624 por 3 armado na chave. O algarismo 2 já está abaixo da chave na casa das centenas. Três posições vazias pontilhadas aparecem como alvos clicáveis: casa das dezenas no quociente, resto da centena e dividendo.",
+      "svg_specification": "viewBox='0 0 500 280'. Fundo #ffffff. Diagrama estilizado com traço escuro (#334155, largura 3px) da chave de divisão: dividendo 624, divisor 3. Abaixo da chave, o algarismo '2' (em azul #2563eb) ocupa a casa das centenas. Ao lado dele, três círculos transparentes com borda pontilhada cinza funcionam como hotspots de toque: 'spot-dezenas-quociente' (logo após o algarismo 2), 'spot-resto' (embaixo da linha de subtração) e 'spot-topo' (acima do dividendo).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-dezenas-quociente'",
+      "correct_feedback": {
+        "title": "Posição certeira",
+        "explanation": "Muito bem! O zero entra no quociente exatamente ao lado do 2, registrando que cada um ganhou 0 dezenas inteiras. Assim, o resultado já tem '20_' e aguarda as unidades finais."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Clicou na região do resto ou dividendo.",
+          "feedback": {
+            "title": "Onde fica o resultado?",
+            "explanation": "Lembre-se de onde anotamos a quantidade que cada pessoa recebe: sempre embaixo da chave, logo após o algarismo da rodada anterior."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Busque o quociente",
+        "explanation": "Toque no espaço reservado para o resultado da rodada, embaixo do traço da chave."
+      }
+    },
+    {
+      "step_id": "step-6-concluindo-a-partilha",
+      "pedagogical_intent": "Completar com sucesso a partilha das 24 unidades restantes após o registro do zero, obtendo o resultado final sem hesitação.",
+      "why_this_mechanic": "O preenchimento de lacuna livre consolida a autonomia do estudante, que agora calcula a etapa final das unidades (24 dividido por 3) aplicando os primeiros princípios construídos.",
+      "step_type": "fill_in_the_blank",
+      "title": "A rodada final",
+      "hook": "Temos 24 moedas de uma unidade na mesa para dividir igualmente entre os 3 estojos.",
+      "instruction": "Digite quantas moedas de unidade cada estojo vai receber para encerrar a conta.",
+      "initial_state_description": "Campo numérico vazio aguardando o valor de unidades por estojo. Visualmente, a mesa mostra 24 moedas organizadas em 3 fileiras prontas para distribuição.",
+      "svg_specification": "viewBox='0 0 500 220'. Fundo #f8fafc. Três estojos alinhados com seus conteúdos parciais visíveis: cada um tem 2 placas de centena e 0 barras de dezena. No centro, 24 moedas douradas (#f59e0b, rx='50%') agrupadas ordenadamente, prontas para serem repartidas entre os 3 estojos.",
+      "interaction_options": [],
+      "fill_blank_target": "8",
+      "correct_condition": "userAnswer === '8'",
+      "correct_feedback": {
+        "title": "Conta redonda",
+        "explanation": "Perfeito! 24 dividido por 3 resulta em 8 unidades para cada um. Juntando as 2 centenas, 0 dezenas e 8 unidades, cada estojo recebeu exatamente 208."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante digita 24 ou divide por 2.",
+          "feedback": {
+            "title": "Repartindo igualmente",
+            "explanation": "Pense na tabuada do 3: qual número multiplicado por 3 dá exatamente 24 moedas?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na tabuada",
+        "explanation": "Distribua 24 moedas igualmente entre os 3 estojos. Quantas moedas cabem em cada um?"
+      }
+    },
+    {
+      "step_id": "step-7-conectando-os-momentos",
+      "pedagogical_intent": "Sintetizar as três etapas cruciais que ocorrem quando uma rodada não atinge a quantidade mínima para partilha: constatação da falta, anotação do zero e troca na ordem vizinha.",
+      "why_this_mechanic": "O pareamento tátil (drag_match) com 3 pares essenciais consolida a sequência de causa e efeito mental, garantindo que o estudante saiba exatamente o que fazer em qualquer divisão futura com zero intercalado.",
+      "step_type": "drag_match",
+      "title": "O passo a passo sem sustos",
+      "hook": "Agora você domina o mistério da rodada vazia. Conecte cada situação à atitude correta.",
+      "instruction": "Arraste cada momento da partilha até a atitude correspondente para fechar o processo.",
+      "initial_state_description": "Três cartões de situações à esquerda desemparelhados é três cartões de atitudes à direita aguardando conexão.",
+      "svg_specification": "viewBox='0 0 500 260'. Fundo #f8fafc. Ilustração de três pares conceituais organizados com cartões em relevo (#ffffff, borda #e2e8f0, sombra suave). Ícones geométricos minimalistas de barras e moedas representam cada fase da divisão.",
+      "interaction_options": [
+        {
+          "id": "pair-1-origem",
+          "label": "As peças da rodada não dão nem uma para cada"
+        },
+        {
+          "id": "pair-1-destino",
+          "label": "Registra 0 no quociente dessa ordem"
+        },
+        {
+          "id": "pair-2-origem",
+          "label": "Sobraram peças da ordem que não puderam ser entregues"
+        },
+        {
+          "id": "pair-2-destino",
+          "label": "Troca na casa vizinha desmanchando em 10 menores"
+        },
+        {
+          "id": "pair-3-origem",
+          "label": "As novas peças menores se somam às que já existiam"
+        },
+        {
+          "id": "pair-3-destino",
+          "label": "Continua a divisão normalmente na próxima ordem"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "pair-1-origem matched pair-1-destino && pair-2-origem matched pair-2-destino && pair-3-origem matched pair-3-destino",
+      "correct_feedback": {
+        "title": "Domínio absoluto",
+        "explanation": "Você desvendou o maior segredo da divisão na chave: o zero nunca é um erro de percurso, é apenas a forma honesta de anotar que naquela rodada ninguém levou uma peça inteira antes da próxima troca."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Inversão entre registrar o zero e desmanchar as peças.",
+          "feedback": {
+            "title": "A ordem dos fatos",
+            "explanation": "Primeiro nós registramos o que cada um ganhou nesta rodada (zero). Só depois pegamos o que sobrou na mesa para desmanchar na casa seguinte."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise a causa e efeito",
+        "explanation": "Conecte o que acontece na mesa com a ação correspondente no papel."
+      }
+    }
+  ]
+}

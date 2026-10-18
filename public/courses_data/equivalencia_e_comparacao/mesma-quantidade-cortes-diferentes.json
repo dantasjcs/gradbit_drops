@@ -1,0 +1,212 @@
+{
+  "lesson_id": "mesma-quantidade-cortes-diferentes",
+  "title": "Mesma Quantidade, Cortes Diferentes",
+  "description": "Descubra como uma metade de uma pizza representa exatamente a mesma quantidade que dois quartos, mudando apenas o jeito de cortar.",
+  "steps": [
+    {
+      "step_id": "step-1-acolhimento-metade",
+      "pedagogical_intent": "Ativar a intuição elementar de partilha e identificar visualmente a metade de uma pizza como um ponto de referência seguro.",
+      "why_this_mechanic": "A interação direta de clique sobre a fatia oferece um ganho cognitivo imediato e descontraído (quick win), confirmando a percepção visual do aluno sobre o que significa dividir algo ao meio.",
+      "step_type": "hotspot_click",
+      "title": "O ponto de partida da pizza",
+      "hook": "Imagine que você acabou de pedir uma pizza redonda e deliciosa para dividir com seu melhor amigo.",
+      "instruction": "Toque na porção que representa exatamente a metade que ficou para você.",
+      "initial_state_description": "Uma pizza redonda vista de cima, dividida ao meio por um corte vertical nítido. O lado esquerdo está com preenchimento levemente translúcido e o lado direito está vazio, aguardando a seleção do estudante.",
+      "svg_specification": "viewBox 0 0 500 320. Prato circular escuro (#1e293b) ao centro, contendo uma pizza com borda dourada (#f59e0b) e molho vermelho suave (#ef4444). Uma linha de corte vertical divide a pizza em duas metades perfeitamente simétricas (raio de 110px). A metade esquerda é uma região interativa suave (#f8fafc com opacidade 0.2) e a metade direita é uma região espelhada sem realce.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'metade-esquerda'",
+      "correct_feedback": {
+        "title": "Percepção certeira",
+        "explanation": "Você separou a pizza inteira em duas partes exatamente do mesmo tamanho. Cada uma dessas partes é uma metade."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante clica fora da pizza ou na borda vazia.",
+          "feedback": {
+            "title": "Olhe para a massa",
+            "explanation": "Procure tocar diretamente sobre a fatia que preenche o lado esquerdo da pizza dividida ao meio."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a divisão",
+        "explanation": "Uma das metades está delimitada na pizza. Experimente tocar sobre a porção visível que preenche meio prato."
+      }
+    },
+    {
+      "step_id": "step-2-o-segundo-corte",
+      "pedagogical_intent": "Observar que fazer um novo corte sem retirar nem acrescentar massa preserva integralmente a quantidade total de pizza.",
+      "why_this_mechanic": "O comparador visual deslizante permite que o estudante veja a transição física do corte horizontal acontecer sobre a mesma pizza, isolando o efeito puramente geométrico da faca.",
+      "step_type": "before_after_slider",
+      "title": "Passando a faca novamente",
+      "hook": "Se você passar a faca na horizontal, atravessando a pizza de ponta a ponta, a comida não diminui nem aumenta de tamanho.",
+      "instruction": "Deslize o controle para ver o que acontece quando dividimos cada metade ao meio mais uma vez.",
+      "initial_state_description": "O controle deslizante inicia na posição esquerda (mostrando a pizza dividida em 2 metades). Ao ser movido para a direita, revela a mesma pizza agora cortada em 4 pedaços iguais.",
+      "svg_specification": "viewBox 0 0 500 320. Ilustração em estilo editorial dividida verticalmente pelo manípulo do controle. À esquerda: pizza cortada apenas ao meio na vertical (2 fatias grandes). À direita: a mesma pizza cortada com uma cruz completa (4 fatias menores e idênticas). Cores quentes (#f59e0b, #ea580c) e fundo neutro ardósia (#0f172a). Linha divisória vertical cinza (#94a3b8) com botão circular de arrasto.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderProgress >= 0.85",
+      "correct_feedback": {
+        "title": "Quantidade intacta",
+        "explanation": "Ao fazer mais um corte, a quantidade total de massa continuou a mesma. O que mudou foi o número e o tamanho de cada fatia."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante mexe minimamente no controle sem revelar a transformação completa.",
+          "feedback": {
+            "title": "Vá até o final",
+            "explanation": "Arraste o cursor suavemente até a outra extremidade para observar como o segundo corte redesenha as fatias."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Explore o movimento",
+        "explanation": "Deslize a linha divisória de um lado para o outro para comparar a pizza em duas partes e em quatro partes."
+      }
+    },
+    {
+      "step_id": "step-3-reunindo-os-quartos",
+      "pedagogical_intent": "Vivenciar que dois quartos cobrem com precisão milimétrica a mesma área que cobria uma metade.",
+      "why_this_mechanic": "A manipulação tátil direta da fatia até o prato oposto faz o estudante sentir fisicamente o encaixe, eliminando a ilusão de que pedaços menores significam menos comida quando agrupados.",
+      "step_type": "svg_interactive",
+      "title": "Encaixando os pedaços",
+      "hook": "Agora que a pizza tem quatro pedaços iguais, cada fatia é chamada de um quarto.",
+      "instruction": "Arraste o segundo quarto da pizza para o prato de teste para ver quantas fatias pequenas preenchem o mesmo espaço da metade original.",
+      "initial_state_description": "Na esquerda, uma metade inteira como gabarito sombreado. Na direita, um prato com 1 quarto já posicionado e outro quarto destacado aguardando o arrasto para completar o prato.",
+      "svg_specification": "viewBox 0 0 500 320. Dois pratos lado a lado. Prato A (esquerda): sombra exata de uma metade (1/2) em azul claro translúcido (#38bdf8, opacidade 0.3). Prato B (direita): círculo com um quarto já assentado (#f59e0b) e um segundo quarto destacado com contorno brilhante (#2563eb) permitindo arrasto manual direto com tolerância magnética de 25px ao aproximar da vaga correspondente.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "draggedQuarterPlaced === true",
+      "correct_feedback": {
+        "title": "Encaixe perfeito",
+        "explanation": "Dois pedaços menores de um quarto se uniram para cobrir com exatidão a mesmíssima área ocupada por aquela única metade grande."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante solta o quarto fora da cavidade vazia.",
+          "feedback": {
+            "title": "Quase no lugar",
+            "explanation": "Tente soltar a fatia bem ao lado da outra, preenchendo a metade do prato da direita."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste a posição",
+        "explanation": "Mova a fatia móvel para formar um bloco contínuo com a primeira fatia pequena."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-metade-e-quartos",
+      "pedagogical_intent": "Consolidar a equivalência visual entre 1 parte de 2 e 2 partes de 4, percebendo que números diferentes podem descrever a mesmíssima quantia de alimento.",
+      "why_this_mechanic": "Uma tela conceitual com ilustração em estilo editorial permite uma pausa cognitiva essencial para sintetizar a descoberta anterior sem pressão de teste.",
+      "step_type": "conceptual_screen",
+      "title": "O segredo dos nomes diferentes",
+      "hook": "Uma metade é dois quartos parecem nomes distantes, mas no estômago eles ocupam exatamente o mesmo espaço.",
+      "instruction": "Análise como o mesmo prato de pizza pode ser descrito de duas formas equivalentes apenas variando o número de fatias.",
+      "initial_state_description": "Ilustração vetorial estática em estilo editorial comparando a fatia única de metade com as duas fatias de um quarto posicionadas lado a lado em uma balança de pratos equilibrada.",
+      "svg_specification": "viewBox 0 0 500 320. Ilustração em estilo editorial. No centro, uma balança clássica de pratos em ardósia e azul escuro (#0f172a, #1e293b, #2563eb). No prato da esquerda, uma fatia contínua correspondente a meia pizza (#f59e0b). No prato da direita, duas fatias separadas de um quarto (#f59e0b), unidas por uma pequena linha tracejada. O ponteiro central marca perfeito equilíbrio vertical. Textos informativos limpos em cartões flutuantes: '1 fatia de 2 partes' à esquerda e '2 fatias de 4 partes' à direita.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Equilíbrio absoluto",
+        "explanation": "Você percebeu que falar em 1 de 2 metades ou em 2 de 4 quartos descreve exatamente a mesma quantidade real de comida."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe os pratos",
+        "explanation": "A balança nivelada confirma que nenhuma das porções é maior ou mais pesada que a outra."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-da-fome",
+      "pedagogical_intent": "Desconstruir o erro conceitual clássico de achar que mais pedaços sempre significam mais comida, confrontando diretamente a contagem com o tamanho das porções.",
+      "why_this_mechanic": "A múltipla escolha reflexiva força o estudante a justificar o raciocínio em vez de confiar na ilusão ingênua de que o número maior '2' é superior a '1'.",
+      "step_type": "multiple_choice",
+      "title": "Quem comeu mais pizza?",
+      "hook": "No jantar, Mariana comeu 1 fatia grande de uma pizza cortada em 2 metades. Lucas comeu 2 fatias de uma pizza idêntica que havia sido cortada em 4 quartos.",
+      "instruction": "Pensando na quantidade real de pizza que foi comida, quem comeu mais?",
+      "initial_state_description": "Três opções de resposta apresentadas em cards verticais limpos, sem nenhuma opção pré-selecionada.",
+      "svg_specification": "viewBox 0 0 500 240. Dois pratos circulares lado a lado em fundo neutro (#0f172a). Prato de Mariana à esquerda contendo 1 fatia grande de meia pizza (#f59e0b). Prato de Lucas à direita contendo 2 fatias de um quarto (#ea580c), destacando a linha de corte entre elas. Ambos os pratos ocupam exatamente a mesma área de meio círculo.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Lucas comeu mais, porque dois pedaços é sempre mais do que um pedaço."
+        },
+        {
+          "id": "opt-2",
+          "label": "Mariana comeu mais, porque a fatia única dela era bem maior."
+        },
+        {
+          "id": "opt-3",
+          "label": "Os dois comeram rigorosamente a mesma quantidade de pizza."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Raciocínio brilhante",
+        "explanation": "Lucas tinha mais fatias na mão, mas cada fatia dele tinha metade do tamanho da fatia de Mariana. No final das contas, o volume total de pizza ingerido foi idêntico."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante seleciona a opção de Lucas se apoiando apenas na contagem de pedaços.",
+          "feedback": {
+            "title": "Atenção ao tamanho",
+            "explanation": "Ter mais pedaços garante mais comida se esses pedaços forem menores? Lembre-se de quantos quartos precisávamos para preencher uma metade inteira."
+          }
+        },
+        {
+          "condition_description": "O estudante seleciona a opção de Mariana por reparar que o pedaço dela é largo.",
+          "feedback": {
+            "title": "Junte os pedaços",
+            "explanation": "A fatia de Mariana é grande, mas o que acontece se você juntar lado a lado as duas fatias menores de Lucas?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no prato",
+        "explanation": "Compare o espaço coberto pela comida nos dois pratos. As porções ocupam áreas diferentes ou iguais?"
+      }
+    },
+    {
+      "step_id": "step-6-quantos-quartos-completam",
+      "pedagogical_intent": "Fixar a relação numérica invariante de que são necessários exatamente 2 quartos para igualar 1 metade, consolidando a intuição por trás de 1/2 = 2/4.",
+      "why_this_mechanic": "A inserção numérica ativa obriga a recuperação de memória e o fechamento conceitual autônomo, sem apoios de alternativas sugeridas.",
+      "step_type": "fill_in_the_blank",
+      "title": "A conta dos pedaços",
+      "hook": "Depois de observar e comparar os cortes, a regra fica muito clara para qualquer pizza redonda.",
+      "instruction": "Digite o número exato de quartos de pizza que você precisa juntar para conseguir exatamente 1 metade inteira.",
+      "initial_state_description": "Campo de digitação numérico limpo posicionado abaixo de um esquema com uma pizza cortada em 4 partes.",
+      "svg_specification": "viewBox 0 0 500 240. Prato central com uma pizza inteira dividida em 4 quadrantes. O semicírculo superior está iluminado com linha dourada indicando uma metade pretendida. Uma interrogação sóbria e discreta (#94a3b8) convida à contagem dos quartos necessários para cobri-la.",
+      "interaction_options": [],
+      "fill_blank_target": "2",
+      "correct_condition": "studentInput.trim() === '2'",
+      "correct_feedback": {
+        "title": "Domínio completo",
+        "explanation": "Exatamente dois pedaços de um quarto formam uma metade perfeita. O corte mudou, o número de fatias mudou, mas a quantidade de pizza continuou idêntica."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante responde 4 pensando na pizza inteira.",
+          "feedback": {
+            "title": "Atenção ao alvo",
+            "explanation": "Quatro pedaços formariam a pizza inteira de ponta a ponta. Quantos pedaços bastam para preencher apenas metade dela?"
+          }
+        },
+        {
+          "condition_description": "O estudante responde 1.",
+          "feedback": {
+            "title": "Pedaço pequeno",
+            "explanation": "Um quarto sozinho preenche apenas um pedaço do prato. Quantos desses são precisos para alcançar a metade?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise o prato",
+        "explanation": "Pense em quantas fatias pequenas de um quarto cabem lado a lado dentro de uma fatia de metade."
+      }
+    }
+  ]
+}

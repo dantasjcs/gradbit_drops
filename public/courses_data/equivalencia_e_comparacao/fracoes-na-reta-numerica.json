@@ -1,0 +1,281 @@
+{
+  "lesson_id": "fracoes-na-reta-numerica",
+  "title": "O Endereço das Frações na Reta",
+  "description": "Descubra como levar as fatias de pizza para uma fita métrica e encontre a posição exata de cada fração entre o 0 e o 1.",
+  "steps": [
+    {
+      "step_id": "step-1-esticando-a-fita",
+      "pedagogical_intent": "Promover a transição intuitiva do modelo circular de área para o modelo linear de comprimento, percebendo que uma unidade inteira pode ser esticada como uma linha do zero até um.",
+      "why_this_mechanic": "O uso de uma tela conceitual com ilustração de alto padrão é ideal para desarmar a ideia fixa de que fração é apenas fatia de comida, apresentando a régua como uma ponte visual limpa e sem ruídos mecânicos desnecessários.",
+      "step_type": "conceptual_screen",
+      "title": "Além da fatia de pizza",
+      "hook": "Até agora, pensamos em frações cortando pizzas e chocolates. Mas e se esticássemos essa mesma quantidade em uma fita métrica?",
+      "instruction": "Observe como uma tira inteira vai do ponto de partida 0 até a marca de chegada 1 metro.",
+      "initial_state_description": "Ilustração estática comparando uma barra de chocolate de 1 metro alinhada exatamente sobre uma linha reta graduada de 0 a 1.",
+      "svg_specification": "viewBox '0 0 500 240'. Estilo Editorial Flat com tons ardósia (#0f172a, #334155), azuis (#2563eb, #eff6ff) e detalhes quentes (#f59e0b). No topo, uma barra retangular representando 1 bloco inteiro de comprimento 360px (x=70 a x=430, y=50, altura 30px, rx=6, preenchimento #3b82f6). Logo abaixo, a 50px de distância, uma reta horizontal sólida (#334155, traço 4px) com duas marcas verticais destacadas: o início com traço vertical em x=70 rotulado com '0' grande e a chegada em x=430 rotulada com '1'. Linhas verticais pontilhadas sutis (#94a3b8) conectam o início e o fim da barra aos pontos 0 e 1 da reta.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "A reta é uma trilha contínua",
+        "explanation": "Assim como 1 chocolate inteiro representa uma unidade completa, o espaço que vai do 0 até o 1 na reta representa o nosso trajeto inteiro."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe a fita",
+        "explanation": "Repare que o número 0 marca onde a caminhada começa e o 1 marca o final de 1 unidade completa."
+      }
+    },
+    {
+      "step_id": "step-2-o-ponto-medio",
+      "pedagogical_intent": "Construir a noção de que 1/2 na reta é o ponto exato que divide a distância entre 0 e 1 em duas partes de mesmo comprimento.",
+      "why_this_mechanic": "A manipulação direta de um marcador deslizante sobre a reta permite ao aluno experimentar visualmente a simetria espacial de uma metade em vez de apenas memorizar uma definição abstrata.",
+      "step_type": "svg_interactive",
+      "title": "Parada na metade do caminho",
+      "hook": "Se você der exatamente metade de um passo de 1 metro, onde seus pés vão parar?",
+      "instruction": "Arraste o pino deslizante sobre a reta até posicioná-lo no ponto exato que representa 1/2.",
+      "initial_state_description": "Reta graduada de 0 a 1. O pino interativo começa na posição 0.15 (próximo do início) e pode ser arrastado livremente sem mudar de cor durante o movimento.",
+      "svg_specification": "viewBox '0 0 500 220'. Linha reta horizontal cinza-ardósia (#334155, traço 4px) de x=80 (marca 0) a x=400 (marca 1). Um pino circular azul-marinho (#1e40af, raio 14px, centro com ponto branco rx=4) com haste vertical de 24px repousa sobre a reta. O aluno arrasta diretamente o pino na horizontal entre x=80 e x=400. Não existem sliders externos adicionais. Marcadores de extremidade com rótulos tipográficos '0' e '1'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Math.abs(pinX - 240) <= 12",
+      "correct_feedback": {
+        "title": "Equilíbrio perfeito",
+        "explanation": "O ponto de 1/2 divide a distância de 0 a 1 em dois trechos de comprimentos rigorosamente iguais."
+      },
+      "common_errors": [
+        {
+          "condition_description": "pinX < 210",
+          "feedback": {
+            "title": "Trecho muito curto",
+            "explanation": "O trecho da esquerda ficou menor do que o trecho que resta até o 1. O ponto de metade precisa dividir o espaço em duas partes idênticas."
+          }
+        },
+        {
+          "condition_description": "pinX > 270",
+          "feedback": {
+            "title": "Passou da metade",
+            "explanation": "O trecho percorrido desde o 0 ficou bem maior do que a distância restante até o 1. Onde fica o ponto de equilíbrio perfeito?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste o pino",
+        "explanation": "Procure a posição onde a distância percorrida a partir do zero seja exatamente igual à distância restante até o número 1."
+      }
+    },
+    {
+      "step_id": "step-3-quantos-saltos",
+      "pedagogical_intent": "Compreender que o denominador determina em quantos intervalos iguais o espaço entre 0 e 1 deve ser repartido.",
+      "why_this_mechanic": "Uma questão de múltipla escolha reflexiva força o estudante a analisar a anatomia geométrica da reta (quantidade de intervalos versus quantidade de marcas divisórias), desconstruindo o equívoco clássico de contar tracinhos em vez de espaços.",
+      "step_type": "multiple_choice",
+      "title": "Contando os passos",
+      "hook": "Uma pulga quer pular do 0 até o 1 dando saltos de tamanho 1/4 da fita inteira.",
+      "instruction": "Para que cada salto tenha o tamanho de 1/4, em quantos trechos iguais o espaço entre 0 e 1 precisa ser dividido?",
+      "initial_state_description": "Ilustração estática mostrando a reta de 0 a 1 com pequenos arcos vazios de salto tracejados acima dela.",
+      "svg_specification": "viewBox '0 0 500 180'. Estilo Editorial Flat. Reta de 0 a 1 com x=80 e x=400. Acima da reta, uma silhueta estilizada de um pequeno gafanhoto em x=80 (#0f172a). Quatro pontos neutros dividem o segmento em 4 trechos com arcos suaves tracejados em azul claro (#93c5fd, traço 2px).",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Em 2 trechos iguais"
+        },
+        {
+          "id": "opt-2",
+          "label": "Em 3 trechos iguais"
+        },
+        {
+          "id": "opt-3",
+          "label": "Em 4 trechos iguais"
+        },
+        {
+          "id": "opt-4",
+          "label": "Em 5 trechos iguais"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Leitura precisa do denominador",
+        "explanation": "O número de baixo (4) indica que o caminho de 0 a 1 foi partido em 4 distâncias iguais. Cada salto percorre exatamente 1 desses 4 pedaços."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Atenção aos espaços",
+            "explanation": "Se dividíssemos em 3 trechos, cada passo teria o comprimento de 1/3 do caminho. Que número está na parte de baixo da nossa fração?"
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "Cuidado com os traços",
+            "explanation": "É fácil confundir o número de traços divisórios com o número de vãos. Pense nos trechos de caminhada reais necessários para cobrir todo o percurso."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no denominador",
+        "explanation": "Lembre-se da função do número de baixo de uma fração: ele indica em quantas partes iguais dividimos a unidade completa."
+      }
+    },
+    {
+      "step_id": "step-4-marcando-tres-quartos",
+      "pedagogical_intent": "Fixar a relação combinada entre numerador (quantidade de passos dados) e denominador (tamanho de cada passo) sobre a reta graduada.",
+      "why_this_mechanic": "O clique direto em pontos da reta (hotspot) testa a leitura espacial precisa do estudante sobre posições intermediárias sem fornecer dicas visuais prévias.",
+      "step_type": "hotspot_click",
+      "title": "O endereço de 3/4",
+      "hook": "Com a pista dividida em 4 partes iguais, cada marcação representa um novo passo a partir da largada.",
+      "instruction": "Toque na marcação que corresponde exatamente à posição da fração 3/4.",
+      "initial_state_description": "Reta graduada de 0 a 1 com marcas verticais nos pontos 1/4, 2/4 e 3/4. Três pontos circulares clicáveis neutros repousam sobre essas marcas intermediárias.",
+      "svg_specification": "viewBox '0 0 500 200'. Reta horizontal escura (#334155, traço 4px) de x=80 (0) a x=440 (1). Marcas verticais em x=170 (1/4), x=260 (2/4) e x=350 (3/4). Sobre essas 3 marcas existem círculos clicáveis neutros (#cbd5e1 com borda #64748b, raio 12px, identificados como spot-1 em x=170, spot-2 em x=260, spot-3 em x=350). Rótulos de extremidade '0' e '1'. Sem rótulos nas marcas intermediárias.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-3'",
+      "correct_feedback": {
+        "title": "Localização exata",
+        "explanation": "Cada intervalo vale 1/4. Ao avançar 3 trechos a partir do zero (1/4, 2/4, 3/4), chegamos exatamente a esse ponto da reta."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedHotspot === 'spot-1'",
+          "feedback": {
+            "title": "Primeiro passo",
+            "explanation": "Esse ponto está a apenas 1 passo de distância do zero, representando 1/4. Onde estarão 3 passos completos?"
+          }
+        },
+        {
+          "condition_description": "selectedHotspot === 'spot-2'",
+          "feedback": {
+            "title": "Metade do percurso",
+            "explanation": "Esse ponto representa 2 passos de 1/4 (ou seja, a metade exata do caminho). Precisamos de mais um passo para atingir 3/4."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Conte os passos a partir do zero",
+        "explanation": "Comece no zero e conte quantos quartos inteiros você precisa percorrer para encontrar a fração solicitada."
+      }
+    },
+    {
+      "step_id": "step-5-mesmo-ponto-nomes-diferentes",
+      "pedagogical_intent": "Conectar o conhecimento prévio de frações equivalentes à localização na reta, consolidando que frações equivalentes ocupam rigorosamente o mesmo ponto no espaço.",
+      "why_this_mechanic": "A comparação direta de duas divisões na mesma régua evidência visualmente que mudar o número de cortes não desloca a posição do valor na reta.",
+      "step_type": "multiple_choice",
+      "title": "Vizinhos ou o mesmo lugar?",
+      "hook": "Na Lição 1, vimos que 1/2 e 2/4 representam a mesma quantidade de chocolate. O que acontece com essas duas frações na reta?",
+      "instruction": "Análise a posição de 1/2 e de 2/4 e selecione a afirmação correta sobre elas na reta numérica.",
+      "initial_state_description": "Diagrama com duas réguas idênticas empilhadas verticalmente: a de cima dividida em 2 partes iguais e a de baixo dividida em 4 partes iguais.",
+      "svg_specification": "viewBox '0 0 500 240'. Duas réguas horizontais de x=80 a x=420. Régua superior com divisão única em x=250 com rótulo '1/2'. Régua inferior com divisões em x=165 (1/4), x=250 (2/4) e x=335 (3/4). Uma linha vertical pontilhada azul (#2563eb, traço 2px) alinha diretamente a marca de 1/2 da régua superior com a marca de 2/4 da régua inferior.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "2/4 fica mais à direita porque os números 2 e 4 são maiores"
+        },
+        {
+          "id": "opt-2",
+          "label": "Elas moram exatamente no mesmo ponto da reta"
+        },
+        {
+          "id": "opt-3",
+          "label": "1/2 fica mais próximo do 1 porque cada fatia individual é maior"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Frações equivalentes dividem o mesmo ponto",
+        "explanation": "Como 1/2 e 2/4 representam o mesmo comprimento a partir do zero, elas ocupam rigorosamente o mesmo endereço na reta."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "Números maiores não significam maior distância",
+            "explanation": "Embora 2 e 4 sejam números maiores, o denominador 4 faz com que cada passo seja menor. Dois passos menores cobrem a mesma distância que um passo grande."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Atenção ao total percorrido",
+            "explanation": "Uma fatia de 1/2 é maior que uma de 1/4, mas estamos comparando 1 pedaço de 1/2 com 2 pedaços de 1/4. Observe a linha pontilhada alinhando as duas marcas."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe o alinhamento",
+        "explanation": "Repare na distância percorrida a partir do zero em ambas as réguas: os pontos estão alinhados ou em lugares diferentes?"
+      }
+    },
+    {
+      "step_id": "step-6-quem-vem-antes",
+      "pedagogical_intent": "Deduzir que na reta numérica os valores crescem da esquerda para a direita, permitindo comparar frações de mesmo denominador pela sua ordem espacial.",
+      "why_this_mechanic": "A ordenação tátil de cards obriga o estudante a pensar na sequência crescente de distâncias a partir da origem, sedimentando a lógica de ordenação linear.",
+      "step_type": "drag_order",
+      "title": "Organizando a caminhada",
+      "hook": "Quanto mais passos damos a partir do zero, mais longe chegamos na reta.",
+      "instruction": "Ordene as frações da menor para a maior distância em relação ao zero.",
+      "initial_state_description": "Quatro cards desordenados horizontalmente contendo as frações: 3/5, 1/5, 4/5, 2/5.",
+      "svg_specification": "viewBox '0 0 500 140'. Estilo Editorial Flat. Uma reta decorativa de fundo com 5 marcações iguais em tons suaves (#e2e8f0) com uma seta indicando o sentido de crescimento para a direita é um pequeno ponto de partida '0'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "order.join(',') === 'frac-1-5,frac-2-5,frac-3-5,frac-4-5'",
+      "correct_feedback": {
+        "title": "Ordem perfeita",
+        "explanation": "Como todas as partes têm o mesmo tamanho (1/5), a ordem na reta depende apenas de quantos passos você deu: 1, 2, 3 e 4 passos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "order[0] === 'frac-4-5'",
+          "feedback": {
+            "title": "Sentido invertido",
+            "explanation": "Você organizou da mais distante para a mais próxima. A instrução pede a ordem crescente: partindo da menor distância perto do zero até a maior."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense nos passos a partir da largada",
+        "explanation": "Quem deu menos passos de 1/5 está mais perto do zero. Organize os valores do menor número de passos para o maior."
+      }
+    },
+    {
+      "step_id": "step-7-o-chegada-ao-inteiro",
+      "pedagogical_intent": "Formalizar que quando o numerador alcança o valor do denominador, todo o percurso foi completado, atingindo o número 1 na reta.",
+      "why_this_mechanic": "A digitação ativa de um valor numérico encerra a lição garantindo que o estudante compreendeu a identidade fundamental do número inteiro 1 na reta sem o auxílio de alternativas para chutar.",
+      "step_type": "fill_in_the_blank",
+      "title": "Completando o percurso",
+      "hook": "Se uma régua foi dividida em 6 trechos iguais e você der os 6 passos completos, você chega exatamente à marca final.",
+      "instruction": "Digite o número inteiro que representa o endereço onde a fração 6/6 mora na reta.",
+      "initial_state_description": "Reta graduada com 6 divisões iguais entre 0 e a marca final. A bandeira de chegada está exatamente sobre a última marca.",
+      "svg_specification": "viewBox '0 0 500 200'. Estilo Editorial Flat. Reta escura (#1e293b, traço 4px) de x=70 a x=430. Seis intervalos iguais com marcas verticais. Em x=70 temos o rótulo '0'. Em x=430 temos uma pequena flâmula azul (#2563eb) com haste fina e a marcação '6/6' logo acima dela. Uma interrogação neutra (#64748b) fica posicionada logo abaixo da flâmula.",
+      "interaction_options": [],
+      "fill_blank_target": "1",
+      "correct_condition": "fillBlankValue.trim() === '1'",
+      "correct_feedback": {
+        "title": "Você completou o trajeto",
+        "explanation": "Percorrer 6 partes de 1/6 significa completar todo o trajeto. Na reta numérica, 6/6 e o número inteiro 1 são exatamente o mesmo lugar."
+      },
+      "common_errors": [
+        {
+          "condition_description": "fillBlankValue.trim() === '6'",
+          "feedback": {
+            "title": "Cuidado com o tamanho do trajeto",
+            "explanation": "Você deu 6 passos pequenos de um sexto, e não 6 metros inteiros. Quando juntamos todos os 6 pedacinhos da fita, quantos metros inteiros completamos?"
+          }
+        },
+        {
+          "condition_description": "fillBlankValue.trim() === '0'",
+          "feedback": {
+            "title": "Ponto de largada",
+            "explanation": "O zero é onde a caminhada começa antes de qualquer passo. Ao dar todos os 6 passos, você chegou ao final do trajeto."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no percurso total",
+        "explanation": "Lembre-se de quanto mede o percurso completo quando você junta todas as fatias que foram cortadas."
+      }
+    }
+  ]
+}

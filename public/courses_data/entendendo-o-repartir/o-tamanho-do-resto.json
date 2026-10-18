@@ -1,0 +1,230 @@
+{
+  "lesson_id": "o-tamanho-do-resto",
+  "title": "O Tamanho do Resto",
+  "description": "Descubra por que a sobra de uma partilha nunca pode ser maior nem igual ao número de caixas onde você distribui os itens.",
+  "steps": [
+    {
+      "step_id": "step-1-sobra-maior-que-caixas",
+      "pedagogical_intent": "Perceber visualmente e por ação direta que, se a quantidade de fichas que sobrou for maior do que o número de caixas, a distribuição ainda não terminou porque é possível entregar mais uma ficha para cada caixa.",
+      "why_this_mechanic": "O estudante precisa sentir a ação física de pegar itens da pilha de sobras e completar outra rodada inteira nas caixas. Apenas ler uma afirmação teórica não gera o clique mental de que uma sobra grande é simplesmente uma partilha incompleta.",
+      "step_type": "svg_interactive",
+      "title": "A partilha inacabada",
+      "hook": "Imagine que você distribuiu fichas em 4 caixas e alguém disse que a partilha acabou, deixando 5 fichas jogadas na mesa.",
+      "instruction": "Arraste fichas da mesa para dentro das 4 caixas até que todas recebam mais uma ficha idêntica.",
+      "initial_state_description": "Quatro caixas azuis vazias alinhadas no centro, cada uma já contendo 2 fichas desenhadas dentro. Ao lado, na bandeja de sobra, há 5 fichas soltas arrastáveis. Nenhuma ficha nova foi inserida nas caixas ainda.",
+      "svg_specification": "viewBox 0 0 500 320. Na base superior, bancada de madeira clara (#f1f5f9) com contorno em ardósia suave (#cbd5e1). Quatro caixas retangulares com cantos arredondados (x: 40, 150, 260, 370; y: 150; largura: 90, altura: 80; fill: #e2e8f0; stroke: #334155, stroke-width: 3, rx: 12). Dentro de cada caixa já repousam 2 pequenas fichas circulares (#3b82f6). À direita da bancada, uma bandeja de recolhimento ovalada (fill: #f8fafc, stroke: #94a3b8, stroke-dasharray: 4 4) contendo 5 fichas douradas circulares arrastáveis (raio: 14; fill: #f59e0b; stroke: #b45309, stroke-width: 2). O estudante arrasta diretamente cada ficha dourada sobre uma das caixas. Quando uma ficha é solta dentro de uma caixa livre, ela se acomoda no compartimento. Sem sliders externos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "exactBoxesFilledWithBonusToken === 4 && remainingTokensInTray === 1",
+      "correct_feedback": {
+        "title": "A rodada foi completada",
+        "explanation": "Como havia 5 fichas soltas e apenas 4 caixas, deu para dar mais uma ficha para cada caixa e ainda sobrou 1. Dizer que sobravam 5 fichas era um engano: a partilha simplesmente não tinha terminado!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante coloca mais de uma ficha nova na mesma caixa deixando outra caixa sem receber",
+          "feedback": {
+            "title": "Mantenha a justiça da divisão",
+            "explanation": "Lembre-se de que cada caixa precisa receber rigorosamente a mesma quantidade de fichas. O que acontece se você distribuir uma ficha em cada caixa diferente?"
+          }
+        },
+        {
+          "condition_description": "Estudante parou após distribuir apenas 2 ou 3 fichas tendo caixas vazias disponíveis",
+          "feedback": {
+            "title": "Ainda restam caixas esperando",
+            "explanation": "Observe que ainda há caixas que não receberam a ficha da nova rodada e ainda há fichas na bandeja. Será que dá para contemplar todas?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique a distribuição",
+        "explanation": "Coloque exatamente uma ficha nova em cada uma das 4 caixas e veja quantas fichas restam na bandeja."
+      }
+    },
+    {
+      "step_id": "step-2-sobra-igual-as-caixas",
+      "pedagogical_intent": "Compreender que a sobra também nunca pode ser exatamente igual ao número de caixas, pois uma quantidade igual fecha com precisão mais uma rodada inteira sem sobrar nada.",
+      "why_this_mechanic": "O manipulativo tátil permite que o aluno experimente o caso limite: ter exatamente 4 fichas para 4 caixas. Ao esvaziar completamente a sobra distribuindo uma a uma, fica evidente que o resto vira zero.",
+      "step_type": "svg_interactive",
+      "title": "E se a sobra for igual?",
+      "hook": "Você tem as mesmas 4 caixas, mas agora restam exatamente 4 fichas na bandeja de sobras.",
+      "instruction": "Arraste as 4 fichas da bandeja para as 4 caixas, entregando uma ficha para cada caixa.",
+      "initial_state_description": "Quatro caixas retangulares exibindo 3 fichas cada. Na bandeja de sobra, há exatamente 4 fichas douradas soltas. Nenhuma foi movida para as caixas ainda.",
+      "svg_specification": "viewBox 0 0 500 320. Cenário de mesa de oficina em tom ardósia neutro (#f8fafc). Quatro caixas organizadoras idênticas alinhadas horizontalmente (x: 40, 150, 260, 370; y: 140; largura: 90, altura: 85; fill: #e2e8f0; stroke: #1e293b, stroke-width: 3, rx: 10). Em cada caixa há 3 fichas azuis (#2563eb). Abaixo das caixas, uma bandeja rasa (largura: 280, altura: 50, x: 110, y: 250; fill: #ffffff; stroke: #64748b; stroke-width: 2, rx: 8) contendo exatamente 4 fichas douradas interativas (raio: 13, fill: #f59e0b, stroke: #b45309). Manipulação direta arrastando as fichas da bandeja até as caixas. Cada caixa aceita no máximo uma ficha dourada.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "remainingTokensInTray === 0 && countBoxesWithGoldenToken === 4",
+      "correct_feedback": {
+        "title": "Sobra evaporada",
+        "explanation": "Quando o número de fichas na mesa é igual ao número de caixas, você consegue dar mais uma para cada uma sem faltar nem sobrar nada. Por isso, a sobra nunca pode ser igual ao número de caixas: ela vira zero!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante devolveu fichas para a bandeja ou não completou todas as 4 caixas",
+          "feedback": {
+            "title": "Complete a rodada",
+            "explanation": "Você tem 4 fichas e 4 caixas. Se cada caixa ganhar uma, sobrará alguma ficha na bandeja?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Distribua uma por caixa",
+        "explanation": "Arraste uma ficha dourada para cada uma das caixas até esvaziar a bandeja."
+      }
+    },
+    {
+      "step_id": "step-3-limite-da-sobra",
+      "pedagogical_intent": "Deduzir socrática e indutivamente qual é a maior sobra possível em uma partilha entre 4 caixas, consolidando a fronteira matemática do resto.",
+      "why_this_mechanic": "Múltipla escolha reflexiva estruturada com distratores baseados em concepções comuns (como achar que o resto pode ser igual ao divisor ou um número arbitrariamente grande). Obriga o estudante a comparar os cenários que acabou de manipular.",
+      "step_type": "multiple_choice",
+      "title": "O teto da sobra",
+      "hook": "Você viu que com 5 fichas sobrou mais uma rodada, e com 4 fichas a rodada fechou perfeitamente sem sobra.",
+      "instruction": "Se você estiver repartindo qualquer quantidade de fichas igualmente entre 4 caixas, qual é o maior número de fichas que pode sobrar na mesa?",
+      "initial_state_description": "Quatro opções conceituais apresentadas em cartões verticais neutros, sem seleção prévia.",
+      "svg_specification": "viewBox 0 0 500 200. Ilustração em estilo vetorial limpo. Quatro caixas estilizadas em cinza ardósia (#334155) posicionadas à esquerda com o numeral 4 em destaque. À direita, um pequeno prato de sobra contendo 3 fichas douradas (#f59e0b) com um ponto de interrogação sutil acima (#64748b). Fundo suave (#f8fafc) com linha divisória sutil.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Podem sobrar 4 fichas, porque é o mesmo número de caixas."
+        },
+        {
+          "id": "opt-2",
+          "label": "Podem sobrar até 5 fichas, desde que não dê para dar duas a cada caixa."
+        },
+        {
+          "id": "opt-3",
+          "label": "O máximo que pode sobrar são 3 fichas, pois com 4 daria mais uma rodada completa."
+        },
+        {
+          "id": "opt-4",
+          "label": "Não existe limite para a sobra, qualquer quantidade pode sobrar."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Excelente dedução",
+        "explanation": "Com 1, 2 ou 3 fichas, você não consegue dar uma a cada uma das 4 caixas, então a partilha realmente para. Mas assim que junta 4 fichas, uma nova rodada inteira acontece!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante escolheu opt-1 acreditando que a sobra pode ser igual ao número de caixas",
+          "feedback": {
+            "title": "Pense no passo anterior",
+            "explanation": "Se sobrassem 4 fichas e você tem 4 caixas, você não conseguiria colocar mais uma ficha em cada caixa e zerar a sobra?"
+          }
+        },
+        {
+          "condition_description": "Estudante escolheu opt-2 acreditando que a sobra pode ser maior que o divisor",
+          "feedback": {
+            "title": "Observe a mesa",
+            "explanation": "Se sobraram 5 fichas e você tem 4 caixas, ainda dá para entregar mais uma ficha para cada caixa. A divisão estaria realmente encerrada?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no momento em que a divisão empaca",
+        "explanation": "A sobra só existe quando não há fichas suficientes para dar pelo menos uma para cada caixa. Qual é a maior quantidade que não é suficiente para 4 caixas?"
+      }
+    },
+    {
+      "step_id": "step-4-formalizacao-regra-de-ouro",
+      "pedagogical_intent": "Consolidar a lei fundamental da mecânica de repartir: o resto de uma partilha justa é sempre estritamente menor do que a quantidade de grupos.",
+      "why_this_mechanic": "Momento de síntese e descanso cognitivo (conceptual_screen). Uma ilustração vetorial rica de alta qualidade contextualiza o modelo mental de 'barreira do divisor' antes dos desafios finais.",
+      "step_type": "conceptual_screen",
+      "title": "A regra de ouro da sobra",
+      "hook": "Sempre que repartimos igualmente, o número de caixas funciona como uma barreira intransponível para o resto.",
+      "instruction": "Observe o esquema da oficina e guarde esta relação fundamental antes de prosseguir.",
+      "initial_state_description": "Tela conceitual com ilustração rica e botão Continuar disponível para avanço direto.",
+      "svg_specification": "viewBox 0 0 500 300. Estilo editorial flat em camadas. No lado esquerdo, ilustração detalhada de um armário organizador de madeira polida (fill: #1e293b, rx: 16) com gavetas numeradas representando caixas de distribuição (#3b82f6 e #2563eb). Uma seta de fluxo suave em azul claro (#93c5fd) aponta para uma régua medidora vertical no centro (stroke: #64748b, stroke-width: 2). À direita, uma balança conceitual estilizada mostrando de um lado o prato das 'Caixas' posicionado mais alto e o prato da 'Sobra' abaixo, com a inscrição destacada em placa de latão (#f59e0b com texto escuro #78350f): 'Sobra < Caixas'. Detalhes de iluminação e sombras sólidas sem gradientes espalhafatosos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Se você divide entre 3 caixas, a sobra só pode ser 0, 1 ou 2. Se divide entre 5 caixas, a sobra só pode ser 0, 1, 2, 3 ou 4. O resto é sempre menor que o número de caixas."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Continue explorando",
+        "explanation": "Compreenda a relação entre o número de caixas e o limite da sobra para avançar."
+      }
+    },
+    {
+      "step_id": "step-5-classificar-sobras",
+      "pedagogical_intent": "Discriminar ativamente, dado um número fixo de grupos (3 caixas), quais valores de resto são possíveis e quais denunciam uma partilha que foi interrompida antes da hora.",
+      "why_this_mechanic": "A mecânica de classificar em baldes (categorize_buckets) exige julgamento categórico individual para múltiplos valores numéricos, consolidando o critério 'resto < divisor' sem permitir adivinhações cegas.",
+      "step_type": "categorize_buckets",
+      "title": "Fiscalizando as sobras",
+      "hook": "Um colega organizou peças em 3 caixas e anotou diferentes quantidades que ele jurou terem sobrado no final de cada partida.",
+      "instruction": "Separe as anotações entre sobras que são realmente possíveis e sobras impossíveis em uma partilha entre 3 caixas.",
+      "initial_state_description": "Dois baldes identificados: 'Sobra Possível' e 'Impossível (Ainda dá para repartir)'. Quatro cartões na bandeja inicial: '1 ficha', '2 fichas', '3 fichas' e '4 fichas'.",
+      "svg_specification": "viewBox 0 0 500 240. No topo, uma placa estilizada de madeira clara (#f1f5f9) exibe o aviso central: 'Repartição com exatamente 3 Caixas'. Abaixo, dois recipientes retangulares com cantos arredondados (rx: 12): o balde da esquerda com borda verde-ardósia (#0f766e, fill: #f0fdfa) rotulado 'Sobra Possível' e o balde da direita com borda âmbar-escuro (#b45309, fill: #fffbeb) rotulado 'Impossível (Dá para repartir)'. Cartões de itens em formato de fichas retangulares neutras (#ffffff, stroke: #334155, stroke-width: 2).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "bucket['sobra-possivel'].includes('1 ficha', '2 fichas') && bucket['sobra-impossivel'].includes('3 fichas', '4 fichas')",
+      "correct_feedback": {
+        "title": "Classificação perfeita",
+        "explanation": "Com 3 caixas, as únicas sobras válidas antes de zerar são 1 ou 2 fichas. Se sobrarem 3 ou 4 fichas, ainda é possível entregar pelo menos mais uma ficha para cada caixa!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante colocou '3 fichas' no balde de sobra possível",
+          "feedback": {
+            "title": "Atenção ao número 3",
+            "explanation": "Se sobraram exatamente 3 fichas e você possui 3 caixas, não daria para colocar mais 1 ficha em cada uma das 3 caixas?"
+          }
+        },
+        {
+          "condition_description": "Estudante colocou '4 fichas' no balde de sobra possível",
+          "feedback": {
+            "title": "Sobrou mais do que caixas",
+            "explanation": "Lembre-se da nossa regra de ouro: se a quantidade que sobrou for maior do que o número de caixas, a partilha ainda não acabou."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Compare com as 3 caixas",
+        "explanation": "Pergunte-se sempre: com essa quantidade de fichas, eu consigo dar mais uma para cada uma das 3 caixas? Se conseguir, a sobra é impossível."
+      }
+    },
+    {
+      "step_id": "step-6-o-resto-verdadeiro",
+      "pedagogical_intent": "Calcular a sobra verdadeira final em uma situação em que uma sobra inválida foi deixada na mesa, subtraindo a rodada completa pendente.",
+      "why_this_mechanic": "Entrada livre por teclado (fill_in_the_blank) sem pistas ou alternativas de múltipla escolha. Testa a autonomia do estudante em aplicar a dedução lógica a um número inédito.",
+      "step_type": "fill_in_the_blank",
+      "title": "Encontrando a sobra real",
+      "hook": "Em uma brincadeira com 6 caixas, alguém parou antes da hora e deixou 7 fichas na mesa como se fossem o resto final.",
+      "instruction": "Se você der mais uma rodada completa de fichas para as caixas, quantas fichas sobrarão de verdade na mesa?",
+      "initial_state_description": "Caixa de texto numérica vazia aguardando a digitação do estudante, sem opções prévias.",
+      "svg_specification": "viewBox 0 0 500 220. Estilo editorial flat minimalista. Uma bancada horizontal (#f8fafc) com 6 caixas organizadoras compactas alinhadas em linha (#e2e8f0, contorno #475569, rx: 8) e um prato central com 7 fichas douradas empilhadas suavemente (#f59e0b). Uma seta pontilhada discreta (#94a3b8) liga o prato de fichas em direção às caixas, sugerindo o movimento mental de completar a rodada.",
+      "interaction_options": [],
+      "fill_blank_target": "1",
+      "correct_condition": "userResponse === '1'",
+      "correct_feedback": {
+        "title": "Raciocínio impecável",
+        "explanation": "Como temos 6 caixas, usamos 6 das 7 fichas para entregar exatamente uma ficha nova a cada caixa. Sobra apenas 1 ficha, que agora sim é menor que 6 e representa o resto legítimo!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante digitou 7 repetindo a sobra falsa dada no problema",
+          "feedback": {
+            "title": "A partilha ainda não acabou",
+            "explanation": "Com 7 fichas na mesa e 6 caixas esperando, você ainda consegue entregar mais uma ficha para cada caixa. Quantas fichas restam depois dessa entrega?"
+          }
+        },
+        {
+          "condition_description": "Estudante digitou 0 achando que não sobra nada",
+          "feedback": {
+            "title": "Faça a conta das fichas",
+            "explanation": "Você tinha 7 fichas na mesa. Se você gastar 6 fichas para dar uma a cada caixa, sobrará alguma coisa?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Complete a rodada pendente",
+        "explanation": "Subtraia uma ficha para cada uma das 6 caixas a partir das 7 fichas que estavam na mesa e veja o que resta."
+      }
+    }
+  ]
+}

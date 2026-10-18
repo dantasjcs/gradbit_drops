@@ -1,0 +1,237 @@
+{
+  "lesson_id": "distribuindo-fichas",
+  "title": "Distribuindo Fichas",
+  "description": "Experimente distribuir itens de um em um para descobrir quantos cabem em cada grupo.",
+  "steps": [
+    {
+      "step_id": "step-1-partilha-inicial",
+      "pedagogical_intent": "Perceber fisicamente que entregar uma ficha por vez para cada recipiente garante que nenhum lado fique em desvantagem, descobrindo o resultado no final do processo.",
+      "why_this_mechanic": "O ato de arrastar cada ficha diretamente para os recipientes faz o estudante vivenciar a cadência de alternância, construindo a intuição de equilíbrio sem recorrer a regras abstratas de divisão.",
+      "step_type": "svg_interactive",
+      "title": "Uma para você, uma para mim",
+      "hook": "Quando você vai dividir figurinhas ou cartas com um amigo, qual é a maneira mais segura de garantir que ninguém saia no prejuízo?",
+      "instruction": "Arraste as 6 fichas da mesa para os dois copos, alternando uma de cada vez entre eles, até a mesa ficar vazia.",
+      "initial_state_description": "Mesa central com 6 fichas douradas empilhadas lado a lado e 2 copos vazios rotulados como Copo A e Copo B. Nenhum copo possui fichas ainda.",
+      "svg_specification": "ViewBox 0 0 500 320. Fundo neutro ardósia suave (#f8fafc). Na parte inferior, uma bancada cinza (#e2e8f0) com dois copos com cantos arredondados (Copo A em x=90, y=170, largura 100, altura 110, preenchimento #3b82f6 com opacidade suave; Copo B em x=310, y=170, largura 100, altura 110, preenchimento #3b82f6 com opacidade suave). Na parte superior central (y=70), 6 círculos arrastáveis representando fichas de jogo douradas (#f59e0b) com borda sólida (#b45309) de diâmetro 34px. As fichas respondem exclusivamente a arrasto direto por ponteiro (sem sliders externos).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "copoA_count === 3 && copoB_count === 3 && mesa_count === 0",
+      "correct_feedback": {
+        "title": "Partilha equilibrada",
+        "explanation": "Ao entregar uma ficha para cada lado em rodadas, as 6 fichas se acomodaram naturalmente em 3 para cada copo, sem sobras e sem discussões."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno colocou todas ou a maioria das fichas em apenas um dos copos",
+          "feedback": {
+            "title": "Observe o equilíbrio",
+            "explanation": "Se um copo recebeu mais peças do que o outro na primeira rodada, como podemos garantir que ambos tenham exatamente a mesma quantia ao final?"
+          }
+        },
+        {
+          "condition_description": "aluno deixou fichas na mesa sem distribuir",
+          "feedback": {
+            "title": "Ainda restam itens na mesa",
+            "explanation": "Enquanto houver fichas disponíveis para entregar a todos os copos, a rodada pode continuar. Distribua as que sobraram."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Distribuição desigual",
+        "explanation": "Experimente distribuir uma para o Copo A, depois uma para o Copo B, repetindo essa rodada até que a mesa fique completamente limpa."
+      }
+    },
+    {
+      "step_id": "step-2-ciclo-das-rodadas",
+      "pedagogical_intent": "Organizar mentalmente a lógica sequencial e o encadeamento causal de uma partilha justa por etapas sucessivas.",
+      "why_this_mechanic": "O ordenamento das ações consolida a estrutura algorítmica intuitiva da partilha justa: ciclo de entrega, verificação de igualdade e encerramento quando acabam os itens.",
+      "step_type": "drag_order",
+      "title": "O ritmo da partilha",
+      "hook": "Repartir não é dar um palpite de quanto cada um deve ganhar, mas seguir um ritmo constante até o monte acabar.",
+      "instruction": "Ordene as etapas do processo de distribuição justa, do primeiro passo até a conclusão.",
+      "initial_state_description": "Quatro cartões conceituais dispostos em ordem embaralhada verticalmente.",
+      "svg_specification": "Ilustração temática editorial superior em viewBox 0 0 500 140. Três cartas de baralho estilizadas em perspectiva suave sobre uma mesa (#1e293b), com setas circulares elegantes em tom azul (#3b82f6) indicando a rotação de entrega para cada participante da mesa.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "order === ['passo-reunir', 'passo-rodada', 'passo-repetir', 'passo-contar']",
+      "correct_feedback": {
+        "title": "Sequência impecável",
+        "explanation": "Primeiro reunimos o total, entregamos uma unidade para cada participante por rodada, repetimos o ciclo enquanto houver peças e contamos o total recebido por cada um."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno colocou a contagem final no início do processo",
+          "feedback": {
+            "title": "Antes ou depois da entrega?",
+            "explanation": "Pense no momento em que você sabe quantas fichas cada jogador recebeu. Isso acontece antes de começar ou só depois que a mesa esvazia?"
+          }
+        },
+        {
+          "condition_description": "aluno inverteu a entrega da rodada com a repetição",
+          "feedback": {
+            "title": "Qual ação vem primeiro?",
+            "explanation": "Para poder repetir um ciclo com todos os participantes, precisamos primeiro concluir a primeira rodada completa de entrega."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste a ordem lógica",
+        "explanation": "Acompanhe o que você faria com as mãos em um jogo de tabuleiro: juntar as peças, dar uma a cada amigo, rodar novamente e só então ver o saldo de cada um."
+      }
+    },
+    {
+      "step_id": "step-3-tres-recipientes",
+      "pedagogical_intent": "Aplicar a mesma intuição de distribuição por rodadas em um cenário com maior quantidade de itens e mais grupos receptores.",
+      "why_this_mechanic": "Ao lidar com 12 fichas e 3 bandejas, o estudante valida empiricamente que a mecânica de 'um para cada por rodada' funciona de forma consistente para qualquer número de grupos.",
+      "step_type": "svg_interactive",
+      "title": "Mais peças na roda",
+      "hook": "E se agora tivermos 3 amigos na partida é um monte maior de fichas no centro?",
+      "instruction": "Distribua as 12 fichas entre as 3 bandejas coloridas, colocando uma em cada bandeja a cada rodada.",
+      "initial_state_description": "Um monte central com 12 fichas azuis (#2563eb) e 3 bandejas retangulares vazias rotuladas 1, 2 e 3 na parte inferior da tela.",
+      "svg_specification": "ViewBox 0 0 500 320. Três bandejas retangulares com cantos arredondados (x=40, x=190, x=340 na base y=190, largura 120, altura 100, preenchimento #f1f5f9 com borda ardósia #cbd5e1). Na parte superior (y=60), 12 fichas azuis (#2563eb) com detalhes em relevo (#1d4ed8) organizadas em grade de 2x6. O aluno arrasta as fichas diretamente para dentro das bandejas. Sem controles externos redundantes.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "bandeja1_count === 4 && bandeja2_count === 4 && bandeja3_count === 4 && monte_count === 0",
+      "correct_feedback": {
+        "title": "Descoberta na prática",
+        "explanation": "A cada rodada completa, 3 fichas saíram da mesa. Foram necessárias 4 rodadas completas para esvaziar o monte, deixando 4 fichas em cada bandeja."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno deixou bandejas com quantidades desiguais como 5, 4 e 3",
+          "feedback": {
+            "title": "Verifique o saldo de cada bandeja",
+            "explanation": "Observe se alguma bandeja recebeu uma ficha a mais enquanto outra ainda esperava a sua vez na mesma rodada."
+          }
+        },
+        {
+          "condition_description": "aluno não esvaziou o monte superior",
+          "feedback": {
+            "title": "Ainda há fichas para jogar",
+            "explanation": "Se ainda existem fichas no centro suficientes para dar uma a cada uma das três bandejas, continue a rodada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Distribuição incompleta",
+        "explanation": "Garanta que todas as 12 fichas saiam do centro e que todas as 3 bandejas terminem com exatamente a mesma contagem."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-das-rodadas",
+      "pedagogical_intent": "Formalizar conceitualmente a equivalência entre o número de rodadas de distribuição e a quantidade final que cada grupo recebe.",
+      "why_this_mechanic": "Uma tela conceitual com esquema visual em camadas permite ao aluno contemplar o panorama completo do processo vivido nas duas etapas anteriores, sem a distração motora do manuseio.",
+      "step_type": "conceptual_screen",
+      "title": "O segredo das rodadas",
+      "hook": "Repartir nada mais é do que gastar um lote de fichas a cada volta completa da mesa.",
+      "instruction": "Observe como cada rodada consome exatamente uma ficha por grupo até o estoque central se esgotar.",
+      "initial_state_description": "Diagrama conceitual estruturado em camadas mostrando 12 fichas agrupadas em 4 fileiras horizontais de 3 fichas, cada uma apontando para 3 copos receptores.",
+      "svg_specification": "ViewBox 0 0 500 320. Estilo editorial com fundo cinza neutro (#f8fafc). No topo, um painel em cartão com cantos arredondados (#ffffff) contendo 12 fichas alinhadas em 4 linhas horizontais de 3 fichas cada (cada linha representa uma rodada: Rodada 1, Rodada 2, Rodada 3, Rodada 4). Setas elegantes azuis (#3b82f6) ligam cada linha às 3 bandejas na parte inferior. Cada bandeja exibe um marcador discreto com o numeral 4, ilustrando que 4 rodadas geram 4 itens por bandeja.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "true",
+      "correct_feedback": {
+        "title": "Compreensão consolidada",
+        "explanation": "Cada rodada consome tantas fichas quantos forem os grupos. O número de voltas completas é exatamente o que cabe em cada grupo."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Avançar",
+        "explanation": "Prossiga para testar sua capacidade de prever o resultado de uma partilha."
+      }
+    },
+    {
+      "step_id": "step-5-previsao-sem-adivinhacao",
+      "pedagogical_intent": "Utilizar a lógica dedutiva das rodadas para prever o resultado de uma partilha sem precisar contar no chute.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta equívocos comuns sobre divisão, incentivando o estudante a pensar em termos de rodadas completas em vez de tentar adivinhar números aleatórios.",
+      "step_type": "multiple_choice",
+      "title": "Prevendo as rodadas",
+      "hook": "Imagine que você tem 8 biscoitos e quer repartir igualmente entre 4 pratinhos.",
+      "instruction": "Se em cada rodada você coloca 1 biscoito em cada um dos 4 pratinhos, quantas rodadas completas serão feitas até acabarem os 8 biscoitos?",
+      "initial_state_description": "Ilustração no topo com 8 biscoitos dispostos e 4 pratos vazios, acompanhada de quatro opções de resposta.",
+      "svg_specification": "ViewBox 0 0 500 200. Ilustração em estilo editorial flat. Quatro pratos rasos circulares (#e2e8f0 com borda #94a3b8) organizados lado a lado. Acima deles, 8 biscoitos redondos dourados (#d97706 com pequenas gotas de chocolate #78350f) distribuídos em dois blocos de 4 biscoitos, destacando visualmente que cada bloco abastece uma rodada inteira.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "4 rodadas, porque são 4 pratinhos na mesa"
+        },
+        {
+          "id": "opt-2",
+          "label": "1 rodada apenas, pois os 8 biscoitos saem juntos"
+        },
+        {
+          "id": "opt-3",
+          "label": "2 rodadas, pois cada rodada consome 4 biscoitos e 4 mais 4 completa 8"
+        },
+        {
+          "id": "opt-4",
+          "label": "8 rodadas, pois temos 8 biscoitos ao todo"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Previsão exata",
+        "explanation": "Como cada rodada entrega 1 biscoito para cada um dos 4 pratos, você gasta 4 biscoitos por rodada. Com 8 biscoitos, você consegue realizar exatamente 2 rodadas completas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno selecionou a opção 1 confundindo o número de pratos com o número de rodadas",
+          "feedback": {
+            "title": "Pense no consumo das peças",
+            "explanation": "Na primeira rodada, você atende todos os 4 pratinhos e gasta 4 biscoitos. Quantos biscoitos ainda sobram dos 8 originais para a próxima volta?"
+          }
+        },
+        {
+          "condition_description": "aluno selecionou a opção 4 confundindo o total de itens com o número de voltas",
+          "feedback": {
+            "title": "Lembre-se da entrega coletiva",
+            "explanation": "Você não entrega para apenas um prato por vez; em cada rodada, os 4 pratinhos recebem 1 biscoito ao mesmo tempo."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise o passo a passo",
+        "explanation": "Calcule quantos biscoitos vão embora na primeira volta de 4 pratos e veja se o estoque permite mais uma volta igual."
+      }
+    },
+    {
+      "step_id": "step-6-fechamento-formal",
+      "pedagogical_intent": "Conectar formalmente as ações físicas observadas (total inicial, grupos que recebem e quantidade por grupo) aos termos da operação matemática de repartir.",
+      "why_this_mechanic": "Montar a relação entre as grandezas usando fichas conceituais consolida a operação como uma representação fiel da realidade manipulada, sem o risco de erros de digitação.",
+      "step_type": "formula_builder",
+      "title": "Escrevendo a partilha",
+      "hook": "Toda a ação de distribuir que você experimentou com as mãos pode ser resumida em uma única relação matemática.",
+      "instruction": "Monte a sentença que resume como descobrimos quanto cada grupo ganha ao repartir.",
+      "initial_state_description": "Expressão incompleta com slots vazios no formato: [slot-1] ÷ [slot-2] = [slot-3]. Abaixo, bandeja de fichas contendo: 'Total de fichas', 'Número de grupos', 'Fichas em cada grupo', 'Tamanho da mesa'.",
+      "svg_specification": "ViewBox 0 0 500 160. Painel elegante em tom escuro (#0f172a) com três caixas de encaixe destacadas em cinza suave (#334155 com borda tracejada #94a3b8) intercaladas pelo símbolo formal de divisão (÷) e pelo sinal de igual (=).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slots['slot-1'] === 'Total de fichas' && slots['slot-2'] === 'Número de grupos' && slots['slot-3'] === 'Fichas em cada grupo'",
+      "correct_feedback": {
+        "title": "Síntese perfeita",
+        "explanation": "Pegamos o total de itens que tínhamos no início, repartimos entre a quantidade de grupos disponíveis e encontramos exatamente quantas fichas couberam em cada um."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno inverteu o total com a quantidade final",
+          "feedback": {
+            "title": "Qual era a quantidade inicial?",
+            "explanation": "Pense de onde tudo começou: começamos com o monte cheio de peças antes de dividir entre os recipientes."
+          }
+        },
+        {
+          "condition_description": "aluno utilizou o distrator 'Tamanho da mesa'",
+          "feedback": {
+            "title": "Foco no que foi dividido",
+            "explanation": "O espaço da mesa não altera quantas peças cada um ganha; o que importa é a quantidade de fichas e de amigos participando."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Estrutura da partilha",
+        "explanation": "Lembre-se da história: você pega tudo o que tem (total), reparte entre os amigos (grupos) e obtém a porção de cada um."
+      }
+    }
+  ]
+}

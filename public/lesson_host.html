@@ -5,18 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <title>Lição Interativa | Drops</title>
-  <script>
-    (function() {
-      try {
-        const theme = localStorage.getItem('gradbit_theme') || 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/brilliant_theme.css?v=20261016_02" />
+  <link rel="stylesheet" href="css/brilliant_theme.css?v=20261018_01" />
   <style>
     /* Estilos Embutidos Resilientes para Garantir Renderização Imediata */
     :root {
@@ -409,39 +402,51 @@
     .modal-box {
       background: #ffffff;
       border-radius: 20px;
-      padding: 36px 32px;
+      padding: 32px 24px;
       max-width: 520px;
       width: 100%;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
       display: flex;
       flex-direction: column;
       gap: 20px;
+      box-sizing: border-box;
+      max-height: 90vh;
+      overflow-y: auto;
     }
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
       margin: 12px 0;
+      width: 100%;
+      box-sizing: border-box;
     }
     .stat-item {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px 6px;
       text-align: center;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
     }
     .stat-value {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: #0f172a;
+      white-space: nowrap;
     }
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
       color: #64748b;
       margin-top: 4px;
+      line-height: 1.25;
+      word-break: break-word;
+      overflow-wrap: break-word;
     }
 
     /* Ajustes Específicos para Mobile */
@@ -536,6 +541,28 @@
         width: 100%;
         height: 50px;
         font-size: 1.02rem;
+      }
+      .completion-modal {
+        padding: 12px;
+      }
+      .modal-box {
+        padding: 24px 14px;
+        border-radius: 16px;
+        gap: 16px;
+      }
+      .stats-grid {
+        gap: 6px;
+      }
+      .stat-item {
+        padding: 10px 4px;
+        border-radius: 10px;
+      }
+      .stat-value {
+        font-size: 1.15rem;
+      }
+      .stat-label {
+        font-size: 0.65rem;
+        letter-spacing: 0;
       }
     }
 
@@ -839,6 +866,73 @@
         gap: 5px;
       }
     }
+
+    /* DEFENSIVE HOTSPOT & SIMULATION SELECTION STYLES */
+    .hotspot-zone {
+      cursor: pointer;
+      user-select: none;
+    }
+    .hotspot-touch-area,
+    .hotspot-zone circle[fill="transparent"],
+    .hotspot-zone rect[fill="transparent"],
+    .hotspot-zone path[fill="transparent"],
+    .hotspot-zone .hotspot-touch-area,
+    .hotspot-zone circle.touch-circle,
+    .hotspot-zone [data-touch-target],
+    .hotspot-zone.selected circle[fill="transparent"],
+    .hotspot-zone.selected rect[fill="transparent"],
+    .hotspot-zone.selected path[fill="transparent"],
+    .hotspot-zone.selected .hotspot-touch-area,
+    .hotspot-zone.selected circle.touch-circle,
+    .hotspot-zone.selected [data-touch-target] {
+      fill: transparent !important;
+      stroke: transparent !important;
+      stroke-width: 0 !important;
+      opacity: 0 !important;
+      filter: none !important;
+      pointer-events: all;
+    }
+    .hotspot-halo,
+    .hotspot-zone .hotspot-halo {
+      fill: #2563eb;
+      stroke: transparent !important;
+      stroke-width: 0 !important;
+      opacity: 0.12;
+      transition: opacity 180ms ease;
+      pointer-events: none;
+    }
+    .hotspot-zone:hover .hotspot-halo {
+      opacity: 0.20;
+    }
+    .hotspot-zone.selected .hotspot-halo {
+      fill: #2563eb !important;
+      stroke: transparent !important;
+      stroke-width: 0 !important;
+      opacity: 0.25 !important;
+      filter: none !important;
+    }
+    .hotspot-zone:hover circle.hotspot-visual,
+    .hotspot-zone:hover rect.hotspot-visual,
+    .hotspot-zone:hover path.hotspot-visual,
+    .hotspot-zone:hover circle:not([fill="transparent"]):not(.hotspot-touch-area):not(.hotspot-halo) {
+      filter: brightness(1.08);
+    }
+    .hotspot-zone.selected circle.hotspot-visual,
+    .hotspot-zone.selected rect.hotspot-visual,
+    .hotspot-zone.selected path.hotspot-visual,
+    .hotspot-zone.selected circle:not([fill="transparent"]):not(.hotspot-touch-area):not(.hotspot-halo),
+    .hotspot-zone.selected rect:not([fill="transparent"]):not(.hotspot-touch-area):not(.hotspot-halo) {
+      fill: #2563eb !important;
+      stroke: #ffffff !important;
+      stroke-width: 2.5px !important;
+      filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.40)) !important;
+      transition: fill 180ms ease, stroke 180ms ease, filter 180ms ease;
+    }
+    .hotspot-zone.selected text {
+      fill: #ffffff !important;
+      font-weight: 700;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -913,12 +1007,12 @@
   <script src="js/telemetry.js"></script>
   <script src="js/lesson_engine.js"></script>
 
-  <!-- Loader Dinâmico do Plugin da Lição -->
+  <!-- Loader Dinâmico do Plugin da Lição com Diagnóstico de Erros e Fallbacks -->
   <script>
     (function() {
       const params = new URLSearchParams(window.location.search);
-      const courseId = params.get('course') || 'origem-e-vetor-campo-eletrico';
-      const lessonId = params.get('lesson') || 'acao-a-distancia-e-o-conceito-de-campo';
+      const courseId = params.get('course') || 'posicao-e-tempo';
+      const lessonId = params.get('lesson') || 'marcando-o-ponto-de-partida';
 
       const backBtn = document.getElementById('btnBackToCourse');
       if (backBtn) {
@@ -927,33 +1021,113 @@
         });
       }
 
-      // Script loader dinamico da licao
-      const script = document.createElement('script');
-      script.src = `courses_data/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}.js?v=${Date.now()}`;
-      script.onload = () => {
-        if (window.currentLessonModule) {
-          window.engineInstance = new LessonEngine(window.currentLessonModule);
-        } else {
-          document.getElementById('stepCardContainer').innerHTML = `
-            <div class="step-card" style="text-align: center;">
-              <h2 class="step-hook">Erro ao carregar lição</h2>
-              <p class="step-instruction">O módulo de lição não foi exportado corretamente como window.currentLessonModule.</p>
-            </div>
-          `;
-        }
-      };
-      script.onerror = () => {
+      // Previne vazamento de lições carregadas anteriormente
+      window.currentLessonModule = null;
+
+      // Monitor de exceções de runtime durante a injeção do script
+      let capturedRuntimeError = null;
+      function onScriptError(e) {
+        capturedRuntimeError = e.error || e.message || 'Erro ao interpretar o arquivo da lição.';
+        console.error('[LessonHost] Erro capturado no script da lição:', e);
+      }
+      window.addEventListener('error', onScriptError);
+
+      function loadLessonScript(cId, lId, isFallback) {
+        const script = document.createElement('script');
+        script.src = `courses_data/${encodeURIComponent(cId)}/${encodeURIComponent(lId)}.js?v=${Date.now()}`;
+
+        script.onload = () => {
+          window.removeEventListener('error', onScriptError);
+          if (window.currentLessonModule) {
+            try {
+              window.engineInstance = new LessonEngine(window.currentLessonModule);
+            } catch (engineErr) {
+              console.error('[LessonHost] Falha ao instanciar LessonEngine:', engineErr);
+              showErrorCard(
+                'Erro ao inicializar a lição',
+                'O módulo foi carregado, mas ocorreu um erro ao inicializar o motor da lição: ' + engineErr.message,
+                engineErr.stack
+              );
+            }
+          } else {
+            const errDetail = capturedRuntimeError ? (typeof capturedRuntimeError === 'object' ? (capturedRuntimeError.stack || capturedRuntimeError.message) : String(capturedRuntimeError)) : null;
+            showErrorCard(
+              'Erro ao carregar lição',
+              'O módulo da lição não pôde ser executado ou não exportou corretamente window.currentLessonModule.',
+              errDetail
+            );
+          }
+        };
+
+        script.onerror = () => {
+          // Se falhou (ex: 404), tenta slug alternativo (trocando hifens por underscores ou vice-versa)
+          if (!isFallback) {
+            const altCourse = cId.includes('-') ? cId.replace(/-/g, '_') : cId.replace(/_/g, '-');
+            const altLesson = lId.includes('-') ? lId.replace(/-/g, '_') : lId.replace(/_/g, '-');
+            if (altCourse !== cId || altLesson !== lId) {
+              console.log(`[LessonHost] Tentando carregar lição com slug alternativo: ${altCourse}/${altLesson}`);
+              loadLessonScript(altCourse, altLesson, true);
+              return;
+            }
+          }
+          window.removeEventListener('error', onScriptError);
+          showNotFoundCard(cId, lId);
+        };
+
+        document.body.appendChild(script);
+      }
+
+      function showErrorCard(title, message, trace) {
+        const traceHtml = trace ? `
+          <div style="margin-top: 16px; text-align: left;">
+            <div style="font-size: 0.78rem; font-weight: 700; color: #ef4444; margin-bottom: 6px; text-transform: uppercase;">Detalhes Técnicos:</div>
+            <pre style="background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 8px; font-size: 0.8rem; overflow-x: auto; white-space: pre-wrap; word-break: break-all;">${escapeHtml(trace)}</pre>
+          </div>
+        ` : '';
+
         document.getElementById('stepCardContainer').innerHTML = `
-          <div class="step-card" style="text-align: center;">
-            <h2 class="step-hook">Lição não encontrada</h2>
-            <p class="step-instruction">Não foi possível carregar a lição "${lessonId}" do curso "${courseId}". Certifique-se de que o arquivo foi gerado pelo agente codificador.</p>
-            <div style="margin-top: 20px;">
-              <a href="courses.html" class="btn-primary" style="text-decoration: none;">Ver Catálogo de Cursos</a>
+          <div class="step-card" style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <div style="display: inline-flex; width: 48px; height: 48px; border-radius: 50%; background: #fee2e2; color: #ef4444; align-items: center; justify-content: center; margin-bottom: 12px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            </div>
+            <h2 class="step-hook" style="margin-bottom: 8px;">${escapeHtml(title)}</h2>
+            <p class="step-instruction" style="color: #475569;">${escapeHtml(message)}</p>
+            ${traceHtml}
+            <div style="margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button onclick="window.location.reload()" class="btn-primary" style="padding: 10px 20px;">Recarregar Lição</button>
+              <a href="course.html?id=${encodeURIComponent(courseId)}" class="btn-primary" style="padding: 10px 20px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; text-decoration: none;">Voltar para o Curso</a>
             </div>
           </div>
         `;
-      };
-      document.body.appendChild(script);
+      }
+
+      function showNotFoundCard(cId, lId) {
+        document.getElementById('stepCardContainer').innerHTML = `
+          <div class="step-card" style="text-align: center; max-width: 540px; margin: 0 auto;">
+            <div style="display: inline-flex; width: 48px; height: 48px; border-radius: 50%; background: #fef3c7; color: #d97706; align-items: center; justify-content: center; margin-bottom: 12px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <h2 class="step-hook" style="margin-bottom: 8px;">Lição não encontrada</h2>
+            <p class="step-instruction" style="color: #475569;">Não foi possível carregar a lição <strong>"${escapeHtml(lId)}"</strong> do curso <strong>"${escapeHtml(cId)}"</strong>.</p>
+            <div style="margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <a href="course.html?id=${encodeURIComponent(cId)}" class="btn-primary" style="padding: 10px 20px; text-decoration: none;">Ver Lições do Curso</a>
+              <a href="courses.html" class="btn-primary" style="padding: 10px 20px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; text-decoration: none;">Catálogo de Cursos</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      loadLessonScript(courseId, lessonId, false);
     })();
   </script>
 </body>

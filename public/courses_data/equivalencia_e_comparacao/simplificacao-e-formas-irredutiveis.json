@@ -1,0 +1,188 @@
+{
+  "lesson_id": "simplificacao-e-formas-irredutiveis",
+  "title": "Juntando Pedaços: A Arte de Simplificar",
+  "description": "Descubra o caminho de volta: como juntar pedacinhos pequenos em fatias maiores para encontrar a fração mais simples e elegante.",
+  "steps": [
+    {
+      "step_id": "step-1-fundir-pedacos",
+      "pedagogical_intent": "Perceber visual e intuitivamente que juntar pedaços adjacentes de mesmo tamanho reduz a quantidade de fatias sem alterar a porção total de comida.",
+      "why_this_mechanic": "A manipulação tátil de agrupar pedaços adjacentes permite ao estudante sentir fisicamente o processo inverso do corte, algo que uma mera divisão numérica abstrata não transmite.",
+      "step_type": "svg_interactive",
+      "title": "Reunindo os pedaços",
+      "hook": "Na lição anterior, você viu que fatiar mais pedaços aumenta os números da fração. Mas e se percorrermos o caminho inverso?",
+      "instruction": "Arraste a barra deslizante para agrupar os 4 pedaços menores destacados em fatias maiores de 2 em 2.",
+      "initial_state_description": "Uma barra retangular dividida em 8 pedacinhos iguais, com 4 pedacinhos consecutivos pintados de âmbar (representando 4/8). O seletor está na posição 'Sem agrupamento' (1 em 1 pedaço).",
+      "svg_specification": "viewBox 0 0 500 260. Fundo ardósia limpo #0f172a. Ao centro, uma barra horizontal de chocolate (400x60, cantos rx=12, contorno #334155). A barra está dividida em 8 retângulos iguais (50x60 cada). Os primeiros 4 retângulos estão preenchidos com âmbar quente #f59e0b e os outros 4 em cinza escuro #1e293b. Um único controle deslizante horizontal logo abaixo permite alternar o tamanho do agrupamento entre fatias individuais (4/8) e blocos de 2 pedaços (2/4). As divisórias internas se fundem suavemente conforme o valor se altera, sem mudanças de cor que antecipem acerto.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "groupSize === 2",
+      "correct_feedback": {
+        "title": "Mesma quantidade, menos divisões",
+        "explanation": "Você reuniu os 4 pedacinhos pequenos em 2 pedaços maiores. A barra inteira, que antes tinha 8 partes, agora se comporta como se tivesse apenas 4 grandes partes. A porção total que você pegou não mudou em nada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante manteve os pedaços individuais sem agrupamento (groupSize === 1)",
+          "feedback": {
+            "title": "Experimente agrupar",
+            "explanation": "Observe o que acontece com as linhas divisórias quando você junta os pedacinhos de dois em dois. A quantidade de recheio muda ou apenas o número de divisões se altera?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste o agrupamento",
+        "explanation": "Deslize o controle para juntar os pedacinhos de dois em dois e repare em quantas fatias maiores a barra inteira passa a ser dividida."
+      }
+    },
+    {
+      "step_id": "step-2-operacao-inversa",
+      "pedagogical_intent": "Deduzir que o agrupamento visual de pedaços corresponde a dividir o numerador e o denominador exatamente pelo mesmo número natural.",
+      "why_this_mechanic": "A múltipla escolha reflexiva exige comparar a experiência visual recém-vivida com a regra da multiplicação vista na Lição 2, consolidando a divisão como operação de agrupamento.",
+      "step_type": "multiple_choice",
+      "title": "O segredo matemático do agrupamento",
+      "hook": "Quando você juntou os pedacinhos de 2 em 2, a fração 4/8 se transformou na fração 2/4.",
+      "instruction": "O que aconteceu simultaneamente com o número de cima e com o número de baixo da fração nessa transformação?",
+      "initial_state_description": "Três opções conceituais de resposta desmarcadas.",
+      "svg_specification": "viewBox 0 0 500 180. Ilustração em estilo editorial com duas representações da barra: uma acima mostrando 4 pedaços de um total de 8 com a anotação '4/8', e uma seta suave apontando para baixo onde a barra aparece agrupada em 2 blocos de um total de 4 com a anotação '2/4'. Cores em azul royal #2563eb, âmbar #f59e0b e fundo suave #f8fafc.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Ambos foram divididos por 2."
+        },
+        {
+          "id": "opt-2",
+          "label": "Apenas o número de cima diminuiu 2 unidades."
+        },
+        {
+          "id": "opt-3",
+          "label": "Ambos foram subtraídos por 4."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Raciocínio certeiro",
+        "explanation": "Exatamente. Como juntamos os pedaços em pares de 2, passamos a ter metade da quantidade de fatias coloridas (4 dividido por 2 resulta em 2) e metade do total de fatias da barra inteira (8 dividido por 2 resulta em 4)."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante pensou em subtração (opt-3)",
+          "feedback": {
+            "title": "Pense no agrupamento",
+            "explanation": "Se subtrairmos 4 de ambos, 4 menos 4 viraria 0, o que não faz sentido. Estamos agrupando em lotes iguais de 2. Qual operação matemática cria grupos iguais de mesmo tamanho?"
+          }
+        },
+        {
+          "condition_description": "O estudante achou que apenas o número de cima mudou (opt-2)",
+          "feedback": {
+            "title": "Olhe para a barra inteira",
+            "explanation": "Se mudássemos apenas as fatias pintadas, a referência do tamanho total da barra continuaria a mesma? Ao fazer fatias maiores, o total de partes de toda a barra também diminui."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise os dois números",
+        "explanation": "Compare o que aconteceu de 4 para 2 e de 8 para 4. Que mesma conta transforma 4 em 2 e também transforma 8 em 4?"
+      }
+    },
+    {
+      "step_id": "step-3-o-limite-do-agrupamento",
+      "pedagogical_intent": "Descobrir que é possível agrupar repetidas vezes até chegar a uma forma em que não há mais como criar grupos inteiros maiores sem partir pedaços.",
+      "why_this_mechanic": "O controle tátil de testar diferentes tamanhos de pacotes permite ao aluno perceber que nem todo número divide perfeitamente o numerador e o denominador, forçando a busca pelo divisor comum ótimo.",
+      "step_type": "svg_interactive",
+      "title": "O maior grupo possível",
+      "hook": "Temos 6 pedaços pintados em uma pizza cortada em 12 fatias (6/12). Podemos agrupar esses pedaços em fatias ainda maiores?",
+      "instruction": "Teste agrupar as fatias em lotes de 2, de 3 ou de 6 e encontre a fração mais enxuta possível, com fatias inteiras sem sobrar restos.",
+      "initial_state_description": "Um disco circular dividido em 12 fatias idênticas, das quais 6 estão coloridas em azul #2563eb. Um controle permite escolher o tamanho do lote: 1 fatia por grupo (6/12), 2 fatias por grupo (3/6), 3 fatias por grupo (2/4) ou 6 fatias por grupo (1/2). Inicialmente está selecionado o lote de 1 fatia.",
+      "svg_specification": "viewBox 0 0 500 280. Disco geométrico nítido centralizado com raio de 90px (centro em 250, 130). As 12 fatias são claramente delineadas por linhas finas #475569. As 6 fatias da metade direita estão preenchidas em azul sólido #2563eb e as 6 da esquerda em cinza neutro #334155. Um seletor deslizante limpo abaixo permite mudar o agrupamento em passos discretos (1, 2, 3, 6). Conforme o seletor muda, as linhas internas se fundem em fatias maiores, mostrando o mostrador '1/2' ao chegar em 6 fatias por grupo, mantendo cores neutras sem dicas de acerto.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "groupSize === 6",
+      "correct_feedback": {
+        "title": "Simplicidade máxima encontrada",
+        "explanation": "Ao juntar de 6 em 6, você descobriu que os 6 pedaços viraram exatamente 1 fatia gigante, e a pizza inteira passou a ter apenas 2 fatias iguais. A fração 1/2 diz exatamente a mesma coisa que 6/12, mas com a máxima clareza."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante parou no grupo de 2 fatias (3/6)",
+          "feedback": {
+            "title": "Um bom começo, mas dá para ir além",
+            "explanation": "Você agrupou em lotes de 2 e obteve 3/6. Olhe bem para o número 3 e para o número 6: será que ainda conseguimos juntar essas fatias em grupos maiores sem quebrar nenhuma delas?"
+          }
+        },
+        {
+          "condition_description": "O estudante parou no grupo de 3 fatias (2/4)",
+          "feedback": {
+            "title": "Quase no limite",
+            "explanation": "Com lotes de 3 fatias você achou 2/4. Tanto o 2 quanto o 4 são números pares. Ainda podemos agrupá-los de novo?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Busque a forma mais simples",
+        "explanation": "Procure o tamanho de grupo que junte todos os pedaços pintados em uma única fatia inteira."
+      }
+    },
+    {
+      "step_id": "step-4-formalizacao-irredutivel",
+      "pedagogical_intent": "Compreender o conceito de fração irredutível: o ponto final do agrupamento, onde o número de cima e o de baixo não compartilham mais nenhum divisor inteiro além de 1.",
+      "why_this_mechanic": "Uma tela conceitual com ilustração editorial é o formato ideal para pausar, contemplar a jornada feita e consolidar o vocabulário matemático sem distrações mecânicas desnecessárias.",
+      "step_type": "conceptual_screen",
+      "title": "A forma irredutível",
+      "hook": "Quando não é mais possível juntar pedaços em grupos inteiros maiores, você atingiu a forma irredutível da fração.",
+      "instruction": "Observe como sucessivas divisões pelo mesmo número nos levam até a forma mais elegante e direta da fração.",
+      "initial_state_description": "Tela conceitual estática com diagrama editorial ilustrativo.",
+      "svg_specification": "viewBox 0 0 520 280. Ilustração em estilo editorial flat. No lado esquerdo, uma barra segmentada em 12 fatias com 8 pintadas (8/12). Acima da barra, uma seta curva suave com '÷ 4' no numerador e no denominador apontando para o lado direito. No lado direito, a mesma barra agora representada com apenas 3 fatias largas, sendo 2 pintadas (2/3). Ao lado da fração 2/3, há um selo circular minimalista em azul #2563eb e branco com a inscrição sutil 'Forma Irredutível'. Paleta: azul ardósia #0f172a de fundo, blocos em #f59e0b e azul cobalto #2563eb, textos nítidos e cantos arredondados generosos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "A forma irredutível é a mais simples de todas porque usa os menores números inteiros possíveis para expressar com total fidelidade aquela porção."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Compreensão da forma irredutível",
+        "explanation": "Basta absorver como a divisão em cima e embaixo reduz o número de pedaços mantendo a porção idêntica."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-integrador",
+      "pedagogical_intent": "Aplicar ativamente a intuição de agrupamento para parear frações com muitos pedaços pequenos com suas versões finais irredutíveis mais elegantes.",
+      "why_this_mechanic": "O pareamento tátil (drag_match) com exatamente 3 pares obriga o estudante a calcular mentalmente as divisões de simplificação em ambas as partes da fração, consolidando a habilidade sem sobrecarga cognitiva.",
+      "step_type": "drag_match",
+      "title": "Encontrando a forma mais elegante",
+      "hook": "Cada fração cheia de fatias miúdas tem uma irmã gêmea irredutível, muito mais fácil de entender de relance.",
+      "instruction": "Arraste cada fração cheia de divisões até o seu respectivo par simplificado e irredutível.",
+      "initial_state_description": "Três cartões de origem desemparelhados na bandeja: '4/10', '9/12' e '5/15'. Três slots vazios de destino rotulados com as formas irredutíveis: '2/5', '3/4' e '1/3'.",
+      "svg_specification": "viewBox 0 0 500 200. Composição vetorial limpa no estilo editorial. Três pequenos ícones conceituais de apoio no topo: uma régua de 10 partes, uma grade de 12 partes é uma fita de 15 partes, estilizados em traços sutis de ardósia #64748b e âmbar #f59e0b. O espaço inferior organiza as áreas de encaixe com molduras pontilhadas arredondadas em azul marinho suave #1e293b.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "matches['4/10'] === '2/5' && matches['9/12'] === '3/4' && matches['5/15'] === '1/3'",
+      "correct_feedback": {
+        "title": "Mestre da simplificação",
+        "explanation": "Você agrupou 4/10 dividindo por 2 (virando 2/5), 9/12 dividindo por 3 (virando 3/4) e 5/15 dividindo por 5 (virando 1/3). Todas representam as mesmíssimas porções, mas no formato mais elegante possível."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante confundiu 5/15 com 1/5 ou inverteu com outra fração",
+          "feedback": {
+            "title": "Quantos grupos de 5 cabem no 15?",
+            "explanation": "Ao juntar pedaços de 5 em 5 na fração 5/15, quantas fatias de tamanho 5 cabem no total de 15 fatias? Lembre-se de dividir tanto o 5 quanto o 15 pelo número 5."
+          }
+        },
+        {
+          "condition_description": "O estudante pareou 9/12 com 2/5",
+          "feedback": {
+            "title": "Investigue os divisores comuns",
+            "explanation": "No caso de 9/12, qual número divide tanto o 9 quanto o 12 ao mesmo tempo? Teste a tabuada do 3."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no grupo comum",
+        "explanation": "Para cada fração, descubra por qual número você pode dividir tanto o numerador quanto o denominador para achar fatias maiores e inteiras."
+      }
+    }
+  ]
+}

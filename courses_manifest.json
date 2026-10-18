@@ -3,12 +3,40 @@
   "updated_at": "2026-10-15T12:00:00Z",
   "subjects": [
     {
+      "id": "matemática",
+      "title": "Matemática",
+      "description": "Desafios visuais e práticos que transformam ideias matemáticas em intuição pura por primeiros princípios."
+    },
+    {
       "id": "pensamento-computacional",
       "title": "Pensamento Computacional",
       "description": "Desenvolva o raciocínio estruturado, a capacidade de decomposição e o design algorítmico para solucionar grandes problemas."
     }
   ],
   "courses": [
+    {
+      "id": "algoritmo-da-divisao",
+      "title": "O Algoritmo da Divisão",
+      "subject_id": "matemática",
+      "description": "Uma jornada prática e visual para entender como a conta de divisão realmente funciona, trocando decoreba por intuição com fichas, pacotes e trocas de ordens numéricas.",
+      "icon_svg": "",
+      "is_theme": true,
+      "pillars": [
+        {
+          "course_id": "entendendo-o-repartir",
+          "title": "A Mecânica de Repartir",
+          "subtitle": "Curso 1",
+          "concept": "Descubra como transformar números grandes em montinhos organizados e veja o que fazer quando sobram peças no tabuleiro."
+        },
+        {
+          "course_id": "o-metodo-da-chave",
+          "title": "O Método da Chave",
+          "subtitle": "Curso 2",
+          "concept": "Veja o passo a passo da conta armada como uma troca organizada de notas de cem, de dez e moedas de um real."
+        }
+      ],
+      "lessons": []
+    },
     {
       "id": "fracoes-fundamentais",
       "title": "Frações",
@@ -496,6 +524,112 @@
       ],
       "is_subcourse": true,
       "parent_theme_id": "fracoes-fundamentais"
+    },
+    {
+      "id": "entendendo-o-repartir",
+      "subject_id": "matemática",
+      "title": "A Mecânica de Repartir",
+      "description": "Descubra como transformar números grandes em montinhos organizados e veja o que fazer quando sobram peças no tabuleiro.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "distribuindo-fichas",
+          "title": "Distribuindo Fichas",
+          "summary": "Experimente distribuir itens de um em um para descobrir quantos cabem em cada grupo.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "o-que-fazer-com-a-sobra",
+          "title": "O que Fazer com a Sobra",
+          "summary": "Investigue situações em que a distribuição empaca antes de esvaziar a mesa.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "o-tamanho-do-resto",
+          "title": "O Tamanho do Resto",
+          "summary": "Descubra por que a sobra de uma partilha nunca pode ser maior nem igual ao número de caixas onde você distribui os itens.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "saltos-em-vez-de-unidades",
+          "title": "Saltos em Vez de Unidades",
+          "summary": "Distribua pacotes de 10 em vez de fichas soltas para acelerar a entrega e descubra como fazer partilhas grandes com agilidade.",
+          "steps_count": 7,
+          "is_generated": true
+        },
+        {
+          "id": "a-regra-da-recomposicao",
+          "title": "A Regra da Recomposição",
+          "summary": "Reconstrua o total original multiplicando os grupos formados e somando as fichas que sobraram.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "checagem-de-nivel-mecanica",
+          "title": "Desafio de Maestria da Partilha",
+          "summary": "Coloque a prova seu olhar sobre grupos, restos e reconstrucoes em desafios rapidos.",
+          "steps_count": 7,
+          "is_generated": true
+        }
+      ],
+      "is_subcourse": true,
+      "parent_theme_id": "algoritmo-da-divisao"
+    },
+    {
+      "id": "o-metodo-da-chave",
+      "subject_id": "matemática",
+      "title": "O Método da Chave",
+      "description": "Veja o passo a passo da conta armada como uma troca organizada de notas de cem, de dez e moedas de um real.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "repartindo-as-notas-maiores",
+          "title": "Repartindo as Notas Maiores",
+          "summary": "Descubra por que começar uma partilha pelas cédulas de maior valor resolve a maior parte da conta de forma rápida e intuitiva.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "trocando-na-casa-vizinha",
+          "title": "Trocando na Casa Vizinha",
+          "summary": "Descubra como desmanchar as centenas que sobram em dezenas para que a partilha continue sem travar.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "por-que-subtrair-na-chave",
+          "title": "Por que Subtrair na Chave",
+          "summary": "Descubra de onde surge a conta de menos que escrevemos embaixo da chave e entenda por que ela registra com precisão o que já saiu da sua mao.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "quando-o-grupo-recebe-zero",
+          "title": "Quando o Grupo Recebe Zero",
+          "summary": "Descubra o que fazer com calma quando as peças da rodada não são suficientes para dar uma inteira para cada um na partilha.",
+          "steps_count": 7,
+          "is_generated": true
+        },
+        {
+          "id": "dividindo-por-dois-digitos",
+          "title": "A Bússola das Estimativas",
+          "summary": "Aprenda a usar estimativas inteligentes e números redondos para descobrir quantas vezes divisores de dois dígitos cabem na sobra da chave sem travar nas contas.",
+          "steps_count": 7,
+          "is_generated": true
+        },
+        {
+          "id": "checagem-de-nivel-algoritmo",
+          "title": "Checagem de Nível: O Sentido de Cada Número na Chave",
+          "summary": "Comprove seu domínio completo sobre a divisão resolvendo etapas reais e revelando o significado concreto de cada registro feito na chave.",
+          "steps_count": 8,
+          "is_generated": true
+        }
+      ],
+      "is_subcourse": true,
+      "parent_theme_id": "algoritmo-da-divisao"
     }
   ],
   "tracks": [
@@ -588,6 +722,31 @@
           "title": "Multiplicando e Dividindo Frações",
           "subtitle": "Curso 5",
           "concept": "Descubra o que significa pegar 'metade de um terço' (fatiar a fatia) e por que dividir frações parece mágica ao virar o número de ponta-cabeça."
+        }
+      ]
+    },
+    {
+      "id": "algoritmo-da-divisao",
+      "title": "O Algoritmo da Divisão",
+      "description": "Uma jornada prática e visual para entender como a conta de divisão realmente funciona, trocando decoreba por intuição com fichas, pacotes e trocas de ordens numéricas.",
+      "subject_id": "matemática",
+      "icon_svg": "",
+      "course_ids": [
+        "entendendo-o-repartir",
+        "o-metodo-da-chave"
+      ],
+      "pillars": [
+        {
+          "course_id": "entendendo-o-repartir",
+          "title": "A Mecânica de Repartir",
+          "subtitle": "Curso 1",
+          "concept": "Descubra como transformar números grandes em montinhos organizados e veja o que fazer quando sobram peças no tabuleiro."
+        },
+        {
+          "course_id": "o-metodo-da-chave",
+          "title": "O Método da Chave",
+          "subtitle": "Curso 2",
+          "concept": "Veja o passo a passo da conta armada como uma troca organizada de notas de cem, de dez e moedas de um real."
         }
       ]
     }

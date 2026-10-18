@@ -1,0 +1,232 @@
+{
+  "lesson_id": "a-linguagem-dos-numeros-mistos",
+  "title": "A Linguagem dos Números Mistos",
+  "description": "Aprenda a descrever a mesma quantidade de duas formas práticas: contando todas as fatias soltas ou reunindo as pizzas inteiras com os pedaços que restaram.",
+  "steps": [
+    {
+      "step_id": "step-1-reunindo-fatias",
+      "pedagogical_intent": "Perceber visualmente que uma pilha de fatias soltas pode ser vista tanto como um punhado de pedaços quanto como caixas cheias mais uma sobra.",
+      "why_this_mechanic": "O clique direto nas fatias para preencher a primeira caixa vazia permite ao aluno sentir fisicamente a transição entre contar pedaços avulsos e formar uma unidade completa.",
+      "step_type": "svg_interactive",
+      "title": "Juntando pedaços na mesa",
+      "hook": "Imagine que sobraram 7 fatias iguais de pizza sobre a mesa, e cada pizza inteira tem 4 fatias.",
+      "instruction": "Toque nas fatias soltas para colocá-las dentro da primeira caixa redonda até completá-la.",
+      "initial_state_description": "Existem duas bandejas circulares divididas em 4 quadrantes cada. Uma bandeja central contém 7 fatias triangulares soltas fora das caixas.",
+      "svg_specification": "viewBox='0 0 500 300'. À esquerda, duas formas circulares (caixas) com 4 setores demarcados em linhas cinzas suaves (#cbd5e1). À direita, uma tábua de corte com 7 fatias avulsas triangulares (#f59e0b) com bordas tostadas (#b45309). Ao tocar em cada fatia solta, ela se desloca suavemente com animação para ocupar um quadrante vazio da Caixa 1. Não há controles duplicados.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "caixa1_preenchida === 4 && fatias_restantes_fora === 3",
+      "correct_feedback": {
+        "title": "Uma caixa garantida",
+        "explanation": "Com 4 fatias você montou exatamente 1 pizza inteira. Ainda sobraram 3 fatias soltas sobre a tábua."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante colocou menos de 4 fatias na primeira caixa.",
+          "feedback": {
+            "title": "Ainda cabe mais",
+            "explanation": "Lembre-se de que a caixa foi feita para receber 4 fatias idênticas. Continue preenchendo até que ela fique completamente cheia."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe o espaço",
+        "explanation": "Coloque exatamente o número de fatias necessário para fechar a primeira pizza inteira."
+      }
+    },
+    {
+      "step_id": "step-2-dois-olhares",
+      "pedagogical_intent": "Conectar a representação em fração imprópria (7/4) com a visualização mista (1 inteira e 3/4) sem recorrer a regras abstratas de conversão.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta diretamente o vocabulário cotidiano com a linguagem das frações, mostrando que ambas as falas descrevem rigorosamente a mesma comida.",
+      "step_type": "multiple_choice",
+      "title": "Duas maneiras de falar",
+      "hook": "Agora temos 1 pizza inteira fechada na caixa e 3 fatias soltas na outra bandeja.",
+      "instruction": "Se cada fatia representa um quarto (1/4) de pizza, como duas pessoas diferentes podem descrever essa mesma quantidade com exatidão?",
+      "initial_state_description": "Exibição de duas caixas: uma com as 4 fatias preenchidas e a outra com 3 fatias preenchidas e 1 setor vazio. Nenhuma opção selecionada.",
+      "svg_specification": "viewBox='0 0 500 240'. Duas caixas lado a lado. Caixa 1 totalmente preenchida com 4 fatias douradas (#f59e0b). Caixa 2 preenchida com 3 fatias douradas e 1 espaço vazio em tracejado neutro (#cbd5e1). Rótulos sutis abaixo: Caixa 1 (Cheia), Caixa 2 (3 de 4).",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Dizendo que temos 7 quartos de pizza ou dizendo que temos 1 pizza inteira mais 3 quartos."
+        },
+        {
+          "id": "opt-2",
+          "label": "Dizendo que temos 7 pizzas completas ou dizendo que temos 4 fatias soltas."
+        },
+        {
+          "id": "opt-3",
+          "label": "Dizendo que temos 3 pizzas inteiras e apenas 1 quarto de sobra."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Dois pontos de vista perfeitos",
+        "explanation": "Contar fatia por fatia nos dá 7 quartos (7/4). Olhar para as caixas nos dá 1 inteira e 3 quartos (1 3/4). As duas frases representam a mesma quantidade de comida."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante confunde a quantidade total de fatias com a quantidade de pizzas inteiras (opt-2).",
+          "feedback": {
+            "title": "Fatias não são pizzas inteiras",
+            "explanation": "Sete fatias pequenas de um quarto formam sete pizzas inteiras ou apenas alguns pedaços reunidos? Pense no tamanho real de cada pedaço."
+          }
+        },
+        {
+          "condition_description": "O estudante inverte o número de pizzas inteiras com o número de fatias avulsas (opt-3).",
+          "feedback": {
+            "title": "Conte as caixas completas",
+            "explanation": "Quantas caixas estão completamente fechadas e cheias? Apenas uma caixa conseguiu ser completada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise a mesa",
+        "explanation": "Pense nas duas falas: uma conta todos os pedacinhos soltos de tamanho 1/4; a outra diz quantas caixas cheias temos e quantos pedaços sobraram."
+      }
+    },
+    {
+      "step_id": "step-3-anatomia-do-numero-misto",
+      "pedagogical_intent": "Compreender a anatomia e a leitura de um número misto, distinguindo a parte inteira da fração que a acompanha.",
+      "why_this_mechanic": "A tela conceitual com ilustração marcante sintetiza a nomenclatura de número misto de forma elegante, permitindo ao estudante absorver o significado dos dois blocos antes da prática de associação.",
+      "step_type": "conceptual_screen",
+      "title": "O que chamamos de número misto",
+      "hook": "Quando juntamos um número inteiro com uma fraçãozinha logo ao lado, criamos um número misto.",
+      "instruction": "O número grande representa as caixas totalmente cheias, enquanto a fração menor ao lado indica a sobra de fatias da caixa seguinte.",
+      "initial_state_description": "Diagrama com o símbolo 1 3/4 em destaque, ladeado por caixas de pizza ilustradas no estilo flat.",
+      "svg_specification": "viewBox='0 0 520 280'. Composição editorial em camadas. Ao centro, tipografia nítida e ampla: um algarismo '1' destacado em tom ardósia (#1e293b) com balão explicativo apontando 'Parte Inteira (caixas cheias)'. Ao lado, a fração '3/4' em azul elegante (#2563eb) com balão apontando 'Fração da sobra (fatias que restaram)'. Abaixo, duas caixas em perspectiva suave: uma fechada com selo verde e a outra aberta mostrando 3 fatias de 4.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Estrutura compreendida",
+        "explanation": "O número misto simplesmente combina o mundo das coisas inteiras com o mundo das fatias que não completaram mais uma unidade."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe os dois componentes",
+        "explanation": "Repare como o número inteiro e a fração caminham juntos para descrever uma única refeição."
+      }
+    },
+    {
+      "step_id": "step-4-pareando-linguagens",
+      "pedagogical_intent": "Consolidar a equivalência direta entre a contagem de fatias puras (fração) e a contagem de caixas cheias com sobra (número misto) em diferentes quantidades.",
+      "why_this_mechanic": "O pareamento tátil estabelece conexões mentais imediatas entre o total de pedaços e o agrupamento em caixas completas, forçando o aluno a exercitar o raciocínio nos dois sentidos.",
+      "step_type": "drag_match",
+      "title": "Duas linguagens, mesma comida",
+      "hook": "Cada pizza agora é cortada em 3 pedaços iguais (terços).",
+      "instruction": "Arraste cada total de fatias até a sua forma mista equivalente ou toque no cartão e depois no seu par correspondente.",
+      "initial_state_description": "Três cartões de fatias soltas (4 fatias de 1/3, 5 fatias de 1/3, 7 fatias de 1/3) na coluna da esquerda é três cartões de números mistos na coluna da direita em ordem embaralhada.",
+      "svg_specification": "viewBox='0 0 500 200'. Três pares de pratos simplificados no estilo flat ilustrando: 4 terços ao lado de 1 inteira e 1/3; 5 terços ao lado de 1 inteira e 2/3; 7 terços ao lado de 2 inteiras e 1/3. Cores sóbrias de fundo (#f8fafc) com fatias em tom ocre (#f59e0b).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "match('4/3', '1 e 1/3') && match('5/3', '1 e 2/3') && match('7/3', '2 e 1/3')",
+      "correct_feedback": {
+        "title": "Equivalências exatas",
+        "explanation": "Você percebeu o agrupamento: com 3 fatias formamos 1 pizza. Logo, 4 fatias dão 1 inteira e sobra 1; 5 fatias dão 1 inteira e sobram 2; 7 fatias completam 2 pizzas inteiras e ainda sobra 1 fatia."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante confunde 7 fatias com apenas 1 pizza inteira.",
+          "feedback": {
+            "title": "Conte quantas caixas fecham",
+            "explanation": "Se cada pizza precisa de 3 fatias, quantas caixas completas conseguimos encher usando 7 fatias? Lembre-se: 3 fatias enchem a primeira e mais 3 enchem a segunda."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Agrupe de 3 em 3",
+        "explanation": "Cada grupo de 3 fatias vira 1 pizza inteira. Veja quantas caixas completas você consegue formar e conte quantas fatias ficam sozinhas."
+      }
+    },
+    {
+      "step_id": "step-5-descobrindo-as-sobras",
+      "pedagogical_intent": "Deduzir a quantidade de fatias restantes sem depender de desenhos pré-divididos, aplicando o princípio da divisão por caixas completas.",
+      "why_this_mechanic": "A resposta numérica aberta estimula o aluno a construir mentalmente o agrupamento de 11 fatias em grupos de 4, separando ativamente os inteiros da sobra.",
+      "step_type": "fill_in_the_blank",
+      "title": "Quantas fatias sobraram?",
+      "hook": "Uma turma encomendou fatias avulsas: no total chegaram 11 quartos (11/4) de pizza.",
+      "instruction": "Sabendo que cada pizza inteira precisa de 4 quartos, quantas fatias soltas sobraram depois de montar o máximo de pizzas inteiras possíveis?",
+      "initial_state_description": "Campo de texto vazio aguardando um número inteiro. Acima, uma ilustração minimalista mostra 11 fatias avulsas alinhadas em bancada.",
+      "svg_specification": "viewBox='0 0 500 180'. Uma bancada de madeira clara (#f1f5f9) com 11 fatias idênticas de 1/4 de pizza organizadas em fila com espaçamento regular, desenhadas em traço limpo (#334155) e recheio amarelo suave (#fbbf24).",
+      "interaction_options": [],
+      "fill_blank_target": "3",
+      "correct_condition": "userInput === '3'",
+      "correct_feedback": {
+        "title": "Sobra calculada com precisão",
+        "explanation": "Com 11 fatias, você usa 4 para a primeira pizza e 4 para a segunda pizza (totalizando 8 fatias em 2 pizzas inteiras). Restam exatamente 3 fatias soltas, formando 2 inteiras e 3/4."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante respondeu 2 (número de pizzas inteiras em vez do número de fatias restantes).",
+          "feedback": {
+            "title": "Atenção ao que foi pedido",
+            "explanation": "Duas é o número de pizzas que ficaram totalmente cheias. A pergunta busca os pedacinhos soltos que não conseguiram encher mais uma caixa."
+          }
+        },
+        {
+          "condition_description": "O estudante respondeu 8 (total de fatias usadas nas pizzas inteiras).",
+          "feedback": {
+            "title": "Essas fatias já foram guardadas",
+            "explanation": "Oito fatias foram usadas para fechar as caixas completas. Das 11 fatias do início, quantas ainda continuam sobre a mesa?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Conte de 4 em 4",
+        "explanation": "Separe grupos de 4 fatias para cada pizza inteira. Veja quantas fatias restam depois de tirar todos os grupos de 4 possíveis."
+      }
+    },
+    {
+      "step_id": "step-6-desafio-integrado",
+      "pedagogical_intent": "Desconstruir o erro conceitual clássico de achar que frações com numerador maior que o denominador são 'impossíveis' ou representam números menores do que 1.",
+      "why_this_mechanic": "A múltipla escolha reflexiva exige comparar duas afirmações cotidianas, consolidando de vez a compreensão de que números mistos e frações impróprias são duas faces da mesma moeda.",
+      "step_type": "multiple_choice",
+      "title": "Quem comeu mais pizza?",
+      "hook": "Dois amigos pediram pizzas do mesmo tamanho cortadas em 6 fatias iguais.",
+      "instruction": "Lucas disse: 'Eu comi 13 sextos (13/6) de pizza'. Sofia disse: 'Eu comi 2 pizzas inteiras e mais 1 sexto (2 1/6)'. Quem comeu mais?",
+      "initial_state_description": "Duas opções de resposta é uma opção de igualdade. Nenhuma selecionada.",
+      "svg_specification": "viewBox='0 0 500 220'. Ilustração editorial flat de duas bandejas de pizzaria. À esquerda, a bandeja de Lucas com 13 fatias de tamanho 1/6 agrupadas visualmente. À direita, a bandeja de Sofia com 2 pizzas fechadas e 1 pratinho com 1 fatia. Linhas sóbrias e contrastantes (#0f172a, #2563eb, #f59e0b).",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Lucas comeu mais, pois 13 fatias é um número maior do que 2."
+        },
+        {
+          "id": "opt-2",
+          "label": "Sofia comeu mais, porque duas pizzas inteiras sempre superam qualquer contagem de fatias."
+        },
+        {
+          "id": "opt-3",
+          "label": "Os dois comeram exatamente a mesma quantidade de pizza."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Mestres da mesma linguagem",
+        "explanation": "Como cada pizza tem 6 fatias, 2 pizzas inteiras usam 12 fatias. Com mais 1 fatia de sobra, temos 13 fatias no total. Lucas falou contando as fatias soltas (13/6) e Sofia falou reunindo as caixas cheias (2 1/6). Ambos comeram exatamente o mesmo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante se impressionou com o algarismo 13 sem considerar o tamanho de cada fatia (opt-1).",
+          "feedback": {
+            "title": "Pense no tamanho dos pedaços",
+            "explanation": "Treze fatias de um sexto formam quantas pizzas completas? Lembre-se de que a cada 6 fatias completamos uma caixa cheia."
+          }
+        },
+        {
+          "condition_description": "O estudante desconsiderou que as 13 fatias de Lucas também preenchem duas caixas inteiras (opt-2).",
+          "feedback": {
+            "title": "Converta as fatias de Lucas",
+            "explanation": "Quantas caixas inteiras de 6 fatias você consegue encher com os 13 pedaços que Lucas comeu? Faça as contas de quantas pizzas inteiras cabem ali."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Compare os dois jeitos de falar",
+        "explanation": "Transforme mentalmente as 13 fatias em caixas de 6 pedaços para descobrir quantas pizzas inteiras e quantas sobras Lucas realmente consumiu."
+      }
+    }
+  ]
+}

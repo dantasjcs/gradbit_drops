@@ -1,0 +1,199 @@
+{
+  "lesson_id": "fracao-como-operador-de-quantidade",
+  "title": "Fração de Uma Quantidade",
+  "description": "Descubra como encontrar pedaços de um grupo de objetos usando o pacote de figurinhas como guia prático.",
+  "steps": [
+    {
+      "step_id": "step-1-repartir-em-montes",
+      "pedagogical_intent": "Compreender intuitivamente que o denominador de uma fração funciona como um comando de repartição: ele determina em quantos grupos de mesmo tamanho o total de objetos será organizado.",
+      "why_this_mechanic": "O clique seletivo permite ao estudante experimentar a ação física de agrupar as figurinhas em montes idênticos, sentindo que encontrar uma terça parte de 12 significa repartir o total em 3 grupos iguais.",
+      "step_type": "hotspot_click",
+      "title": "Separando as figurinhas",
+      "hook": "Você acabou de abrir um pacote especial com 12 figurinhas e quer descobrir quanto vale 1/3 dessa coleção.",
+      "instruction": "Para descobrir quanto vale 1/3, precisamos primeiro repartir as 12 figurinhas em 3 grupos com a mesma quantidade. Toque no arranjo que mostra essa divisão perfeita.",
+      "initial_state_description": "Três bandejas ilustradas lado a lado com opções de organização das 12 figurinhas: a primeira com grupos desiguais (6, 4 e 2), a segunda com 3 grupos de 4 figurinhas cada, e a terceira com 4 grupos de 3 figurinhas cada. Nenhuma opção está pré-selecionada.",
+      "svg_specification": "viewBox='0 0 500 320'. Fundo suave em tom neutro '#f8fafc'. Três caixas interativas delimitadas com cantos arredondados 'rx=12'. Caixa 1 ('spot-1'): mostra 12 pequenos retângulos de figurinhas divididos em 3 montes tortos com 6, 4 e 2 figurinhas. Caixa 2 ('spot-2'): mostra 12 figurinhas organizadas simetricamente em 3 bandejas idênticas com exatamente 4 figurinhas em cada uma. Caixa 3 ('spot-3'): mostra 4 bandejas contendo 3 figurinhas cada. Cores sóbrias com figurinhas em '#3b82f6' sobre fundo '#e2e8f0'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-2'",
+      "correct_feedback": {
+        "title": "Divisão perfeita",
+        "explanation": "Como o número de baixo é 3, precisamos de exatamente 3 grupos idênticos. Ao dividir 12 figurinhas em 3 montes de mesmo tamanho, cada monte fica com 4 figurinhas. Portanto, 1/3 de 12 equivale a 4."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedHotspot === 'spot-1'",
+          "feedback": {
+            "title": "Observe o tamanho dos grupos",
+            "explanation": "Em uma fração, todas as partes precisam ter rigorosamente o mesmo tamanho. Conte as figurinhas em cada monte e veja se todos ficaram com a mesma quantidade."
+          }
+        },
+        {
+          "condition_description": "selectedHotspot === 'spot-3'",
+          "feedback": {
+            "title": "Atenção ao número de montes",
+            "explanation": "Para encontrar 1/3, queremos 3 montes iguais. O arranjo selecionado formou 4 montes. Qual dos arranjos cria exatamente 3 grupos?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique a organização",
+        "explanation": "Lembre-se: o número de baixo da fração indica em quantos grupos iguais o total de 12 figurinhas deve ser repartido."
+      }
+    },
+    {
+      "step_id": "step-2-juntando-os-montes",
+      "pedagogical_intent": "Descobrir que o numerador atua como um coletor de partes: após repartir o total, pegamos a quantidade indicada de montes para achar o valor da fração.",
+      "why_this_mechanic": "A seleção múltipla direta dos montes simula a ação de pegar 2 grupos inteiros com a mão, conectando a multiplicação visualmente à soma de partes repetidas.",
+      "step_type": "hotspot_click",
+      "title": "Pegando as partes desejadas",
+      "hook": "Já sabemos que cada um dos 3 montes tem 4 figurinhas. Mas o nosso objetivo é encontrar 2/3 do pacote.",
+      "instruction": "Se 1/3 é apenas 1 monte de 4 figurinhas, toque no par de montes para juntar 2/3 das figurinhas.",
+      "initial_state_description": "Três montes iguais de 4 figurinhas cada ('monte-1', 'monte-2', 'monte-3') repousam sobre uma mesa. O estudante pode clicar para selecionar montes. Nenhum monte está selecionado inicialmente.",
+      "svg_specification": "viewBox='0 0 500 320'. Mesa em tom ardósia claro '#f1f5f9'. Três cartões de montes alinhados horizontalmente (x=40, x=190, x=340, largura=120, altura=180, rx=16, preenchimento '#ffffff', borda '#cbd5e1'). Dentro de cada cartão, 4 figurinhas estilizadas em '#2563eb' com pequenos detalhes em relevo. Cada cartão é clicável individualmente ('monte-a', 'monte-b', 'monte-c').",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedCount === 2",
+      "correct_feedback": {
+        "title": "Contagem exata",
+        "explanation": "Cada monte tem 4 figurinhas. Quando você junta 2 montes, você reúne 4 mais 4, totalizando 8 figurinhas. Logo, 2/3 de 12 figurinhas são exatamente 8 figurinhas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedCount === 1",
+          "feedback": {
+            "title": "Falta um monte",
+            "explanation": "Apenas um monte representa 1/3 do pacote. O número superior da fração pede 2 dessas partes. Quantos montes você deve juntar?"
+          }
+        },
+        {
+          "condition_description": "selectedCount === 3",
+          "feedback": {
+            "title": "Pacote completo",
+            "explanation": "Pegar os 3 montes significa levar o pacote inteiro, ou seja, 3/3. Nós queremos separar apenas 2 dessas 3 partes."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique a seleção",
+        "explanation": "Para encontrar 2/3, precisamos reunir exatamente 2 dos 3 montes disponíveis na tela."
+      }
+    },
+    {
+      "step_id": "step-3-o-papel-de-cada-numero",
+      "pedagogical_intent": "Desconstruir a ideia de que frações são números misteriosos, consolidando a função de cada termo: o número de baixo divide em partes iguais, e o número de cima multiplica o valor de cada parte.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta o estudante com o processo mental que ele acabou de vivenciar com as figurinhas, exigindo que ele verbalize a lógica dos dois passos antes de calcular automaticamente.",
+      "step_type": "multiple_choice",
+      "title": "A dupla de comandos",
+      "hook": "Percebeu como o cálculo aconteceu em duas etapas simples e diretas?",
+      "instruction": "Pense no que fizemos com o pacote de 12 figurinhas para calcular 2/3 e selecione a regra que resume perfeitamente esse caminho.",
+      "initial_state_description": "Quatro opções conceituais listadas abaixo de um esquema gráfico que mostra 12 dividido por 3 resultando em 4, e em seguida 4 multiplicado por 2 resultando em 8.",
+      "svg_specification": "viewBox='0 0 500 240'. Ilustração gráfica límpida: à esquerda, um bloco azul com o número 12 aponta com uma seta para '÷ 3', chegando ao bloco central com o número 4. O bloco 4 aponta com outra seta para '× 2', chegando ao bloco final de resultado 8. Visual moderno com sombras suaves e cantos arredondados, paleta em azul escuro '#1e293b' e azul vibrante '#2563eb'.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Dividimos pelo número de baixo (3) e multiplicamos o resultado pelo de cima (2)."
+        },
+        {
+          "id": "opt-2",
+          "label": "Somamos os dois números da fração (2 + 3) e subtraímos do total de figurinhas."
+        },
+        {
+          "id": "opt-3",
+          "label": "Multiplicamos 12 por 3 e depois dividimos tudo por 2."
+        },
+        {
+          "id": "opt-4",
+          "label": "Apenas diminuímos 2 figurinhas de cada um dos 3 grupos."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Raciocínio certeiro",
+        "explanation": "Primeiro dividimos 12 pelo de baixo para descobrir o tamanho de 1 parte (12 ÷ 3 = 4). Depois multiplicamos pelo de cima para juntar a quantidade de partes que queríamos (4 × 2 = 8)."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Cuidado com a inversão",
+            "explanation": "Lembre-se da ordem em que arrumamos as figurinhas: primeiro repartimos o pacote em 3 montes menores, ou seja, dividimos por 3 antes de multiplicar pelas partes escolhidas."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Pense nas ações realizadas",
+            "explanation": "Nós não somamos 2 com 3. Nós usamos o 3 para fatiar o grupo em pedaços e o 2 para escolher quantos pedaços pegaríamos."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise o caminho",
+        "explanation": "Lembre-se: o número de baixo repartiu as 12 figurinhas, e o número de cima definiu quantos montes nós juntamos."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-visual",
+      "pedagogical_intent": "Fixar a síntese visual do método dos dois passos por meio de uma representação gráfica memorável que ancora o papel do numerador e do denominador.",
+      "why_this_mechanic": "A tela conceitual com ilustração flat de alto nível proporciona uma pausa cognitiva essencial para consolidar a estrutura mental dos dois passos antes de partir para a resolução autônoma.",
+      "step_type": "conceptual_screen",
+      "title": "A máquina de dois passos",
+      "hook": "Calcular uma fração de qualquer quantidade segue sempre essa mesma coreografia mental.",
+      "instruction": "Observe como os dois números da fração trabalham em equipe para transformar o total inicial no resultado desejado.",
+      "initial_state_description": "Infográfico explicativo apresentando um painel estilizado com o pacote de 12 figurinhas entrando em um funil divisor e saindo como 8 figurinhas selecionadas.",
+      "svg_specification": "viewBox='0 0 500 320'. Fundo '#0f172a'. Ilustração em camadas no estilo editorial: ao centro, uma máquina gráfica minimalista com corpo arredondado 'rx=20' em '#1e293b' e bordas em '#334155'. À esquerda, um pacote estilizado rotulado 'Total: 12' com figurinhas brilhantes. No primeiro módulo da máquina, uma engrenagem elegante com o visor '÷ 3 (Denominador)' indica o tamanho de cada lote ('4 por monte'). No segundo módulo, uma alavanca dourada com o visor '× 2 (Numerador)' recolhe os lotes, direcionando para a bandeja de saída à direita com o mostrador digital nítido 'Resultado: 8 figurinhas'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Guardar essa sequência transforma qualquer fração de quantidade em duas contas simples que você já domina: uma divisão pelo de baixo é uma multiplicação pelo de cima."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Compreensão visual",
+        "explanation": "Observe com atenção como o denominador reparte o total em lotes iguais e o numerador recolhe a quantidade de lotes necessária."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-pratico-final",
+      "pedagogical_intent": "Aplicar de forma autônoma o algoritmo mental recém-construído (dividir pelo de baixo e multiplicar pelo de cima) em uma nova quantidade do mesmo contexto, comprovando o domínio da habilidade.",
+      "why_this_mechanic": "A digitação direta do resultado numérico exige que o estudante execute ativamente os dois passos mentais por conta própria, sem o apoio de alternativas de múltipla escolha.",
+      "step_type": "fill_in_the_blank",
+      "title": "Hora da troca",
+      "hook": "Seu amigo tem um pacote maior com 20 figurinhas e concordou em trocar 3/4 delas com você.",
+      "instruction": "Quantas figurinhas você vai receber ao pegar 3/4 desse pacote com 20 figurinhas? Digite apenas o número final obtido.",
+      "initial_state_description": "Campo de entrada numérico vazio aguardando a resposta do estudante. Acima, há uma ilustração com 20 figurinhas prontas para serem imaginadas em 4 grupos iguais.",
+      "svg_specification": "viewBox='0 0 500 240'. Fundo neutro '#f8fafc'. Cartão central em '#ffffff' com sombra sutil e borda '#e2e8f0'. Na parte superior do cartão, 20 pequenos ícones de figurinhas azuis ('#3b82f6') dispostos em uma grade elegante de 4 colunas e 5 linhas. Abaixo da grade, a expressão em destaque tipográfico: '3/4 de 20 figurinhas = ?'.",
+      "interaction_options": [],
+      "fill_blank_target": "15",
+      "correct_condition": "userInput === '15'",
+      "correct_feedback": {
+        "title": "Cálculo perfeito",
+        "explanation": "Você dividiu 20 por 4 para descobrir que cada parte tem 5 figurinhas (20 ÷ 4 = 5). Em seguida, juntou 3 dessas partes (5 × 3 = 15). Você conquistou 15 figurinhas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "userInput === '5'",
+          "feedback": {
+            "title": "Você encontrou o tamanho de um grupo",
+            "explanation": "Dividir 20 por 4 resulta em 5, o que equivale a 1/4 do pacote. Como o amigo prometeu 3/4, quantas figurinhas dão 3 grupos de 5?"
+          }
+        },
+        {
+          "condition_description": "userInput === '10'",
+          "feedback": {
+            "title": "Essa seria a metade",
+            "explanation": "10 figurinhas correspondem à metade do pacote (2/4). Lembre-se de calcular 3 montes com 5 figurinhas cada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Use os dois passos",
+        "explanation": "Primeiro divida 20 pelo número de baixo (4) para achar o valor de cada monte. Depois multiplique esse valor pelo número de cima (3)."
+      }
+    }
+  ]
+}

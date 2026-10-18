@@ -1,0 +1,249 @@
+{
+  "lesson_id": "o-dilema-de-quem-e-maior",
+  "title": "O Dilema de Quem É Maior",
+  "description": "Descubra por que uma fatia de 1/3 é muito maior que uma fatia de 1/8 e desfaça de vez a pegadinha dos números no prato.",
+  "steps": [
+    {
+      "step_id": "step-1-a-festa-da-pizza",
+      "pedagogical_intent": "Conectar a intuição imediata do aluno à partilha no mundo real, confrontando a intuição ingênua de que números maiores no papel sempre significam porções maiores.",
+      "why_this_mechanic": "A múltipla escolha reflexiva com apoio visual acolhe o estudante em um dilema prático simples (dividir com poucos ou muitos amigos), permitindo um quick win imediato antes de formalizar as frações.",
+      "step_type": "multiple_choice",
+      "title": "A partilha na mesa",
+      "hook": "Imagine chegar a uma lanchonete com muita fome e encontrar duas pizzas idênticas prontas para servir.",
+      "instruction": "Uma das pizzas foi dividida igualmente entre apenas 3 pessoas. A outra foi dividida igualmente entre 8 pessoas. Em qual das duas você ganha o pedaço maior ao pegar uma fatia?",
+      "initial_state_description": "Nenhuma alternativa selecionada. O esquema exibe duas pizzas redondas idênticas lado a lado: a pizza A com 3 fatias grandes e a pizza B com 8 fatias estreitas.",
+      "svg_specification": "viewBox='0 0 500 240'. Fundo neutro #0f172a. À esquerda, uma pizza redonda circular com raio 70 em x=140, y=120, dividida em 3 setores iguais de 120 graus, com uma fatia destacada em tom quente #f59e0b e as outras em #334155. Rótulo inferior 'Pizza dividida em 3'. À direita, uma pizza idêntica com raio 70 em x=360, y=120, dividida em 8 setores iguais de 45 graus, com uma fatia destacada em #f59e0b e as outras em #334155. Rótulo inferior 'Pizza dividida em 8'. Traços limpos e contrastantes.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Na pizza dividida entre 3 pessoas"
+        },
+        {
+          "id": "opt-2",
+          "label": "Na pizza dividida entre 8 pessoas"
+        },
+        {
+          "id": "opt-3",
+          "label": "As fatias têm exatamente o mesmo tamanho nas duas"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Exatamente isso",
+        "explanation": "Quando dividimos o mesmo alimento entre poucas pessoas, cada uma fica com uma porção farta. Dividir entre muita gente faz com que a fatia tenha que encolher para dar para todo mundo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno escolheu a pizza dividida entre 8 pessoas levado pelo número 8 ser maior que 3.",
+          "feedback": {
+            "title": "Pense na quantidade de convidados",
+            "explanation": "Se uma única pizza precisa alimentar 8 convidados famintos em vez de apenas 3, o que o cozinheiro precisa fazer com cada fatia para ninguém ficar sem comer?"
+          }
+        },
+        {
+          "condition_description": "Aluno assumiu que as fatias são iguais.",
+          "feedback": {
+            "title": "Observe o prato",
+            "explanation": "As duas pizzas são do mesmo tamanho inteiro. Como o prato com 8 fatias poderia ter pedaços idênticos aos da pizza cortada em apenas 3 partes?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reveja a partilha",
+        "explanation": "Pense no que acontece quando mais e mais pessoas se sentam à mesa para dividir a mesmíssima pizza."
+      }
+    },
+    {
+      "step_id": "step-2-fatiando-a-barra",
+      "pedagogical_intent": "Permitir que o aluno sinta fisicamente a relação inversa de causa e efeito: quanto mais cortes são feitos no mesmo inteiro, menor fica a fatia individual.",
+      "why_this_mechanic": "A manipulação tátil contínua é insubstituível para ver a fatia encolher em tempo real conforme o número de cortes cresce, criando a memória muscular da proporção inversa.",
+      "step_type": "svg_interactive",
+      "title": "O efeito dos cortes",
+      "hook": "Veja o que acontece com a sua porção quando aumentamos o número de fatias de uma barra inteira de chocolate.",
+      "instruction": "Arraste o seletor diretamente sobre a barra para ajustar o número de pedaços em exatamente 8 e repare no tamanho da primeira fatia.",
+      "initial_state_description": "A barra de chocolate inicia dividida em 2 partes iguais (marcador na posição 2). O tamanho de 1/2 preenche metade da barra.",
+      "svg_specification": "viewBox='0 0 500 260'. Fundo #0f172a. No centro, uma barra retangular de chocolate de 400x70 px em x=50, y=70 com cantos arredondados rx=10 preenchida em #1e293b. A primeira fatia tem preenchimento âmbar #f59e0b. Abaixo da barra, um trilho horizontal com marcas discretas de 2 a 8 e um manípulo circular arrastável de x=80 até x=420 em tom azul #2563eb. Conforme o manípulo é arrastado, as linhas de divisão internas da barra atualizam entre 2 e 8 partes iguais, encolhendo a fatia âmbar em tempo real sem mudar de cor nem disparar mensagens de acerto prematuras.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "currentCuts === 8",
+      "correct_feedback": {
+        "title": "Olhar afiado",
+        "explanation": "Você viu a fatia âmbar encolher a cada novo corte. Quanto mais fatias o chocolate tem, menor fica a parte que cabe a cada um."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno deixou o manípulo em um valor menor do que 8 fatias.",
+          "feedback": {
+            "title": "Continue fatiando",
+            "explanation": "Arraste o seletor até o final da escala para dividir a barra em 8 pedaços e observe como essa fatia se compara com o início."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste as fatias",
+        "explanation": "Deslize o controle até a marca de 8 pedaços para comparar a fatia resultante com a barra original."
+      }
+    },
+    {
+      "step_id": "step-3-a-armadilha-do-numero-grande",
+      "pedagogical_intent": "Desconstruir frontalmente o equívoco mais comum da matemática básica: confundir o valor absoluto de um número natural com o papel de divisor que ele assume no denominador.",
+      "why_this_mechanic": "Uma questão reflexiva de múltipla escolha força o estudante a justificar o porquê do fenômeno observado no passo anterior, atacando diretamente a causa do erro de julgamento.",
+      "step_type": "multiple_choice",
+      "title": "A armadilha dos números",
+      "hook": "No mundo dos números comuns, 8 é bem maior do que 3. Mas nas frações, a história vira de cabeça para baixo.",
+      "instruction": "Por que uma fatia de 1/8 é menor do que uma fatia de 1/3, se o número 8 é maior que 3?",
+      "initial_state_description": "Três opções conceituais disponíveis para seleção, sem nenhuma resposta prévia marcada.",
+      "svg_specification": "viewBox='0 0 500 200'. Fundo #0f172a. Em x=130, y=90, um card estilizado com a fração 1/3 em tipografia clara #f8fafc. Em x=370, y=90, outro card com a fração 1/8. Uma seta de equilíbrio neutra no meio em #64748b com um ponto de interrogação centralizado em #38bdf8. Estilo sóbrio e geométrico.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Porque o número de baixo indica em quantas partes o todo foi repartido"
+        },
+        {
+          "id": "opt-2",
+          "label": "Porque o número 1 de cima diminui o valor do número 8 de baixo"
+        },
+        {
+          "id": "opt-3",
+          "label": "Porque frações com números pares são sempre menores que frações com números ímpares"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Brilhante dedução",
+        "explanation": "O número de baixo é o divisor do nosso bolo. Quanto mais gente divide o mesmo bolo, menor precisa ser o pedaço de cada um para que ninguém fique de fora."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno escolheu a opção que atribui a diferença a números pares e ímpares.",
+          "feedback": {
+            "title": "Olhe para a partilha",
+            "explanation": "Pense no que aconteceria se dividíssemos em 4 pedaços (par) comparado a 9 pedaços (ímpar). Será que o fato de ser par ou ímpar muda o tamanho do pedaço, ou é a quantidade total de divisões?"
+          }
+        },
+        {
+          "condition_description": "Aluno achou que o número de cima reduz o de baixo.",
+          "feedback": {
+            "title": "Pense na função dos números",
+            "explanation": "O número de cima apenas conta quantas fatias você pegou no prato. O que determina o tamanho original de cada fatia antes de você pegar?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reflita sobre os cortes",
+        "explanation": "Lembre-se do fatiador do passo anterior: o que acontecia com a fatia individual quando aumentávamos o número de fatias totais?"
+      }
+    },
+    {
+      "step_id": "step-4-o-papel-do-denominador",
+      "pedagogical_intent": "Formalizar de maneira visual e elegante que o número de baixo (denominador) determina o tamanho da unidade de corte, sem usar jargões acadêmicos pesados.",
+      "why_this_mechanic": "A tela conceitual com ilustração visual rica e alinhamento geométrico consolida o modelo mental antes de desafiar o estudante a aplicar a regra com novos valores.",
+      "step_type": "conceptual_screen",
+      "title": "O tamanho da fatia",
+      "hook": "Nas frações, o número que fica embaixo comanda o corte: ele manda fatiar o inteiro em partes rigorosamente iguais.",
+      "instruction": "Observe o confronto direto entre 1/3 e 1/8 e repare como mais cortes produzem pedaços nitidamente mais estreitos.",
+      "initial_state_description": "Exibição estática de duas fitas retangulares idênticas de mesmo comprimento total, uma dividida em 3 partes e outra em 8 partes, com as fatias unitárias claramente delimitadas e comparadas.",
+      "svg_specification": "viewBox='0 0 500 250'. Fundo #0f172a. No topo, uma barra de 420x45 px em x=40, y=45 dividida em 3 blocos iguais de 140 px cada; o primeiro bloco é destacado em azul luminoso #38bdf8 com o rótulo '1/3' e os outros em #334155. Logo abaixo, uma barra de mesmo tamanho 420x45 px em x=40, y=125 dividida em 8 blocos iguais de 52.5 px cada; o primeiro bloco é destacado em azul #38bdf8 com o rótulo '1/8' e os demais em #334155. Linhas guias verticais pontilhadas sutis em #64748b descem do final de 1/3 até a barra de baixo, mostrando que 1/3 contém mais do que o dobro de uma fatia de 1/8. Legenda limpa e elegante na base.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Com o mesmo numerador 1, quanto maior o denominador embaixo, mais fatiado fica o inteiro é menor é a sua fatia."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Avançar",
+        "explanation": "Compreenda a comparação e continue para testar seu raciocínio com mais frações."
+      }
+    },
+    {
+      "step_id": "step-5-organizando-as-fatias",
+      "pedagogical_intent": "Generalizar a regra de proporção inversa aplicando-a a quatro frações unitárias distintas, ordenando-as da menor fatia para a maior fatia.",
+      "why_this_mechanic": "A atividade de ordenar (drag_order) exige que o aluno aplique ativamente o princípio recém-aprendido em uma sequência inteira, consolidando que a ordem dos tamanhos é o inverso da ordem dos números de baixo.",
+      "step_type": "drag_order",
+      "title": "Da menor para a maior fatia",
+      "hook": "Se você entendeu o segredo das fatias, agora pode enfileirar qualquer porção sem cair em pegadinhas.",
+      "instruction": "Ordene as fatias da MENOR para a MAIOR porção de bolo, arrastando os cartões.",
+      "initial_state_description": "Quatro cartões aparecem embaralhados na tela na seguinte ordem: [1/4, 1/10, 1/2, 1/6]. Nenhuma ordem correta está definida previamente.",
+      "svg_specification": "viewBox='0 0 500 140'. Fundo #0f172a. Quatro miniaturas esquemáticas de pedaços de barra alinhadas horizontalmente para apoio visual, mostrando as fatias correspondentes a 1/10 (bem fina), 1/6, 1/4 e 1/2 (metade inteira), em tons suaves de ardósia #334155 e contornos nítidos em #94a3b8.",
+      "interaction_options": [
+        {
+          "id": "card-1-10",
+          "label": "Fatia de 1/10"
+        },
+        {
+          "id": "card-1-6",
+          "label": "Fatia de 1/6"
+        },
+        {
+          "id": "card-1-4",
+          "label": "Fatia de 1/4"
+        },
+        {
+          "id": "card-1-2",
+          "label": "Fatia de 1/2"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "order === ['card-1-10', 'card-1-6', 'card-1-4', 'card-1-2']",
+      "correct_feedback": {
+        "title": "Sequência perfeita",
+        "explanation": "Você percebeu a lógica: 1/10 é a menor porque o bolo foi repartido em 10 pedaços minúsculos. Já 1/2 é a maior porque dividiu o bolo em apenas 2 metades generosas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno inverteu a ordem completa, ordenando da maior fatia para a menor (1/2, 1/4, 1/6, 1/10).",
+          "feedback": {
+            "title": "Atenção ao sentido pedido",
+            "explanation": "Você organizou da maior fatia para a menor fatia! O desafio pediu para começar da MENOR fatia de todas. Quem ganhou o pedaço mais fininho?"
+          }
+        },
+        {
+          "condition_description": "Aluno ordenou pelo valor absoluto do número de baixo pensando que 2 é a menor fatia (1/2, 1/4, 1/6, 1/10).",
+          "feedback": {
+            "title": "Cuidado com a ilusão do número",
+            "explanation": "Lembre-se: comer metade de uma barra (1/2) é receber muito mais do que comer uma fatiazinha entre 10 pedaços (1/10). Qual dessas opções deixa a fatia menor?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique os pedaços",
+        "explanation": "Pergunte a si mesmo: qual divisão deixa o pedaço mais fino e minúsculo? Esse deve ser o primeiro da lista."
+      }
+    },
+    {
+      "step_id": "step-6-o-desafio-da-partilha",
+      "pedagogical_intent": "Sintetizar o aprendizado em um problema aplicado de tomada de decisão com digitação direta, confirmando a autonomia e o domínio definitivo da comparação de frações unitárias.",
+      "why_this_mechanic": "O preenchimento por digitação ativa (fill_in_the_blank) remove qualquer chance de acerto por chute casual, exigindo que o estudante identifique e escreva com precisão a fração vencedora.",
+      "step_type": "fill_in_the_blank",
+      "title": "A escolha mais vantajosa",
+      "hook": "Dois amigos compraram tortas do mesmo tamanho. Lucas comeu 1/5 da torta dele e Sofia comeu 1/7 da dela.",
+      "instruction": "Digite qual das duas frações representa a porção maior de torta (digite exatamente 1/5 ou 1/7).",
+      "initial_state_description": "Um campo de texto vazio aguarda a resposta do estudante. Acima dele, a ilustração mostra as duas tortas idênticas com os cortes de Lucas e Sofia.",
+      "svg_specification": "viewBox='0 0 500 200'. Fundo #0f172a. Dois pratos circulares em #1e293b. O prato da esquerda mostra a torta de Lucas cortada em 5 fatias iguais com uma fatia destacada em #38bdf8. O prato da direita mostra a torta de Sofia cortada em 7 fatias com uma fatia destacada em #38bdf8. Abaixo de cada prato, seus respectivos nomes e frações em texto limpo.",
+      "interaction_options": [],
+      "fill_blank_target": "1/5",
+      "correct_condition": "inputValue.trim() === '1/5'",
+      "correct_feedback": {
+        "title": "Domínio absoluto",
+        "explanation": "Lucas dividiu a torta dele em apenas 5 partes, enquanto Sofia teve que dividir a dela em 7. Menos cortes significam fatias maiores para saborear."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno digitou 1/7 acreditando que o 7 garante a fatia maior.",
+          "feedback": {
+            "title": "Pense no fatiamento da torta",
+            "explanation": "A torta de Sofia foi cortada em 7 pedaços. Como uma torta dividida em mais pedaços poderia ter fatias maiores do que uma dividida em apenas 5?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Compare os pedaços",
+        "explanation": "Lembre-se da regra de ouro: quanto menor o número de partes fatiadas embaixo, maior é o tamanho de cada fatia individual."
+      }
+    }
+  ]
+}

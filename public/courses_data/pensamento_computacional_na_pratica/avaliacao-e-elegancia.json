@@ -1,0 +1,187 @@
+{
+  "lesson_id": "avaliacao-e-elegancia",
+  "title": "Refinamento: O Raciocínio Elegante",
+  "description": "Aprenda a comparar diferentes soluções funcionais para o mesmo desafio avaliando clareza, economia de passos e adaptabilidade diante de mudanças.",
+  "steps": [
+    {
+      "step_id": "step-1-intencao-e-resultado",
+      "step_type": "multiple_choice",
+      "title": "Funcionamento versus Eficiência",
+      "hook": "Dois caminhos distintos podem levar exatamente ao mesmo destino, mas será que ambos exigem o mesmo esforço?",
+      "instruction": "Observe os dois trajetos ilustrados para o robô coletor e assinale qual característica fundamental diferencia as duas abordagens, sabendo que ambas alcançam o objetivo final.",
+      "initial_state_description": "Nenhuma opção selecionada. Diagrama exibe um robô em uma grade 4x4 com dois trajetos traçados em linhas neutras: Caminho A com 10 comandos detalhados e voltas redundantes, e Caminho B com 4 comandos diretos.",
+      "svg_specification": "viewBox 0 0 500 320. Grade quadriculada neutra em tons de cinza suave (#e2e8f0). Ponto inicial (0,0) com ícone minimalista de robô e ponto final (3,3) com ícone de pacote. Caminho A desenhado com linha tracejada azul (#3b82f6) contendo 10 segmentos com desvios redundantes. Caminho B desenhado com linha contínua roxa (#8b5cf6) contendo 4 segmentos diretos. Sem cores de acerto ou destaque tendencioso.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O Caminho A é o único válido, pois percorre mais áreas da grade antes de entregar o pacote."
+        },
+        {
+          "id": "opt-2",
+          "label": "Ambos cumprem a tarefa, mas o Caminho B alcança o resultado realizando significativamente menos instruções."
+        },
+        {
+          "id": "opt-3",
+          "label": "Os dois caminhos são idênticos em complexidade, pois terminam exatamente na mesma coordenada."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-2 selecionado",
+      "correct_feedback": {
+        "title": "Critério de economia",
+        "explanation": "Resolver o problema é o primeiro requisito de qualquer algoritmo. Contudo, quando duas rotas chegam à mesma solução, a quantidade de instruções executadas revela qual estratégia consome menos recursos e tempo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno selecionou opt-1 acreditando que mais passos significam maior qualidade.",
+          "feedback": {
+            "title": "Mais passos significam melhor solução?",
+            "explanation": "Pense no consumo de tempo e processamento. Realizar voltas desnecessárias agrega algum valor à entrega do pacote ou apenas desperdiça energia?"
+          }
+        },
+        {
+          "condition_description": "Aluno selecionou opt-3 ignorando a quantidade de passos.",
+          "feedback": {
+            "title": "Observe a extensão das instruções",
+            "explanation": "Embora o destino final seja igual, conte a quantidade de comandos que o sistema precisou executar em cada um dos trajetos."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Analise a contagem de instruções",
+        "explanation": "Avalie o custo operacional de cada trajeto comparando quantos passos foram necessários para alcançar o objetivo em cada alternativa."
+      }
+    },
+    {
+      "step_id": "step-2-contagem-e-redundancia",
+      "step_type": "svg_interactive",
+      "title": "Identificando Redundâncias",
+      "hook": "Muitas vezes, uma sequência de instruções executa ações que anulam a si mesmas logo em seguida.",
+      "instruction": "Clique sobre os blocos de comando que representam passos redundantes que poderiam ser removidos sem alterar a posição final.",
+      "initial_state_description": "Lista vertical com 6 cartões de comandos em tom neutro cinza (#f1f5f9): [1. Avançar 2 casas], [2. Virar à direita], [3. Virar à esquerda], [4. Avançar 1 casa], [5. Virar à esquerda], [6. Virar à direita]. Nenhum bloco está selecionado inicialmente.",
+      "svg_specification": "viewBox 0 0 500 320. Trilha de comando interativa no centro. Seis retângulos com cantos arredondados dispostos verticalmente com texto claro e numeração de 1 a 6. Ao clicar em um bloco, sua borda passa de cinza claro (#cbd5e1) para azul ardósia (#475569), sem cores de acerto instantâneo como verde. Um painel lateral exibe a orientação resultante do robô conforme os comandos mantidos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "blocos 2, 3, 5 e 6 selecionados como redundantes, mantendo apenas os blocos 1 e 4",
+      "correct_feedback": {
+        "title": "Eliminação de desperdício",
+        "explanation": "Ao virar para um lado e logo em seguida virar na direção oposta, o estado de orientação volta exatamente ao ponto de partida. Reconhecer cancelamentos mútuos permite enxugar o algoritmo sem perder o efeito pretendido."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno selecionou comandos de deslocamento (avançar).",
+          "feedback": {
+            "title": "Distinguindo avanço de cancelamento",
+            "explanation": "Avançar transporta o elemento pelo espaço. Observe os giros: o que acontece com a direção do agente quando ele vira à direita e imediatamente à esquerda?"
+          }
+        },
+        {
+          "condition_description": "Aluno selecionou apenas um par de rotações contrárias.",
+          "feedback": {
+            "title": "Examine toda a sequência",
+            "explanation": "Existe mais de um momento na lista em que um giro é imediatamente desfeito pela ação contrária seguinte."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Localize ações que se anulam",
+        "explanation": "Procure pares consecutivos de comandos cuja combinação líquida resulte em nenhuma alteração real de estado."
+      }
+    },
+    {
+      "step_id": "step-3-clareza-e-legibilidade",
+      "step_type": "conceptual_screen",
+      "title": "Os Três Pilares da Elegância",
+      "hook": "Uma solução elegante não é apenas curta; ela precisa ser compreensível para outros seres humanos e resistente a imprevistos.",
+      "instruction": "Analise o diagrama comparativo dos três critérios de qualidade de uma solução e clique em Continuar para testar sua capacidade de avaliação.",
+      "initial_state_description": "Tela conceitual estruturada com três pilares visuais explicativos: Economia, Clareza e Adaptabilidade.",
+      "svg_specification": "viewBox 0 0 500 320. Três colunas ilustradas em estilo editorial moderno com linhas limpas e preenchimento plano. Coluna 1: ícone minimalista de tesoura aparando nós excessivos com o título 'Economia (menos passos desnecessários)'. Coluna 2: ícone de lente focada sobre um texto organizado com o título 'Clareza (fácil de ler e auditar)'. Coluna 3: ícone de trilhos com ramificações modulares com o título 'Adaptabilidade (funciona se a escala mudar)'. Paleta sóbria em tons de ardósia (#334155), azul suave (#64748b) e âmbar fechado (#d97706).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Síntese consolidada",
+        "explanation": "Na ciência da computação e na resolução sistemática de problemas, o algoritmo mais valioso equilibra economia de recursos com a facilidade de manutenção e a capacidade de expansão."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Avanço conceitual",
+        "explanation": "Prossiga para avaliar cenários práticos confrontando esses três critérios."
+      }
+    },
+    {
+      "step_id": "step-4-teste-de-adaptabilidade",
+      "step_type": "multiple_choice",
+      "title": "O Desafio da Escala",
+      "hook": "Uma solução que funciona perfeitamente para 3 itens continuará viável se o volume subir repentinamente para 3.000 itens?",
+      "instruction": "Avalie duas estratégias para organizar uma lista de nomes em ordem alfabética. Qual delas demonstra maior adaptabilidade quando a lista cresce consideravelmente?",
+      "initial_state_description": "Duas opções conceituais de algoritmos de organização exibidas lado a lado em cartões interativos neutros.",
+      "svg_specification": "viewBox 0 0 500 320. Diagrama de fluxo de dados. Lado esquerdo: Estratégia A com um esquema de comparação manual de cada nome contra todos os outros sem critério de divisão, gerando uma malha densa e cruzada de linhas de verificação. Lado direito: Estratégia B com repartição da lista em blocos por letra inicial (divisão sistemática), reduzindo os cruzamentos para fluxos paralelos ordenados.",
+      "interaction_options": [
+        {
+          "id": "opt-manual",
+          "label": "Estratégia A: Comparar cada novo nome cadastrado diretamente com todos os nomes que já estavam na lista, um a um."
+        },
+        {
+          "id": "opt-dividida",
+          "label": "Estratégia B: Agrupar os nomes por compartimentos alfabéticos antes de ordenar cada subgrupo isoladamente."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "opt-dividida selecionado",
+      "correct_feedback": {
+        "title": "Resistência à escala",
+        "explanation": "Quando particionamos o problema em categorias menores, a quantidade de comparações necessárias não explode com o aumento dos dados. Essa estratégia sustenta a elegância mesmo sob grande volume de trabalho."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno selecionou opt-manual acreditando que verificar um a um é mais simples ou direto.",
+          "feedback": {
+            "title": "Pense no crescimento do esforço",
+            "explanation": "Imagine ter que comparar o nome número 3.000 contra 2.999 nomes já existentes. O que acontece com o tempo total gasto à medida que a lista continua crescendo sem uma estrutura de divisão?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Considere o comportamento diante do crescimento",
+        "explanation": "Reflita sobre como o esforço de processamento se comporta quando o volume de dados é multiplicado por cem ou por mil."
+      }
+    },
+    {
+      "step_id": "step-5-sintese-da-elegancia",
+      "step_type": "fill_in_the_blank",
+      "title": "Consolidação do Critério",
+      "hook": "Quando removemos tudo o que é supérfluo e mantemos apenas o estritamente essencial, alcançamos a máxima clareza.",
+      "instruction": "Complete a afirmação digitando o pilar que busca expressar uma solução sem rodeios, utilizando o mínimo de passos necessários para cumprir sua tarefa com precisão.",
+      "initial_state_description": "Frase de síntese com uma lacuna sublinhada: 'Entre soluções equivalentes, aquela que atinge o objetivo sem desperdício de passos possui maior _____ operacional.' Campo de digitação textual desprovido de sugestões prontas.",
+      "svg_specification": "viewBox 0 0 500 320. Balança de precisão estilizada em linhas limpas (#475569). No prato esquerdo, um bloco volumoso e desordenado rotulado '18 passos redundantes' inclina a balança para baixo. No prato direito, um bloco compacto polido rotulado '3 passos precisos' acompanhado do símbolo de resultado idêntico equilibrando o sistema com leveza visual.",
+      "interaction_options": [],
+      "fill_blank_target": "economia",
+      "correct_condition": "valor digitado igual a 'economia' ou 'eficiência' (case-insensitive)",
+      "correct_feedback": {
+        "title": "Raciocínio apurado",
+        "explanation": "A economia de passos, combinada à clareza estrutural, define o refinamento de um raciocínio computacional elegante: entregar o máximo de eficácia com a menor complexidade possível."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno digitou termos vagos como 'velocidade' ou 'força'.",
+          "feedback": {
+            "title": "Foco no uso criterioso de instruções",
+            "explanation": "Não estamos tratando apenas de rapidez do relógio, mas de evitar o desperdício de comandos e recursos no algoritmo. Qual palavra expressa a gestão comedida e sem sobras?"
+          }
+        },
+        {
+          "condition_description": "Aluno digitou 'complexidade'.",
+          "feedback": {
+            "title": "Menos é mais",
+            "explanation": "Uma solução elegante busca reduzir a complexidade, e não aumentá-la. Qual atributo positivo representa gastar apenas o necessário?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no conceito de poupar recursos",
+        "explanation": "Qual termo representa a característica de realizar uma tarefa sem gastar passos extras desnecessários?"
+      }
+    }
+  ]
+}

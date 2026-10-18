@@ -1,0 +1,271 @@
+{
+  "lesson_id": "repartindo-as-notas-maiores",
+  "title": "Repartindo as Notas Maiores",
+  "description": "Descubra por que começar uma partilha pelas cédulas de maior valor resolve a maior parte da conta de forma rápida e intuitiva.",
+  "steps": [
+    {
+      "step_id": "step-1-distribuindo-as-centenas",
+      "pedagogical_intent": "Perceber visual e praticamente que distribuir primeiro as notas de maior valor garante a maior fatia da partilha logo no primeiro instante.",
+      "why_this_mechanic": "A manipulação tátil direta das cédulas para os envelopes permite ao estudante sentir fisicamente o impacto de movimentar grandes quantias antes de se preocupar com os trocados.",
+      "step_type": "svg_interactive",
+      "title": "O prêmio dos dois amigos",
+      "hook": "Dois amigos ganharam um prêmio em dinheiro: 4 notas de 100 reais e 6 moedas de 1 real sobre a mesa.",
+      "instruction": "Arraste as notas de 100 reais da mesa diretamente para os dois envelopes até dividir todas as notas grandes igualmente.",
+      "initial_state_description": "Quatro notas azuis de 100 reais estão centralizadas na mesa de madeira. Abaixo há dois envelopes identificados como Amigo A e Amigo B, ambos inicialmente vazios.",
+      "svg_specification": "viewBox 0 0 500 320. Mesa neutra (#f1f5f9) com borda suave (#cbd5e1). Quatro cédulas retangulares de 100 reais (#2563eb) dispostas no topo, arrastáveis diretamente via ponteiro (sem sliders externos). Dois envelopes na base (#e2e8f0, contorno #94a3b8) com áreas de soltura marcadas discretamente para Amigo 1 e Amigo 2. Cada envelope exibe um contador de notas recebidas que atualiza conforme as notas são depositadas. Cores neutras durante todo o arraste, sem pistas de acerto em tempo real.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "envelope_1_notas === 2 && envelope_2_notas === 2",
+      "correct_feedback": {
+        "title": "Partilha certeira",
+        "explanation": "Ao entregar 2 notas de 100 para cada amigo, cada um já garantiu 200 reais de imediato. A maior parte do prêmio foi resolvida em apenas dois movimentos!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "Um envelope recebeu 3 notas e o outro recebeu 1",
+          "feedback": {
+            "title": "Divisão desequilibrada",
+            "explanation": "Para a partilha ser justa entre os dois amigos, nenhum deles pode ficar com mais notas de cem do que o outro. Como deixar as quantidades iguais?"
+          }
+        },
+        {
+          "condition_description": "O estudante colocou apenas 1 nota em cada envelope e deixou 2 notas na mesa",
+          "feedback": {
+            "title": "Ainda restam notas grandes",
+            "explanation": "Ainda há notas de 100 inteiras sobre a mesa. Enquanto for possível dar uma nota igual para cada um, continue distribuindo as notas maiores."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste os envelopes",
+        "explanation": "Distribua todas as 4 notas de 100 reais de forma que cada envelope receba exatamente a mesma quantidade."
+      }
+    },
+    {
+      "step_id": "step-2-por-onde-comecar",
+      "pedagogical_intent": "Confrontar a estratégia de começar pelas moedas pequenas contra a de começar pelas notas grandes, consolidando a eficiência de atacar o maior valor primeiro.",
+      "why_this_mechanic": "Uma escolha reflexiva com distratores baseados em modelos mentais reais força o estudante a justificar por que começar pelas unidades gera mais trabalho mental inútil.",
+      "step_type": "multiple_choice",
+      "title": "E se começássemos pelas moedas?",
+      "hook": "No passo anterior, você começou pelas notas de 100 reais e já garantiu 200 reais para cada um num piscar de olhos.",
+      "instruction": "Se tivéssemos começado entregando primeiro as moedas de 1 real, o que aconteceria com a nossa divisão?",
+      "initial_state_description": "Quatro alternativas conceituais exibidas em cartões neutros, sem nenhuma pré-seleção.",
+      "svg_specification": "viewBox 0 0 500 200. Ilustração em estilo flat de uma moeda solitária de 1 real ao lado de uma pilha imensa de cédulas de 100 reais com uma interrogação suave acima.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O resultado final mudaria completamente e daria um valor errado."
+        },
+        {
+          "id": "opt-2",
+          "label": "Gastaríamos esforço dividindo moedas de pouco valor enquanto o grande bolo continuaria parado na mesa."
+        },
+        {
+          "id": "opt-3",
+          "label": "Seria mais rápido, porque moedas de 1 real são muito mais leves e fáceis de contar."
+        },
+        {
+          "id": "opt-4",
+          "label": "As notas de 100 reais sumiriam se não fossem divididas no final da conta."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Prioridade inteligente",
+        "explanation": "Perfeito! O valor final seria o mesmo, mas começar pelas moedinhas nos faz perder tempo com trocados enquanto quase todo o dinheiro ainda espera para ser repartido. Começar pelo maior resolve o principal de uma só vez."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "Pense no total",
+            "explanation": "Se ninguém perder dinheiro no caminho, o valor final seria o mesmo. A diferença não está no resultado final, mas em quão rápido e simples o caminho se torna."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Olhe o tamanho do problema",
+            "explanation": "Dar 3 moedas de 1 real para cada um adianta apenas 3 reais. Vale mesmo a pena focar em 3 reais antes de resolver centenas de reais?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reflita sobre a prioridade",
+        "explanation": "Compare o impacto de entregar 200 reais de uma vez com o impacto de entregar apenas algumas moedas de um real."
+      }
+    },
+    {
+      "step_id": "step-3-lidando-com-a-sobra",
+      "pedagogical_intent": "Entender que ao repartir as notas maiores pode haver uma sobra que não dá para dividir inteira de imediato, preparando o terreno para a próxima etapa da partilha.",
+      "why_this_mechanic": "A simulação interativa permite ao aluno vivenciar o momento exato em que uma nota sobra na mesa porque não há quantidade suficiente para dar uma a mais para todo mundo.",
+      "step_type": "svg_interactive",
+      "title": "Três amigos e sete notas",
+      "hook": "Agora o desafio mudou: temos 3 caixas de amigos e 7 notas de 10 reais para repartir igualmente.",
+      "instruction": "Arraste o máximo possível de notas de 10 reais para as 3 caixas, mantendo todas com a mesma quantidade de notas.",
+      "initial_state_description": "Sete notas verdes de 10 reais na mesa central. Três caixas vazias identificadas embaixo.",
+      "svg_specification": "viewBox 0 0 500 320. Sete retângulos verdes representando notas de 10 reais (#10b981) dispostos em linha no centro superior. Abaixo, 3 caixas retangulares cinza-ardósia (#334155) identificadas como Caixa 1, Caixa 2 e Caixa 3. As notas podem ser arrastadas diretamente para as caixas. Se uma nota for solta fora, ela retorna suavemente para a mesa. Sem cores de acerto em tempo real.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "caixa_1_notas === 2 && caixa_2_notas === 2 && caixa_3_notas === 2 && mesa_notas === 1",
+      "correct_feedback": {
+        "title": "Excelente observação",
+        "explanation": "Cada amigo recebeu 2 notas de 10 (garantindo 20 reais logo de cara) e sobrou exatamente 1 nota de 10 na mesa. Essa sobra será trocada mais tarde por moedas para continuar a partilha!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "caixa_1_notas !== caixa_2_notas || caixa_2_notas !== caixa_3_notas",
+          "feedback": {
+            "title": "Quantidades desiguais",
+            "explanation": "Lembre-se de que a divisão precisa ser justa: todos os amigos devem receber exatamente o mesmo número de notas de dez reais."
+          }
+        },
+        {
+          "condition_description": "mesa_notas === 0",
+          "feedback": {
+            "title": "Alguém recebeu mais",
+            "explanation": "Como temos 7 notas para 3 caixas, é impossível dar a sétima nota para alguém sem deixar um dos amigos com mais dinheiro que os outros. O que deve acontecer com essa nota que sobrou?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Partilha justa",
+        "explanation": "Coloque o maior número igual de notas em cada uma das três caixas e deixe o que não for possível dividir sobre a mesa."
+      }
+    },
+    {
+      "step_id": "step-4-o-principio-do-maior-valor",
+      "pedagogical_intent": "Formalizar conceitualmente o princípio de começar a divisão pela ordem de maior grandeza para estabelecer uma base sólida e imediata.",
+      "why_this_mechanic": "Uma tela conceitual com ilustração flat editorial rica sintetiza as experiências práticas anteriores sem a interrupção de um teste forçado.",
+      "step_type": "conceptual_screen",
+      "title": "O segredo da divisão rápida",
+      "hook": "Quando atacamos o maior valor disponível primeiro, enxugamos o problema e descobrimos a base do valor de cada participante.",
+      "instruction": "Observe como a partilha das notas maiores define a maior parte do resultado antes mesmo de olharmos para os trocados.",
+      "initial_state_description": "Ilustração vetorial apresentando a decomposição visual de um valor grande em notas de 100, notas de 10 e moedas.",
+      "svg_specification": "viewBox 0 0 500 300. Estilo editorial flat em camadas. À esquerda, uma pilha organizada de notas de 100 reais (#2563eb) com uma seta elegante apontando para dois envelopes com o rótulo 'Garantia imediata: 200 reais cada'. Ao centro, notas de 10 reais com fluxo secundário. À direita, pequenas moedas de 1 real aguardando a finalização. Tons de ardósia (#1e293b), azul royal (#2563eb) e toques dourados suaves (#f59e0b).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "true",
+      "correct_feedback": {
+        "title": "Princípio compreendido",
+        "explanation": "Esse é exatamente o coração do Método da Chave: começamos sempre da esquerda para a direita, das maiores fatias para as menores!"
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Continue explorando",
+        "explanation": "Compreenda a ordem natural da partilha antes de avançar para o próximo desafio."
+      }
+    },
+    {
+      "step_id": "step-5-organizando-a-partilha",
+      "pedagogical_intent": "Sequenciar de forma lógica e causal as etapas completas de uma partilha por ordens de valor.",
+      "why_this_mechanic": "O ordenamento com drag-and-drop consolida a cadeia de causa e efeito: primeiro as maiores notas, depois a troca da sobra, depois as notas médias e por fim os trocados.",
+      "step_type": "drag_order",
+      "title": "A ordem natural dos passos",
+      "hook": "Imagine que você precisa dividir 528 reais entre 4 pessoas usando notas de 100, notas de 10 e moedas de 1 real.",
+      "instruction": "Organize os passos abaixo na ordem lógica correta, do primeiro movimento até a finalização da partilha.",
+      "initial_state_description": "Quatro cartões em ordem embaralhada: trocar a sobra de 100 por notas de 10; repartir as 5 notas de 100 para dar a base a cada um; dividir as moedas de 1 real restantes; repartir as notas de 10 reais reunidas.",
+      "svg_specification": "viewBox 0 0 500 180. Ícones conceituais simples alinhados horizontalmente: cédula de 100, cédulas de 10, moedas de 1 real, conectados por setas sutis indicando o sentido do maior para o menor.",
+      "interaction_options": [
+        {
+          "id": "passo-cem",
+          "label": "Repartir as 5 notas de 100 reais, entregando 1 nota para cada pessoa."
+        },
+        {
+          "id": "passo-troca",
+          "label": "Pegar a 1 nota de 100 que sobrou e trocá-la por 10 notas de 10 reais."
+        },
+        {
+          "id": "passo-dez",
+          "label": "Juntar todas as notas de 10 reais e dividi-las entre as 4 pessoas."
+        },
+        {
+          "id": "passo-um",
+          "label": "Dividir as moedas de 1 real que restaram no final."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "order === ['passo-cem', 'passo-troca', 'passo-dez', 'passo-um']",
+      "correct_feedback": {
+        "title": "Sequência impecável",
+        "explanation": "Você reconstruiu perfeitamente o caminho: primeiro resolvemos as centenas, trocamos o que restou para somar às dezenas e deixamos as unidades para o fechamento!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "passo-um posicionado no início da lista",
+          "feedback": {
+            "title": "Atenção ao ponto de partida",
+            "explanation": "Lembre-se da nossa regra de ouro: por qual tipo de cédula devemos começar para garantir o maior valor de imediato?"
+          }
+        },
+        {
+          "condition_description": "passo-troca posicionado antes de passo-cem",
+          "feedback": {
+            "title": "O que veio antes?",
+            "explanation": "Só podemos trocar a nota de 100 que sobrou depois que já tentamos distribuir todas as notas de 100 entre as pessoas."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique a sequência",
+        "explanation": "Pense no fluxo do dinheiro: comece pelas maiores cédulas, resolva a sobra e termine nos trocados."
+      }
+    },
+    {
+      "step_id": "step-6-verificacao-imediata",
+      "pedagogical_intent": "Calcular mentalmente quanto cada pessoa recebe de imediato ao focar exclusivamente no maior valor disponível.",
+      "why_this_mechanic": "Uma questão de múltipla escolha focada no valor imediato consolida o objetivo exato da lição sem desviar a atenção para cálculos secundários de resto.",
+      "step_type": "multiple_choice",
+      "title": "O valor imediato em mãos",
+      "hook": "Uma equipe de 4 colegas vai dividir 840 reais. O valor é composto por 8 notas de 100 reais e 4 notas de 10 reais.",
+      "instruction": "Ao começar a divisão pelas notas de maior valor, quanto dinheiro cada colega já recebe de imediato em mãos no primeiro passo?",
+      "initial_state_description": "Quatro opções com valores monetários variados e plausíveis, sem seleção inicial.",
+      "svg_specification": "viewBox 0 0 500 220. Ilustração flat mostrando 8 notas de 100 reais agrupadas e 4 silhuetas de colegas prontas para receber suas partes. Design limpo com sombras suaves.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "20 reais"
+        },
+        {
+          "id": "opt-2",
+          "label": "80 reais"
+        },
+        {
+          "id": "opt-3",
+          "label": "200 reais"
+        },
+        {
+          "id": "opt-4",
+          "label": "800 reais"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Cálculo certeiro",
+        "explanation": "Com 8 notas de 100 para 4 pessoas, cada uma recebe 2 notas de 100. Ou seja: 200 reais garantidos na hora para cada um, restando apenas os 40 reais para a etapa seguinte!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "Esse é o total das notas",
+            "explanation": "800 reais é o valor de todas as notas de 100 juntas. Mas lembre-se: elas precisam ser repartidas igualmente entre os 4 colegas."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "Cuidado com o valor da nota",
+            "explanation": "Cada colega recebe 2 notas, mas são notas de 100 reais, não de 10 reais. Quanto valem duas notas de cem juntas?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense nas notas de cem",
+        "explanation": "Divida as 8 notas de 100 reais igualmente entre os 4 colegas e veja quanto cada um tem em mãos."
+      }
+    }
+  ]
+}

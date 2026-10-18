@@ -1,0 +1,244 @@
+{
+  "lesson_id": "a-regra-da-recomposicao",
+  "title": "A Regra da Recomposição",
+  "description": "Reconstrua o total original multiplicando os grupos formados e somando as fichas que sobraram.",
+  "steps": [
+    {
+      "step_id": "step-1-reunindo-as-fichas",
+      "pedagogical_intent": "Vivenciar fisicamente o caminho inverso da partilha, percebendo que esvaziar as caixas e juntar as sobras restaura exatamente o total inicial.",
+      "why_this_mechanic": "O manipulativo interativo permite que o aluno visualize a transição física dos grupos organizados e das sobras soltas voltando para o mesmo pote, criando a intuição da recomposição antes de qualquer escrita numérica.",
+      "step_type": "svg_interactive",
+      "title": "O Caminho de Volta",
+      "hook": "Depois de repartir tudo em caixas iguais, sobrou um punhado de fichas na mesa. É possível saber quantas fichas existiam no começo sem ter que contar uma a uma no escuro?",
+      "instruction": "Arraste a alavanca central para a direita para devolver o conteúdo das caixas e as fichas soltas ao pote principal.",
+      "initial_state_description": "Três caixas azuis visíveis na mesa, cada uma contendo 4 fichas organizadas, e 2 fichas soltas repousando fora das caixas. Um pote transparente vazio fica acima. A alavanca está na posição inicial à esquerda.",
+      "svg_specification": "viewBox='0 0 500 320'. Fundo suave em tom neutro #f8fafc. Na base, três caixas em tom ardósia (#334155) com cantos arredondados (rx='8'), cada uma exibindo 4 fichas amarelas (#f59e0b) organizadas em grade 2x2. Ao lado direito, 2 fichas amarelas soltas na mesa. No topo, um grande pote transparente com contorno suave (#94a3b8). No centro da tela, uma barra horizontal com um botão arrastável em azul (#2563eb). Ao arrastar o botão para a direita, as fichas das 3 caixas e as 2 fichas soltas deslizam suavemente em linha reta até entrarem no pote superior, exibindo o contador final de 14 fichas no visor do pote.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderPosition >= 0.95",
+      "correct_feedback": {
+        "title": "Total restaurado",
+        "explanation": "Você reuniu as fichas que estavam guardadas nos grupos e somou as fichas que tinham sobrado soltas. Tudo o que existia no início voltou a ficar junto."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante parou a alavanca no meio do percurso antes de completar a reunião das peças",
+          "feedback": {
+            "title": "Quase lá",
+            "explanation": "Arraste a alavanca até o final para garantir que todo o conteúdo das caixas e as sobras entrem no pote."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Movimento incompleto",
+        "explanation": "Desloque o controle até o fim do trilho para juntar todas as peças no recipiente superior."
+      }
+    },
+    {
+      "step_id": "step-2-atalho-para-contar",
+      "pedagogical_intent": "Deduzir que o total das caixas pode ser calculado rapidamente por multiplicação (número de caixas vezes itens por caixa), restando apenas somar a sobra.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta raciocínios comuns (como esquecer a sobra ou multiplicar a sobra) e consolida a estrutura lógica: pacotes iguais geram multiplicação, sobra solta exige adição.",
+      "step_type": "multiple_choice",
+      "title": "Um Atalho para o Total",
+      "hook": "Na etapa anterior, tínhamos 3 caixas com 4 fichas em cada uma, além de 2 fichas soltas na mesa.",
+      "instruction": "Qual expressão representa a maneira mais rápida de calcular o total de fichas sem precisar contar de uma em uma?",
+      "initial_state_description": "Nenhuma alternativa selecionada inicialmente. Ilustração no topo mostra as 3 caixas com 4 fichas e as 2 soltas ao lado.",
+      "svg_specification": "viewBox='0 0 500 200'. Fundo limpo (#f8fafc). Representação esquemática elegante no estilo editorial flat: três caixas compactas alinhadas horizontalmente com rótulo '4' dentro de cada uma, conectadas por uma chave inferior indicando '3 grupos de 4', e logo ao lado um pequeno prato com 2 fichas e o rótulo '+ 2 soltas'.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "(3 + 4) × 2"
+        },
+        {
+          "id": "opt-2",
+          "label": "3 × 4 × 2"
+        },
+        {
+          "id": "opt-3",
+          "label": "(3 × 4) + 2"
+        },
+        {
+          "id": "opt-4",
+          "label": "3 + 4 + 2"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Raciocínio certeiro",
+        "explanation": "Como temos 3 grupos iguais com 4 fichas, calculamos 3 × 4 para descobrir o conteúdo das caixas. Depois, basta adicionar as 2 fichas que estavam fora."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante selecionou multiplicação direta de todos os números (opt-2)",
+          "feedback": {
+            "title": "Atenção ao papel da sobra",
+            "explanation": "As 2 fichas restantes não formam novas caixas completas; elas são apenas peças soltas que sobraram. Será que devemos multiplicar ou somar o que restou?"
+          }
+        },
+        {
+          "condition_description": "Estudante somou as grandezas de caixas e fichas antes de multiplicar (opt-1)",
+          "feedback": {
+            "title": "Observe o que se repete",
+            "explanation": "O número 4 se repete 3 vezes porque são 3 caixas com 4 fichas. O número 2 representa apenas as fichas que ficaram de fora."
+          }
+        },
+        {
+          "condition_description": "Estudante somou todos os números diretamente (opt-4)",
+          "feedback": {
+            "title": "Pense no conteúdo das caixas",
+            "explanation": "Se cada uma das 3 caixas tem 4 fichas, somar 3 + 4 consideraria apenas uma caixa é um número solto. Como calculamos o total de itens em grupos iguais?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise os grupos",
+        "explanation": "Identifique quantas fichas existem dentro de todas as caixas juntas e o que deve ser feito com as fichas que ficaram de fora."
+      }
+    },
+    {
+      "step_id": "step-3-laboratorio-de-recomposicao",
+      "pedagogical_intent": "Constatar empiricamente que mudar a quantidade de itens por caixa altera o bloco multiplicado, mas a regra de somar a sobra permanece idêntica.",
+      "why_this_mechanic": "O laboratório interativo com controle deslizante único permite ao estudante ver o visor recalcular o total instantaneamente ao variar o tamanho de cada pacote, comprovando o padrão de causa e efeito.",
+      "step_type": "svg_interactive",
+      "title": "Ajustando os Pacotes",
+      "hook": "Imagine agora 4 caixas idênticas na bancada é uma sobra constante de 3 fichas sobre a mesa.",
+      "instruction": "Mova a alça da esteira para ajustar a quantidade de fichas em cada caixa até que o visor marque exatamente 23 fichas no total.",
+      "initial_state_description": "Esteira na bancada com 4 caixas abertas, cada uma contendo inicialmente 2 fichas. Sobra visível de 3 fichas sobre um pano cinza. Visor digital mostra 11 fichas. A alça deslizante está na marca 2.",
+      "svg_specification": "viewBox='0 0 500 320'. Fundo neutro (#f8fafc). Na área superior, bancada com 4 caixas em azul petróleo (#1e293b). Um marcador exibe '4 caixas'. Ao lado, uma bandeja cinza (#cbd5e1) contém 3 fichas douradas com a etiqueta '+ 3 fichas de sobra'. No centro superior, visor digital em ardósia escura (#0f172a) com dígitos luminosos em tom neutro claro indicando a conta em tempo real: '(4 × fichas) + 3 = Total'. Na parte inferior, um trilho horizontal com marcas discretas de 1 a 7 e uma alça circular azul (#2563eb) diretamente arrastável sobre a barra. Conforme a alça se move, as fichas dentro de cada uma das 4 caixas aumentam ou diminuem e o visor atualiza o total sem dar pistas de cor.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "fichasPorCaixa === 5",
+      "correct_feedback": {
+        "title": "Equilíbrio perfeito",
+        "explanation": "Com 5 fichas em cada uma das 4 caixas, temos 4 × 5 = 20 fichas guardadas. Somando as 3 fichas da sobra, alcançamos exatamente o total de 23 fichas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante ajustou para 6 fichas por caixa atingindo 27",
+          "feedback": {
+            "title": "Passou do ponto",
+            "explanation": "Com 6 fichas em 4 caixas já temos 24 fichas, e ao adicionar a sobra de 3 chegamos a 27. Reduza um pouco a quantidade em cada caixa."
+          }
+        },
+        {
+          "condition_description": "Estudante ajustou para 4 fichas por caixa atingindo 19",
+          "feedback": {
+            "title": "Falta um pouco",
+            "explanation": "Com 4 fichas em cada caixa temos 16 fichas. Mesmo somando as 3 fichas que sobraram, chegamos apenas a 19. Experimente colocar mais fichas em cada caixa."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a conta no visor",
+        "explanation": "Lembre-se de que são 4 caixas com a mesma quantidade de fichas, mais 3 fichas soltas que sempre se somam no final."
+      }
+    },
+    {
+      "step_id": "step-4-montando-a-regra-geral",
+      "pedagogical_intent": "Formalizar ativamente a estrutura da recomposição conectando os termos conceituais nos seus devidos lugares operatórios.",
+      "why_this_mechanic": "O construtor de fórmulas obriga o estudante a tomar uma decisão estrutural sobre quais grandezas se multiplicam e qual grandeza se soma, consolidando a lei da recomposição sem a frustração de erros de digitação.",
+      "step_type": "formula_builder",
+      "title": "A Estrutura da Recomposição",
+      "hook": "Percebeu o padrão que funcionou em todas as nossas experiências até aqui?",
+      "instruction": "Arraste os blocos conceituais para os espaços vazios e monte a regra que reconstrói qualquer total original.",
+      "initial_state_description": "Fórmula incompleta exibida na tela com a estrutura: Total Original = ( [slot-1] × [slot-2] ) + [slot-3]. Banco de fichas abaixo contém: 'Número de Caixas', 'Fichas por Caixa', 'Sobra', e o distrator 'Total de Fichas'. Todos os slots iniciam vazios.",
+      "svg_specification": "viewBox='0 0 500 180'. Fundo neutro (#f8fafc). Diagrama estilizado no centro com contornos suaves em cinza (#94a3b8). A equação apresenta parênteses arredondados, o símbolo de multiplicação '×' no primeiro bloco e o símbolo de adição '+' conectando ao segundo bloco. Área de encaixe com pontilhados discretos em cinza ardósia.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "(slots['slot-1'] === 'Número de Caixas' && slots['slot-2'] === 'Fichas por Caixa' && slots['slot-3'] === 'Sobra') || (slots['slot-1'] === 'Fichas por Caixa' && slots['slot-2'] === 'Número de Caixas' && slots['slot-3'] === 'Sobra')",
+      "correct_feedback": {
+        "title": "Regra consolidada",
+        "explanation": "Multiplicamos a quantidade de caixas pelo conteúdo de cada uma para recompor os pacotes e somamos o que sobrou. Essa é a regra universal para recuperar o todo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante colocou a Sobra dentro dos parênteses de multiplicação",
+          "feedback": {
+            "title": "Pense no que se multiplica",
+            "explanation": "Apenas as caixas contêm quantidades repetidas e iguais. A sobra é o que ficou de fora e não forma uma caixa completa. Onde ela deve entrar na operação?"
+          }
+        },
+        {
+          "condition_description": "Estudante colocou o Total de Fichas dentro dos slots da direita",
+          "feedback": {
+            "title": "Atenção ao objetivo",
+            "explanation": "O Total Original é o resultado que queremos reconstruir do lado esquerdo. Use as partes menores para remontar esse total."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise a posição dos termos",
+        "explanation": "Lembre-se de que agrupamentos iguais são calculados por multiplicação, enquanto os itens que restam soltos são apenas adicionados ao final."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-das-figurinhas",
+      "pedagogical_intent": "Aplicar a regra da recomposição de forma autônoma para resolver um problema contextualizado sem pistas visuais diretas.",
+      "why_this_mechanic": "A resposta numérica aberta exige que o estudante aplique a ordem de operações que acabou de formalizar ((grupos × tamanho) + sobra), demonstrando verdadeira apropriação do método.",
+      "step_type": "fill_in_the_blank",
+      "title": "O Pacote Misterioso",
+      "hook": "Cinco amigos ganharam envelopes com figurinhas para colar em um álbum. Cada amigo recebeu exatamente 7 figurinhas, e ainda sobraram 4 figurinhas no chão.",
+      "instruction": "Aplique a regra da recomposição e calcule quantas figurinhas existiam no pacote antes da distribuição.",
+      "initial_state_description": "Campo de resposta numérico vazio aguardando digitação. Nenhuma pista numérica preenchida.",
+      "svg_specification": "viewBox='0 0 500 220'. Estilo editorial flat com traços limpos. Ilustração no topo: cinco envelopes fechados e idênticos sobre uma mesa de madeira suave (#e2e8f0), cada envelope identificado com o número 7. Ao lado dos envelopes, 4 figurinhas soltas espalhadas sobre a mesa com desenhos de estrelas.",
+      "interaction_options": [],
+      "fill_blank_target": "39",
+      "correct_condition": "userAnswer === '39'",
+      "correct_feedback": {
+        "title": "Conta exata",
+        "explanation": "Os 5 amigos com 7 figurinhas cada reuniram 5 × 7 = 35 figurinhas nos envelopes. Com as 4 figurinhas que haviam sobrado no chão, o pacote original tinha exatamente 39 figurinhas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante multiplicou 5 por 7 mas esqueceu de somar a sobra, respondendo 35",
+          "feedback": {
+            "title": "Não se esqueça do que sobrou",
+            "explanation": "Você calculou com precisão as figurinhas que estão dentro dos envelopes. Mas o que aconteceu com as 4 figurinhas que caíram no chão? Elas também saíram do pacote original."
+          }
+        },
+        {
+          "condition_description": "Estudante somou todos os números (5 + 7 + 4), respondendo 16",
+          "feedback": {
+            "title": "Lembre-se dos grupos",
+            "explanation": "Cada um dos 5 amigos recebeu 7 figurinhas. Isso significa que o 7 se repete 5 vezes antes de considerarmos a sobra."
+          }
+        },
+        {
+          "condition_description": "Estudante somou 7 + 4 antes de multiplicar por 5, respondendo 55",
+          "feedback": {
+            "title": "Ordem das partes",
+            "explanation": "As 4 figurinhas do chão são uma sobra única, e não 4 figurinhas extras para cada amigo. Calcule primeiro o conteúdo de todos os envelopes e junte a sobra depois."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique o cálculo",
+        "explanation": "Multiplique a quantidade de amigos pelo número de figurinhas de cada um e, em seguida, adicione as figurinhas que sobraram soltas."
+      }
+    },
+    {
+      "step_id": "step-6-a-viagem-de-ida-e-volta",
+      "pedagogical_intent": "Consolidar a visão de que repartir e recompor são faces da mesma moeda, preparando a mente para compreender a relação íntima entre divisão e multiplicação com resto.",
+      "why_this_mechanic": "Uma tela conceitual elegante com ilustração temática no estilo editorial flat oferece o momento de síntese reflexiva sem pressão avaliativa, ancorando o aprendizado com clareza antes do encerramento.",
+      "step_type": "conceptual_screen",
+      "title": "Ida e Volta na Matemática",
+      "hook": "Repartir um total em partes iguais é fazer uma viagem de ida. Recompor juntando as partes e somando a sobra é a viagem de volta.",
+      "instruction": "Observe como a multiplicação dos grupos e a soma das sobras desfazem qualquer divisão com total precisão.",
+      "initial_state_description": "Diagrama conceitual completo e estático, pronto para apreciação reflexiva.",
+      "svg_specification": "viewBox='0 0 500 280'. Ilustração temática no estilo editorial flat. Ao fundo, um semicírculo suave em azul claro (#eff6ff). No lado esquerdo, uma balança mecânica de bancada em estilo retro-tecnológico com corpo em cinza ardósia (#1e293b) e pratos em latão (#f59e0b). No prato esquerdo, um bloco sólido rotulado 'Total Original (39)'. No prato direito, 5 pequenos pesos idênticos rotulados '7' agrupados com uma presilha é um pequeno contrapeso dourado rotulado '+4'. Duas setas curvas e elegantes em azul (#2563eb) conectam os dois pratos em ciclo contínuo: a seta de cima rotulada 'Repartir em partes iguais' e a seta de baixo rotulada 'Multiplicar os grupos e somar a sobra'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Grande descoberta",
+        "explanation": "Agora você domina a regra da recomposição: nada se perde em uma partilha justa quando guardamos as partes e respeitamos a sobra."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Reflexão sobre a recomposição",
+        "explanation": "Compreender que as partes multiplicadas mais o resto formam o todo é uma das chaves mais poderosas da matemática."
+      }
+    }
+  ]
+}

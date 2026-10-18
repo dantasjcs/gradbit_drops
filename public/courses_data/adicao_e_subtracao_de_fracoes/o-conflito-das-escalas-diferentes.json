@@ -1,0 +1,213 @@
+{
+  "lesson_id": "o-conflito-das-escalas-diferentes",
+  "title": "O Dilema dos Pedaços Diferentes",
+  "description": "Descubra por que não podemos simplesmente juntar pedaços de tamanhos diferentes e entenda a confusão de tentar somar metade com um terço.",
+  "steps": [
+    {
+      "step_id": "step-1-o-banquete-desigual",
+      "pedagogical_intent": "Ativar a intuição visual de que tamanhos desiguais geram uma soma ambígua quando tentamos contar apenas o número de fatias.",
+      "why_this_mechanic": "Uma tela conceitual com ilustração nítida e direta ancora a narrativa em uma situação palpável sem impor sobrecarga cognitiva logo no primeiro contato.",
+      "step_type": "conceptual_screen",
+      "title": "Duas fatias sobre a mesa",
+      "hook": "Imagine que restou exatamente meia pizza de queijo é um terço de pizza de tomate.",
+      "instruction": "Observe o prato com as duas sobras e perceba como os dois pedaços contam histórias de cortes completamente diferentes.",
+      "initial_state_description": "Exibição estática de dois pratos: um contendo meia pizza (180 graus) e outro contendo um terço de pizza (120 graus), posicionados lado a lado sobre uma toalha de piquenique.",
+      "svg_specification": "viewBox='0 0 500 300'. Fundo em tom suave de ardósia clara #f8fafc. À esquerda, prato circular (#e2e8f0) com uma fatia semicircular de pizza (180 graus, raio 80, preenchimento amarelo-dourado #f59e0b com detalhes de queijo). À direita, outro prato circular idêntico com uma fatia de um terço de pizza (120 graus, raio 80, preenchimento avermelhado #ef4444 com rodelas de tomate). Legendas elegantes e legíveis: '1 fatia de 2' e '1 fatia de 3'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Primeiro olhar atento",
+        "explanation": "Você percebeu que temos dois pedaços, mas cada um veio de uma partilha diferente. Vamos ver o que acontece se tentarmos juntá-los."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe os tamanhos",
+        "explanation": "Note como um pedaço ocupa metade da forma inteira, enquanto o outro ocupa um espaço visivelmente menor."
+      }
+    },
+    {
+      "step_id": "step-2-o-mito-dos-dois-quintos",
+      "pedagogical_intent": "Desconstruir frontalmente a armadilha intuitiva de somar números de cima com números de cima e números de baixo com números de baixo (1/2 + 1/3 = 2/5).",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta o modelo mental incorreto mais comum entre os estudantes antes que ele se torne um hábito mecânico.",
+      "step_type": "multiple_choice",
+      "title": "A armadilha da soma direta",
+      "hook": "Temos 1 pedaço de uma pizza e 1 pedaço de outra. Será que isso dá 2 pedaços de um total de 5?",
+      "instruction": "Análise a ideia de dizer que 1/2 somado com 1/3 resulta em 2/5 e escolha a melhor constatação.",
+      "initial_state_description": "Três cartões de resposta em estado neutro, acompanhados por um diagrama comparando visualmente 1/2 com 2/5.",
+      "svg_specification": "viewBox='0 0 500 240'. Fundo neutro #f8fafc. Em cima, barra retangular representando a metade (50% preenchida com azul #3b82f6). Logo abaixo, barra idêntica dividida em 5 partes iguais com apenas 2 partes preenchidas (40% com cinza-escuro #64748b). Uma linha vertical tracejada marca a posição de 50%, evidenciando que 2/5 é menor que a própria metade isolada.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Isso está errado, porque 2/5 é menor do que a própria metade que já tínhamos no início!"
+        },
+        {
+          "id": "opt-2",
+          "label": "Isso está certo, pois somamos 1 com 1 em cima e 2 com 3 embaixo perfeitamente."
+        },
+        {
+          "id": "opt-3",
+          "label": "Isso só daria certo se a pizza de tomate fosse maior do que a de queijo."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Olhar cirúrgico",
+        "explanation": "Exatamente! Como poderíamos começar com meia pizza inteira, acrescentar mais um pedaço e terminar com menos do que a metade inicial? Somar em cima e embaixo cria um absurdo no prato."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Pense no prato real",
+            "explanation": "Se você já tinha meia pizza inteira e comeu mais um terço, o total de comida aumentou ou diminuiu? Duas fatias de uma pizza cortada em cinco representam menos da metade."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Considere o mesmo tamanho",
+            "explanation": "As frações estão comparando pizzas de mesmo tamanho total. O problema não é a forma da pizza, mas tentar misturar fatias de medidas incompatíveis."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique o total",
+        "explanation": "Compare a barra de metade com a barra de dois quintos. Juntar comida nunca pode resultar em uma quantidade menor do que o pedaço que você já segurava."
+      }
+    },
+    {
+      "step_id": "step-3-tentativa-de-encaixe",
+      "pedagogical_intent": "Vivenciar sensorialmente a impossibilidade de medir o total reunido usando apenas a escala de metades ou a escala de terços.",
+      "why_this_mechanic": "A manipulação tátil direta em uma forma circular permite que o estudante sinta o conflito de tentar rotular o espaço preenchido com fatias que não batem com as divisórias existentes.",
+      "step_type": "svg_interactive",
+      "title": "Juntando na mesma bandeja",
+      "hook": "Quando colocamos a metade e o terço lado a lado na mesma forma, quanto da forma eles cobrem juntos?",
+      "instruction": "Arraste a fatia de um terço até encostá-la na metade para ver o espaço que as duas ocupam juntas.",
+      "initial_state_description": "Uma forma redonda com a metade esquerda preenchida em azul fixo. A fatia de um terço (laranja) está fora da forma, esperando para ser arrastada até o prato principal.",
+      "svg_specification": "viewBox='0 0 500 320'. No centro, uma forma circular de raio 100 com borda cinza #cbd5e1. A metade esquerda (de 90 a 270 graus) está coberta em azul #2563eb. À direita, fora da forma, uma fatia destacada de 120 graus em laranja #f97316 com um manípulo circular central arrastável. Ao aproximar o manípulo do centro da forma circular, a fatia encaixa perfeitamente ao lado da fatia azul, ocupando de 270 a 30 graus (totalizando 300 graus ocupados e 60 graus livres).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "draggablePiece.isSnappedToTray === true",
+      "correct_feedback": {
+        "title": "Pedaços reunidos",
+        "explanation": "As duas fatias cobrem quase a forma inteira, restando apenas um pequeno vão vazio. Mas como podemos dar um nome exato a esse total se uma fatia é larga e a outra é média?"
+      },
+      "common_errors": [
+        {
+          "condition_description": "draggablePiece.isSnappedToTray === false",
+          "feedback": {
+            "title": "Posicione a fatia",
+            "explanation": "Arraste a fatia laranja até o interior da forma para juntá-la diretamente com a fatia azul."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Encoste os pedaços",
+        "explanation": "Mova a peça laranja até a borda da metade azul para observar o contorno combinado dos dois pedaços."
+      }
+    },
+    {
+      "step_id": "step-4-o-papel-do-denominador",
+      "pedagogical_intent": "Compreender que o número de baixo de uma fração define a régua ou padrão de medida e que não faz sentido contar itens medidos por réguas diferentes sem alinhá-los.",
+      "why_this_mechanic": "Uma questão de afirmação e verificação desafia o aluno a consolidar o significado físico do número de baixo antes de avançar para a solução prática.",
+      "step_type": "true_false",
+      "title": "O segredo do número de baixo",
+      "hook": "Na Lição 1, vimos que só podemos somar direto quando os números de baixo são rigorosamente iguais.",
+      "instruction": "Avalie a afirmação abaixo levando em conta o que o número de baixo representa na vida real.",
+      "initial_state_description": "Card com uma afirmação central destacada é dois botões de resposta: Verdadeiro e Falso.",
+      "svg_specification": "viewBox='0 0 500 200'. Ilustração vetorial minimalista. Dois blocos de madeira: um bloco rotulado 'Escala 2' (mostrando uma divisória ao meio) e outro bloco rotulado 'Escala 3' (mostrando duas divisórias em terços). Uma fita métrica estilizada acima com traços incompatíveis, destacando a ideia de padrões de medida diferentes.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Verdadeiro"
+        },
+        {
+          "id": "opt-2",
+          "label": "Falso"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Conexão perfeita",
+        "explanation": "O número de baixo diz em quantos pedaços iguais o inteiro foi fatiado. Se os pedaços têm tamanhos distintos, contar simplesmente '1 pedaço mais 1 pedaço' é como misturar moedas de 1 real com notas de 10 reais e dizer que temos apenas duas notas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Pense no nome da fatia",
+            "explanation": "Lembre-se: 'terço' e 'metade' são nomes de tamanhos. Se você junta uma moeda com uma barra de ouro, você tem duas coisas, mas não duas moedas nem duas barras. O número de baixo dá o nome e a medida da fatia."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reflita sobre o tamanho",
+        "explanation": "O número inferior estabelece a medida de cada fatia. Sem o mesmo tamanho básico, a contagem simples perde o sentido."
+      }
+    },
+    {
+      "step_id": "step-5-reconhecendo-o-conflito",
+      "pedagogical_intent": "Diferenciar intuitivamente operações imediatas (mesmo tamanho de fatia) de operações que entram em conflito de tamanho e exigem novo ajuste.",
+      "why_this_mechanic": "A classificação em categorias exercita a discriminação conceitual de quais somas de frações são imediatas e quais sofrem do dilema dos pedaços diferentes.",
+      "step_type": "categorize_buckets",
+      "title": "Separando contas fáceis de dilemas",
+      "hook": "Algumas somas de frações são imediatas como na Lição 1, enquanto outras entram no mesmo conflito da metade com o terço.",
+      "instruction": "Classifique cada expressão na categoria correta de acordo com os tamanhos das fatias envolvidas.",
+      "initial_state_description": "Quatro cartões na bandeja inicial: '1/4 + 2/4', '1/5 + 1/2', '2/7 + 3/7' e '1/3 + 1/4'. Dois baldes de destino: 'Mesmo tamanho de fatia (fácil somar)' e 'Tamanhos diferentes (conflito de escala)'.",
+      "svg_specification": "viewBox='0 0 500 240'. Dois recipientes abertos em estilo flat. Balde esquerdo com contorno verde suave #10b981 e ícone sutil de duas fatias iguais. Balde direito com contorno âmbar #f59e0b e ícone de uma fatia grande ao lado de uma pequena. Cartões com tipografia limpa e cantos arredondados.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "buckets['balde-iguais'].includes('1/4 + 2/4') && buckets['balde-iguais'].includes('2/7 + 3/7') && buckets['balde-diferentes'].includes('1/5 + 1/2') && buckets['balde-diferentes'].includes('1/3 + 1/4')",
+      "correct_feedback": {
+        "title": "Diagnóstico certeiro",
+        "explanation": "Você identificou imediatamente a raiz da questão: quando o número de baixo é idêntico, apenas juntamos as fatias; quando é diferente, temos tamanhos desiguais que não podem ser somados sem uma estratégia nova."
+      },
+      "common_errors": [
+        {
+          "condition_description": "buckets['balde-iguais'].includes('1/5 + 1/2')",
+          "feedback": {
+            "title": "Observe os denominadores",
+            "explanation": "Em 1/5 e 1/2, os números de baixo são 5 e 2. Isso significa que uma fatia veio de uma divisão em 5 partes e a outra de uma divisão em 2. Elas têm o mesmo tamanho?"
+          }
+        },
+        {
+          "condition_description": "buckets['balde-iguais'].includes('1/3 + 1/4')",
+          "feedback": {
+            "title": "Verifique a partilha",
+            "explanation": "Fatias de terços e fatias de quartos vêm de cortes diferentes. Elas pertencem ao grupo de tamanhos diferentes."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Olhe para a base",
+        "explanation": "Verifique sempre se os números inferiores são iguais ou diferentes antes de classificar."
+      }
+    },
+    {
+      "step_id": "step-6-o-caminho-para-a-solucao",
+      "pedagogical_intent": "Concluir a lição gerando a necessidade lógica de refatiar os pedaços desiguais em fatias menores e iguais, preparando perfeitamente a próxima lição.",
+      "why_this_mechanic": "Uma tela conceitual com ilustração em camadas revela o segredo visual da solução sem atropelar a progressão pedagógica.",
+      "step_type": "conceptual_screen",
+      "title": "O mistério que vem a seguir",
+      "hook": "Para somar metade com um terço, o único jeito honesto é encontrar uma fatia menor que caiba com perfeição dentro das duas.",
+      "instruction": "Observe como uma mesma forma pode ser subdividida em pedacinhos menores para criar uma medida comum entre a metade e o terço.",
+      "initial_state_description": "Ilustração mostrando uma pizza circular dividida em 6 partes iguais bem finas, destacando que 3 dessas partes formam exatamente a metade e 2 dessas partes formam exatamente o terço.",
+      "svg_specification": "viewBox='0 0 500 300'. Ardósia de fundo #0f172a. No centro, uma pizza estilizada dividida em 6 fatias idênticas de 60 graus cada com linhas nítidas #cbd5e1. Três fatias consecutivas estão iluminadas em azul (#3b82f6, somando 180 graus, a metade). Duas outras fatias estão iluminadas em laranja (#f97316, somando 120 graus, o terço). Uma fatia de 60 graus permanece vazia em tom escuro #334155. Rótulo central límpido: 'Se cortarmos em fatias menores de mesmo tamanho, o conflito desaparece!'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Pronto para o próximo passo",
+        "explanation": "Você descobriu o grande segredo: para juntar pedaços desiguais, precisamos fatiá-los até que todos falem a mesma língua. Na próxima lição, vamos aprender a encontrar essa fatia comum!"
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe as subdivisões",
+        "explanation": "Veja como fatias menores conseguem montar tanto a metade quanto o terço perfeitamente."
+      }
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "lesson_id": "checagem-de-nivel-algoritmo",
+  "title": "Checagem de Nível: O Sentido de Cada Número na Chave",
+  "description": "Comprove seu domínio completo sobre a divisão resolvendo etapas reais e revelando o significado concreto de cada registro feito na chave.",
+  "steps": [
+    {
+      "step_id": "step-1-partilha-das-centenas",
+      "pedagogical_intent": "Reconhecer de forma prática que o primeiro algarismo colocado no quociente representa a entrega inicial das peças de maior valor para cada grupo.",
+      "why_this_mechanic": "Ao arrastar as cédulas de cem reais diretamente para as caixas dos grupos, o estudante vivencia a tomada de decisão antes de registrar qualquer número na chave, garantindo que o algoritmo nasça da ação física.",
+      "step_type": "svg_interactive",
+      "title": "Repartindo as maiores fatias",
+      "hook": "Temos 7 notas de 100 reais para dividir igualmente entre 3 equipes. Quanto cada uma recebe nesta primeira rodada?",
+      "instruction": "Arraste as notas de 100 reais para as caixas das 3 equipes de modo que todas fiquem com a mesma quantidade máxima possível.",
+      "initial_state_description": "Existem 7 notas de 100 reais empilhadas na bancada central e 3 caixas receptoras vazias rotuladas como Equipe A, Equipe B e Equipe C.",
+      "svg_specification": "viewBox 0 0 500 320. Na área superior (y: 20 a 100), 7 retângulos representando cédulas de 100 reais com preenchimento em tom verde suave (#dcfce7) e borda escura (#166534), identificadas com '100'. Na área inferior (y: 160 a 280), 3 caixas receptoras com cantos arredondados (x: 40, x: 190, x: 340; largura 120, altura 100) preenchidas em ardósia clara (#f8fafc) com borda cinza (#94a3b8). Cada cédula pode ser arrastada livremente até o interior de uma caixa.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "caixaA === 2 && caixaB === 2 && caixaC === 2 && sobraBancada === 1",
+      "correct_feedback": {
+        "title": "Partilha justa realizada",
+        "explanation": "Cada equipe recebeu exatamente 2 centenas inteiras. A cédula que sobrou na mesa não pode ser rasgada, o que exige a próxima jogada inteligente da conta."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante entregou 3 cédulas para uma equipe e menos para as outras",
+          "feedback": {
+            "title": "Equilíbrio entre os grupos",
+            "explanation": "Na divisão justa, todas as equipes precisam terminar a rodada com exatamente a mesma quantia. Se uma receber 3 centenas, as outras conseguiriam receber o mesmo?"
+          }
+        },
+        {
+          "condition_description": "Estudante colocou apenas 1 cédula para cada equipe e deixou 4 sobrando",
+          "feedback": {
+            "title": "Distribuição máxima",
+            "explanation": "Ainda restam cédulas suficientes na mesa para entregar mais uma rodada completa de 100 reais para cada um. Tente distribuir o máximo possível antes de encerrar."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Distribua igualmente",
+        "explanation": "Certifique-se de que cada uma das 3 equipes receba o mesmo número de notas e que a sobra na mesa seja menor do que o número de equipes."
+      }
+    },
+    {
+      "step_id": "step-2-o-sentido-da-subtracao",
+      "pedagogical_intent": "Compreender que o número subtraído na chave não é um truque, mas o total exato de itens que acabou de sair das mãos de quem distribui.",
+      "why_this_mechanic": "O clique direto na região gráfica da chave força o estudante a conectar visualmente a representação numérica abstrata com a ação de entrega realizada na etapa anterior.",
+      "step_type": "hotspot_click",
+      "title": "O que a conta de menos conta",
+      "hook": "Na etapa anterior, você entregou 2 notas para cada uma das 3 equipes e viu uma sobra na mesa. Onde essa entrega fica registrada?",
+      "instruction": "Toque no número dentro da estrutura da chave que representa o total de notas que saiu da sua mão durante a entrega.",
+      "initial_state_description": "Diagrama da chave com 7 dividido por 3. No quociente aparece o algarismo 2. Abaixo do 7 aparece o número 6 precedido do sinal de menos, seguido por um traço e o resto 1.",
+      "svg_specification": "viewBox 0 0 500 320. Ao centro, representação gráfica da chave de divisão em linhas escuras de 3px (#1e293b). O dividendo 7 está na posição (x: 180, y: 90); o divisor 3 está dentro da chave em (x: 240, y: 90); o quociente 2 está abaixo da barra horizontal em (x: 240, y: 150). Abaixo do 7, há o sinal de menos e o número 6 em (x: 180, y: 150), com uma linha horizontal logo abaixo e o número 1 em (x: 180, y: 210). Cada um dos quatro elementos numéricos (7, 3, 2, 6) possui uma área de toque retangular neutra e sutil ao redor.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-numero-6'",
+      "correct_feedback": {
+        "title": "Registro preciso da saída",
+        "explanation": "O 6 registra exatamente as 6 notas entregues (3 equipes vezes 2 notas cada). Subtraímos 6 de 7 justamente para calcular que ainda restou 1 nota na mesa."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante clicou no quociente 2",
+          "feedback": {
+            "title": "Parte de cada um",
+            "explanation": "O número 2 indica quanto cada equipe individualmente recebeu, e não o total de notas que saíram da sua mão somando todas as equipes."
+          }
+        },
+        {
+          "condition_description": "Estudante clicou no dividendo 7",
+          "feedback": {
+            "title": "Total inicial",
+            "explanation": "O número 7 mostra a quantia que você tinha antes de começar a partilha, e não a quantia que foi entregue nesta rodada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no total entregue",
+        "explanation": "Procure o número que resulta da multiplicação entre as equipes atendidas e o que cada uma ganhou."
+      }
+    },
+    {
+      "step_id": "step-3-desmanchando-a-centena",
+      "pedagogical_intent": "Visualizar que descer o próximo algarismo na chave equivale fisicamente a trocar a sobra de maior valor por unidades menores e reuni-las com as peças já existentes.",
+      "why_this_mechanic": "O controle deslizante antes e depois revela a transformação física da nota de 100 reais se desmanchando em 10 notas de 10 reais, tornando palpável o motivo de o próximo número 'descer' ao lado do resto.",
+      "step_type": "before_after_slider",
+      "title": "Trocando na casa vizinha",
+      "hook": "Restou 1 nota de 100 reais e ainda temos 3 notas de 10 reais na carteira. O que acontece quando transformamos essa centena em dezenas?",
+      "instruction": "Deslize o comparador para ver a nota de 100 reais sendo trocada e integrada às 3 dezenas que aguardavam a vez.",
+      "initial_state_description": "O controle inicia no centro. O lado esquerdo mostra 1 cédula de 100 reais isolada e 3 cédulas de 10 reais ao lado. O lado direito mostra o conjunto reorganizado em 13 cédulas de 10 reais.",
+      "svg_specification": "viewBox 0 0 500 320. Lado esquerdo: fundo neutro suave (#f1f5f9) exibindo uma cédula grande de '100' com borda destacada e 3 cédulas menores de '10' agrupadas em uma bandeja, totalizando visualmente dois grupos separados. Lado direito: fundo azul muito claro (#eff6ff) exibindo uma grade uniforme de 13 cédulas de '10' agrupadas em pares e trios, prontas para serem repartidas. Uma alça vertical deslizante divide as duas cenas com marcador tátil central.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderPosition >= 0.85 || sliderPosition <= 0.15",
+      "correct_feedback": {
+        "title": "Transformação revelada",
+        "explanation": "A centena que sobrou virou 10 dezenas. Ao juntar com as 3 dezenas que já existiam, passamos a ter 13 dezenas para continuar a partilha. É por isso que o 3 desce ao lado do 1 na chave."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Explore a troca",
+        "explanation": "Mova a alça completamente para um dos lados para observar a conversão das notas."
+      }
+    },
+    {
+      "step_id": "step-4-o-zero-no-quociente",
+      "pedagogical_intent": "Desmistificar o surgimento do algarismo zero no quociente quando o montante da rodada não é suficiente para entregar ao menos uma unidade inteira para cada grupo.",
+      "why_this_mechanic": "A múltipla escolha socrática confronta diretamente a tentação mecânica de pular passos ou esquecer o zero, focando na razão lógica da escrita do número.",
+      "step_type": "multiple_choice",
+      "title": "Quando ninguém ganha peça inteira",
+      "hook": "Imagine que em uma nova conta precisamos dividir 14 moedas de 1 real entre 5 amigos, mas sobram apenas 4 moedas na mesa.",
+      "instruction": "Se temos 4 moedas inteiras para repartir entre 5 pessoas sem quebrá-las, o que devemos registrar na resposta desta rodada?",
+      "initial_state_description": "Quatro cartões conceituais dispostos verticalmente sem nenhuma alternativa previamente marcada.",
+      "svg_specification": "viewBox 0 0 500 240. Ilustração em estilo limpo mostrando uma mesa redonda de madeira com 4 moedas douradas no centro (#f59e0b) e 5 pratos vazios dispostos ao redor em tom cinza (#cbd5e1). Fica evidente que não há moedas suficientes para colocar uma em cada prato.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Ignoramos a rodada e pulamos direto para o fim sem anotar nada"
+        },
+        {
+          "id": "opt-2",
+          "label": "Entregamos as 4 moedas para o primeiro amigo da fila"
+        },
+        {
+          "id": "opt-3",
+          "label": "Registramos zero no quociente, pois cada amigo recebe zero moedas inteiras"
+        },
+        {
+          "id": "opt-4",
+          "label": "Somamos 1 em cada prato para arredondar a conta"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Sentido exato do zero",
+        "explanation": "O zero no quociente não é um enfeite. Ele afirma uma verdade matemática clara: nesta rodada, cada grupo recebeu exatamente zero unidades inteiras."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante escolheu ignorar a rodada sem anotar nada",
+          "feedback": {
+            "title": "A posição do número importa",
+            "explanation": "Se não registrarmos o zero na casa correspondente, o valor de todo o número final mudará de ordem de grandeza, alterando o resultado real da partilha."
+          }
+        },
+        {
+          "condition_description": "Estudante sugeriu entregar as moedas para apenas um amigo",
+          "feedback": {
+            "title": "Regra de partilha igual",
+            "explanation": "Na divisão por igual, ninguém pode receber mais do que os outros. Se não dá para todos ganharem uma moeda inteira, ninguém recebe moeda inteira nesta etapa."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise a igualdade",
+        "explanation": "Pense no que cada pessoa de fato recebe quando o total de itens disponíveis é menor do que a quantidade de participantes."
+      }
+    },
+    {
+      "step_id": "step-5-estimativa-com-divisor-duplo",
+      "pedagogical_intent": "Aplicar o princípio das estimativas por números redondos para descobrir com segurança quantas vezes um divisor de dois dígitos cabe no dividendo sem fazer tentativas cegas.",
+      "why_this_mechanic": "O seletor interativo único permite experimentar diferentes multiplicações mentais com resposta dinâmica imediata na barra de carga, mostrando a proximidade do alvo sem estourar o limite.",
+      "step_type": "svg_interactive",
+      "title": "A bússola das estimativas",
+      "hook": "Temos 95 caixas para carregar em 23 viagens iguais de van. Quantas caixas podemos planejar para cada viagem?",
+      "instruction": "Ajuste o manípulo numérico para testar quantas vezes o número 23 cabe dentro de 95 sem ultrapassar o total disponível.",
+      "initial_state_description": "O indicador de estimativa começa em 1. A barra de capacidade mostra 23 de 95 caixas ocupadas, em tom neutro.",
+      "svg_specification": "viewBox 0 0 500 320. No topo (y: 30 a 70), régua visual de progresso com comprimento total de 400px (x: 50 a 450) representando o limite de 95 caixas com uma marca vertical sólida no final rotulada 'Alvo: 95'. Dentro da régua, uma barra de preenchimento azul (#3b82f6) expande proporcionalmente ao produto (tentativa × 23). Abaixo (y: 110 a 180), painel numérico destacando a conta em tempo real: '[ ? ] × 23 = [ resultado ]'. Na parte inferior (y: 210 a 270), um manípulo arrastável horizontal único sobre trilho graduado de 1 a 6 com passos inteiros discretos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "estimativaSelecionada === 4",
+      "correct_feedback": {
+        "title": "Estimativa certeira",
+        "explanation": "Com 4 viagens de 23 caixas, transportamos 92 caixas. Restam apenas 3 caixas, o que confirma que 4 é a quantidade máxima possível, pois 5 viagens exigiriam 115 caixas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante selecionou 5",
+          "feedback": {
+            "title": "Passou do limite",
+            "explanation": "Cinco grupos de 23 resultam em 115 caixas. Como só temos 95 caixas no total, essa quantidade estourou o que temos disponível."
+          }
+        },
+        {
+          "condition_description": "Estudante selecionou 3",
+          "feedback": {
+            "title": "Ainda cabe mais uma rodada",
+            "explanation": "Três grupos de 23 usam apenas 69 caixas, deixando 26 sobrando na bancada. Como 26 é maior que 23, ainda dá para fazer mais uma rodada inteira."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Encontre o ponto ótimo",
+        "explanation": "Procure a maior quantidade inteira que chegue o mais próximo possível de 95 sem ultrapassar esse valor."
+      }
+    },
+    {
+      "step_id": "step-6-o-mapa-do-algoritmo",
+      "pedagogical_intent": "Consolidar a correspondência biunívoca entre os quatro termos da chave e seus papéis concretos no mundo real.",
+      "why_this_mechanic": "O pareamento tátil card a card consolida o vocabulário matemático e assegura que o estudante não memorize apenas posições espaciais, mas compreenda a função de cada elemento da conta.",
+      "step_type": "drag_match",
+      "title": "O papel de cada elemento",
+      "hook": "Cada número na chave conta uma parte da história da partilha. Você sabe quem é quem nessa narrativa?",
+      "instruction": "Arraste cada termo da divisão até o seu papel correspondente na situação concreta.",
+      "initial_state_description": "Três termos matemáticos dispostos na bandeja superior é três caixas de descrição prática desemparelhadas na área inferior.",
+      "svg_specification": "viewBox 0 0 500 280. Na metade superior, 3 cartões retangulares flutuantes com cantos arredondados (largura 130, altura 50) com preenchimento cinza claro (#e2e8f0) e texto escuro (#0f172a): 'Quociente', 'Número subtraído' e 'Resto final'. Na metade inferior, 3 áreas de encaixe (slots) em linhas pontilhadas com rótulos explicativos: 'O que cada grupo recebe', 'O total que já saiu das mãos' e 'O que sobrou sem poder repartir'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "matches['Quociente'] === 'O que cada grupo recebe' && matches['Número subtraído'] === 'O total que já saiu das mãos' && matches['Resto final'] === 'O que sobrou sem poder repartir'",
+      "correct_feedback": {
+        "title": "Correspondência impecável",
+        "explanation": "Você identificou perfeitamente o significado de cada registro. O quociente mostra o ganho individual, a subtração mede o que foi gasto no total e o resto guarda o que não pôde ser dividido igualmente."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante trocou quociente com número subtraído",
+          "feedback": {
+            "title": "Individual versus coletivo",
+            "explanation": "Pense na diferença entre o que vai para a mão de um único amigo e o total de peças que você entregou somando todos os amigos juntos."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise as funções",
+        "explanation": "Conecte cada termo matemático à pergunta prática que ele responde durante uma partilha real."
+      }
+    },
+    {
+      "step_id": "step-7-a-sequencia-do-raciocinio",
+      "pedagogical_intent": "Organizar mentalmente a sequência lógica inevitável executada em cada rodada da divisão por chave.",
+      "why_this_mechanic": "A ordenação tátil reforça a cadeia de causa e efeito: primeiro estimamos o que cabe, depois multiplicamos para saber quanto sai, subtraímos para achar a sobra e finalmente juntamos com a casa seguinte.",
+      "step_type": "drag_order",
+      "title": "O ciclo da partilha",
+      "hook": "Toda divisão longa é apenas a repetição organizada de quatro passos simples. Qual é a ordem natural desses passos?",
+      "instruction": "Ordene as ações de uma rodada da chave do início ao fim, arrastando os cartões para a sequência correta.",
+      "initial_state_description": "Quatro cartões em ordem propositalmente embaralhada: 'Multiplicar para ver o total entregue', 'Estimar quantas vezes o divisor cabe', 'Descer o próximo algarismo para juntar com a sobra', 'Subtrair para conferir o que sobrou'.",
+      "svg_specification": "viewBox 0 0 500 320. Quatro blocos retangulares de cantos suaves (largura 420, altura 50) alinhados verticalmente (y: 20, 85, 150, 215; x: 40). Cada bloco possui uma aba lateral texturizada de arrasto à esquerda (#94a3b8) e texto central nítido em tipografia limpa sobre fundo ardósia claro (#f8fafc) com contorno cinza (#cbd5e1).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "order === ['passo-estimar', 'passo-multiplicar', 'passo-subtrair', 'passo-descer']",
+      "correct_feedback": {
+        "title": "Ciclo lógico dominado",
+        "explanation": "Primeiro calculamos quanto cabe, multiplicamos para registrar o que saiu, subtraímos para checar a sobra e reunimos com a ordem seguinte para recomeçar o ciclo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante colocou subtrair antes de multiplicar",
+          "feedback": {
+            "title": "Causa e efeito",
+            "explanation": "Como podemos saber quanto subtrair do total se ainda não calculamos quantas peças foram entregues no conjunto de todas as equipes?"
+          }
+        },
+        {
+          "condition_description": "Estudante colocou descer o algarismo antes de subtrair",
+          "feedback": {
+            "title": "Fechando a rodada",
+            "explanation": "Antes de abrir a próxima casa e juntar novos valores, precisamos descobrir com clareza quanto restou da rodada atual."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Siga o fluxo da partilha",
+        "explanation": "Pense no caminho que seus olhos e seu lápis fazem no papel desde a pergunta inicial até a preparação da próxima etapa."
+      }
+    },
+    {
+      "step_id": "step-8-a-chave-como-diario-de-bordo",
+      "pedagogical_intent": "Formalizar e celebrar a compreensão definitiva de que o algoritmo da chave é simplesmente o registro organizado de uma partilha consciente da realidade.",
+      "why_this_mechanic": "Uma tela conceitual elegante com ilustração temática proporciona o momento nobre de síntese e empoderamento cognitivo, encerrando o curso com clareza sem tarefas burocráticas.",
+      "step_type": "conceptual_screen",
+      "title": "O diário de bordo da partilha",
+      "hook": "A chave da divisão não é um ritual misterioso de regras mágicas. Ela é apenas a memória organizada de quem sabe exatamente o que está repartindo.",
+      "instruction": "Compreenda como cada linha escrita no papel mantém o controle perfeito de qualquer partilha, do início ao fim.",
+      "initial_state_description": "Tela estática com ilustração rica em camadas de uma prancheta de arquiteto com contas organizadas e instrumentos de medição.",
+      "svg_specification": "viewBox 0 0 500 320. Ilustração em estilo vetorial limpo. Ao fundo, tom ardósia neutro (#f8fafc). No centro, uma prancheta de madeira (#b45309) com folha de papel clara (#ffffff) e cantos arredondados, projetando sombra suave (#0f172a15). Sobre o papel, vê-se uma conta de divisão desenhada com linhas de nanquim precisas e marcações coloridas ligando cada número a uma legenda elegante: dividendo, divisor, quociente e resto. Ao lado, um compasso de latão (#d97706) e uma régua graduada de madeira (#78350f) repousam harmonicamente.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Domínio conquistado",
+        "explanation": "Você agora domina a alma da divisão. Cada algarismo anotado no papel tem nome, função e motivo claro de existir."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Reflexão completa",
+        "explanation": "Observe a relação entre as partes da conta antes de concluir sua jornada."
+      }
+    }
+  ]
+}
