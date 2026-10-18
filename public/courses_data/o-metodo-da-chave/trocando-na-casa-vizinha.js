@@ -44,7 +44,12 @@ function getSVGPoint(e) {
   return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 190, y: 60 };
 }
 
-// Fundo estático
+// Camadas organizadas: fundo estático e placas interativas
+const bgLayer = document.createElementNS(svgNS, 'g');
+svg.appendChild(bgLayer);
+const platesLayer = document.createElementNS(svgNS, 'g');
+svg.appendChild(platesLayer);
+
 const centerZone = document.createElementNS(svgNS, 'rect');
 centerZone.setAttribute('x', '15');
 centerZone.setAttribute('y', '12');
@@ -55,7 +60,7 @@ centerZone.setAttribute('fill', '#f8fafc');
 centerZone.setAttribute('stroke', '#cbd5e1');
 centerZone.setAttribute('stroke-width', '2');
 centerZone.setAttribute('stroke-dasharray', '5,5');
-svg.appendChild(centerZone);
+bgLayer.appendChild(centerZone);
 
 const centerLabel = document.createElementNS(svgNS, 'text');
 centerLabel.setAttribute('x', '190');
@@ -65,8 +70,9 @@ centerLabel.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
 centerLabel.setAttribute('font-size', '13');
 centerLabel.setAttribute('font-weight', '700');
 centerLabel.setAttribute('text-anchor', 'middle');
+centerLabel.style.pointerEvents = 'none';
 centerLabel.textContent = 'BANCADA CENTRAL';
-svg.appendChild(centerLabel);
+bgLayer.appendChild(centerLabel);
 
 const vaults = [
   { id: 'cofreA', label: 'Cofre A', x: 15, y: 120, w: 165, h: 128 },
@@ -74,6 +80,7 @@ const vaults = [
 ];
 
 const badges = {};
+const vaultBoxes = {};
 
 vaults.forEach(v => {
   const shadow = document.createElementNS(svgNS, 'rect');
@@ -83,7 +90,7 @@ vaults.forEach(v => {
   shadow.setAttribute('height', v.h);
   shadow.setAttribute('rx', '14');
   shadow.setAttribute('fill', '#0f172a');
-  svg.appendChild(shadow);
+  bgLayer.appendChild(shadow);
 
   const box = document.createElementNS(svgNS, 'rect');
   box.setAttribute('x', v.x);
@@ -94,7 +101,8 @@ vaults.forEach(v => {
   box.setAttribute('fill', '#1e293b');
   box.setAttribute('stroke', '#334155');
   box.setAttribute('stroke-width', '2');
-  svg.appendChild(box);
+  bgLayer.appendChild(box);
+  vaultBoxes[v.id] = box;
 
   const inner = document.createElementNS(svgNS, 'rect');
   inner.setAttribute('x', v.x + 8);
@@ -103,7 +111,8 @@ vaults.forEach(v => {
   inner.setAttribute('height', v.h - 42);
   inner.setAttribute('rx', '8');
   inner.setAttribute('fill', '#f8fafc');
-  svg.appendChild(inner);
+  inner.style.pointerEvents = 'none';
+  bgLayer.appendChild(inner);
 
   const title = document.createElementNS(svgNS, 'text');
   title.setAttribute('x', v.x + 14);
@@ -113,8 +122,9 @@ vaults.forEach(v => {
   title.setAttribute('font-size', '14');
   title.setAttribute('font-weight', '700');
   title.setAttribute('dominant-baseline', 'central');
+  title.style.pointerEvents = 'none';
   title.textContent = v.label;
-  svg.appendChild(title);
+  bgLayer.appendChild(title);
 
   const badge = document.createElementNS(svgNS, 'text');
   badge.setAttribute('x', v.x + v.w - 14);
@@ -125,9 +135,46 @@ vaults.forEach(v => {
   badge.setAttribute('font-weight', '700');
   badge.setAttribute('text-anchor', 'end');
   badge.setAttribute('dominant-baseline', 'central');
-  svg.appendChild(badge);
+  badge.style.pointerEvents = 'none';
+  bgLayer.appendChild(badge);
   badges[v.id] = badge;
 });
+
+function highlightDropZones(x, y) {
+  if (y >= 105) {
+    if (x < 190) {
+      vaultBoxes.cofreA.setAttribute('stroke', '#3b82f6');
+      vaultBoxes.cofreA.setAttribute('stroke-width', '3.5');
+      vaultBoxes.cofreB.setAttribute('stroke', '#334155');
+      vaultBoxes.cofreB.setAttribute('stroke-width', '2');
+      centerZone.setAttribute('stroke', '#cbd5e1');
+      centerZone.setAttribute('stroke-width', '2');
+    } else {
+      vaultBoxes.cofreB.setAttribute('stroke', '#3b82f6');
+      vaultBoxes.cofreB.setAttribute('stroke-width', '3.5');
+      vaultBoxes.cofreA.setAttribute('stroke', '#334155');
+      vaultBoxes.cofreA.setAttribute('stroke-width', '2');
+      centerZone.setAttribute('stroke', '#cbd5e1');
+      centerZone.setAttribute('stroke-width', '2');
+    }
+  } else {
+    centerZone.setAttribute('stroke', '#3b82f6');
+    centerZone.setAttribute('stroke-width', '3');
+    vaultBoxes.cofreA.setAttribute('stroke', '#334155');
+    vaultBoxes.cofreA.setAttribute('stroke-width', '2');
+    vaultBoxes.cofreB.setAttribute('stroke', '#334155');
+    vaultBoxes.cofreB.setAttribute('stroke-width', '2');
+  }
+}
+
+function clearHighlights() {
+  vaultBoxes.cofreA.setAttribute('stroke', '#334155');
+  vaultBoxes.cofreA.setAttribute('stroke-width', '2');
+  vaultBoxes.cofreB.setAttribute('stroke', '#334155');
+  vaultBoxes.cofreB.setAttribute('stroke-width', '2');
+  centerZone.setAttribute('stroke', '#cbd5e1');
+  centerZone.setAttribute('stroke-width', '2');
+}
 
 const centerSlots = [48, 119, 190, 261, 332];
 
@@ -169,6 +216,7 @@ for (let idx = 0; idx < 5; idx++) {
   hit.setAttribute('width', '56');
   hit.setAttribute('height', '56');
   hit.setAttribute('fill', 'transparent');
+  hit.setAttribute('pointer-events', 'all');
   g.appendChild(hit);
 
   const shadow = document.createElementNS(svgNS, 'rect');
@@ -200,6 +248,7 @@ for (let idx = 0; idx < 5; idx++) {
   txt.setAttribute('font-weight', '700');
   txt.setAttribute('text-anchor', 'middle');
   txt.setAttribute('dominant-baseline', 'central');
+  txt.style.pointerEvents = 'none';
   txt.textContent = '100';
   g.appendChild(txt);
 
@@ -208,6 +257,7 @@ for (let idx = 0; idx < 5; idx++) {
   let isDragging = false;
   let offsetX = 0;
   let offsetY = 0;
+  let startPt = { x: 0, y: 0 };
   let moved = false;
 
   function setPos(x, y) {
@@ -218,14 +268,16 @@ for (let idx = 0; idx < 5; idx++) {
 
   g.addEventListener('pointerdown', (e) => {
     e.preventDefault();
+    g.style.transition = 'none';
+    platesLayer.appendChild(g);
     g.setPointerCapture(e.pointerId);
     isDragging = true;
     moved = false;
     g.style.cursor = 'grabbing';
-    svg.appendChild(g); // traz para a frente
     helpers.playSound('grab');
 
     const pt = getSVGPoint(e);
+    startPt = { x: pt.x, y: pt.y };
     offsetX = pt.x - curX;
     offsetY = pt.y - curY;
   });
@@ -233,12 +285,13 @@ for (let idx = 0; idx < 5; idx++) {
   g.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
     const pt = getSVGPoint(e);
-    if (Math.hypot(pt.x - (curX + offsetX), pt.y - (curY + offsetY)) > 4) {
+    if (Math.hypot(pt.x - startPt.x, pt.y - startPt.y) > 6) {
       moved = true;
     }
     const nx = Math.max(20, Math.min(360, pt.x - offsetX));
     const ny = Math.max(20, Math.min(235, pt.y - offsetY));
     setPos(nx, ny);
+    highlightDropZones(nx, ny);
   });
 
   function finishDrag(e) {
@@ -246,9 +299,11 @@ for (let idx = 0; idx < 5; idx++) {
     isDragging = false;
     try { g.releasePointerCapture(e.pointerId); } catch (err) {}
     g.style.cursor = 'grab';
+    clearHighlights();
 
     let target = 'center';
     if (!moved) {
+      // Toque rápido na peça: alterna de forma inteligente
       const curLoc = state.plates[idx];
       if (curLoc === 'center') {
         const cA = state.plates.filter(p => p === 'cofreA').length;
@@ -258,22 +313,40 @@ for (let idx = 0; idx < 5; idx++) {
         target = 'center';
       }
     } else {
-      if (curY >= 115 && curX < 190) target = 'cofreA';
-      else if (curY >= 115 && curX >= 190) target = 'cofreB';
-      else target = 'center';
+      // Arraste: baseado estritamente na coordenada onde foi solto
+      if (curY >= 105) {
+        if (curX < 190) {
+          target = 'cofreA';
+        } else {
+          target = 'cofreB';
+        }
+      } else {
+        target = 'center';
+      }
     }
 
     state.plates[idx] = target;
     helpers.playSound('snap');
     updateBadges();
+
+    // Encaixe magnético suave
+    plateNodes.forEach(node => {
+      node.g.style.transition = 'transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1)';
+    });
     syncAllPositions();
+    setTimeout(() => {
+      plateNodes.forEach(node => {
+        node.g.style.transition = 'none';
+      });
+    }, 200);
+
     onInteract(Object.assign({}, state, { plates: state.plates.slice() }));
   }
 
   g.addEventListener('pointerup', finishDrag);
   g.addEventListener('pointercancel', finishDrag);
 
-  svg.appendChild(g);
+  platesLayer.appendChild(g);
   plateNodes.push({ g, setPos });
 }
 
@@ -602,6 +675,8 @@ function renderStep() {
       renderStep();
     }
 
+    let startPt = { x: 0, y: 0 };
+
     g.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       g.setPointerCapture(e.pointerId);
@@ -611,6 +686,7 @@ function renderStep() {
       helpers.playSound('grab');
 
       const pt = getSVGPoint(e);
+      startPt = { x: pt.x, y: pt.y };
       offsetX = pt.x - curX;
       offsetY = pt.y - curY;
     });
@@ -618,7 +694,7 @@ function renderStep() {
     g.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       const pt = getSVGPoint(e);
-      if (Math.hypot(pt.x - (curX + offsetX), pt.y - (curY + offsetY)) > 4) {
+      if (Math.hypot(pt.x - startPt.x, pt.y - startPt.y) > 6) {
         moved = true;
       }
       curX = Math.max(30, Math.min(350, pt.x - offsetX));
@@ -960,6 +1036,8 @@ for (let idx = 0; idx < 10; idx++) {
     g.setAttribute('transform', `translate(${x}, ${y})`);
   }
 
+  let startPt = { x: 0, y: 0 };
+
   g.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     g.setPointerCapture(e.pointerId);
@@ -970,6 +1048,7 @@ for (let idx = 0; idx < 10; idx++) {
     helpers.playSound('grab');
 
     const pt = getSVGPoint(e);
+    startPt = { x: pt.x, y: pt.y };
     offsetX = pt.x - curX;
     offsetY = pt.y - curY;
   });
@@ -977,7 +1056,7 @@ for (let idx = 0; idx < 10; idx++) {
   g.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
     const pt = getSVGPoint(e);
-    if (Math.hypot(pt.x - (curX + offsetX), pt.y - (curY + offsetY)) > 4) {
+    if (Math.hypot(pt.x - startPt.x, pt.y - startPt.y) > 6) {
       moved = true;
     }
     const nx = Math.max(16, Math.min(364, pt.x - offsetX));

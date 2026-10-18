@@ -232,6 +232,7 @@ state.tokens.forEach((t, idx) => {
 
   let offsetX = 0;
   let offsetY = 0;
+  let startPt = { x: 0, y: 0 };
   let hasMoved = false;
 
   g.addEventListener('pointerdown', (e) => {
@@ -247,6 +248,7 @@ state.tokens.forEach((t, idx) => {
     pt.x = e.clientX;
     pt.y = e.clientY;
     const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
+    startPt = { x: svgP.x, y: svgP.y };
     offsetX = svgP.x - curX;
     offsetY = svgP.y - curY;
   });
@@ -257,7 +259,7 @@ state.tokens.forEach((t, idx) => {
     pt.x = e.clientX;
     pt.y = e.clientY;
     const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
-    if (Math.hypot(svgP.x - (curX + offsetX), svgP.y - (curY + offsetY)) > 4) {
+    if (Math.hypot(svgP.x - startPt.x, svgP.y - startPt.y) > 6) {
       hasMoved = true;
     }
     const nx = Math.max(24, Math.min(356, svgP.x - offsetX));
@@ -696,6 +698,7 @@ state.tokens.forEach((t, idx) => {
 
   let offsetX = 0;
   let offsetY = 0;
+  let startPt = { x: 0, y: 0 };
   let hasMoved = false;
 
   g.addEventListener('pointerdown', (e) => {
@@ -711,6 +714,7 @@ state.tokens.forEach((t, idx) => {
     pt.x = e.clientX;
     pt.y = e.clientY;
     const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
+    startPt = { x: svgP.x, y: svgP.y };
     offsetX = svgP.x - curX;
     offsetY = svgP.y - curY;
   });
@@ -721,7 +725,7 @@ state.tokens.forEach((t, idx) => {
     pt.x = e.clientX;
     pt.y = e.clientY;
     const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
-    if (Math.hypot(svgP.x - (curX + offsetX), svgP.y - (curY + offsetY)) > 4) {
+    if (Math.hypot(svgP.x - startPt.x, svgP.y - startPt.y) > 6) {
       hasMoved = true;
     }
     const nx = Math.max(20, Math.min(360, svgP.x - offsetX));
