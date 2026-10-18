@@ -204,13 +204,23 @@ function updateBarsVisual() {
   g.appendChild(txt);
 
   let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
 
   g.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
     isDragging = true;
     g.setPointerCapture(e.pointerId);
     g.style.cursor = 'grabbing';
     svg.appendChild(g);
     helpers.playSound('grab');
+
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
+    offsetX = svgP.x - state.barPositions[idx].x;
+    offsetY = svgP.y - state.barPositions[idx].y;
   });
 
   g.addEventListener('pointermove', (e) => {
@@ -219,17 +229,17 @@ function updateBarsVisual() {
     pt.x = e.clientX;
     pt.y = e.clientY;
     const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
-    const nx = Math.max(25, Math.min(355, svgP.x));
-    const ny = Math.max(30, Math.min(230, svgP.y));
+    const nx = Math.max(25, Math.min(355, svgP.x - offsetX));
+    const ny = Math.max(30, Math.min(230, svgP.y - offsetY));
     state.barPositions[idx].x = nx;
     state.barPositions[idx].y = ny;
     g.setAttribute('transform', 'translate(' + nx + ',' + ny + ')');
   });
 
-  g.addEventListener('pointerup', (e) => {
+  function finishBarDrag(e) {
     if (!isDragging) return;
     isDragging = false;
-    g.releasePointerCapture(e.pointerId);
+    try { g.releasePointerCapture(e.pointerId); } catch (err) {}
     g.style.cursor = 'grab';
 
     const bx = state.barPositions[idx].x;
@@ -263,7 +273,10 @@ function updateBarsVisual() {
 
     updateBarsVisual();
     onInteract(Object.assign({}, state));
-  });
+  }
+
+  g.addEventListener('pointerup', finishBarDrag);
+  g.addEventListener('pointercancel', finishBarDrag);
 
   barGroups.push(g);
   svg.appendChild(g);

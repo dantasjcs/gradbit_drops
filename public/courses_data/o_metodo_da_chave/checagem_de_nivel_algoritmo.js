@@ -246,6 +246,7 @@ function rebuildSVG() {
     gNote.appendChild(noteText);
 
     gNote.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       gNote.setPointerCapture(e.pointerId);
       const pt = svg.createSVGPoint();
@@ -280,9 +281,9 @@ function rebuildSVG() {
       noteText.setAttribute('y', ny + 13);
     });
 
-    gNote.addEventListener('pointerup', (e) => {
+    function finishNoteDrag(e) {
       if (draggingIdx !== i) return;
-      gNote.releasePointerCapture(e.pointerId);
+      try { gNote.releasePointerCapture(e.pointerId); } catch (err) {}
       const center = { x: dragPos.x + 22, y: dragPos.y + 13 };
       draggingIdx = null;
 
@@ -317,7 +318,10 @@ function rebuildSVG() {
       helpers.playSound(targetLoc === 'bench' ? 'release' : 'snap');
       onInteract(Object.assign({}, state));
       rebuildSVG();
-    });
+    }
+
+    gNote.addEventListener('pointerup', finishNoteDrag);
+    gNote.addEventListener('pointercancel', finishNoteDrag);
 
     svg.appendChild(gNote);
   }

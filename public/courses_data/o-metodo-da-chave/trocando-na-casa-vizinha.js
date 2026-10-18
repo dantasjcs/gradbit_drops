@@ -29,214 +29,11 @@ svg.style.maxWidth = '420px';
 svg.style.display = 'block';
 svg.style.margin = '0 auto';
 svg.style.touchAction = 'none';
+svg.style.userSelect = 'none';
 containerEl.appendChild(svg);
 
 if (!Array.isArray(state.plates) || state.plates.length !== 5) {
   state.plates = ['center', 'center', 'center', 'center', 'center'];
-}
-
-function drawScene(activeDragIdx, dragX, dragY) {
-  while (svg.firstChild) svg.removeChild(svg.firstChild);
-
-  const centerZone = document.createElementNS(svgNS, 'rect');
-  centerZone.setAttribute('x', '15');
-  centerZone.setAttribute('y', '12');
-  centerZone.setAttribute('width', '350');
-  centerZone.setAttribute('height', '86');
-  centerZone.setAttribute('rx', '12');
-  centerZone.setAttribute('fill', '#f8fafc');
-  centerZone.setAttribute('stroke', '#cbd5e1');
-  centerZone.setAttribute('stroke-width', '2');
-  centerZone.setAttribute('stroke-dasharray', '5,5');
-  svg.appendChild(centerZone);
-
-  const centerLabel = document.createElementNS(svgNS, 'text');
-  centerLabel.setAttribute('x', '190');
-  centerLabel.setAttribute('y', '26');
-  centerLabel.setAttribute('fill', '#64748b');
-  centerLabel.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-  centerLabel.setAttribute('font-size', '13');
-  centerLabel.setAttribute('font-weight', '700');
-  centerLabel.setAttribute('text-anchor', 'middle');
-  centerLabel.textContent = 'BANCADA CENTRAL';
-  svg.appendChild(centerLabel);
-
-  const vaults = [
-    { id: 'cofreA', label: 'Cofre A', x: 15, y: 120, w: 165, h: 128 },
-    { id: 'cofreB', label: 'Cofre B', x: 200, y: 120, w: 165, h: 128 }
-  ];
-
-  vaults.forEach(v => {
-    const count = state.plates.filter(p => p === v.id).length;
-    const shadow = document.createElementNS(svgNS, 'rect');
-    shadow.setAttribute('x', v.x);
-    shadow.setAttribute('y', v.y + 5);
-    shadow.setAttribute('width', v.w);
-    shadow.setAttribute('height', v.h);
-    shadow.setAttribute('rx', '14');
-    shadow.setAttribute('fill', '#0f172a');
-    svg.appendChild(shadow);
-
-    const box = document.createElementNS(svgNS, 'rect');
-    box.setAttribute('x', v.x);
-    box.setAttribute('y', v.y);
-    box.setAttribute('width', v.w);
-    box.setAttribute('height', v.h);
-    box.setAttribute('rx', '14');
-    box.setAttribute('fill', '#1e293b');
-    box.setAttribute('stroke', '#334155');
-    box.setAttribute('stroke-width', '2');
-    svg.appendChild(box);
-
-    const inner = document.createElementNS(svgNS, 'rect');
-    inner.setAttribute('x', v.x + 8);
-    inner.setAttribute('y', v.y + 34);
-    inner.setAttribute('width', v.w - 16);
-    inner.setAttribute('height', v.h - 42);
-    inner.setAttribute('rx', '8');
-    inner.setAttribute('fill', '#f8fafc');
-    svg.appendChild(inner);
-
-    const title = document.createElementNS(svgNS, 'text');
-    title.setAttribute('x', v.x + 14);
-    title.setAttribute('y', v.y + 20);
-    title.setAttribute('fill', '#f8fafc');
-    title.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-    title.setAttribute('font-size', '14');
-    title.setAttribute('font-weight', '700');
-    title.setAttribute('dominant-baseline', 'central');
-    title.textContent = v.label;
-    svg.appendChild(title);
-
-    const badge = document.createElementNS(svgNS, 'text');
-    badge.setAttribute('x', v.x + v.w - 14);
-    badge.setAttribute('y', v.y + 20);
-    badge.setAttribute('fill', '#93c5fd');
-    badge.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-    badge.setAttribute('font-size', '14');
-    badge.setAttribute('font-weight', '700');
-    badge.setAttribute('text-anchor', 'end');
-    badge.setAttribute('dominant-baseline', 'central');
-    badge.textContent = (count * 100) + ' R$';
-    svg.appendChild(badge);
-  });
-
-  const centerSlots = [48, 119, 190, 261, 332];
-  const cofreACount = { idx: 0 };
-  const cofreBCount = { idx: 0 };
-
-  function getPlateCoords(index) {
-    if (index === activeDragIdx) {
-      return { x: dragX, y: dragY };
-    }
-    const loc = state.plates[index];
-    if (loc === 'center') {
-      return { x: centerSlots[index], y: 62 };
-    }
-    if (loc === 'cofreA') {
-      const pos = cofreACount.idx++;
-      const col = pos % 3;
-      const row = Math.floor(pos / 3);
-      return { x: 52 + col * 46, y: 178 + row * 38 };
-    }
-    if (loc === 'cofreB') {
-      const pos = cofreBCount.idx++;
-      const col = pos % 3;
-      const row = Math.floor(pos / 3);
-      return { x: 237 + col * 46, y: 178 + row * 38 };
-    }
-    return { x: centerSlots[index], y: 62 };
-  }
-
-  const order = [0, 1, 2, 3, 4].sort((a, b) => (a === activeDragIdx ? 1 : b === activeDragIdx ? -1 : 0));
-
-  order.forEach(idx => {
-    const coords = getPlateCoords(idx);
-    const g = document.createElementNS(svgNS, 'g');
-    g.style.cursor = 'grab';
-    g.style.touchAction = 'none';
-
-    const hit = document.createElementNS(svgNS, 'rect');
-    hit.setAttribute('x', coords.x - 28);
-    hit.setAttribute('y', coords.y - 28);
-    hit.setAttribute('width', '56');
-    hit.setAttribute('height', '56');
-    hit.setAttribute('fill', 'transparent');
-    g.appendChild(hit);
-
-    const shadow = document.createElementNS(svgNS, 'rect');
-    shadow.setAttribute('x', coords.x - 22);
-    shadow.setAttribute('y', coords.y - 19);
-    shadow.setAttribute('width', '44');
-    shadow.setAttribute('height', '44');
-    shadow.setAttribute('rx', '8');
-    shadow.setAttribute('fill', '#1e40af');
-    g.appendChild(shadow);
-
-    const rect = document.createElementNS(svgNS, 'rect');
-    rect.setAttribute('x', coords.x - 22);
-    rect.setAttribute('y', coords.y - 22);
-    rect.setAttribute('width', '44');
-    rect.setAttribute('height', '44');
-    rect.setAttribute('rx', '8');
-    rect.setAttribute('fill', '#2563eb');
-    rect.setAttribute('stroke', '#ffffff');
-    rect.setAttribute('stroke-width', '2');
-    g.appendChild(rect);
-
-    const txt = document.createElementNS(svgNS, 'text');
-    txt.setAttribute('x', coords.x);
-    txt.setAttribute('y', coords.y);
-    txt.setAttribute('fill', '#ffffff');
-    txt.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-    txt.setAttribute('font-size', '15');
-    txt.setAttribute('font-weight', '700');
-    txt.setAttribute('text-anchor', 'middle');
-    txt.setAttribute('dominant-baseline', 'central');
-    txt.textContent = '100';
-    g.appendChild(txt);
-
-    g.onpointerdown = (e) => {
-      e.preventDefault();
-      g.setPointerCapture(e.pointerId);
-      helpers.playSound('grab');
-      let startPt = getSVGPoint(e);
-      let moved = false;
-
-      g.onpointermove = (ev) => {
-        const pt = getSVGPoint(ev);
-        if (Math.hypot(pt.x - startPt.x, pt.y - startPt.y) > 5) moved = true;
-        drawScene(idx, pt.x, pt.y);
-      };
-
-      g.onpointerup = (ev) => {
-        g.onpointermove = null;
-        g.onpointerup = null;
-        const pt = getSVGPoint(ev);
-        let target = 'center';
-        if (!moved) {
-          const cur = state.plates[idx];
-          if (cur === 'center') {
-            const cA = state.plates.filter(p => p === 'cofreA').length;
-            const cB = state.plates.filter(p => p === 'cofreB').length;
-            target = cA <= cB ? 'cofreA' : 'cofreB';
-          } else {
-            target = 'center';
-          }
-        } else {
-          if (pt.y >= 115 && pt.x < 190) target = 'cofreA';
-          else if (pt.y >= 115 && pt.x >= 190) target = 'cofreB';
-          else target = 'center';
-        }
-        state.plates[idx] = target;
-        helpers.playSound('snap');
-        onInteract(Object.assign({}, state, { plates: state.plates.slice() }));
-        drawScene(-1, 0, 0);
-      };
-    };
-
-    svg.appendChild(g);
-  });
 }
 
 function getSVGPoint(e) {
@@ -247,7 +44,248 @@ function getSVGPoint(e) {
   return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 190, y: 60 };
 }
 
-drawScene(-1, 0, 0);
+// Fundo estático
+const centerZone = document.createElementNS(svgNS, 'rect');
+centerZone.setAttribute('x', '15');
+centerZone.setAttribute('y', '12');
+centerZone.setAttribute('width', '350');
+centerZone.setAttribute('height', '86');
+centerZone.setAttribute('rx', '12');
+centerZone.setAttribute('fill', '#f8fafc');
+centerZone.setAttribute('stroke', '#cbd5e1');
+centerZone.setAttribute('stroke-width', '2');
+centerZone.setAttribute('stroke-dasharray', '5,5');
+svg.appendChild(centerZone);
+
+const centerLabel = document.createElementNS(svgNS, 'text');
+centerLabel.setAttribute('x', '190');
+centerLabel.setAttribute('y', '26');
+centerLabel.setAttribute('fill', '#64748b');
+centerLabel.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+centerLabel.setAttribute('font-size', '13');
+centerLabel.setAttribute('font-weight', '700');
+centerLabel.setAttribute('text-anchor', 'middle');
+centerLabel.textContent = 'BANCADA CENTRAL';
+svg.appendChild(centerLabel);
+
+const vaults = [
+  { id: 'cofreA', label: 'Cofre A', x: 15, y: 120, w: 165, h: 128 },
+  { id: 'cofreB', label: 'Cofre B', x: 200, y: 120, w: 165, h: 128 }
+];
+
+const badges = {};
+
+vaults.forEach(v => {
+  const shadow = document.createElementNS(svgNS, 'rect');
+  shadow.setAttribute('x', v.x);
+  shadow.setAttribute('y', v.y + 5);
+  shadow.setAttribute('width', v.w);
+  shadow.setAttribute('height', v.h);
+  shadow.setAttribute('rx', '14');
+  shadow.setAttribute('fill', '#0f172a');
+  svg.appendChild(shadow);
+
+  const box = document.createElementNS(svgNS, 'rect');
+  box.setAttribute('x', v.x);
+  box.setAttribute('y', v.y);
+  box.setAttribute('width', v.w);
+  box.setAttribute('height', v.h);
+  box.setAttribute('rx', '14');
+  box.setAttribute('fill', '#1e293b');
+  box.setAttribute('stroke', '#334155');
+  box.setAttribute('stroke-width', '2');
+  svg.appendChild(box);
+
+  const inner = document.createElementNS(svgNS, 'rect');
+  inner.setAttribute('x', v.x + 8);
+  inner.setAttribute('y', v.y + 34);
+  inner.setAttribute('width', v.w - 16);
+  inner.setAttribute('height', v.h - 42);
+  inner.setAttribute('rx', '8');
+  inner.setAttribute('fill', '#f8fafc');
+  svg.appendChild(inner);
+
+  const title = document.createElementNS(svgNS, 'text');
+  title.setAttribute('x', v.x + 14);
+  title.setAttribute('y', v.y + 20);
+  title.setAttribute('fill', '#f8fafc');
+  title.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+  title.setAttribute('font-size', '14');
+  title.setAttribute('font-weight', '700');
+  title.setAttribute('dominant-baseline', 'central');
+  title.textContent = v.label;
+  svg.appendChild(title);
+
+  const badge = document.createElementNS(svgNS, 'text');
+  badge.setAttribute('x', v.x + v.w - 14);
+  badge.setAttribute('y', v.y + 20);
+  badge.setAttribute('fill', '#93c5fd');
+  badge.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+  badge.setAttribute('font-size', '14');
+  badge.setAttribute('font-weight', '700');
+  badge.setAttribute('text-anchor', 'end');
+  badge.setAttribute('dominant-baseline', 'central');
+  svg.appendChild(badge);
+  badges[v.id] = badge;
+});
+
+const centerSlots = [48, 119, 190, 261, 332];
+
+function getSlotPos(index) {
+  const loc = state.plates[index];
+  if (loc === 'center') {
+    return { x: centerSlots[index], y: 62 };
+  }
+  const inSame = [];
+  state.plates.forEach((p, idx) => {
+    if (p === loc) inSame.push(idx);
+  });
+  const pos = inSame.indexOf(index);
+  const col = pos % 3;
+  const row = Math.floor(pos / 3);
+  if (loc === 'cofreA') {
+    return { x: 52 + col * 46, y: 178 + row * 38 };
+  }
+  return { x: 237 + col * 46, y: 178 + row * 38 };
+}
+
+function updateBadges() {
+  const cA = state.plates.filter(p => p === 'cofreA').length;
+  const cB = state.plates.filter(p => p === 'cofreB').length;
+  badges.cofreA.textContent = (cA * 100) + ' R$';
+  badges.cofreB.textContent = (cB * 100) + ' R$';
+}
+
+const plateNodes = [];
+
+for (let idx = 0; idx < 5; idx++) {
+  const g = document.createElementNS(svgNS, 'g');
+  g.style.cursor = 'grab';
+  g.style.touchAction = 'none';
+
+  const hit = document.createElementNS(svgNS, 'rect');
+  hit.setAttribute('x', '-28');
+  hit.setAttribute('y', '-28');
+  hit.setAttribute('width', '56');
+  hit.setAttribute('height', '56');
+  hit.setAttribute('fill', 'transparent');
+  g.appendChild(hit);
+
+  const shadow = document.createElementNS(svgNS, 'rect');
+  shadow.setAttribute('x', '-22');
+  shadow.setAttribute('y', '-19');
+  shadow.setAttribute('width', '44');
+  shadow.setAttribute('height', '44');
+  shadow.setAttribute('rx', '8');
+  shadow.setAttribute('fill', '#1e40af');
+  g.appendChild(shadow);
+
+  const rect = document.createElementNS(svgNS, 'rect');
+  rect.setAttribute('x', '-22');
+  rect.setAttribute('y', '-22');
+  rect.setAttribute('width', '44');
+  rect.setAttribute('height', '44');
+  rect.setAttribute('rx', '8');
+  rect.setAttribute('fill', '#2563eb');
+  rect.setAttribute('stroke', '#ffffff');
+  rect.setAttribute('stroke-width', '2');
+  g.appendChild(rect);
+
+  const txt = document.createElementNS(svgNS, 'text');
+  txt.setAttribute('x', '0');
+  txt.setAttribute('y', '0');
+  txt.setAttribute('fill', '#ffffff');
+  txt.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+  txt.setAttribute('font-size', '15');
+  txt.setAttribute('font-weight', '700');
+  txt.setAttribute('text-anchor', 'middle');
+  txt.setAttribute('dominant-baseline', 'central');
+  txt.textContent = '100';
+  g.appendChild(txt);
+
+  let curX = 0;
+  let curY = 0;
+  let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+  let moved = false;
+
+  function setPos(x, y) {
+    curX = x;
+    curY = y;
+    g.setAttribute('transform', `translate(${x}, ${y})`);
+  }
+
+  g.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    g.setPointerCapture(e.pointerId);
+    isDragging = true;
+    moved = false;
+    g.style.cursor = 'grabbing';
+    svg.appendChild(g); // traz para a frente
+    helpers.playSound('grab');
+
+    const pt = getSVGPoint(e);
+    offsetX = pt.x - curX;
+    offsetY = pt.y - curY;
+  });
+
+  g.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const pt = getSVGPoint(e);
+    if (Math.hypot(pt.x - (curX + offsetX), pt.y - (curY + offsetY)) > 4) {
+      moved = true;
+    }
+    const nx = Math.max(20, Math.min(360, pt.x - offsetX));
+    const ny = Math.max(20, Math.min(235, pt.y - offsetY));
+    setPos(nx, ny);
+  });
+
+  function finishDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    try { g.releasePointerCapture(e.pointerId); } catch (err) {}
+    g.style.cursor = 'grab';
+
+    let target = 'center';
+    if (!moved) {
+      const curLoc = state.plates[idx];
+      if (curLoc === 'center') {
+        const cA = state.plates.filter(p => p === 'cofreA').length;
+        const cB = state.plates.filter(p => p === 'cofreB').length;
+        target = cA <= cB ? 'cofreA' : 'cofreB';
+      } else {
+        target = 'center';
+      }
+    } else {
+      if (curY >= 115 && curX < 190) target = 'cofreA';
+      else if (curY >= 115 && curX >= 190) target = 'cofreB';
+      else target = 'center';
+    }
+
+    state.plates[idx] = target;
+    helpers.playSound('snap');
+    updateBadges();
+    syncAllPositions();
+    onInteract(Object.assign({}, state, { plates: state.plates.slice() }));
+  }
+
+  g.addEventListener('pointerup', finishDrag);
+  g.addEventListener('pointercancel', finishDrag);
+
+  svg.appendChild(g);
+  plateNodes.push({ g, setPos });
+}
+
+function syncAllPositions() {
+  plateNodes.forEach((node, i) => {
+    const p = getSlotPos(i);
+    node.setPos(p.x, p.y);
+  });
+}
+
+updateBadges();
+syncAllPositions();
 },
       validate: function(state) {
 const plates = (state && Array.isArray(state.plates)) ? state.plates : [];
@@ -428,9 +466,18 @@ svg.style.maxWidth = '420px';
 svg.style.display = 'block';
 svg.style.margin = '0 auto';
 svg.style.touchAction = 'none';
+svg.style.userSelect = 'none';
 containerEl.appendChild(svg);
 
-function drawExchange(px, py) {
+function getSVGPoint(e) {
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX;
+  pt.y = e.clientY;
+  const ctm = svg.getScreenCTM();
+  return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 76, y: 125 };
+}
+
+function renderStep() {
   while (svg.firstChild) svg.removeChild(svg.firstChild);
 
   const baseLeft = document.createElementNS(svgNS, 'rect');
@@ -497,17 +544,21 @@ function drawExchange(px, py) {
     g.style.cursor = 'grab';
     g.style.touchAction = 'none';
 
+    let curX = state.plateX || 76;
+    let curY = state.plateY || 125;
+    g.setAttribute('transform', `translate(${curX}, ${curY})`);
+
     const hit = document.createElementNS(svgNS, 'rect');
-    hit.setAttribute('x', px - 38);
-    hit.setAttribute('y', py - 38);
-    hit.setAttribute('width', '76');
-    hit.setAttribute('height', '76');
+    hit.setAttribute('x', '-44');
+    hit.setAttribute('y', '-44');
+    hit.setAttribute('width', '88');
+    hit.setAttribute('height', '88');
     hit.setAttribute('fill', 'transparent');
     g.appendChild(hit);
 
     const shadow = document.createElementNS(svgNS, 'rect');
-    shadow.setAttribute('x', px - 32);
-    shadow.setAttribute('y', py - 27);
+    shadow.setAttribute('x', '-32');
+    shadow.setAttribute('y', '-27');
     shadow.setAttribute('width', '64');
     shadow.setAttribute('height', '64');
     shadow.setAttribute('rx', '12');
@@ -515,8 +566,8 @@ function drawExchange(px, py) {
     g.appendChild(shadow);
 
     const plate = document.createElementNS(svgNS, 'rect');
-    plate.setAttribute('x', px - 32);
-    plate.setAttribute('y', py - 32);
+    plate.setAttribute('x', '-32');
+    plate.setAttribute('y', '-32');
     plate.setAttribute('width', '64');
     plate.setAttribute('height', '64');
     plate.setAttribute('rx', '12');
@@ -526,8 +577,8 @@ function drawExchange(px, py) {
     g.appendChild(plate);
 
     const txt = document.createElementNS(svgNS, 'text');
-    txt.setAttribute('x', px);
-    txt.setAttribute('y', py);
+    txt.setAttribute('x', '0');
+    txt.setAttribute('y', '0');
     txt.setAttribute('fill', '#ffffff');
     txt.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
     txt.setAttribute('font-size', '22');
@@ -537,38 +588,84 @@ function drawExchange(px, py) {
     txt.textContent = '100';
     g.appendChild(txt);
 
-    g.onpointerdown = (e) => {
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+    let moved = false;
+
+    function doExchange() {
+      state.trocaRealizada = true;
+      state.plateX = 255;
+      state.plateY = 125;
+      helpers.playSound('snap');
+      onInteract(Object.assign({}, state, { trocaRealizada: true }));
+      renderStep();
+    }
+
+    g.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       g.setPointerCapture(e.pointerId);
+      isDragging = true;
+      moved = false;
+      g.style.cursor = 'grabbing';
       helpers.playSound('grab');
 
-      g.onpointermove = (ev) => {
-        const pt = getSVGPoint(ev);
-        drawExchange(pt.x, pt.y);
-      };
+      const pt = getSVGPoint(e);
+      offsetX = pt.x - curX;
+      offsetY = pt.y - curY;
+    });
 
-      g.onpointerup = (ev) => {
-        g.onpointermove = null;
-        g.onpointerup = null;
-        const pt = getSVGPoint(ev);
-        const dist = Math.hypot(pt.x - 255, pt.y - 125);
-        if (dist <= 95) {
-          state.trocaRealizada = true;
-          state.plateX = 255;
-          state.plateY = 125;
-          helpers.playSound('snap');
-          onInteract(Object.assign({}, state, { trocaRealizada: true }));
-          drawExchange(255, 125);
-        } else {
-          state.trocaRealizada = false;
-          state.plateX = 76;
-          state.plateY = 125;
-          helpers.playSound('release');
-          onInteract(Object.assign({}, state, { trocaRealizada: false }));
-          drawExchange(76, 125);
-        }
-      };
-    };
+    g.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const pt = getSVGPoint(e);
+      if (Math.hypot(pt.x - (curX + offsetX), pt.y - (curY + offsetY)) > 4) {
+        moved = true;
+      }
+      curX = Math.max(30, Math.min(350, pt.x - offsetX));
+      curY = Math.max(30, Math.min(210, pt.y - offsetY));
+      g.setAttribute('transform', `translate(${curX}, ${curY})`);
+
+      const dist = Math.hypot(curX - 255, curY - 125);
+      if (dist <= 110) {
+        tableHalo.setAttribute('fill', '#fef3c7');
+        tableHalo.setAttribute('stroke', '#f59e0b');
+        tableHalo.setAttribute('stroke-width', '3.5');
+      } else {
+        tableHalo.setAttribute('fill', '#eff6ff');
+        tableHalo.setAttribute('stroke', '#94a3b8');
+        tableHalo.setAttribute('stroke-width', '2.5');
+      }
+    });
+
+    function finishDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      try { g.releasePointerCapture(e.pointerId); } catch (err) {}
+      g.style.cursor = 'grab';
+
+      const dist = Math.hypot(curX - 255, curY - 125);
+      if (dist <= 100 || !moved) {
+        doExchange();
+      } else {
+        curX = 76;
+        curY = 125;
+        state.plateX = 76;
+        state.plateY = 125;
+        g.setAttribute('transform', `translate(76, 125)`);
+        tableHalo.setAttribute('fill', '#eff6ff');
+        tableHalo.setAttribute('stroke', '#94a3b8');
+        tableHalo.setAttribute('stroke-width', '2.5');
+        helpers.playSound('release');
+      }
+    }
+
+    g.addEventListener('pointerup', finishDrag);
+    g.addEventListener('pointercancel', finishDrag);
+
+    tableHalo.style.cursor = 'pointer';
+    tableHalo.addEventListener('click', () => {
+      if (!state.trocaRealizada) doExchange();
+    });
 
     svg.appendChild(g);
   } else {
@@ -613,15 +710,7 @@ function drawExchange(px, py) {
   }
 }
 
-function getSVGPoint(e) {
-  const pt = svg.createSVGPoint();
-  pt.x = e.clientX;
-  pt.y = e.clientY;
-  const ctm = svg.getScreenCTM();
-  return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 76, y: 125 };
-}
-
-drawExchange(state.plateX || 76, state.plateY || 125);
+renderStep();
 },
       validate: function(state) {
 if (state && state.trocaRealizada === true) {
@@ -658,240 +747,11 @@ svg.style.maxWidth = '420px';
 svg.style.display = 'block';
 svg.style.margin = '0 auto';
 svg.style.touchAction = 'none';
+svg.style.userSelect = 'none';
 containerEl.appendChild(svg);
 
 if (!Array.isArray(state.bars) || state.bars.length !== 10) {
   state.bars = ['center', 'center', 'center', 'center', 'center', 'center', 'center', 'center', 'center', 'center'];
-}
-
-function drawStep4(activeIdx, dragX, dragY) {
-  while (svg.firstChild) svg.removeChild(svg.firstChild);
-
-  const topTray = document.createElementNS(svgNS, 'rect');
-  topTray.setAttribute('x', '15');
-  topTray.setAttribute('y', '10');
-  topTray.setAttribute('width', '350');
-  topTray.setAttribute('height', '86');
-  topTray.setAttribute('rx', '12');
-  topTray.setAttribute('fill', '#f8fafc');
-  topTray.setAttribute('stroke', '#cbd5e1');
-  topTray.setAttribute('stroke-width', '2');
-  topTray.setAttribute('stroke-dasharray', '5,5');
-  svg.appendChild(topTray);
-
-  const topTitle = document.createElementNS(svgNS, 'text');
-  topTitle.setAttribute('x', '190');
-  topTitle.setAttribute('y', '24');
-  topTitle.setAttribute('fill', '#64748b');
-  topTitle.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-  topTitle.setAttribute('font-size', '12');
-  topTitle.setAttribute('font-weight', '700');
-  topTitle.setAttribute('text-anchor', 'middle');
-  topTitle.textContent = '10 BARRAS DE DEZENA (TOQUE OU ARRASTE)';
-  svg.appendChild(topTitle);
-
-  const vaults = [
-    { id: 'cofreA', label: 'Cofre A', x: 15, y: 112, w: 165, h: 138 },
-    { id: 'cofreB', label: 'Cofre B', x: 200, y: 112, w: 165, h: 138 }
-  ];
-
-  vaults.forEach(v => {
-    const count = state.bars.filter(b => b === v.id).length;
-    const shadow = document.createElementNS(svgNS, 'rect');
-    shadow.setAttribute('x', v.x);
-    shadow.setAttribute('y', v.y + 5);
-    shadow.setAttribute('width', v.w);
-    shadow.setAttribute('height', v.h);
-    shadow.setAttribute('rx', '14');
-    shadow.setAttribute('fill', '#0f172a');
-    svg.appendChild(shadow);
-
-    const box = document.createElementNS(svgNS, 'rect');
-    box.setAttribute('x', v.x);
-    box.setAttribute('y', v.y);
-    box.setAttribute('width', v.w);
-    box.setAttribute('height', v.h);
-    box.setAttribute('rx', '14');
-    box.setAttribute('fill', '#1e293b');
-    box.setAttribute('stroke', '#334155');
-    box.setAttribute('stroke-width', '2');
-    svg.appendChild(box);
-
-    const inner = document.createElementNS(svgNS, 'rect');
-    inner.setAttribute('x', v.x + 8);
-    inner.setAttribute('y', v.y + 32);
-    inner.setAttribute('width', v.w - 16);
-    inner.setAttribute('height', v.h - 40);
-    inner.setAttribute('rx', '8');
-    inner.setAttribute('fill', '#f8fafc');
-    svg.appendChild(inner);
-
-    const title = document.createElementNS(svgNS, 'text');
-    title.setAttribute('x', v.x + 12);
-    title.setAttribute('y', v.y + 18);
-    title.setAttribute('fill', '#f8fafc');
-    title.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-    title.setAttribute('font-size', '13');
-    title.setAttribute('font-weight', '700');
-    title.setAttribute('dominant-baseline', 'central');
-    title.textContent = v.label;
-    svg.appendChild(title);
-
-    const totalVal = 200 + count * 10;
-    const badge = document.createElementNS(svgNS, 'text');
-    badge.setAttribute('x', v.x + v.w - 12);
-    badge.setAttribute('y', v.y + 18);
-    badge.setAttribute('fill', '#fcd34d');
-    badge.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-    badge.setAttribute('font-size', '13');
-    badge.setAttribute('font-weight', '700');
-    badge.setAttribute('text-anchor', 'end');
-    badge.setAttribute('dominant-baseline', 'central');
-    badge.textContent = totalVal + ' R$';
-    svg.appendChild(badge);
-
-    // Duas placas de 100 discretas já guardadas no fundo do cofre
-    for (let p = 0; p < 2; p++) {
-      const px = v.x + 16 + p * 36;
-      const py = v.y + 40;
-      const pRect = document.createElementNS(svgNS, 'rect');
-      pRect.setAttribute('x', px);
-      pRect.setAttribute('y', py);
-      pRect.setAttribute('width', '30');
-      pRect.setAttribute('height', '30');
-      pRect.setAttribute('rx', '5');
-      pRect.setAttribute('fill', '#93c5fd');
-      pRect.setAttribute('stroke', '#2563eb');
-      pRect.setAttribute('stroke-width', '1.5');
-      svg.appendChild(pRect);
-
-      const pTxt = document.createElementNS(svgNS, 'text');
-      pTxt.setAttribute('x', px + 15);
-      pTxt.setAttribute('y', py + 15);
-      pTxt.setAttribute('fill', '#1e3a8a');
-      pTxt.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-      pTxt.setAttribute('font-size', '10');
-      pTxt.setAttribute('font-weight', '700');
-      pTxt.setAttribute('text-anchor', 'middle');
-      pTxt.setAttribute('dominant-baseline', 'central');
-      pTxt.textContent = '100';
-      svg.appendChild(pTxt);
-    }
-  });
-
-  let countA = 0;
-  let countB = 0;
-
-  function getBarPos(idx) {
-    if (idx === activeIdx) return { x: dragX, y: dragY };
-    const loc = state.bars[idx];
-    if (loc === 'center') {
-      return { x: 40 + idx * 33, y: 60 };
-    }
-    if (loc === 'cofreA') {
-      const pos = countA++;
-      const col = pos % 6;
-      const row = Math.floor(pos / 6);
-      return { x: 36 + col * 24, y: 198 + row * 32 };
-    }
-    if (loc === 'cofreB') {
-      const pos = countB++;
-      const col = pos % 6;
-      const row = Math.floor(pos / 6);
-      return { x: 221 + col * 24, y: 198 + row * 32 };
-    }
-    return { x: 40 + idx * 33, y: 60 };
-  }
-
-  const indices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].sort((a, b) => (a === activeIdx ? 1 : b === activeIdx ? -1 : 0));
-
-  indices.forEach(idx => {
-    const pos = getBarPos(idx);
-    const g = document.createElementNS(svgNS, 'g');
-    g.style.cursor = 'grab';
-    g.style.touchAction = 'none';
-
-    const hit = document.createElementNS(svgNS, 'rect');
-    hit.setAttribute('x', pos.x - 16);
-    hit.setAttribute('y', pos.y - 26);
-    hit.setAttribute('width', '32');
-    hit.setAttribute('height', '52');
-    hit.setAttribute('fill', 'transparent');
-    g.appendChild(hit);
-
-    const shadow = document.createElementNS(svgNS, 'rect');
-    shadow.setAttribute('x', pos.x - 10);
-    shadow.setAttribute('y', pos.y - 19);
-    shadow.setAttribute('width', '20');
-    shadow.setAttribute('height', '44');
-    shadow.setAttribute('rx', '5');
-    shadow.setAttribute('fill', '#b45309');
-    g.appendChild(shadow);
-
-    const bar = document.createElementNS(svgNS, 'rect');
-    bar.setAttribute('x', pos.x - 10);
-    bar.setAttribute('y', pos.y - 22);
-    bar.setAttribute('width', '20');
-    bar.setAttribute('height', '44');
-    bar.setAttribute('rx', '5');
-    bar.setAttribute('fill', '#f59e0b');
-    bar.setAttribute('stroke', '#ffffff');
-    bar.setAttribute('stroke-width', '1.5');
-    g.appendChild(bar);
-
-    const txt = document.createElementNS(svgNS, 'text');
-    txt.setAttribute('x', pos.x);
-    txt.setAttribute('y', pos.y);
-    txt.setAttribute('fill', '#ffffff');
-    txt.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-    txt.setAttribute('font-size', '11');
-    txt.setAttribute('font-weight', '700');
-    txt.setAttribute('text-anchor', 'middle');
-    txt.setAttribute('dominant-baseline', 'central');
-    txt.textContent = '10';
-    g.appendChild(txt);
-
-    g.onpointerdown = (e) => {
-      e.preventDefault();
-      g.setPointerCapture(e.pointerId);
-      helpers.playSound('grab');
-      const startPt = getSVGPoint(e);
-      let moved = false;
-
-      g.onpointermove = (ev) => {
-        const pt = getSVGPoint(ev);
-        if (Math.hypot(pt.x - startPt.x, pt.y - startPt.y) > 5) moved = true;
-        drawStep4(idx, pt.x, pt.y);
-      };
-
-      g.onpointerup = (ev) => {
-        g.onpointermove = null;
-        g.onpointerup = null;
-        const pt = getSVGPoint(ev);
-        let dest = 'center';
-        if (!moved) {
-          const cur = state.bars[idx];
-          if (cur === 'center') {
-            const cA = state.bars.filter(b => b === 'cofreA').length;
-            const cB = state.bars.filter(b => b === 'cofreB').length;
-            dest = cA <= cB ? 'cofreA' : 'cofreB';
-          } else {
-            dest = 'center';
-          }
-        } else {
-          if (pt.y >= 108 && pt.x < 190) dest = 'cofreA';
-          else if (pt.y >= 108 && pt.x >= 190) dest = 'cofreB';
-          else dest = 'center';
-        }
-        state.bars[idx] = dest;
-        helpers.playSound('snap');
-        onInteract(Object.assign({}, state, { bars: state.bars.slice() }));
-        drawStep4(-1, 0, 0);
-      };
-    };
-
-    svg.appendChild(g);
-  });
 }
 
 function getSVGPoint(e) {
@@ -902,7 +762,274 @@ function getSVGPoint(e) {
   return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 190, y: 60 };
 }
 
-drawStep4(-1, 0, 0);
+// Elementos estáticos do tabuleiro
+const topTray = document.createElementNS(svgNS, 'rect');
+topTray.setAttribute('x', '15');
+topTray.setAttribute('y', '10');
+topTray.setAttribute('width', '350');
+topTray.setAttribute('height', '86');
+topTray.setAttribute('rx', '12');
+topTray.setAttribute('fill', '#f8fafc');
+topTray.setAttribute('stroke', '#cbd5e1');
+topTray.setAttribute('stroke-width', '2');
+topTray.setAttribute('stroke-dasharray', '5,5');
+svg.appendChild(topTray);
+
+const topTitle = document.createElementNS(svgNS, 'text');
+topTitle.setAttribute('x', '190');
+topTitle.setAttribute('y', '24');
+topTitle.setAttribute('fill', '#64748b');
+topTitle.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+topTitle.setAttribute('font-size', '12');
+topTitle.setAttribute('font-weight', '700');
+topTitle.setAttribute('text-anchor', 'middle');
+topTitle.textContent = '10 BARRAS DE DEZENA (TOQUE OU ARRASTE)';
+svg.appendChild(topTitle);
+
+const vaults = [
+  { id: 'cofreA', label: 'Cofre A', x: 15, y: 112, w: 165, h: 138 },
+  { id: 'cofreB', label: 'Cofre B', x: 200, y: 112, w: 165, h: 138 }
+];
+
+const badges = {};
+
+vaults.forEach(v => {
+  const shadow = document.createElementNS(svgNS, 'rect');
+  shadow.setAttribute('x', v.x);
+  shadow.setAttribute('y', v.y + 5);
+  shadow.setAttribute('width', v.w);
+  shadow.setAttribute('height', v.h);
+  shadow.setAttribute('rx', '14');
+  shadow.setAttribute('fill', '#0f172a');
+  svg.appendChild(shadow);
+
+  const box = document.createElementNS(svgNS, 'rect');
+  box.setAttribute('x', v.x);
+  box.setAttribute('y', v.y);
+  box.setAttribute('width', v.w);
+  box.setAttribute('height', v.h);
+  box.setAttribute('rx', '14');
+  box.setAttribute('fill', '#1e293b');
+  box.setAttribute('stroke', '#334155');
+  box.setAttribute('stroke-width', '2');
+  svg.appendChild(box);
+
+  const inner = document.createElementNS(svgNS, 'rect');
+  inner.setAttribute('x', v.x + 8);
+  inner.setAttribute('y', v.y + 32);
+  inner.setAttribute('width', v.w - 16);
+  inner.setAttribute('height', v.h - 40);
+  inner.setAttribute('rx', '8');
+  inner.setAttribute('fill', '#f8fafc');
+  svg.appendChild(inner);
+
+  const title = document.createElementNS(svgNS, 'text');
+  title.setAttribute('x', v.x + 14);
+  title.setAttribute('y', v.y + 18);
+  title.setAttribute('fill', '#f8fafc');
+  title.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+  title.setAttribute('font-size', '13');
+  title.setAttribute('font-weight', '700');
+  title.setAttribute('dominant-baseline', 'central');
+  title.textContent = v.label;
+  svg.appendChild(title);
+
+  const badge = document.createElementNS(svgNS, 'text');
+  badge.setAttribute('x', v.x + v.w - 12);
+  badge.setAttribute('y', v.y + 18);
+  badge.setAttribute('fill', '#fcd34d');
+  badge.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+  badge.setAttribute('font-size', '13');
+  badge.setAttribute('font-weight', '700');
+  badge.setAttribute('text-anchor', 'end');
+  badge.setAttribute('dominant-baseline', 'central');
+  svg.appendChild(badge);
+  badges[v.id] = badge;
+
+  // Duas placas de 100 já guardadas
+  for (let p = 0; p < 2; p++) {
+    const px = v.x + 16 + p * 36;
+    const py = v.y + 40;
+    const pRect = document.createElementNS(svgNS, 'rect');
+    pRect.setAttribute('x', px);
+    pRect.setAttribute('y', py);
+    pRect.setAttribute('width', '30');
+    pRect.setAttribute('height', '30');
+    pRect.setAttribute('rx', '5');
+    pRect.setAttribute('fill', '#93c5fd');
+    pRect.setAttribute('stroke', '#2563eb');
+    pRect.setAttribute('stroke-width', '1.5');
+    svg.appendChild(pRect);
+
+    const pTxt = document.createElementNS(svgNS, 'text');
+    pTxt.setAttribute('x', px + 15);
+    pTxt.setAttribute('y', py + 15);
+    pTxt.setAttribute('fill', '#1e3a8a');
+    pTxt.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+    pTxt.setAttribute('font-size', '10');
+    pTxt.setAttribute('font-weight', '700');
+    pTxt.setAttribute('text-anchor', 'middle');
+    pTxt.setAttribute('dominant-baseline', 'central');
+    pTxt.textContent = '100';
+    svg.appendChild(pTxt);
+  }
+});
+
+function updateStep4Badges() {
+  const cA = state.bars.filter(b => b === 'cofreA').length;
+  const cB = state.bars.filter(b => b === 'cofreB').length;
+  badges.cofreA.textContent = (200 + cA * 10) + ' R$';
+  badges.cofreB.textContent = (200 + cB * 10) + ' R$';
+}
+
+function getBarSlotPos(idx) {
+  const loc = state.bars[idx];
+  if (loc === 'center') {
+    return { x: 40 + idx * 33, y: 60 };
+  }
+  const inSame = [];
+  state.bars.forEach((b, i) => {
+    if (b === loc) inSame.push(i);
+  });
+  const pos = inSame.indexOf(idx);
+  const col = pos % 6;
+  const row = Math.floor(pos / 6);
+  if (loc === 'cofreA') {
+    return { x: 36 + col * 24, y: 198 + row * 32 };
+  }
+  return { x: 221 + col * 24, y: 198 + row * 32 };
+}
+
+const barNodes = [];
+
+for (let idx = 0; idx < 10; idx++) {
+  const g = document.createElementNS(svgNS, 'g');
+  g.style.cursor = 'grab';
+  g.style.touchAction = 'none';
+
+  const hit = document.createElementNS(svgNS, 'rect');
+  hit.setAttribute('x', '-16');
+  hit.setAttribute('y', '-26');
+  hit.setAttribute('width', '32');
+  hit.setAttribute('height', '52');
+  hit.setAttribute('fill', 'transparent');
+  g.appendChild(hit);
+
+  const shadow = document.createElementNS(svgNS, 'rect');
+  shadow.setAttribute('x', '-10');
+  shadow.setAttribute('y', '-19');
+  shadow.setAttribute('width', '20');
+  shadow.setAttribute('height', '44');
+  shadow.setAttribute('rx', '5');
+  shadow.setAttribute('fill', '#b45309');
+  g.appendChild(shadow);
+
+  const bar = document.createElementNS(svgNS, 'rect');
+  bar.setAttribute('x', '-10');
+  bar.setAttribute('y', '-22');
+  bar.setAttribute('width', '20');
+  bar.setAttribute('height', '44');
+  bar.setAttribute('rx', '5');
+  bar.setAttribute('fill', '#f59e0b');
+  bar.setAttribute('stroke', '#ffffff');
+  bar.setAttribute('stroke-width', '1.5');
+  g.appendChild(bar);
+
+  const txt = document.createElementNS(svgNS, 'text');
+  txt.setAttribute('x', '0');
+  txt.setAttribute('y', '0');
+  txt.setAttribute('fill', '#ffffff');
+  txt.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+  txt.setAttribute('font-size', '11');
+  txt.setAttribute('font-weight', '700');
+  txt.setAttribute('text-anchor', 'middle');
+  txt.setAttribute('dominant-baseline', 'central');
+  txt.textContent = '10';
+  g.appendChild(txt);
+
+  let curX = 0;
+  let curY = 0;
+  let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+  let moved = false;
+
+  function setPos(x, y) {
+    curX = x;
+    curY = y;
+    g.setAttribute('transform', `translate(${x}, ${y})`);
+  }
+
+  g.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    g.setPointerCapture(e.pointerId);
+    isDragging = true;
+    moved = false;
+    g.style.cursor = 'grabbing';
+    svg.appendChild(g);
+    helpers.playSound('grab');
+
+    const pt = getSVGPoint(e);
+    offsetX = pt.x - curX;
+    offsetY = pt.y - curY;
+  });
+
+  g.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const pt = getSVGPoint(e);
+    if (Math.hypot(pt.x - (curX + offsetX), pt.y - (curY + offsetY)) > 4) {
+      moved = true;
+    }
+    const nx = Math.max(16, Math.min(364, pt.x - offsetX));
+    const ny = Math.max(16, Math.min(244, pt.y - offsetY));
+    setPos(nx, ny);
+  });
+
+  function finishDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    try { g.releasePointerCapture(e.pointerId); } catch (err) {}
+    g.style.cursor = 'grab';
+
+    let dest = 'center';
+    if (!moved) {
+      const cur = state.bars[idx];
+      if (cur === 'center') {
+        const cA = state.bars.filter(b => b === 'cofreA').length;
+        const cB = state.bars.filter(b => b === 'cofreB').length;
+        dest = cA <= cB ? 'cofreA' : 'cofreB';
+      } else {
+        dest = 'center';
+      }
+    } else {
+      if (curY >= 108 && curX < 190) dest = 'cofreA';
+      else if (curY >= 108 && curX >= 190) dest = 'cofreB';
+      else dest = 'center';
+    }
+
+    state.bars[idx] = dest;
+    helpers.playSound('snap');
+    updateStep4Badges();
+    syncAllBarPositions();
+    onInteract(Object.assign({}, state, { bars: state.bars.slice() }));
+  }
+
+  g.addEventListener('pointerup', finishDrag);
+  g.addEventListener('pointercancel', finishDrag);
+
+  svg.appendChild(g);
+  barNodes.push({ g, setPos });
+}
+
+function syncAllBarPositions() {
+  barNodes.forEach((node, i) => {
+    const p = getBarSlotPos(i);
+    node.setPos(p.x, p.y);
+  });
+}
+
+updateStep4Badges();
+syncAllBarPositions();
 },
       validate: function(state) {
 const bars = (state && Array.isArray(state.bars)) ? state.bars : [];

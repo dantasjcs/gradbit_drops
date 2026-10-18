@@ -244,6 +244,7 @@ for (let i = 0; i < 4; i++) {
   let offsetY = 0;
 
   g.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
     isDragging = true;
     g.setPointerCapture(e.pointerId);
     g.style.cursor = 'grabbing';
@@ -271,10 +272,10 @@ for (let i = 0; i < 4; i++) {
     g.setAttribute('transform', `translate(${nx}, ${ny})`);
   });
 
-  g.addEventListener('pointerup', (e) => {
+  function finishDrag(e) {
     if (!isDragging) return;
     isDragging = false;
-    g.releasePointerCapture(e.pointerId);
+    try { g.releasePointerCapture(e.pointerId); } catch (err) {}
     g.style.cursor = 'grab';
 
     const pt = svg.createSVGPoint();
@@ -298,7 +299,10 @@ for (let i = 0; i < 4; i++) {
     state.noteLocations = currentLocs;
     updatePositionsAndCounters();
     onInteract(Object.assign({}, state));
-  });
+  }
+
+  g.addEventListener('pointerup', finishDrag);
+  g.addEventListener('pointercancel', finishDrag);
 
   notesLayer.appendChild(g);
   noteElements.push({ g });
@@ -704,6 +708,7 @@ for (let i = 0; i < 7; i++) {
   let ox = 0, oy = 0;
 
   g.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
     dragging = true;
     g.setPointerCapture(e.pointerId);
     g.style.cursor = 'grabbing';
@@ -731,10 +736,10 @@ for (let i = 0; i < 7; i++) {
     g.setAttribute('transform', `translate(${nx}, ${ny})`);
   });
 
-  g.addEventListener('pointerup', (e) => {
+  function finishStep3Drag(e) {
     if (!dragging) return;
     dragging = false;
-    g.releasePointerCapture(e.pointerId);
+    try { g.releasePointerCapture(e.pointerId); } catch (err) {}
     g.style.cursor = 'grab';
 
     const pt = svg.createSVGPoint();
@@ -761,7 +766,10 @@ for (let i = 0; i < 7; i++) {
     state.noteLocations = locs;
     syncNotes();
     onInteract(Object.assign({}, state));
-  });
+  }
+
+  g.addEventListener('pointerup', finishStep3Drag);
+  g.addEventListener('pointercancel', finishStep3Drag);
 
   notesLayer.appendChild(g);
   noteNodes.push({ g });

@@ -138,6 +138,7 @@ function getStepFromEvent(e) {
 }
 
 svg.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
   isDragging = true;
   svg.setPointerCapture(e.pointerId);
   helpers.playSound('grab');
@@ -473,6 +474,7 @@ function getNearestToken(e) {
 }
 
 svg.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
   dragging = true;
   svg.setPointerCapture(e.pointerId);
   helpers.playSound('grab');
@@ -887,6 +889,7 @@ function getValFromPointer(e) {
 }
 
 svg.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
   isDragging = true;
   svg.setPointerCapture(e.pointerId);
   helpers.playSound('grab');

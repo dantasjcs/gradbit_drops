@@ -230,13 +230,25 @@ state.tokens.forEach((t, idx) => {
   tokenNodes.push(nodeObj);
   tokensLayer.appendChild(g);
 
+  let offsetX = 0;
+  let offsetY = 0;
+  let hasMoved = false;
+
   g.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     g.setPointerCapture(e.pointerId);
     nodeObj.dragging = true;
+    hasMoved = false;
     g.style.cursor = 'grabbing';
     tokensLayer.appendChild(g);
     helpers.playSound('grab');
+
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
+    offsetX = svgP.x - curX;
+    offsetY = svgP.y - curY;
   });
 
   g.addEventListener('pointermove', (e) => {
@@ -245,24 +257,43 @@ state.tokens.forEach((t, idx) => {
     pt.x = e.clientX;
     pt.y = e.clientY;
     const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
-    const nx = Math.max(24, Math.min(356, svgP.x));
-    const ny = Math.max(24, Math.min(236, svgP.y));
+    if (Math.hypot(svgP.x - (curX + offsetX), svgP.y - (curY + offsetY)) > 4) {
+      hasMoved = true;
+    }
+    const nx = Math.max(24, Math.min(356, svgP.x - offsetX));
+    const ny = Math.max(24, Math.min(236, svgP.y - offsetY));
     setPos(nx, ny);
   });
 
   function finishDrag(e) {
     if (!nodeObj.dragging) return;
     nodeObj.dragging = false;
+    try { g.releasePointerCapture(e.pointerId); } catch (err) {}
     g.style.cursor = 'grab';
-    if (curX >= 35 && curX <= 165 && curY >= 110 && curY <= 245) {
-      state.tokens[idx].loc = 'copoA';
-      helpers.playSound('snap');
-    } else if (curX >= 215 && curX <= 345 && curY >= 110 && curY <= 245) {
-      state.tokens[idx].loc = 'copoB';
-      helpers.playSound('snap');
+
+    if (!hasMoved) {
+      // Tap-to-move: alterna para o copo com menos fichas ou volta para a mesa
+      const loc = state.tokens[idx].loc;
+      if (loc === 'mesa') {
+        const cA = state.tokens.filter(t => t.loc === 'copoA').length;
+        const cB = state.tokens.filter(t => t.loc === 'copoB').length;
+        state.tokens[idx].loc = cA <= cB ? 'copoA' : 'copoB';
+        helpers.playSound('snap');
+      } else {
+        state.tokens[idx].loc = 'mesa';
+        helpers.playSound('release');
+      }
     } else {
-      state.tokens[idx].loc = 'mesa';
-      helpers.playSound('release');
+      if (curX >= 35 && curX <= 165 && curY >= 110 && curY <= 245) {
+        state.tokens[idx].loc = 'copoA';
+        helpers.playSound('snap');
+      } else if (curX >= 215 && curX <= 345 && curY >= 110 && curY <= 245) {
+        state.tokens[idx].loc = 'copoB';
+        helpers.playSound('snap');
+      } else {
+        state.tokens[idx].loc = 'mesa';
+        helpers.playSound('release');
+      }
     }
     syncPositions();
     onInteract(Object.assign({}, state));
@@ -663,13 +694,25 @@ state.tokens.forEach((t, idx) => {
   tokenNodes.push(nodeObj);
   tokensLayer.appendChild(g);
 
+  let offsetX = 0;
+  let offsetY = 0;
+  let hasMoved = false;
+
   g.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     g.setPointerCapture(e.pointerId);
     nodeObj.dragging = true;
+    hasMoved = false;
     g.style.cursor = 'grabbing';
     tokensLayer.appendChild(g);
     helpers.playSound('grab');
+
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
+    offsetX = svgP.x - curX;
+    offsetY = svgP.y - curY;
   });
 
   g.addEventListener('pointermove', (e) => {
@@ -678,29 +721,51 @@ state.tokens.forEach((t, idx) => {
     pt.x = e.clientX;
     pt.y = e.clientY;
     const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
-    const nx = Math.max(20, Math.min(360, svgP.x));
-    const ny = Math.max(20, Math.min(240, svgP.y));
+    if (Math.hypot(svgP.x - (curX + offsetX), svgP.y - (curY + offsetY)) > 4) {
+      hasMoved = true;
+    }
+    const nx = Math.max(20, Math.min(360, svgP.x - offsetX));
+    const ny = Math.max(20, Math.min(240, svgP.y - offsetY));
     setPos(nx, ny);
   });
 
-  function endDrag() {
+  function endDrag(e) {
     if (!nodeObj.dragging) return;
     nodeObj.dragging = false;
+    try { g.releasePointerCapture(e.pointerId); } catch (err) {}
     g.style.cursor = 'grab';
-    if (curY >= 120) {
-      if (curX < 130) {
-        state.tokens[idx].loc = 'b1';
-        helpers.playSound('snap');
-      } else if (curX >= 130 && curX <= 252) {
-        state.tokens[idx].loc = 'b2';
+
+    if (!hasMoved) {
+      // Tap-to-move
+      const loc = state.tokens[idx].loc;
+      if (loc === 'monte') {
+        const c1 = state.tokens.filter(t => t.loc === 'b1').length;
+        const c2 = state.tokens.filter(t => t.loc === 'b2').length;
+        const c3 = state.tokens.filter(t => t.loc === 'b3').length;
+        if (c1 <= c2 && c1 <= c3) state.tokens[idx].loc = 'b1';
+        else if (c2 <= c3) state.tokens[idx].loc = 'b2';
+        else state.tokens[idx].loc = 'b3';
         helpers.playSound('snap');
       } else {
-        state.tokens[idx].loc = 'b3';
-        helpers.playSound('snap');
+        state.tokens[idx].loc = 'monte';
+        helpers.playSound('release');
       }
     } else {
-      state.tokens[idx].loc = 'monte';
-      helpers.playSound('release');
+      if (curY >= 120) {
+        if (curX < 130) {
+          state.tokens[idx].loc = 'b1';
+          helpers.playSound('snap');
+        } else if (curX >= 130 && curX <= 252) {
+          state.tokens[idx].loc = 'b2';
+          helpers.playSound('snap');
+        } else {
+          state.tokens[idx].loc = 'b3';
+          helpers.playSound('snap');
+        }
+      } else {
+        state.tokens[idx].loc = 'monte';
+        helpers.playSound('release');
+      }
     }
     syncAll();
     onInteract(Object.assign({}, state));

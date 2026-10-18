@@ -272,6 +272,7 @@ function rebuildUI() {
     g.appendChild(txt);
 
     g.onpointerdown = (e) => {
+      e.preventDefault();
       e.stopPropagation();
       g.setPointerCapture(e.pointerId);
       draggingIdx = idx;
@@ -330,6 +331,8 @@ function rebuildUI() {
       onInteract(Object.assign({}, state));
       rebuildUI();
     };
+
+    g.onpointercancel = g.onpointerup;
 
     notesGroup.appendChild(g);
   });
@@ -773,6 +776,7 @@ function rebuildUI() {
     }
 
     g.onpointerdown = (e) => {
+      e.preventDefault();
       e.stopPropagation();
       g.setPointerCapture(e.pointerId);
       draggingVal = card.val;
@@ -837,6 +841,8 @@ function rebuildUI() {
       onInteract(Object.assign({}, state));
       rebuildUI();
     };
+
+    g.onpointercancel = g.onpointerup;
 
     dynamicGroup.appendChild(g);
   });
