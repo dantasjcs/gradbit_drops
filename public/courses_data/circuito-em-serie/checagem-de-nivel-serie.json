@@ -1,0 +1,246 @@
+{
+  "lesson_id": "checagem-de-nivel-serie",
+  "title": "Checagem de Nível: O Enigma da Fila Indiana",
+  "description": "Supere quebra-cabeças de pisca-piscas antigos e teste seu domínio sobre a corrente e o empurrão em circuitos em série.",
+  "steps": [
+    {
+      "step_id": "step-1-o-misterio-do-pisca-pisca",
+      "pedagogical_intent": "Conectar a experiência prática das lições anteriores a um problema clássico do cotidiano: o apagão completo de cordões de luz antigos quando apenas uma lâmpada queima.",
+      "why_this_mechanic": "Uma introdução narrativa e visual organiza a missão investigativa da checagem de nível, acolhendo o aluno sem cobranças imediatas de cálculo.",
+      "step_type": "conceptual_screen",
+      "title": "O Mistério das Luzes Apagadas",
+      "hook": "Você pendura o cordão de luzes na árvore de Natal, coloca o plugue na tomada e nenhuma lâmpada acende por causa de um único defeito.",
+      "instruction": "Nas árvores de Natal antigas, dezenas de lâmpadas dividiam um único fio contínuo. Se o filamento de uma quebrar, todo o caminho se abre.",
+      "initial_state_description": "Ilustração mostrando uma árvore de Natal decorada com um cordão de luzes apagadas, com foco em uma pequena lâmpada cujo filamento interno está rompido.",
+      "svg_specification": "viewBox 0 0 500 320. Fundo azul-escuro com silhueta suave de pinheiro. Cordão com cinco lâmpadas translúcidas estilizadas em linha contínua unidas por um único fio verde. A lâmpada central tem uma ampliação circular mostrando o filamento partido com um ponto de interrupção em destaque. Cores elegantes e sem sombras excessivas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "user_clicked_continue",
+      "correct_feedback": {
+        "title": "Caminho único identificado",
+        "explanation": "Como existe apenas uma pista para os elétrons passarem, qualquer corte no trajeto impede que a corrente chegue a qualquer outra lâmpada."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe a fiação",
+        "explanation": "Lembre-se de como os elétrons se movimentam quando há somente uma via contínua disponível."
+      }
+    },
+    {
+      "step_id": "step-2-encontre-a-queimada",
+      "pedagogical_intent": "Identificar ativamente qual lâmpada causou a interrupção da corrente ao testar substituições em uma fila indiana.",
+      "why_this_mechanic": "A interação direta de substituição no circuito permite que o estudante sinta na prática o efeito de chave aberta que uma lâmpada queimada provoca no circuito em série.",
+      "step_type": "svg_interactive",
+      "title": "O Teste da Lâmpada Queimada",
+      "hook": "Quatro lâmpadas dividem a mesma trilha, mas todas estão apagadas. Apenas uma delas está com o filamento rompido.",
+      "instruction": "Arraste a lâmpada de teste para o soquete que você suspeita estar defeituoso para reatar o caminho da corrente.",
+      "initial_state_description": "Circuito retangular com bateria de 12V à esquerda e 4 soquetes com lâmpadas apagadas (A, B, C e D) no topo e à direita. O soquete C contém a lâmpada com filamento partido. No canto inferior há uma lâmpada sobressalente funcional pronta para ser arrastada.",
+      "svg_specification": "viewBox 0 0 500 320. Fio cinza-escuro em circuito fechado. Quatro soquetes identificados com letras A, B, C e D. Lâmpadas A, B e D possuem filamentos íntegros; lâmpada C possui filamento visivelmente interrompido em escala sutil. Lâmpada nova amarela posicionada na base para arraste direto.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "dragged_item == 'socket_C'",
+      "correct_feedback": {
+        "title": "Caminho restaurado",
+        "explanation": "Ao trocar a lâmpada do soquete C, o único caminho contínuo foi restabelecido e todas as quatro lâmpadas voltaram a acender com brilho suave e idêntico."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno substituiu a lâmpada A, B ou D",
+          "feedback": {
+            "title": "O circuito continua aberto",
+            "explanation": "Essa lâmpada já estava inteira. Se o fio continuar interrompido em outro ponto da fila, nenhuma corrente consegue circular."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Procure a falha no fio",
+        "explanation": "A corrente só flui se a fila inteira for formada por componentes que deixam os elétrons passarem sem bloqueio."
+      }
+    },
+    {
+      "step_id": "step-3-dividindo-o-empurrao",
+      "pedagogical_intent": "Demonstrar quantitativamente como o empurrão elétrico total da fonte é dividido em fatias iguais entre lâmpadas idênticas em série.",
+      "why_this_mechanic": "Ao alterar a quantidade de lâmpadas na fila com um seletor e observar as leituras simultâneas de voltagem em cada uma, o aluno constrói a regra de conservação do empurrão por descoberta direta.",
+      "step_type": "svg_interactive",
+      "title": "Medindo as Fatias do Empurrão",
+      "hook": "Uma bateria oferece um empurrão total de 12 volts. Quanto mais obstáculos colocamos na fila, menor fica a fatia de empurrão para cada um.",
+      "instruction": "Ajuste o número de lâmpadas na fila para que cada lâmpada receba exatamente um empurrão de 4 volts da bateria de 12 volts.",
+      "initial_state_description": "Circuito em série com fonte de 12 volts e seletor mostrando inicialmente 2 lâmpadas no circuito, com voltímetros digitais marcando 6V em cada uma.",
+      "svg_specification": "viewBox 0 0 500 320. Fonte de 12V fixa na lateral esquerda. No topo e na base, fios conduzem a corrente por lâmpadas idênticas dispostas em linha. Um controle deslizante inferior permite escolher entre 1, 2, 3 ou 4 lâmpadas. Caixas de leitura digital indicam a voltagem sobre cada lâmpada e o brilho ajusta suavemente de acordo com a voltagem recebida.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "bulb_count == 3",
+      "correct_feedback": {
+        "title": "Divisão perfeita",
+        "explanation": "Com 3 lâmpadas iguais na mesma fila, o empurrão de 12 volts da bateria é dividido igualmente em 3 fatias de 4 volts para cada uma."
+      },
+      "common_errors": [
+        {
+          "condition_description": "bulb_count == 4",
+          "feedback": {
+            "title": "Empurrão pequeno demais",
+            "explanation": "Dividindo 12 volts por 4 lâmpadas, cada uma receberia apenas 3 volts, brilhando com menos força do que o desejado."
+          }
+        },
+        {
+          "condition_description": "bulb_count == 2",
+          "feedback": {
+            "title": "Empurrão ainda muito forte",
+            "explanation": "Com apenas 2 lâmpadas, o empurrão total de 12 volts se divide em duas metades de 6 volts cada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na partilha",
+        "explanation": "O empurrão total da fonte precisa ser repartido em partes rigorosamente iguais entre todos os obstáculos idênticos da fila."
+      }
+    },
+    {
+      "step_id": "step-4-regras-da-fila",
+      "pedagogical_intent": "Consolidar as duas propriedades fundamentais do circuito em série: corrente idêntica em todos os pontos e divisão da voltagem total.",
+      "why_this_mechanic": "Classificar afirmações em caixas conceituais força o estudante a discriminar fatos reais de concepções erradas comuns sobre o comportamento dos circuitos em série.",
+      "step_type": "categorize_buckets",
+      "title": "Verdades e Mitos da Fila Indiana",
+      "hook": "Lâmpadas colocadas uma atrás da outra seguem regras muito rigorosas sobre corrente e empurrão.",
+      "instruction": "Separe cada comportamento na caixa correta de acordo com as leis do circuito em série.",
+      "initial_state_description": "Duas caixas rotuladas 'Acontece na Fila Indiana' e 'Não Acontece na Fila Indiana', com quatro cartões conceituais flutuando acima delas prontos para classificação.",
+      "svg_specification": "viewBox 0 0 500 320. Layout de separação limpo. Cartão 1: 'O fluxo de elétrons é idêntico em todas as lâmpadas'. Cartão 2: 'A primeira lâmpada consome toda a corrente e a última não recebe nada'. Cartão 3: 'O empurrão da bateria é dividido entre as lâmpadas'. Cartão 4: 'Se uma lâmpada queimar, as outras continuam acesas'. Caixas de destino em tons neutros com bordas arredondadas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "bucket_series_true == ['O fluxo de elétrons é idêntico em todas as lâmpadas', 'O empurrão da bateria é dividido entre as lâmpadas'] and bucket_series_false == ['A primeira lâmpada consome toda a corrente e a última não recebe nada', 'Se uma lâmpada queimar, as outras continuam acesas']",
+      "correct_feedback": {
+        "title": "Regras dominadas",
+        "explanation": "A corrente é rigorosamente a mesma em qualquer ponto da fila porque não há desvios, enquanto o empurrão total é compartilhado entre todos os componentes."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno colocou que a primeira lâmpada consome a corrente",
+          "feedback": {
+            "title": "Cargas não desaparecem",
+            "explanation": "Lembre-se de que a corrente não é gasta pelas lâmpadas; ela passa por todas elas com a mesma intensidade contínua."
+          }
+        },
+        {
+          "condition_description": "aluno colocou que se uma queima as outras continuam acesas",
+          "feedback": {
+            "title": "Pense no trilho único",
+            "explanation": "Se uma lâmpada queima em uma fila única, o circuito é rompido naquele ponto e a circulação inteira é interrompida."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise as duas grandes regras",
+        "explanation": "Análise se a afirmação respeita o caminho único e a partilha do empurrão da fonte."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-da-tomada",
+      "pedagogical_intent": "Aplicar a lógica indutiva de partilha de empurrão para projetar um cordão de pisca-pisca seguro conectado a uma tomada de 120 volts.",
+      "why_this_mechanic": "Uma escolha reflexiva contextualizada exige que o aluno aplique o princípio da divisão do empurrão sem depender de fórmulas prontas de física do ensino médio.",
+      "step_type": "multiple_choice",
+      "title": "O Desafio da Tomada de 120 Volts",
+      "hook": "Você tem mini-lâmpadas muito frágeis que queimam na hora se receberem mais de 12 volts de empurrão.",
+      "instruction": "Para ligar essas lâmpadas em série com segurança em uma tomada de 120 volts, quantas lâmpadas idênticas precisam estar juntas na mesma fila?",
+      "initial_state_description": "Ilustração esquemática de uma tomada residencial marcada com 120V e um soquete com uma mini-lâmpada com etiqueta de limite 'máximo 12V'. Quatro opções de quantidade de lâmpadas.",
+      "svg_specification": "viewBox 0 0 500 320. Desenho estilizado de plugue e tomada residencial com texto '120V'. À direita, detalhe de mini-lâmpada colorida com indicação gráfica de tolerância de 12V. Visual editorial limpo em fundo neutro claro.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "10 lâmpadas na fila"
+        },
+        {
+          "id": "opt-2",
+          "label": "5 lâmpadas na fila"
+        },
+        {
+          "id": "opt-3",
+          "label": "12 lâmpadas na fila"
+        },
+        {
+          "id": "opt-4",
+          "label": "120 lâmpadas na fila"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selected_option == 'opt-1'",
+      "correct_feedback": {
+        "title": "Cálculo certeiro",
+        "explanation": "Com 10 lâmpadas em série, o empurrão de 120 volts da tomada é dividido em 10 partes iguais de 12 volts, protegendo perfeitamente cada uma contra queima."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selected_option == 'opt-2'",
+          "feedback": {
+            "title": "Empurrão excessivo",
+            "explanation": "Com apenas 5 lâmpadas, cada uma receberia 24 volts da tomada, o dobro do limite seguro, e todas queimariam instantaneamente."
+          }
+        },
+        {
+          "condition_description": "selected_option == 'opt-3'",
+          "feedback": {
+            "title": "Divisão aproximada",
+            "explanation": "Com 12 lâmpadas, cada uma receberia 10 volts. Embora não queimassem, você não estaria aproveitando a capacidade máxima de 12 volts prevista."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na partilha do total",
+        "explanation": "Divida o empurrão total fornecido pela tomada pelo empurrão ideal que cada lâmpada suporta."
+      }
+    },
+    {
+      "step_id": "step-6-diagnostico-com-voltimetro",
+      "pedagogical_intent": "Deduzir que, em um circuito em série interrompido, todo o empurrão da fonte aparece concentrado sobre o ponto aberto.",
+      "why_this_mechanic": "A mecânica de clicar em pontos de teste reproduz a investigação real com ferramentas de bancada, estimulando o raciocínio dedutivo sobre onde o empurrão se acumula.",
+      "step_type": "hotspot_click",
+      "title": "O Ponto de Acúmulo de Tensão",
+      "hook": "Quando a corrente para de passar por causa de uma lâmpada queimada, todo o empurrão da fonte fica represado exatamente onde o caminho se quebrou.",
+      "instruction": "Clique sobre a lâmpada que deve acusar a leitura completa de 12 volts nas pontas de prova do testador.",
+      "initial_state_description": "Circuito retangular com bateria de 12V e três lâmpadas em série identificadas como Lâmpada 1, Lâmpada 2 (com filamento visivelmente rompido) e Lâmpada 3. Duas pontas de teste aguardam a seleção de qual lâmpada medir.",
+      "svg_specification": "viewBox 0 0 500 320. Circuito em série com fonte de 12V à esquerda. Três áreas interativas delimitadas (hotspots) sobre cada lâmpada. A Lâmpada 2 apresenta uma pequena abertura em seu filamento central. As pontas de teste do multímetro estão ilustradas no centro prontas para serem conectadas à lâmpada clicada.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "clicked_hotspot == 'lamp_2'",
+      "correct_feedback": {
+        "title": "Diagnóstico preciso",
+        "explanation": "Como a Lâmpada 2 está aberta, os elétrons não conseguem atravessá-la. A força da bateria fica inteiramente acumulada entre os seus terminais, marcando os 12 volts inteiros no aparelho."
+      },
+      "common_errors": [
+        {
+          "condition_description": "clicked_hotspot == 'lamp_1' or clicked_hotspot == 'lamp_3'",
+          "feedback": {
+            "title": "Sem empurrão nessa lâmpada",
+            "explanation": "Como a corrente está zerada no circuito inteiro, não há fluxo passando por essa lâmpada intacta e o aparelho medirá zero volt sobre ela."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Onde está o bloqueio",
+        "explanation": "Todo o empurrão da bateria se manifesta onde existe a barreira intransponível que impede o fluxo de se completar."
+      }
+    },
+    {
+      "step_id": "step-7-conclusao-e-sintese",
+      "pedagogical_intent": "Sintetizar as aprendizagens fundamentais da checagem de nível e coroar o domínio do estudante sobre circuitos em série.",
+      "why_this_mechanic": "Uma tela conceitual de fechamento celebra o avanço cognitivo e consolida a visão integrada das duas grandes propriedades da fila indiana elétrica.",
+      "step_type": "conceptual_screen",
+      "title": "Mestre da Fila Indiana",
+      "hook": "Você desvendou todos os segredos dos circuitos em série: da corrente compartilhada à divisão milimétrica do empurrão.",
+      "instruction": "Um caminho só significa que todas as cargas caminham no mesmo ritmo, mas cada novo obstáculo exige que a fonte divida sua força.",
+      "initial_state_description": "Ilustração editorial de um circuito em série completo e brilhante em harmonia, com anotações visuais elegantes destacando 'Mesma Corrente em Todo o Fio' e 'Empurrão Total Compartilhado'.",
+      "svg_specification": "viewBox 0 0 500 320. Estilo editorial moderno. Bateria estilizada conectada a três lâmpadas acesas com brilho dourado uniforme. Setas azuis suaves e contínuas indicam o sentido do fluxo único. Dois cartões gráficos elegantes sintetizam visualmente as regras: um ícone de trilho único com fluxo constante é um gráfico de barras mostrando a divisão da voltagem total em fatias perfeitamente iguais.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "user_clicked_continue",
+      "correct_feedback": {
+        "title": "Missão cumprida",
+        "explanation": "Você concluiu com sucesso a checagem de nível e está pronto para explorar como a eletricidade se comporta quando os circuitos oferecem mais de um caminho possível."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Parabéns pela dedução",
+        "explanation": "Você compreendeu os princípios fundamentais que regem os circuitos em série."
+      }
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "lesson_id": "adicionando-mais-obstaculos",
+  "title": "Mais Lâmpadas na Fila: O Efeito da Fila Longa",
+  "description": "Descubra o que acontece com o brilho de todo o circuito quando adicionamos uma terceira é uma quarta lâmpada no mesmo caminho compartilhado.",
+  "steps": [
+    {
+      "step_id": "step-1-encaixando-terceira-lampada",
+      "pedagogical_intent": "Perceber tatilmente que ao inserir uma terceira lâmpada no circuito em série, todas as três lâmpadas passam a brilhar visivelmente menos e com intensidade idêntica entre si.",
+      "why_this_mechanic": "O ato de arrastar fisicamente a terceira lâmpada para dentro do fio aberto permite ao estudante vivenciar a causa e o efeito imediato: o circuito se fecha, mas o brilho de todas cai instantaneamente em resposta ao novo obstáculo.",
+      "step_type": "svg_interactive",
+      "title": "A terceira lâmpada no caminho",
+      "hook": "Você já viu duas lâmpadas dividindo a força da pilha. O que será que acontece se colocarmos mais uma na mesma fila?",
+      "instruction": "Arraste a lâmpada solta até o espaço aberto no fio para completar o circuito com 3 lâmpadas.",
+      "initial_state_description": "Um circuito retangular alimentado por uma pilha de 9 V à esquerda. Na linha superior há duas lâmpadas conectadas emitindo brilho médio. Na linha inferior há um vão aberto com dois conectores e, ao lado, uma terceira lâmpada desencaixada pronta para ser movida.",
+      "svg_specification": "viewBox 0 0 500 320. Pilha vertical à esquerda (x=60, y=110, w=40, h=100) com polos marcados em cinza suave. Fio cinza escuro (#334155, stroke-width 4) sai do topo da pilha, segue reto até duas lâmpadas na parte superior (x=200 e x=340). Na parte inferior há um vão aberto entre x=220 e x=300 com terminais circulares de encaixe. A terceira lâmpada está em x=260, y=270 como elemento arrastável. Ao soltar no vão, o fio se conecta, as três lâmpadas exibem um brilho amarelo translúcido fraco (círculo com opacity 0.35) e pequenos pontos de corrente deslizam lentamente pelo fio.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "A terceira lâmpada foi posicionada corretamente no vão de conexão entre x=220 e x=300, fechando o circuito.",
+      "correct_feedback": {
+        "title": "Observe o brilho coletivo",
+        "explanation": "Ao colocar mais um obstáculo no caminho, o fluxo de energia diminuiu no circuito inteiro. Todas as três lâmpadas ficaram mais fracas, e nenhuma delas brilhou mais do que as outras."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou a lâmpada fora dos conectores do fio.",
+          "feedback": {
+            "title": "Caminho incompleto",
+            "explanation": "Lembre-se de que a energia precisa de um caminho contínuo sem cortes. Encaixe a lâmpada exatamente entre os dois pontos do fio."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste o encaixe",
+        "explanation": "Leve a lâmpada até a abertura do fio para que a corrente consiga circular por todas elas."
+      }
+    },
+    {
+      "step_id": "step-2-analise-do-brilho-compartilhado",
+      "pedagogical_intent": "Desconstruir a ideia errônea de que a primeira lâmpada consome mais e deixa menos para as seguintes, consolidando que em fila indiana todas sofrem a mesma redução.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta diretamente o equívoco comum de 'desgaste sequencial' da energia ao longo do fio, forçando o estudante a focar no comportamento uniforme observado na etapa anterior.",
+      "step_type": "multiple_choice",
+      "title": "Quem ficou mais fraca?",
+      "hook": "Quando a terceira lâmpada entrou na fila, as duas primeiras já estavam acesas. Quem sentiu mais o peso dessa mudança?",
+      "instruction": "Selecione a afirmação que descreve corretamente o brilho das três lâmpadas agora.",
+      "initial_state_description": "Ilustração plana no topo mostrando as 3 lâmpadas em fila conectadas à mesma pilha, todas brilhando com halos idênticos de luz amarela suave.",
+      "svg_specification": "viewBox 0 0 500 220. Circuito em série completo com 3 lâmpadas idênticas alinhadas. Cada bulbo possui um halo circular amarelo suave idêntico de raio 24px com opacidade 0.35, demonstrando visualmente que o brilho é exatamente igual nas três.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A terceira lâmpada puxou toda a força da pilha, deixando as duas primeiras mais fracas que ela."
+        },
+        {
+          "id": "opt-2",
+          "label": "A primeira lâmpada continuou brilhando forte, e apenas a terceira ficou quase apagada."
+        },
+        {
+          "id": "opt-3",
+          "label": "Todas as três lâmpadas ficaram com o mesmo brilho fraco, dividindo o empurrão da pilha igualmente."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selected_option == 'opt-3'",
+      "correct_feedback": {
+        "title": "Uma fila, uma só regra",
+        "explanation": "Como existe apenas um único caminho para a corrente passar, todas as lâmpadas da fila funcionam como uma equipe: o obstáculo total aumentou, e a força da mesma pilha agora é repartida em três partes iguais."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selected_option == 'opt-2'",
+          "feedback": {
+            "title": "Pense no caminho como um trilho",
+            "explanation": "Se a primeira lâmpada recebesse mais fluxo que as outras, para onde iria essa energia que não passou pelas seguintes? Lembre-se: em fila indiana, o que passa por uma tem que passar por todas."
+          }
+        },
+        {
+          "condition_description": "selected_option == 'opt-1'",
+          "feedback": {
+            "title": "Olhe para os halos de luz",
+            "explanation": "Nenhuma lâmpada manda mais do que as outras quando são todas iguaizinhas. Repare que nenhuma delas tem privilégio no circuito."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Relembre o que você viu",
+        "explanation": "Volte a atenção para a intensidade da luz em cada uma das lâmpadas quando o circuito se fechou."
+      }
+    },
+    {
+      "step_id": "step-3-inserindo-quarta-lampada",
+      "pedagogical_intent": "Constatar empiricamente que a inclusão de uma quarta lâmpada reduz o brilho a um nível tênue (quase imperceptível), confirmando a relação inversa entre número de obstáculos em série e a corrente resultante.",
+      "why_this_mechanic": "A manipulação direta de adicionar um quarto componente consolida a sensação de causa acumulada: cada peça nova impõe mais resistência à passagem das cargas no mesmo trilho.",
+      "step_type": "svg_interactive",
+      "title": "Apertando a fila: quatro lâmpadas",
+      "hook": "E se levarmos essa fila ao limite? O que acontece ao espremer uma quarta lâmpada no mesmo circuito?",
+      "instruction": "Arraste a quarta lâmpada da bancada até o trecho livre à direita do circuito para conectá-la.",
+      "initial_state_description": "Circuito contendo 3 lâmpadas conectadas com brilho fraco. À direita há um suporte livre com encaixes metálicos abertos. Uma quarta lâmpada está repousada na bancada inferior.",
+      "svg_specification": "viewBox 0 0 500 320. Circuito amplo com trilho cinza escuro. Pilha à esquerda (x=50, y=110). Lâmpadas 1, 2 e 3 estão espaçadas no topo e na direita (x=160, x=280, x=400). Entre x=400 e a base há um trecho com conectores vazios. Quarta lâmpada repousa na base (x=250, y=270). Ao ser arrastada e solta no suporte vazio, o circuito se completa: os halos das 4 lâmpadas encolhem para raio 12px com opacidade 0.2 (brilho muito suave) e o movimento dos pontos de carga fica bem lento.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "A quarta lâmpada foi arrastada com sucesso para o suporte aberto, completando o circuito com 4 lâmpadas.",
+      "correct_feedback": {
+        "title": "Quase um sussurro de luz",
+        "explanation": "Com quatro lâmpadas na fila, a corrente precisa atravessar quatro filamentos seguidos. O caminho ficou tão congestionado que o fluxo diminuiu drasticamente, deixando todas quase apagadas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "A lâmpada foi solta longe do suporte vazio do fio.",
+          "feedback": {
+            "title": "Ainda fora do trilho",
+            "explanation": "A quarta lâmpada precisa entrar na mesma fila das outras para que a corrente circule. Encaixe-a no suporte aberto à direita."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Posicione no circuito",
+        "explanation": "Arraste a lâmpada até o vão do fio para fechar o caminho das quatro lâmpadas."
+      }
+    },
+    {
+      "step_id": "step-4-comparativo-da-fila-crescente",
+      "pedagogical_intent": "Reconhecer visualmente o padrão sistemático de decaimento do brilho de cada lâmpada à medida que a quantidade de lâmpadas aumenta de 1 até 4 com a mesma pilha.",
+      "why_this_mechanic": "O controle deslizante de antes e depois permite ao estudante deslizar para frente e para trás entre os cenários (1, 2, 3 e 4 lâmpadas) e focar na correlação direta entre o número de obstáculos e a intensidade luminosa.",
+      "step_type": "before_after_slider",
+      "title": "Comparando o brilho da fila",
+      "hook": "Uma lâmpada brilha com força total. Quatro lâmpadas mal conseguem clarear. Como essa mudança acontece a cada passo?",
+      "instruction": "Deslize o controle para comparar o circuito com apenas 1 lâmpada e o circuito com 4 lâmpadas ligadas à mesma pilha.",
+      "initial_state_description": "O visor mostra o circuito dividido verticalmente pelo controle deslizante no meio (posição 50%). Do lado esquerdo, vê-se o circuito com 1 lâmpada brilhando intensamente; do lado direito, vê-se o circuito com 4 lâmpadas com filamentos alaranjados bem tênues.",
+      "svg_specification": "viewBox 0 0 500 300. Painel dividido com controle deslizante vertical móvel. À esquerda (cenário A): uma única lâmpada grande com filamento incandescente dourado e halo brilhante de raio 45px (opacity 0.8). À direita (cenário B): quatro lâmpadas menores no mesmo caminho, cada uma com filamento tênue e halo quase invisível de raio 12px (opacity 0.18). Pilha idêntica de 9 V em ambos os lados.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "O estudante moveu o deslizador explorando os dois extremos do comparador.",
+      "correct_feedback": {
+        "title": "O empurrão repartido",
+        "explanation": "A pilha continua fornecendo exatamente o mesmo empurrão. Quando há 1 lâmpada, todo o empurrão atua sobre ela. Quando há 4 lâmpadas iguais no mesmo fio, o empurrão é repartido em 4 partes menores."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante avançou sem movimentar o cursor para observar a diferença.",
+          "feedback": {
+            "title": "Mova a barra",
+            "explanation": "Arraste a linha divisória para a esquerda e para a direita para contrastar o brilho de 1 lâmpada com o de 4 lâmpadas."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Explore o controle",
+        "explanation": "Deslize a barra para comparar como o número de lâmpadas altera o brilho."
+      }
+    },
+    {
+      "step_id": "step-5-ordenando-pelo-brilho",
+      "pedagogical_intent": "Formalizar a ordem de intensidade luminosa em função da quantidade de obstáculos em série, consolidando a regra de proporcionalidade inversa observada indutivamente.",
+      "why_this_mechanic": "A ordenação causal força o estudante a estruturar mentalmente a cadeia do mais brilhante para o menos brilhante, comprovando que compreendeu o princípio físico fundamental de que mais obstáculos equivalem a menor fluxo global.",
+      "step_type": "drag_order",
+      "title": "Organizando a intensidade",
+      "hook": "Imagine quatro circuitos idênticos, cada um alimentado por uma pilha igualzinha de 9 V, mas com números diferentes de lâmpadas na fila.",
+      "instruction": "Ordene as configurações a seguir, começando pelo circuito onde as lâmpadas brilham mais forte até o circuito onde elas brilham mais fraco.",
+      "initial_state_description": "Quatro cartões desordenados representando circuitos com 1, 2, 3 e 4 lâmpadas em série.",
+      "svg_specification": "viewBox 0 0 500 200. Quatro mini-ilustrações estilizadas em cartões neutros: Cartão A com 3 lâmpadas; Cartão B com 1 lâmpada; Cartão C com 4 lâmpadas; Cartão D com 2 lâmpadas. Cada lâmpada mostra visualmente a intensidade proporcional de seu brilho.",
+      "interaction_options": [
+        {
+          "id": "card-1",
+          "label": "Circuito com 1 lâmpada na pilha"
+        },
+        {
+          "id": "card-2",
+          "label": "Circuito com 2 lâmpadas no mesmo fio"
+        },
+        {
+          "id": "card-3",
+          "label": "Circuito com 3 lâmpadas no mesmo fio"
+        },
+        {
+          "id": "card-4",
+          "label": "Circuito com 4 lâmpadas no mesmo fio"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "items_order == ['card-1', 'card-2', 'card-3', 'card-4']",
+      "correct_feedback": {
+        "title": "Ordem perfeita",
+        "explanation": "Quanto menos obstáculos no caminho, mais livre fica o trânsito da corrente é maior é o brilho. Cada nova lâmpada colocada na mesma fila funciona como um freio a mais para o circuito inteiro."
+      },
+      "common_errors": [
+        {
+          "condition_description": "items_order == ['card-4', 'card-3', 'card-2', 'card-1']",
+          "feedback": {
+            "title": "Atenção ao sentido da ordem",
+            "explanation": "Você organizou do circuito mais fraco para o mais forte. Reorganize começando pelo circuito onde as lâmpadas têm a luz mais viva."
+          }
+        },
+        {
+          "condition_description": "items_order[0] != 'card-1'",
+          "feedback": {
+            "title": "Quem recebe todo o empurrão?",
+            "explanation": "Pense em qual circuito a pilha não precisa dividir a sua força com nenhuma outra lâmpada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reveja as posições",
+        "explanation": "Organize os cartões partindo do circuito com maior claridade para o circuito de menor claridade."
+      }
+    },
+    {
+      "step_id": "step-6-sintese-do-efeito-acumulado",
+      "pedagogical_intent": "Sintetizar o princípio fundamental da fila indiana: o número de lâmpadas no mesmo caminho dita a resistência total e o rateio da tensão, preparando o aluno para o próximo passo sobre corrente e resistência.",
+      "why_this_mechanic": "A tela conceitual de síntese oferece uma pausa reflexiva com apoio visual flat editorial para fechar a narrativa da lição sem ruído de interação desnecessária.",
+      "step_type": "conceptual_screen",
+      "title": "O segredo da fila indiana",
+      "hook": "Adicionar obstáculos em um único trilho cria dois efeitos inseparáveis: divide o empurrão da pilha e reduz o trânsito de todo o circuito.",
+      "instruction": "Veja como a mesma pilha precisa trabalhar muito mais para empurrar a corrente conforme a fila de lâmpadas cresce no mesmo fio.",
+      "initial_state_description": "Diagrama editorial flat comparativo reunindo quatro circuitos lado a lado, mostrando de forma elegante a fração de empurrão (1 inteiro, 1/2, 1/3 e 1/4) recebida por cada lâmpada.",
+      "svg_specification": "viewBox 0 0 500 300. Gráfico editorial limpo sobre fundo suave (#f8fafc). Quatro colunas verticais comparativas: Coluna 1 mostra 1 lâmpada recebendo 100% da barra de empurrão (cor dourada viva). Coluna 2 mostra 2 lâmpadas dividindo a barra em duas metades (50% cada). Coluna 3 mostra 3 lâmpadas com um terço da barra (33% cada). Coluna 4 mostra 4 lâmpadas com um quarto da barra (25% cada). Abaixo, uma seta única de fluxo d'água/trânsito que afina progressivamente da esquerda para a direita, resumindo que mais lâmpadas na fila significam menos corrente passando.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "true",
+      "correct_feedback": {
+        "title": "Você dominou a fila indiana",
+        "explanation": "Agora você já sabe com clareza: na ligação em série, cada nova lâmpada que entra torna a passagem mais difícil para todas e reparte o empurrão da pilha em fatias cada vez menores."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Conceito concluído",
+        "explanation": "Siga em frente para explorar a próxima etapa dos circuitos elétricos."
+      }
+    }
+  ]
+}

@@ -15,738 +15,290 @@
   ],
   "courses": [
     {
-      "id": "algoritmo-da-divisao",
-      "title": "O Algoritmo da Divisão",
-      "subject_id": "matemática",
-      "description": "Uma jornada prática e visual para entender como a conta de divisão realmente funciona, trocando decoreba por intuição com fichas, pacotes e trocas de ordens numéricas.",
+      "id": "circuitos-eletricos-basicos",
+      "title": "Circuitos em Série e Paralelo",
+      "subject_id": "física",
+      "description": "Uma jornada interativa e prática para descobrir como a eletricidade se move, por que lâmpadas brilham mais ou menos e como funcionam os aparelhos na sua casa.",
       "icon_svg": "",
       "is_theme": true,
       "pillars": [
         {
-          "course_id": "entendendo-o-repartir",
-          "title": "A Mecânica de Repartir",
+          "course_id": "o-caminho-da-eletricidade",
+          "title": "O Caminho da Eletricidade",
           "subtitle": "Curso 1",
-          "concept": "Descubra como transformar números grandes em montinhos organizados e veja o que fazer quando sobram peças no tabuleiro."
+          "concept": "Descubra como acender sua primeira lâmpada virtual criando caminhos seguros para a eletricidade circular sem interrupções."
         },
         {
-          "course_id": "o-metodo-da-chave",
-          "title": "O Método da Chave",
+          "course_id": "circuito-em-serie",
+          "title": "Circuito em Série: Fila Indiana",
           "subtitle": "Curso 2",
-          "concept": "Veja o passo a passo da conta armada como uma troca organizada de notas de cem, de dez e moedas de um real."
-        }
-      ],
-      "lessons": []
-    },
-    {
-      "id": "fracoes-fundamentais",
-      "title": "Frações",
-      "subject_id": "matemática",
-      "description": "Uma aventura interativa para descobrir o que são frações a partir de situações reais. Divida pizzas, fatie barras de chocolate, compare pedaços e descubra os segredos das operações passo a passo, sem decorar regras sem sentido.",
-      "icon_svg": "",
-      "is_theme": true,
-      "pillars": [
-        {
-          "course_id": "o-sentido-da-partilha",
-          "title": "O Sentido da Partilha e a Unidade",
-          "subtitle": "Curso 1",
-          "concept": "Divida pizzas e chocolates em partes exatamente iguais e entenda de vez o que os números de cima e de baixo realmente mostram."
+          "concept": "Coloque lâmpadas uma após a outra no mesmo fio e descubra por que o brilho diminui e o que acontece se uma queimar."
         },
         {
-          "course_id": "equivalencia-e-comparacao",
-          "title": "Equivalência e Comparação",
-          "subtitle": "Curso 2",
-          "concept": "Descubra por que 2 quartos de pizza é a mesma coisa que 1 metade e aprenda a simplificar fatias e colocá-las em ordem numa reta."
-        },
-        {
-          "course_id": "alem-da-unidade",
-          "title": "Além da Unidade: Passando de 1 Inteiro",
+          "course_id": "circuito-em-paralelo",
+          "title": "Circuito em Paralelo: Caminhos Independentes",
           "subtitle": "Curso 3",
-          "concept": "E quando a gente come mais de uma pizza inteira? Entenda as frações que passam de 1 e como misturar números inteiros com pedaços."
+          "concept": "Crie ramificações na fiação para que cada lâmpada tenha seu próprio caminho de ida e volta até a pilha."
         },
         {
-          "course_id": "adicao-e-subtracao-de-fracoes",
-          "title": "Somando e Subtraindo Frações",
+          "course_id": "comparando-e-combinando-circuitos",
+          "title": "Comparando e Misturando Circuitos",
           "subtitle": "Curso 4",
-          "concept": "Aprenda a juntar e tirar fatias: primeiro com pedaços do mesmo tamanho e depois descobrindo como juntar fatias diferentes sem errar."
-        },
-        {
-          "course_id": "multiplicacao-e-divisao-de-fracoes",
-          "title": "Multiplicando e Dividindo Frações",
-          "subtitle": "Curso 5",
-          "concept": "Descubra o que significa pegar 'metade de um terço' (fatiar a fatia) e por que dividir frações parece mágica ao virar o número de ponta-cabeça."
+          "concept": "Coloque série e paralelo frente a frente, veja o consumo da bateria e decifre circuitos que misturam os dois tipos."
         }
       ],
       "lessons": []
     },
     {
-      "id": "pilares-do-pensamento-computacional",
-      "subject_id": "pensamento-computacional",
-      "title": "Pensamento Computacional",
-      "description": "Aprenda a analisar problemas, reconhecer padrões, focar no essencial e estruturar soluções passo a passo.",
-      "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"></rect><circle cx=\"9\" cy=\"9\" r=\"1.5\" fill=\"#2563eb\"></circle><circle cx=\"15\" cy=\"15\" r=\"1.5\" fill=\"#2563eb\"></circle><path d=\"M9 10.5v2a2 2 0 0 0 2 2h2.5\"></path></svg>",
-      "is_theme": true,
-      "pillars": [
-        {
-          "course_id": "decomposicao-fatiar-problemas",
-          "title": "Decomposição: A Arte de Fatiar Problemas",
-          "subtitle": "Curso 1",
-          "concept": "Aprenda a desmontar tarefas complexas em partes menores e gerenciáveis a partir de analogias cotidianas."
-        },
-        {
-          "course_id": "reconhecimento-de-padroes",
-          "title": "Reconhecimento de Padrões: Enxergando Regularidades",
-          "subtitle": "Curso 2",
-          "concept": "Identifique repetições, ritmos e similaridades estruturais para antecipar comportamentos e poupar esforço."
-        },
-        {
-          "course_id": "abstracao-foco-no-essencial",
-          "title": "Abstração: Focando no Essencial",
-          "subtitle": "Curso 3",
-          "concept": "Filtre ruídos e detalhes irrelevantes para construir modelos conceituais precisos e funcionais."
-        },
-        {
-          "course_id": "algoritmos-o-roteiro-da-solucao",
-          "title": "Algoritmos: O Roteiro da Solução",
-          "subtitle": "Curso 4",
-          "concept": "Projete instruções precisas, ordenadas e sem ambiguidade para guiar resoluções confiáveis."
-        },
-        {
-          "course_id": "pensamento-computacional-na-pratica",
-          "title": "Pensamento Computacional na Prática",
-          "subtitle": "Curso 5",
-          "concept": "Harmonize os quatro pilares para enfrentar cenários complexos do cotidiano e do universo digital."
-        }
-      ],
-      "lessons": []
-    },
-    {
-      "id": "decomposicao-fatiar-problemas",
-      "parent_theme_id": "pilares-do-pensamento-computacional",
-      "is_subcourse": true,
-      "subject_id": "pensamento-computacional",
-      "title": "Decomposição: A Arte de Fatiar Problemas",
-      "description": "Aprenda a desmontar tarefas complexas em partes menores e gerenciáveis a partir de analogias cotidianas.",
+      "id": "o-caminho-da-eletricidade",
+      "subject_id": "física",
+      "title": "O Caminho da Eletricidade",
+      "description": "Descubra como acender sua primeira lâmpada virtual criando caminhos seguros para a eletricidade circular sem interrupções.",
       "icon_svg": "",
       "lessons": [
         {
-          "id": "o-desafio-do-todo",
-          "title": "O Desafio do Quarto Bagunçado",
-          "summary": "Compreenda intuitivamente como grandes desafios se tornam simples e administráveis quando deixamos de tentar resolvê-los de uma só vez.",
+          "id": "acendendo-a-lampada",
+          "title": "Acendendo a Primeira Lampada",
+          "summary": "Descubra como combinar uma pilha, fios é uma pequena lampada para criar luz pela primeira vez, investigando o segredo por tras do caminho da eletricidade.",
           "steps_count": 5,
           "is_generated": true
         },
         {
-          "id": "identificando-fronteiras",
-          "title": "Fronteiras Naturais: Onde Cortar o Problema",
-          "summary": "Aprenda a identificar pontos de corte naturais em problemas complexos para isolar subproblemas totalmente independentes.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "ordem-e-dependencias",
-          "title": "O Que Vem Primeiro? Dependências",
-          "summary": "Descubra como identificar quais tarefas exigem pré-requisitos obrigatórios antes de começarem, evitando retrabalho e bloqueios.",
+          "id": "abrindo-o-caminho",
+          "title": "Abrindo o Caminho",
+          "summary": "Descubra o que acontece com a corrente eletrica quando um fio e cortado ou quando abrimos um interruptor.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "remontando-a-solucao",
-          "title": "Recomposição: Da Parte ao Todo",
-          "summary": "Aprenda a juntar os resultados de cada fração resolvida para garantir a solução coerente e funcional do desafio original.",
-          "steps_count": 5,
-          "is_generated": true
-        }
-      ],
-      "track_id": "pilares-do-pensamento-computacional"
-    },
-    {
-      "id": "reconhecimento-de-padroes",
-      "parent_theme_id": "pilares-do-pensamento-computacional",
-      "is_subcourse": true,
-      "subject_id": "pensamento-computacional",
-      "title": "Reconhecimento de Padrões: Enxergando Regularidades",
-      "description": "Identifique repetições, ritmos e similaridades estruturais para antecipar comportamentos e poupar esforço.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "ritmos-cotidianos",
-          "title": "O Ritmo das Coisas: Pistas Escondidas",
-          "summary": "Explorar regularidades no cotidiano, como sinais de trânsito e músicas, para perceber que a repetição gera previsibilidade.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "ciclos-e-sequencias",
-          "title": "Ciclos e Sequências Previsíveis",
-          "summary": "Descubra como identificar blocos de repetição e regras internas para antecipar com precisão o próximo elemento de uma sequência.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "classificacao-por-afinidade",
-          "title": "Classificação por Características Comuns",
-          "summary": "Descubra como agrupar elementos com aparências distintas sob um mesmo critério funcional para aplicar uma solução única a problemas variados.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "quebra-de-padrao",
-          "title": "A Exceção que Confirma a Regra",
-          "summary": "Aprenda a detectar desvios e anomalias quando um elemento não segue a lógica esperada de um conjunto.",
+          "id": "materiais-que-deixam-passar",
+          "title": "Materiais que Deixam a Corrente Passar",
+          "summary": "Descubra na prática por que alguns objetos comuns fecham o circuito elétrico e fazem a lâmpada acender, enquanto outros bloqueiam o caminho da eletricidade.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "generalizacao-indutiva",
-          "title": "Generalização: Transformando Padrões em Regras",
-          "summary": "Aprenda a formular uma lei geral a partir da observação de instâncias repetidas para resolver casos ainda não vistos sem precisar desenhar um a um.",
-          "steps_count": 6,
-          "is_generated": true
-        }
-      ]
-    },
-    {
-      "id": "abstracao-foco-no-essencial",
-      "parent_theme_id": "pilares-do-pensamento-computacional",
-      "is_subcourse": true,
-      "subject_id": "pensamento-computacional",
-      "title": "Abstração: Focando no Essencial",
-      "description": "Filtre ruídos e detalhes irrelevantes para construir modelos conceituais precisos e funcionais.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "o-mapa-do-metro",
-          "title": "O Mapa do Metrô: Ignorar para Compreender",
-          "summary": "Compreenda por que um diagrama esquemático sem curvas geográficas reais é muito mais eficiente para navegar nos trilhos do que um mapa com excesso de detalhes.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "sinal-vs-ruido",
-          "title": "Filtrando Detalhes: O Que Importa Agora?",
-          "summary": "Aprenda a distinguir quais atributos são indispensáveis e quais são mero ruído para alcançar um objetivo específico.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "construindo-modelos",
-          "title": "Modelos Conceituais: Representando a Realidade",
-          "summary": "Aprenda a construir representações simplificadas de elementos do mundo real, isolando suas propriedades fundamentais para resolver problemas específicos.",
+          "id": "o-perigo-do-atalho",
+          "title": "O Perigo do Atalho",
+          "summary": "Descubra o que acontece ao conectar um fio direto de um polo ao outro da pilha sem nenhuma lâmpada no caminho.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "niveis-de-detalhe",
-          "title": "Zoom Conceitual: Camadas de Abstração",
-          "summary": "Aprenda a transitar com precisão entre visões panorâmicas de alto nível e visões analíticas detalhadas de acordo com o problema a ser resolvido.",
-          "steps_count": 5,
-          "is_generated": true
-        }
-      ]
-    },
-    {
-      "id": "algoritmos-o-roteiro-da-solucao",
-      "parent_theme_id": "pilares-do-pensamento-computacional",
-      "is_subcourse": true,
-      "subject_id": "pensamento-computacional",
-      "title": "Algoritmos: O Roteiro da Solução",
-      "description": "Projete instruções precisas, ordenadas e sem ambiguidade para guiar resoluções confiáveis.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "receita-sem-duvidas",
-          "title": "A Receita Perfeita: Adeus Ambiguidade",
-          "summary": "Perceber como instruções vagas levam a erros e como a clareza descritiva garante o mesmo resultado a cada execução.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "sequenciamento-rigoroso",
-          "title": "Passo a Passo: A Consequência da Ordem",
-          "summary": "Investigar como a alteração na ordem das etapas modifica fundamentalmente o resultado final de qualquer processo ou algoritmo.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "bifurcacoes-e-condicoes",
-          "title": "Bifurcações: Se Isto, Então Aquilo",
-          "summary": "Descubra como algoritmos tomam decisões inteligentes testando critérios que podem ser verdadeiros ou falsos em cenários mutáveis.",
+          "id": "a-regra-do-circuito-fechado",
+          "title": "A Regra do Circuito Fechado",
+          "summary": "Descubra como organizar as conexões essenciais e entenda a condição obrigatória para que qualquer aparelho elétrico ganhe vida.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "repeticao-com-criterio",
-          "title": "Repetições Controladas: Laços e Paradas",
-          "summary": "Automatize tarefas reiteradas estabelecendo condições explícitas para o encerramento seguro de cada ciclo.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "rastreamento-mental",
-          "title": "Rastreamento Mental: Testando no Papel",
-          "summary": "Aprenda a atuar como o próprio executor de um algoritmo, simulando cada instrução passo a passo para identificar falhas lógicas antes da execução real.",
-          "steps_count": 6,
-          "is_generated": true
-        }
-      ]
-    },
-    {
-      "id": "pensamento-computacional-na-pratica",
-      "parent_theme_id": "pilares-do-pensamento-computacional",
-      "is_subcourse": true,
-      "subject_id": "pensamento-computacional",
-      "title": "Pensamento Computacional na Prática",
-      "description": "Harmonize os quatro pilares para enfrentar cenários complexos do cotidiano e do universo digital.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "orquestracao-dos-pilares",
-          "title": "A Conexão dos Quatro Pilares",
-          "summary": "Descubra como dividir problemas, reconhecer padrões, focar no essencial e criar passos ordenados atuam juntos para solucionar desafios reais.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "estudo-de-caso-estruturado",
-          "title": "Do Desafio à Estratégia: Estudo de Caso",
-          "summary": "Acompanhe a resolução sistemática de um desafio logístico real, aplicando cada um dos quatro pilares do pensamento computacional em sequência lógica.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "avaliacao-e-elegancia",
-          "title": "Refinamento: O Raciocínio Elegante",
-          "summary": "Aprenda a comparar diferentes soluções funcionais para o mesmo desafio avaliando clareza, economia de passos e adaptabilidade diante de mudanças.",
-          "steps_count": 5,
-          "is_generated": true
-        }
-      ],
-      "track_id": "pilares-do-pensamento-computacional"
-    },
-    {
-      "id": "o-sentido-da-partilha",
-      "subject_id": "matemática",
-      "title": "O Sentido da Partilha e a Unidade",
-      "description": "Divida pizzas e chocolates em partes exatamente iguais e entenda de vez o que os números de cima e de baixo realmente mostram.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "o-desafio-da-divisao-justa",
-          "title": "O Desafio da Divisão Justa",
-          "summary": "Compreenda por que pedaços desiguais geram conflitos e descubra a condição indispensável para que partes divididas formem uma fração matemática real.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "o-papel-das-partes-iguais",
-          "title": "O Papel das Partes Iguais e o Denominador",
-          "summary": "Descubra por que a igualdade das partes é indispensável para criar uma medida confiável e compreenda a função fundamental do denominador na representação de frações.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "contando-os-pedacos",
-          "title": "Contando os Pedaços Selecionados",
-          "summary": "Descubra como o número superior da fração registra a quantidade exata de partes selecionadas e compreenda a anatomia completa de uma partilha justa.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "a-unidade-recomposta",
-          "title": "A Unidade Recomposta",
-          "summary": "Descubra o que acontece ao reunir todas as fatias de uma partilha justa e compreenda como as partes reconstroem exatamente um inteiro completo.",
-          "steps_count": 5,
-          "is_generated": true
-        }
-      ],
-      "is_subcourse": true,
-      "parent_theme_id": "fracoes-fundamentais"
-    },
-    {
-      "id": "equivalencia-e-comparacao",
-      "subject_id": "matemática",
-      "title": "Equivalência e Comparação",
-      "description": "Descubra por que 2 quartos de pizza é a mesma coisa que 1 metade e aprenda a simplificar fatias e colocá-las em ordem numa reta.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "mesma-quantidade-cortes-diferentes",
-          "title": "Mesma Quantidade, Cortes Diferentes",
-          "summary": "Descubra como uma metade de uma pizza representa exatamente a mesma quantidade que dois quartos, mudando apenas o jeito de cortar.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "a-balanca-da-multiplicacao",
-          "title": "A Balança da Multiplicação",
-          "summary": "Descubra como multiplicar o número de cima e o de baixo pelo mesmo valor mantém a sua porção exatamente do mesmo tamanho.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "simplificacao-e-formas-irredutiveis",
-          "title": "Juntando Pedaços: A Arte de Simplificar",
-          "summary": "Descubra o caminho de volta: como juntar pedacinhos pequenos em fatias maiores para encontrar a fração mais simples e elegante.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "fracoes-na-reta-numerica",
-          "title": "O Endereço das Frações na Reta",
-          "summary": "Descubra como levar as fatias de pizza para uma fita métrica e encontre a posição exata de cada fração entre o 0 e o 1.",
-          "steps_count": 7,
-          "is_generated": true
-        },
-        {
-          "id": "o-dilema-de-quem-e-maior",
-          "title": "O Dilema de Quem É Maior",
-          "summary": "Descubra por que uma fatia de 1/3 é muito maior que uma fatia de 1/8 e desfaça de vez a pegadinha dos números no prato.",
-          "steps_count": 6,
-          "is_generated": true
-        }
-      ],
-      "is_subcourse": true,
-      "parent_theme_id": "fracoes-fundamentais"
-    },
-    {
-      "id": "alem-da-unidade",
-      "subject_id": "matemática",
-      "title": "Além da Unidade: Passando de 1 Inteiro",
-      "description": "E quando uma pizza inteira não dá para todo mundo? Entenda as frações que passam de 1 e como misturar números inteiros com pedaços.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "quando-uma-unidade-nao-basta",
-          "title": "Quando Uma Pizza Não Chega",
-          "summary": "Descubra como representar fatias e quantidades quando uma única pizza inteira não é suficiente para a turma.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "construindo-a-fracao-impropria",
-          "title": "Passando de Uma Pizza Inteira",
-          "summary": "Descubra como continuar contando pedaços mesmo depois de esvaziar a primeira caixa e compreenda por que o número de cima pode superar o de baixo.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "a-linguagem-dos-numeros-mistos",
-          "title": "A Linguagem dos Números Mistos",
-          "summary": "Aprenda a descrever a mesma quantidade de duas formas práticas: contando todas as fatias soltas ou reunindo as pizzas inteiras com os pedaços que restaram.",
-          "steps_count": 6,
-          "is_generated": true
-        }
-      ],
-      "is_subcourse": true,
-      "parent_theme_id": "fracoes-fundamentais"
-    },
-    {
-      "id": "adicao-e-subtracao-de-fracoes",
-      "subject_id": "matemática",
-      "title": "Somando e Subtraindo Frações",
-      "description": "Aprenda a juntar e tirar fatias: primeiro com pedaços do mesmo tamanho e depois descobrindo como juntar fatias diferentes sem errar.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "juntando-pedacos-do-mesmo-tamanho",
-          "title": "Juntando Pedaços do Mesmo Tamanho",
-          "summary": "Descubra como somar e subtrair pedaços de tamanhos iguais e entenda por que o número de baixo nunca muda nessa conta.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "o-conflito-das-escalas-diferentes",
-          "title": "O Dilema dos Pedaços Diferentes",
-          "summary": "Descubra por que não podemos simplesmente juntar pedaços de tamanhos diferentes e entenda a confusão de tentar somar metade com um terço.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "a-busca-pela-grade-comum",
-          "title": "A Busca pelo Mesmo Tamanho",
-          "summary": "Descubra como refatiar pedaços de tamanhos diferentes usando grades visuais para que todos fiquem idênticos antes de somar.",
-          "steps_count": 7,
-          "is_generated": true
-        },
-        {
-          "id": "consolidando-a-adicao-e-subtracao",
-          "title": "O Segredo do Denominador Comum",
-          "summary": "Descubra como somar e subtrair qualquer fração entendendo passo a passo o segredo do denominador comum.",
-          "steps_count": 6,
-          "is_generated": true
-        }
-      ],
-      "is_subcourse": true,
-      "parent_theme_id": "fracoes-fundamentais"
-    },
-    {
-      "id": "multiplicacao-e-divisao-de-fracoes",
-      "subject_id": "matemática",
-      "title": "Multiplicando e Dividindo Frações",
-      "description": "Descubra o que significa pegar 'metade de um terço' (fatiar a fatia) e por que dividir frações parece mágica ao virar o número de ponta-cabeça.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "fracao-como-operador-de-quantidade",
-          "title": "Fração de Uma Quantidade",
-          "summary": "Descubra como encontrar pedaços de um grupo de objetos usando o pacote de figurinhas como guia prático.",
-          "steps_count": 5,
-          "is_generated": true
-        },
-        {
-          "id": "fatiando-a-fatia-o-modelo-de-area",
-          "title": "Fatiando a Fatia: Multiplicação",
-          "summary": "Descubra o que acontece quando pegamos metade de um terço de uma barra de chocolate e compreenda por que multiplicar frações significa fatiar pedaços.",
-          "steps_count": 7,
-          "is_generated": true
-        },
-        {
-          "id": "quantas-vezes-cabe-a-pergunta-da-divisao",
-          "title": "Quantas Vezes Cabe? O Segredo da Divisão",
-          "summary": "Descubra uma nova forma de enxergar a divisão ao investigar quantas fatias de um quarto cabem perfeitamente dentro de uma metade inteira.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "o-misterio-do-inverso-revelado",
-          "title": "O Segredo de Virar de Ponta-Cabeça",
-          "summary": "Descubra por que dividir por uma fração é o mesmo que inverter a segunda fração e realizar uma multiplicação direta.",
-          "steps_count": 7,
-          "is_generated": true
-        },
-        {
-          "id": "conexoes-com-taxas-e-porcentagens",
-          "title": "Três Roupas para a Mesma Quantidade",
-          "summary": "Descubra como frações, números com vírgula e porcentagens representam exatamente a mesma quantidade em situações práticas do dia a dia.",
-          "steps_count": 6,
-          "is_generated": true
-        }
-      ],
-      "is_subcourse": true,
-      "parent_theme_id": "fracoes-fundamentais"
-    },
-    {
-      "id": "entendendo-o-repartir",
-      "subject_id": "matemática",
-      "title": "A Mecânica de Repartir",
-      "description": "Descubra como transformar números grandes em montinhos organizados e veja o que fazer quando sobram peças no tabuleiro.",
-      "icon_svg": "",
-      "lessons": [
-        {
-          "id": "distribuindo-fichas",
-          "title": "Distribuindo Fichas",
-          "summary": "Experimente distribuir itens de um em um para descobrir quantos cabem em cada grupo.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "o-que-fazer-com-a-sobra",
-          "title": "O que Fazer com a Sobra",
-          "summary": "Investigue situações em que a distribuição empaca antes de esvaziar a mesa.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "o-tamanho-do-resto",
-          "title": "O Tamanho do Resto",
-          "summary": "Descubra por que a sobra de uma partilha nunca pode ser maior nem igual ao número de caixas onde você distribui os itens.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "saltos-em-vez-de-unidades",
-          "title": "Saltos em Vez de Unidades",
-          "summary": "Distribua pacotes de 10 em vez de fichas soltas para acelerar a entrega e descubra como fazer partilhas grandes com agilidade.",
-          "steps_count": 7,
-          "is_generated": true
-        },
-        {
-          "id": "a-regra-da-recomposicao",
-          "title": "A Regra da Recomposição",
-          "summary": "Reconstrua o total original multiplicando os grupos formados e somando as fichas que sobraram.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "checagem-de-nivel-mecanica",
-          "title": "Desafio de Maestria da Partilha",
-          "summary": "Coloque a prova seu olhar sobre grupos, restos e reconstrucoes em desafios rapidos.",
+          "id": "checagem-de-nivel-caminho",
+          "title": "Desafio Final: O Mestre dos Circuitos",
+          "summary": "Resolva desafios práticos de montagem e encontre falhas em circuitos virtuais para provar seu domínio sobre o caminho da eletricidade.",
           "steps_count": 7,
           "is_generated": true
         }
       ],
       "is_subcourse": true,
-      "parent_theme_id": "algoritmo-da-divisao"
+      "parent_theme_id": "circuitos-eletricos-basicos"
     },
     {
-      "id": "o-metodo-da-chave",
-      "subject_id": "matemática",
-      "title": "O Método da Chave",
-      "description": "Veja o passo a passo da conta armada como uma troca organizada de notas de cem, de dez e moedas de um real.",
+      "id": "circuito-em-serie",
+      "subject_id": "física",
+      "title": "Circuito em Série: Fila Indiana",
+      "description": "Coloque lâmpadas uma após a outra no mesmo fio e descubra por que o brilho diminui e o que acontece se uma queimar.",
       "icon_svg": "",
       "lessons": [
         {
-          "id": "repartindo-as-notas-maiores",
-          "title": "Repartindo as Notas Maiores",
-          "summary": "Descubra por que começar uma partilha pelas cédulas de maior valor resolve a maior parte da conta de forma rápida e intuitiva.",
+          "id": "um-unico-trilho",
+          "title": "Um Único Trilho",
+          "summary": "Monte duas lâmpadas em fila no mesmo fio e descubra como o brilho delas muda quando dividem o mesmo caminho.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "dividindo-o-empurrao",
+          "title": "Dividindo o Empurrão",
+          "summary": "Descubra como o brilho muda quando duas lâmpadas dividem a força da mesma pilha em um único caminho.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "trocando-na-casa-vizinha",
-          "title": "Trocando na Casa Vizinha",
-          "summary": "Descubra como desmanchar as centenas que sobram em dezenas para que a partilha continue sem travar.",
+          "id": "quando-uma-apaga",
+          "title": "Quando Uma Apaga",
+          "summary": "Descubra o que acontece com todo o circuito em fila indiana quando retiramos uma das lâmpadas do caminho.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "por-que-subtrair-na-chave",
-          "title": "Por que Subtrair na Chave",
-          "summary": "Descubra de onde surge a conta de menos que escrevemos embaixo da chave e entenda por que ela registra com precisão o que já saiu da sua mao.",
+          "id": "adicionando-mais-obstaculos",
+          "title": "Mais Lâmpadas na Fila: O Efeito da Fila Longa",
+          "summary": "Descubra o que acontece com o brilho de todo o circuito quando adicionamos uma terceira é uma quarta lâmpada no mesmo caminho compartilhado.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "quando-o-grupo-recebe-zero",
-          "title": "Quando o Grupo Recebe Zero",
-          "summary": "Descubra o que fazer com calma quando as peças da rodada não são suficientes para dar uma inteira para cada um na partilha.",
+          "id": "as-leis-da-fila-indiana",
+          "title": "As Regras da Fila Indiana",
+          "summary": "Descubra como o fluxo de cargas e o empurrão da pilha se comportam em uma fila indiana, organizando de vez as duas grandes regras do circuito em série.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "checagem-de-nivel-serie",
+          "title": "Checagem de Nível: O Enigma da Fila Indiana",
+          "summary": "Supere quebra-cabeças de pisca-piscas antigos e teste seu domínio sobre a corrente e o empurrão em circuitos em série.",
           "steps_count": 7,
           "is_generated": true
+        }
+      ],
+      "is_subcourse": true,
+      "parent_theme_id": "circuitos-eletricos-basicos"
+    },
+    {
+      "id": "circuito-em-paralelo",
+      "subject_id": "física",
+      "title": "Circuito em Paralelo: Caminhos Independentes",
+      "description": "Crie ramificações na fiação para que cada lâmpada tenha seu próprio caminho de ida e volta até a pilha.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "a-bifurcacao-da-pista",
+          "title": "A Bifurcação da Pista",
+          "summary": "Divida o fio em dois caminhos independentes e veja o brilho de duas lâmpadas conectadas à mesma pilha.",
+          "steps_count": 5,
+          "is_generated": false
         },
         {
-          "id": "dividindo-por-dois-digitos",
-          "title": "A Bússola das Estimativas",
-          "summary": "Aprenda a usar estimativas inteligentes e números redondos para descobrir quantas vezes divisores de dois dígitos cabem na sobra da chave sem travar nas contas.",
+          "id": "o-empurrao-completo",
+          "title": "O Empurrão Completo",
+          "summary": "Meça a voltagem em cada ramo do circuito usando um voltímetro interativo.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "independencia-total",
+          "title": "Independência Total",
+          "summary": "Apague uma lâmpada em um dos ramos e observe se a outra continua acesa.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "a-corrente-que-se-divide",
+          "title": "A Corrente se Divide",
+          "summary": "Acompanhe o fluxo de cargas que sai da pilha e veja como ele se distribui pelas esquinas do circuito.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "o-circuito-da-sua-casa",
+          "title": "O Segredo da Sua Casa",
+          "summary": "Entenda por que as tomadas e lâmpadas da sua residência são ligadas em paralelo.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "checagem-de-nivel-paralelo",
+          "title": "Checagem de Nível",
+          "summary": "Projete uma instalação elétrica de quarto com interruptores independentes e resolva desafios práticos.",
           "steps_count": 7,
-          "is_generated": true
+          "is_generated": false
+        }
+      ],
+      "is_subcourse": true,
+      "parent_theme_id": "circuitos-eletricos-basicos"
+    },
+    {
+      "id": "comparando-e-combinando-circuitos",
+      "subject_id": "física",
+      "title": "Comparando e Misturando Circuitos",
+      "description": "Coloque série e paralelo frente a frente, veja o consumo da bateria e decifre circuitos que misturam os dois tipos.",
+      "icon_svg": "",
+      "lessons": [
+        {
+          "id": "o-duelo-das-pilhas",
+          "title": "O Duelo das Pilhas",
+          "summary": "Compare quanto tempo dura a mesma pilha ligada em série versus ligada em paralelo.",
+          "steps_count": 6,
+          "is_generated": false
         },
         {
-          "id": "checagem-de-nivel-algoritmo",
-          "title": "Checagem de Nível: O Sentido de Cada Número na Chave",
-          "summary": "Comprove seu domínio completo sobre a divisão resolvendo etapas reais e revelando o significado concreto de cada registro feito na chave.",
+          "id": "identificando-a-conexao",
+          "title": "Identificando a Conexão",
+          "summary": "Analise circuitos desenhados de formas incomuns e descubra rapidamente se estão em série ou em paralelo.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "o-primeiro-circuito-misto",
+          "title": "O Primeiro Circuito Misto",
+          "summary": "Explore um circuito onde uma lâmpada principal está em série com duas outras em paralelo.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "interruptor-geral-e-local",
+          "title": "Chave Geral e Chave Local",
+          "summary": "Posicione interruptores em diferentes partes de um circuito misto para controlar lâmpadas específicas.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "o-mapa-do-eletricista",
+          "title": "O Mapa do Eletricista",
+          "summary": "Consolide um método infalível de passos para analisar qualquer circuito com lâmpadas e resistores.",
+          "steps_count": 6,
+          "is_generated": false
+        },
+        {
+          "id": "checagem-de-nivel-misto",
+          "title": "Checagem de Nível",
+          "summary": "Enfrente o desafio do mestre eletricista resolvendo mistérios de circuitos combinados do início ao fim.",
           "steps_count": 8,
-          "is_generated": true
+          "is_generated": false
         }
       ],
       "is_subcourse": true,
-      "parent_theme_id": "algoritmo-da-divisao"
+      "parent_theme_id": "circuitos-eletricos-basicos"
     }
   ],
   "tracks": [
     {
-      "id": "pilares-do-pensamento-computacional",
-      "title": "Pensamento Computacional",
-      "description": "Aprenda a analisar problemas, reconhecer padrões, focar no essencial e estruturar soluções passo a passo.",
-      "subject_id": "pensamento-computacional",
-      "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"></rect><circle cx=\"9\" cy=\"9\" r=\"1.5\" fill=\"#2563eb\"></circle><circle cx=\"15\" cy=\"15\" r=\"1.5\" fill=\"#2563eb\"></circle><path d=\"M9 10.5v2a2 2 0 0 0 2 2h2.5\"></path></svg>",
-      "course_ids": [
-        "decomposicao-fatiar-problemas",
-        "reconhecimento-de-padroes",
-        "abstracao-foco-no-essencial",
-        "algoritmos-o-roteiro-da-solucao",
-        "pensamento-computacional-na-pratica"
-      ],
-      "pillars": [
-        {
-          "course_id": "decomposicao-fatiar-problemas",
-          "title": "Decomposição: A Arte de Fatiar Problemas",
-          "subtitle": "Curso 1",
-          "concept": "Aprenda a desmontar tarefas complexas em partes menores e gerenciáveis a partir de analogias cotidianas."
-        },
-        {
-          "course_id": "reconhecimento-de-padroes",
-          "title": "Reconhecimento de Padrões: Enxergando Regularidades",
-          "subtitle": "Curso 2",
-          "concept": "Identifique repetições, ritmos e similaridades estruturais para antecipar comportamentos e poupar esforço."
-        },
-        {
-          "course_id": "abstracao-foco-no-essencial",
-          "title": "Abstração: Focando no Essencial",
-          "subtitle": "Curso 3",
-          "concept": "Filtre ruídos e detalhes irrelevantes para construir modelos conceituais precisos e funcionais."
-        },
-        {
-          "course_id": "algoritmos-o-roteiro-da-solucao",
-          "title": "Algoritmos: O Roteiro da Solução",
-          "subtitle": "Curso 4",
-          "concept": "Projete instruções precisas, ordenadas e sem ambiguidade para guiar resoluções confiáveis."
-        },
-        {
-          "course_id": "pensamento-computacional-na-pratica",
-          "title": "Pensamento Computacional na Prática",
-          "subtitle": "Curso 5",
-          "concept": "Harmonize os quatro pilares para enfrentar cenários complexos do cotidiano e do universo digital."
-        }
-      ]
-    },
-    {
-      "id": "fracoes-fundamentais",
-      "title": "Frações",
-      "description": "Uma aventura interativa para descobrir o que são frações a partir de situações reais. Divida pizzas, fatie barras de chocolate, compare pedaços e descubra os segredos das operações passo a passo, sem decorar regras sem sentido.",
-      "subject_id": "matemática",
+      "id": "circuitos-eletricos-basicos",
+      "title": "Circuitos em Série e Paralelo",
+      "description": "Uma jornada interativa e prática para descobrir como a eletricidade se move, por que lâmpadas brilham mais ou menos e como funcionam os aparelhos na sua casa.",
+      "subject_id": "física",
       "icon_svg": "",
       "course_ids": [
-        "o-sentido-da-partilha",
-        "equivalencia-e-comparacao",
-        "alem-da-unidade",
-        "adicao-e-subtracao-de-fracoes",
-        "multiplicacao-e-divisao-de-fracoes"
+        "o-caminho-da-eletricidade",
+        "circuito-em-serie",
+        "circuito-em-paralelo",
+        "comparando-e-combinando-circuitos"
       ],
       "pillars": [
         {
-          "course_id": "o-sentido-da-partilha",
-          "title": "O Sentido da Partilha e a Unidade",
+          "course_id": "o-caminho-da-eletricidade",
+          "title": "O Caminho da Eletricidade",
           "subtitle": "Curso 1",
-          "concept": "Divida pizzas e chocolates em partes exatamente iguais e entenda de vez o que os números de cima e de baixo realmente mostram."
+          "concept": "Descubra como acender sua primeira lâmpada virtual criando caminhos seguros para a eletricidade circular sem interrupções."
         },
         {
-          "course_id": "equivalencia-e-comparacao",
-          "title": "Equivalência e Comparação",
+          "course_id": "circuito-em-serie",
+          "title": "Circuito em Série: Fila Indiana",
           "subtitle": "Curso 2",
-          "concept": "Descubra por que 2 quartos de pizza é a mesma coisa que 1 metade e aprenda a simplificar fatias e colocá-las em ordem numa reta."
+          "concept": "Coloque lâmpadas uma após a outra no mesmo fio e descubra por que o brilho diminui e o que acontece se uma queimar."
         },
         {
-          "course_id": "alem-da-unidade",
-          "title": "Além da Unidade: Passando de 1 Inteiro",
+          "course_id": "circuito-em-paralelo",
+          "title": "Circuito em Paralelo: Caminhos Independentes",
           "subtitle": "Curso 3",
-          "concept": "E quando a gente come mais de uma pizza inteira? Entenda as frações que passam de 1 e como misturar números inteiros com pedaços."
+          "concept": "Crie ramificações na fiação para que cada lâmpada tenha seu próprio caminho de ida e volta até a pilha."
         },
         {
-          "course_id": "adicao-e-subtracao-de-fracoes",
-          "title": "Somando e Subtraindo Frações",
+          "course_id": "comparando-e-combinando-circuitos",
+          "title": "Comparando e Misturando Circuitos",
           "subtitle": "Curso 4",
-          "concept": "Aprenda a juntar e tirar fatias: primeiro com pedaços do mesmo tamanho e depois descobrindo como juntar fatias diferentes sem errar."
-        },
-        {
-          "course_id": "multiplicacao-e-divisao-de-fracoes",
-          "title": "Multiplicando e Dividindo Frações",
-          "subtitle": "Curso 5",
-          "concept": "Descubra o que significa pegar 'metade de um terço' (fatiar a fatia) e por que dividir frações parece mágica ao virar o número de ponta-cabeça."
-        }
-      ]
-    },
-    {
-      "id": "algoritmo-da-divisao",
-      "title": "O Algoritmo da Divisão",
-      "description": "Uma jornada prática e visual para entender como a conta de divisão realmente funciona, trocando decoreba por intuição com fichas, pacotes e trocas de ordens numéricas.",
-      "subject_id": "matemática",
-      "icon_svg": "",
-      "course_ids": [
-        "entendendo-o-repartir",
-        "o-metodo-da-chave"
-      ],
-      "pillars": [
-        {
-          "course_id": "entendendo-o-repartir",
-          "title": "A Mecânica de Repartir",
-          "subtitle": "Curso 1",
-          "concept": "Descubra como transformar números grandes em montinhos organizados e veja o que fazer quando sobram peças no tabuleiro."
-        },
-        {
-          "course_id": "o-metodo-da-chave",
-          "title": "O Método da Chave",
-          "subtitle": "Curso 2",
-          "concept": "Veja o passo a passo da conta armada como uma troca organizada de notas de cem, de dez e moedas de um real."
+          "concept": "Coloque série e paralelo frente a frente, veja o consumo da bateria e decifre circuitos que misturam os dois tipos."
         }
       ]
     }

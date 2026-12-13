@@ -1,0 +1,277 @@
+{
+  "lesson_id": "checagem-de-nivel-caminho",
+  "title": "Desafio Final: O Mestre dos Circuitos",
+  "description": "Resolva desafios práticos de montagem e encontre falhas em circuitos virtuais para provar seu domínio sobre o caminho da eletricidade.",
+  "steps": [
+    {
+      "step_id": "step-1-montagem-fundamental",
+      "pedagogical_intent": "Consolidar a percepção de que a corrente exige um laço contínuo conectando os dois polos da pilha aos dois pontos de contato da lâmpada (rosca e base metálica).",
+      "why_this_mechanic": "A manipulação direta de fios permite ao estudante vivenciar o encaixe físico das extremidades, percebendo que encostar no vidro ou no mesmo polo não fecha o caminho elétrico.",
+      "step_type": "svg_interactive",
+      "title": "A Primeira Conexão",
+      "hook": "Uma lâmpada apagada é uma pilha cheia de energia: você consegue criar o caminho exato para acender a luz?",
+      "instruction": "Arraste as pontas soltas dos fios até os pontos corretos da lâmpada e da pilha para fechar o circuito.",
+      "initial_state_description": "Pilha vertical no centro esquerdo com polos positivo e negativo visíveis. Lâmpada à direita com a rosca metálica e a ponta metálica inferior destacadas. Dois fios flexíveis estão soltos na bancada, sem encostar nos contatos.",
+      "svg_specification": "viewBox='0 0 500 320'. Pilha estilizada à esquerda (x: 80, y: 100, w: 60, h: 120) com polo positivo no topo e negativo na base. Lâmpada incandescente à direita (x: 360, y: 110, w: 70, h: 110) com bulbo de vidro transparente, filamento interno, rosca metálica cinza e base de chumbo inferior. Dois fios arrastáveis (fio azul e fio vermelho) com alças circulares nas pontas móveis. Sem linhas pontilhadas indicando o destino.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "fio_1 conecta polo_positivo a um_terminal_lampada AND fio_2 conecta polo_negativo ao_outro_terminal_lampada AND terminais_distintos",
+      "correct_feedback": {
+        "title": "Caminho Completo Encontrado",
+        "explanation": "Você garantiu uma rota circular perfeita: a eletricidade sai de um polo da pilha, atravessa o filamento interno da lâmpada pelos seus dois pontos metálicos e retorna em segurança ao outro polo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno conectou os dois fios no mesmo ponto da lâmpada ou na parte de vidro",
+          "feedback": {
+            "title": "Onde a Corrente Deve Entrar e Sair?",
+            "explanation": "Observe com atenção a estrutura da lâmpada: o vidro não deixa a corrente passar, e o filamento precisa receber a eletricidade por uma ponta metálica e deixá-la sair pela outra."
+          }
+        },
+        {
+          "condition_description": "aluno conectou ambos os fios no mesmo polo da pilha",
+          "feedback": {
+            "title": "Origem e Destino",
+            "explanation": "A eletricidade precisa fluir de um polo até o outro para haver circulação. Ligar tudo no mesmo lado da pilha cria um beco sem saída."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Circuito Incompleto",
+        "explanation": "Lembre-se da regra de ouro: todo circuito funcional precisa de uma ponte contínua que ligue os dois polos da pilha aos dois contatos metálicos da lâmpada."
+      }
+    },
+    {
+      "step_id": "step-2-encontre-a-falha",
+      "pedagogical_intent": "Desenvolver a capacidade de diagnóstico visual ao localizar interrupções sutis em circuitos elétricos montados incorretamente.",
+      "why_this_mechanic": "O clique direto no ponto problemático força o estudante a inspecionar criticamente cada centímetro da rota condutora em vez de apenas chutar uma resposta teórica.",
+      "step_type": "hotspot_click",
+      "title": "Onde Está o Erro?",
+      "hook": "Às vezes, tudo parece conectado, mas um detalhe invisível a uma olhada rápida quebra todo o fluxo.",
+      "instruction": "Examine a montagem na bancada e clique exatamente no ponto que está impedindo a lâmpada de acender.",
+      "initial_state_description": "Circuito montado sobre uma mesa: uma pilha com fio saindo do polo negativo até a rosca da lâmpada. Um segundo fio sai do polo positivo, mas sua ponta está encostada na cúpula de vidro da lâmpada em vez da base de chumbo.",
+      "svg_specification": "viewBox='0 0 500 320'. Mesa de testes com pilha à esquerda (x: 100, y: 120), lâmpada ao centro-direita (x: 340, y: 120). O fio inferior conecta o fundo da pilha à rosca cinza. O fio superior sai do topo da pilha e sua ponta desencapada encosta no meio do bulbo de vidro transparente. Três regiões clicáveis destacadas de forma neutra: conexão da pilha, conexão no vidro e conexão na rosca.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "clicked_element == 'hotspot_fio_no_vidro'",
+      "correct_feedback": {
+        "title": "Olhar de Detetive",
+        "explanation": "O vidro é um excelente bloqueador elétrico. Mesmo encostando com força, a corrente não consegue entrar no filamento por ali; ela só consegue passar pelo metal da base."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno clicou na conexão correta do polo da pilha",
+          "feedback": {
+            "title": "Essa Conexão Funciona",
+            "explanation": "Ali o fio metálico está em contato direto com o polo condutor da pilha. A interrupção está em outro lugar onde o material bloqueia a passagem."
+          }
+        },
+        {
+          "condition_description": "aluno clicou na rosca metálica da lâmpada",
+          "feedback": {
+            "title": "Contato Firme",
+            "explanation": "A rosca metálica é feita de metal condutor e está recebendo o fio perfeitamente. O problema está na ponta do outro fio."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Siga o Caminho do Fio",
+        "explanation": "Acompanhe visualmente a viagem da eletricidade desde a pilha até a lâmpada e veja em qual material a ponta do fio está encostando."
+      }
+    },
+    {
+      "step_id": "step-3-condutores-e-isolantes",
+      "pedagogical_intent": "Classificar materiais do dia a dia de acordo com sua capacidade de permitir ou impedir a circulação da corrente elétrica em um circuito.",
+      "why_this_mechanic": "Distribuir objetos em recipientes exige comparação ativa de propriedades físicas e consolida o repertório prático construído nas investigações anteriores.",
+      "step_type": "categorize_buckets",
+      "title": "Quem Deixa Passar?",
+      "hook": "Nem tudo que conduz eletricidade parece um fio tradicional, e nem todo objeto sólido deixa a corrente passar.",
+      "instruction": "Separe os objetos nas caixas corretas de acordo com o que acontece quando eles são colocados no meio do circuito.",
+      "initial_state_description": "Duas caixas rotuladas: 'Deixa a Corrente Passar' e 'Bloqueia a Corrente'. Ao centro, quatro itens soltos: clipe de aço, grafite de lápis, borracha escolar e fita plástica.",
+      "svg_specification": "viewBox='0 0 500 320'. Duas caixas retangulares na parte inferior (x: 40 e x: 280, w: 180, h: 100) com molduras sólidas e rótulos legíveis. Quatro ícones de objetos dispostos horizontalmente no topo (x: 50, 160, 270, 380; y: 40): um clipe metálico brilhante, uma ponta escura de grafite, uma borracha branca é um rolo de fita plástica transparente.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "buckets['passa'] contains ['clipe_aco', 'grafite_lapis'] AND buckets['bloqueia'] contains ['borracha_escolar', 'fita_plastica']",
+      "correct_feedback": {
+        "title": "Materiais Dominados",
+        "explanation": "Metais como o aço conduzem muito bem, e o grafite é um caso incrível de material não metálico que também deixa a eletricidade fluir. Borracha e plástico são protetores que travam o caminho."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno colocou grafite na caixa de bloqueio",
+          "feedback": {
+            "title": "Uma Surpresa no Estojo",
+            "explanation": "Embora o grafite pareça com madeira queimada ou carvão, ele possui partículas livres que permitem o transporte de eletricidade, fechando circuitos perfeitamente."
+          }
+        },
+        {
+          "condition_description": "aluno colocou borracha na caixa de condutores",
+          "feedback": {
+            "title": "Segurança em Primeiro Lugar",
+            "explanation": "Lembre-se dos motivos de usarmos luvas ou cabos emborrachados: esse material segura a corrente e impede qualquer fluxo elétrico."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no Comportamento da Lâmpada",
+        "explanation": "Recorde quais objetos fizeram a lâmpada brilhar forte durante seus testes e quais mantiveram o circuito totalmente inativo."
+      }
+    },
+    {
+      "step_id": "step-4-o-perigo-do-atalho",
+      "pedagogical_intent": "Identificar a causa física de um curto-circuito, compreendendo que a corrente escolhe o caminho de menor esforço quando existe uma conexão direta entre polos.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta hipóteses comuns sobre por que a lâmpada apaga repentinamente quando um fio extra é colocado em paralelo direto com a pilha.",
+      "step_type": "multiple_choice",
+      "title": "O Mistério da Lâmpada que Apagou",
+      "hook": "Um aluno ligou uma lâmpada certinho na pilha. Depois, pegou um fio extra e encostou direto do polo positivo ao negativo. A lâmpada apagou na hora!",
+      "instruction": "Por que a lâmpada parou de brilhar assim que o novo fio direto foi adicionado?",
+      "initial_state_description": "Diagrama mostrando uma pilha ligada a uma lâmpada. Um terceiro fio vermelho conecta o polo superior diretamente ao polo inferior da pilha, contornando a lâmpada.",
+      "svg_specification": "viewBox='0 0 500 280'. Ilustração flat: pilha cilíndrica à esquerda com fio superior e inferior conectados à lâmpada acesa. Sobreposto em vermelho, um fio grosso liga diretamente a ponta superior da pilha à sua base. Linhas onduladas de calor sobem da pilha.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A pilha inverteu seus polos e passou a sugar a luz da lâmpada."
+        },
+        {
+          "id": "opt-2",
+          "label": "A eletricidade pegou o atalho livre do fio extra, desviando quase toda a corrente da lâmpada."
+        },
+        {
+          "id": "opt-3",
+          "label": "A lâmpada queimou na mesma hora porque recebeu corrente em excesso."
+        },
+        {
+          "id": "opt-4",
+          "label": "O circuito abriu porque o fio extra cortou a circulação interna da pilha."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selected_option == 'opt-2'",
+      "correct_feedback": {
+        "title": "O Segredo do Atalho Descoberto",
+        "explanation": "A corrente percorre o trajeto mais fácil. Um fio limpo oferece quase nenhuma resistência em comparação com o filamento fininho da lâmpada, fazendo toda a energia correr pelo atalho e gerando perigo de superaquecimento."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno escolheu que a lâmpada queimou por receber corrente demais",
+          "feedback": {
+            "title": "A Lâmpada Continua Intacta",
+            "explanation": "Se retirarmos o fio de atalho, a lâmpada volta a acender imediatamente. A corrente não entrou nela; ela simplesmente escapou pelo caminho mais fácil."
+          }
+        },
+        {
+          "condition_description": "aluno escolheu que o circuito abriu",
+          "feedback": {
+            "title": "Fechado Até Demais",
+            "explanation": "O circuito não abriu; pelo contrário, foi criado um laço direto tão desimpedido entre os polos que uma quantidade enorme de corrente começou a circular sem passar pelo aparelho."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Compare os Dois Caminhos",
+        "explanation": "Pense no que acontece quando a eletricidade encontra duas rotas: uma difícil (o filamento da lâmpada) e uma livre e sem obstáculos (o fio direto)."
+      }
+    },
+    {
+      "step_id": "step-5-consertando-o-circuito",
+      "pedagogical_intent": "Restaurar a integridade de um circuito interrompido reposicionando componentes móveis para criar um laço funcional comandado por interruptor.",
+      "why_this_mechanic": "O reposicionamento interativo de componentes permite experimentar o efeito prático de abrir e fechar a chave de contato no circuito.",
+      "step_type": "svg_interactive",
+      "title": "Oficina de Reparos",
+      "hook": "Este painel de iluminação tem um interruptor basculante é uma fiação confusa. A lâmpada precisa acender sob o seu comando.",
+      "instruction": "Arraste a lâmina do interruptor para fechar a abertura e reconecte o terminal solto na base metálica da lâmpada.",
+      "initial_state_description": "Circuito em painel: pilha conectada por um fio ao terminal de um interruptor aberto (haste levantada). Do outro lado do interruptor, um fio vai até a rosca da lâmpada. Um segundo fio da pilha está desconectado, pairando a 3 cm da base inferior da lâmpada.",
+      "svg_specification": "viewBox='0 0 500 320'. Placa cinza de montagem. Pilha (x: 80, y: 110, w: 50, h: 100). Interruptor de alavanca com pivô no centro superior (haste móvel com ângulo de 35 graus). Lâmpada à direita (x: 380, y: 110). Fio inferior flexível com ponto de arrasto na extremidade solta. Chave com ponto de rotação arrastável para baixar a lâmina sobre o contato metálico.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "chave_fechada == true AND fio_solto_conectado == 'base_lampada'",
+      "correct_feedback": {
+        "title": "Luz no Comando",
+        "explanation": "Você eliminou as duas quebras do circuito: posicionou a fiação no contato de entrada da lâmpada e desceu o interruptor, criando uma ponte de metal sólida para os elétrons passarem."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno fechou o interruptor mas não conectou o fio solto da lâmpada",
+          "feedback": {
+            "title": "Ainda Existe um Vazio",
+            "explanation": "A chave metálica está fechada, mas acompanhe o fio inferior: ele ainda não encostou na base da lâmpada para fechar o retorno até a pilha."
+          }
+        },
+        {
+          "condition_description": "aluno conectou o fio na lâmpada mas deixou o interruptor aberto",
+          "feedback": {
+            "title": "Ponte Levadiça Aberta",
+            "explanation": "Todos os fios estão nos lugares certos, mas a alavanca do interruptor continua erguida, interrompendo a continuidade metálica."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Inspecione as Duas Falhas",
+        "explanation": "Para que o circuito funcione, não pode haver nenhuma folga no ar: garanta que a chave toque o contato e que o fio solto toque a base metálica."
+      }
+    },
+    {
+      "step_id": "step-6-o-mito-do-fio-unico",
+      "pedagogical_intent": "Desconstruir a ideia intuitiva errada de que basta um único fio para 'alimentar' um aparelho como se a pilha fosse apenas um reservatório que despeja líquido.",
+      "why_this_mechanic": "O formato de falso/verdadeiro com justificativa conceitual força a reflexão direta sobre a natureza bilateral de toda fonte elétrica.",
+      "step_type": "true_false",
+      "title": "Apenas um Fio Chega?",
+      "hook": "Um colega afirma: 'Se a pilha estiver cheia de carga, basta ligar o polo positivo na ponta da lâmpada para ela acender, pois a energia sai de lá.'",
+      "instruction": "Avalie se a afirmação do seu colega está correta ou incorreta de acordo com as leis do circuito.",
+      "initial_state_description": "Desenho esquemático de uma pilha com um único fio saindo do topo e encostando na lâmpada. A base da lâmpada e o polo negativo da pilha estão totalmente livres.",
+      "svg_specification": "viewBox='0 0 500 240'. Estilo esquemático limpo: pilha à esquerda com polo positivo em destaque. Um único fio verde conecta o topo da pilha à rosca da lâmpada à direita. Balão de fala com a frase do colega.",
+      "interaction_options": [
+        {
+          "id": "opt-true",
+          "label": "Verdadeiro: como a energia sai do polo positivo, um único fio já fornece eletricidade para o aparelho."
+        },
+        {
+          "id": "opt-false",
+          "label": "Falso: a eletricidade só flui se existir um caminho de volta para o polo negativo, completando o laço."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selected_option == 'opt-false'",
+      "correct_feedback": {
+        "title": "Conceito Consolidado",
+        "explanation": "A eletricidade não funciona como água caindo de uma torneira aberta. Ela se comporta como uma corrente contínua em roda-gigante: para haver movimento, o mesmo fluxo que sai por um polo precisa ter passagem desimpedida para voltar ao outro polo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno selecionou verdadeiro",
+          "feedback": {
+            "title": "Pense no Conceito de Circuito",
+            "explanation": "A própria palavra circuito vem de círculo. Se não houver retorno para o outro lado da pilha, a corrente para instantaneamente."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Relembre a Lição da Primeira Lâmpada",
+        "explanation": "Lembre-se do que foi necessário para fazer sua primeira lâmpada brilhar: foram precisos contatos em ambos os lados da pilha ou apenas em um?"
+      }
+    },
+    {
+      "step_id": "step-7-sintese-do-engenheiro",
+      "pedagogical_intent": "Sintetizar as três regras universais do circuito elétrico básico estabelecidas ao longo de todo o curso.",
+      "why_this_mechanic": "Uma tela de consolidação com infográfico flat elegante fecha o ciclo de descobertas práticas, permitindo ao estudante contemplar o conjunto completo de regras que acabou de dominar.",
+      "step_type": "conceptual_screen",
+      "title": "As Três Regras de Ouro da Eletricidade",
+      "hook": "Você provou que domina os segredos da circulação elétrica e já pensa como um verdadeiro engenheiro.",
+      "instruction": "Guarde estas três condições universais para qualquer circuito que você venha a explorar ou construir no futuro.",
+      "initial_state_description": "Infográfico com três medalhões ilustrados: Laço Completo (caminho fechado), Dois Contatos Distintos (rosca e base) e Sem Atalhos Perigosos (proteção contra curto-circuito).",
+      "svg_specification": "viewBox='0 0 500 320'. Três cartões visuais em estilo flat harmonioso alinhados lado a lado (x: 20, 180, 340; w: 140, h: 260). Cartão 1: Ícone de laço circular luminoso com pilha e lâmpada, legenda '1. Laço Sem Quebras'. Cartão 2: Diagrama aproximado da lâmpada indicando os dois pontos metálicos isolados pelo anel preto, legenda '2. Entrada e Saída'. Cartão 3: Símbolo de alerta neutro sobre fio em curto contornado por traçado protetor, legenda '3. Sem Atalhos Diretos'. Fundo em tom neutro acolhedor.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "true",
+      "correct_feedback": {
+        "title": "Nível Concluído com Maestria",
+        "explanation": "Com o laço contínuo, contatos adequados e ausência de atalhos, você tem a base completa para entender desde uma simples lanterna de bolso até as instalações mais complexas de uma casa."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Excelente Progresso",
+        "explanation": "Você revisou com sucesso todos os fundamentos do caminho elétrico."
+      }
+    }
+  ]
+}

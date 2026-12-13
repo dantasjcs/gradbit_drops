@@ -1,0 +1,232 @@
+{
+  "lesson_id": "quando-uma-apaga",
+  "title": "Quando Uma Apaga",
+  "description": "Descubra o que acontece com todo o circuito em fila indiana quando retiramos uma das lâmpadas do caminho.",
+  "steps": [
+    {
+      "step_id": "step-1-desconectar-primeira-lampada",
+      "pedagogical_intent": "Vivenciar que romper o contato em qualquer ponto de um trilho único faz a corrente cessar completamente em todos os pontos.",
+      "why_this_mechanic": "O ato tátil de desatarraxar uma lâmpada com as próprias mãos no circuito e ver o brilho de ambas cessar instantaneamente cria uma conexão física e intuitiva que nenhuma imagem estática transmite.",
+      "step_type": "svg_interactive",
+      "title": "Tirando uma peça da fila",
+      "hook": "Em um circuito de caminho único, o que será que acontece com a vizinha se tirarmos uma lâmpada do lugar?",
+      "instruction": "Clique na lâmpada da esquerda e puxe-a para cima para desencaixá-la do bocal.",
+      "initial_state_description": "Duas pequenas lâmpadas estão acesas com brilho suave conectadas em um circuito fechado com uma pilha, formando uma volta contínua de fio.",
+      "svg_specification": "viewBox='0 0 500 320'. À esquerda, uma pilha cilíndrica de 1,5V. Dois bocais pretos posicionados lado a lado no trecho inferior. Duas lâmpadas de filamento estão rosqueadas nos bocais com um brilho amarelo ao redor. Fios azuis conectam os componentes em um laço retangular fechado. A lâmpada da esquerda possui uma alça de arrasto vertical sutil indicando que pode ser movida para cima.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "lamp_1_y <= 80",
+      "correct_feedback": {
+        "title": "Caminho interrompido",
+        "explanation": "Ao retirar a lâmpada do bocal, o metal do soquete se separou. Sem um caminho metálico contínuo de ponta a ponta, a eletricidade não consegue dar a volta completa."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno moveu a lâmpada muito pouco sem tirá-la do contato metálico",
+          "feedback": {
+            "title": "Ainda encostada",
+            "explanation": "Observe se as partes de metal da lâmpada ainda estão encostadas no bocal. O circuito só se abre quando o metal perde completamente o contato."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Puxe um pouco mais",
+        "explanation": "Arraste a lâmpada totalmente para fora da base preta para abrir o circuito."
+      }
+    },
+    {
+      "step_id": "step-2-por-que-apagou",
+      "pedagogical_intent": "Desconstruir a ideia errônea de que a eletricidade 'sai da pilha e para na lâmpada retirada', consolidando a noção de que o fluxo depende da volta completa simultânea.",
+      "why_this_mechanic": "A múltipla escolha força o confronto reflexivo entre modelos mentais comuns (a corrente como água parada vs corrente como ciclo contínuo).",
+      "step_type": "multiple_choice",
+      "title": "O mistério da vizinha apagada",
+      "hook": "A lâmpada da direita estava perfeita e bem conectada. Por que ela também apagou na mesma hora?",
+      "instruction": "Escolha a explicação que melhor descreve o que ocorreu no circuito.",
+      "initial_state_description": "Diagrama do circuito anterior com a lâmpada da esquerda fora do bocal e a lâmpada da direita completamente apagada no seu lugar.",
+      "svg_specification": "viewBox='0 0 500 240'. Ilustração do circuito aberto: a pilha à esquerda, fios azuis, um bocal vazio com a lâmpada flutuando logo acima, e o segundo bocal com a lâmpada encaixada, mas com o filamento escuro e sem halo de luz.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Porque a pilha descarregou totalmente no exato momento em que você puxou a lâmpada."
+        },
+        {
+          "id": "opt-2",
+          "label": "Porque as cargas só circulam quando existe um caminho contínuo fechado do início ao fim."
+        },
+        {
+          "id": "opt-3",
+          "label": "Porque a eletricidade só viaja até o primeiro bocal e fica presa lá dentro."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selected_option == 'opt-2'",
+      "correct_feedback": {
+        "title": "Pensamento certeiro",
+        "explanation": "A eletricidade não anda como água que escorre até encontrar um buraco e para. Ela se comporta como uma corrente de bicicleta: se um elo se quebra, toda a corrente para de girar ao mesmo tempo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno selecionou que a pilha descarregou",
+          "feedback": {
+            "title": "Verifique a fonte",
+            "explanation": "A pilha continua cheia de energia química guardada. Se você recolocar a lâmpada de volta no lugar, o que você acha que vai acontecer?"
+          }
+        },
+        {
+          "condition_description": "aluno selecionou que a eletricidade fica presa no bocal",
+          "feedback": {
+            "title": "Pense no ciclo",
+            "explanation": "Lembre-se de que a eletricidade só se desloca quando há um caminho livre para ir de um polo da pilha até o outro polo."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reflita sobre o caminho",
+        "explanation": "Pense no circuito como uma pista de corrida fechada. O que acontece com os carros em fila se a única ponte da pista for levantada?"
+      }
+    },
+    {
+      "step_id": "step-3-testando-tres-lampadas",
+      "pedagogical_intent": "Comprovar indutivamente que a posição da lâmpada desconectada (início, meio ou fim da fila) não altera o resultado final.",
+      "why_this_mechanic": "Poder escolher qualquer uma das três lâmpadas para retirar permite ao aluno testar hipóteses espontâneas de que a ordem das lâmpadas poderia proteger alguma delas.",
+      "step_type": "svg_interactive",
+      "title": "Fila com três lâmpadas",
+      "hook": "E se a fila tiver três lâmpadas e você tirar justamente a lâmpada do meio?",
+      "instruction": "Clique e puxe a lâmpada central (B) para fora do bocal e observe o efeito nas lâmpadas A e C.",
+      "initial_state_description": "Três lâmpadas (A, B e C) acesas em série em um trilho circular, brilhando moderadamente.",
+      "svg_specification": "viewBox='0 0 500 320'. Três bocais identificados como 'A', 'B' e 'C' alinhados em série com uma pilha de 3V. Três lâmpadas acesas com brilho amarelado. A lâmpada 'B' no centro possui manípulo vertical permitindo ser arrastada para cima.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "lamp_b_y <= 80",
+      "correct_feedback": {
+        "title": "Efeito dominó imediato",
+        "explanation": "Não importa se a lâmpada retirada está no começo, no meio ou no fim da fila. Como só há um único trilho, tirar qualquer uma delas abre o circuito inteiro."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno arrastou a lâmpada mas soltou de volta no bocal",
+          "feedback": {
+            "title": "Mantenha fora do bocal",
+            "explanation": "Deixe a lâmpada B afastada do suporte para manter o circuito aberto e verificar o que ocorre com as outras."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Abra o contato central",
+        "explanation": "Puxe a lâmpada B para cima até que ela saia completamente do bocal."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-o-trilho-unico",
+      "pedagogical_intent": "Formalizar conceitualmente a regra de ouro do circuito em série: dependência mútua absoluta devido ao caminho exclusivo.",
+      "why_this_mechanic": "Uma tela conceitual com ilustração clara sintetiza as duas experiências manuais anteriores, consolidando a representação mental antes do desafio prático.",
+      "step_type": "conceptual_screen",
+      "title": "A regra de ouro da fila indiana",
+      "hook": "Em um circuito em série, todas as lâmpadas compartilham o mesmo e único trajeto.",
+      "instruction": "Uma lâmpada apagada ou retirada age exatamente como um interruptor aberto no meio da pista.",
+      "initial_state_description": "Ilustração esquemática comparando um trem em trilho único sem desvio a um circuito em série com um vão aberto.",
+      "svg_specification": "viewBox='0 0 500 280'. Estilo visual elegante e limpo. No topo, uma analogia visual de uma ferrovia com um trilho interrompido por onde um trem de carga não consegue passar. Abaixo, o circuito elétrico equivalente mostrando a pilha, a fiação contínua é um vão de ar onde a corrente é zero, com setas pontilhadas interrompidas indicando que o fluxo parou por completo.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "true",
+      "correct_feedback": {
+        "title": "Tudo conectado",
+        "explanation": "Esse comportamento de dependência total é a principal marca de qualquer circuito em série."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Continue explorando",
+        "explanation": "Avance para aplicar esse princípio em um problema real do dia a dia."
+      }
+    },
+    {
+      "step_id": "step-5-o-enigma-do-pisca-pisca",
+      "pedagogical_intent": "Transferir o conceito abstrato da quebra de circuito para um caso clássico da vida real (as luzinhas antigas de árvore de Natal).",
+      "why_this_mechanic": "O clique direto na lâmpada defeituosa desafia o estudante a localizar a origem física do problema em uma cadeia com múltiplos elementos.",
+      "step_type": "hotspot_click",
+      "title": "O mistério do pisca-pisca",
+      "hook": "Uma corda com cinco luzinhas de Natal em série parou de funcionar do nada. Todas estão apagadas!",
+      "instruction": "Inspecione as lâmpadas e clique na lâmpada cujo filamento interno está queimado e rompido.",
+      "initial_state_description": "Cinco lâmpadas em fila conectadas por um fio verde escuro. Quatro possuem o pequeno filamento metálico intacto, mas a quarta lâmpada tem um pequeno corte visível no fio interno.",
+      "svg_specification": "viewBox='0 0 520 260'. Cinco pequenas lâmpadas transparentes numeradas de 1 a 5, dispostas ao longo de um fio verde contínuo ligado a uma tomada. O zoom nas lâmpadas revela o interior: as lâmpadas 1, 2, 3 e 5 têm pequenos filamentos metálicos inteiros em forma de U. A lâmpada 4 tem uma quebra nítida no meio do filamento, criando um vão aberto de 2 milímetros. As cinco lâmpadas funcionam como áreas clicáveis.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "clicked_target == 'lamp-4'",
+      "correct_feedback": {
+        "title": "Culpada encontrada",
+        "explanation": "Quando o filamento da lâmpada queima, ele se parte por dentro. Isso cria uma barreira de ar invisível que corta o caminho da corrente para todas as outras lâmpadas da fila!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno clicou na lâmpada 1 pensando que o problema sempre começa no início",
+          "feedback": {
+            "title": "Olhe bem de perto",
+            "explanation": "Observe o filamento metálico curvado dentro de cada vidrinho. Na lâmpada 1 ele ainda está inteiro."
+          }
+        },
+        {
+          "condition_description": "aluno clicou na lâmpada 5",
+          "feedback": {
+            "title": "Filamento intacto",
+            "explanation": "O araminho dessa lâmpada está perfeito. Procure a lâmpada que tem uma quebra no meio do filamento."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Inspecione os detalhes",
+        "explanation": "Procure a lâmpada que tem uma falha visível no pequeno arame interior por onde a eletricidade deveria passar."
+      }
+    },
+    {
+      "step_id": "step-6-conclusao-reflexiva",
+      "pedagogical_intent": "Generalizar a propriedade de interrupção total em circuitos em série para qualquer número de componentes.",
+      "why_this_mechanic": "A pergunta reflexiva de conclusão avalia se o aluno consolidou a regra lógica geral antes de avançar para circuitos com caminhos alternativos.",
+      "step_type": "multiple_choice",
+      "title": "Conectando as ideias",
+      "hook": "Se uma sala de aula tivesse todas as suas 10 lâmpadas ligadas em série em um único fio, o que aconteceria se uma delas queimasse durante a aula?",
+      "instruction": "Selecione a consequência correta dessa ligação.",
+      "initial_state_description": "Ilustração conceitual de uma sala com dez luminárias de teto alinhadas em um mesmo fio elétrico.",
+      "svg_specification": "viewBox='0 0 500 240'. Ilustração estilizada do teto de uma sala de aula vista em perspectiva. Dez luminárias redondas conectadas por uma única linha elétrica que percorre o teto em zigue-zague. Uma delas pisca com um pequeno 'X' vermelho indicando que queimou.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Apenas as lâmpadas que vêm depois da lâmpada queimada ficariam no escuro."
+        },
+        {
+          "id": "opt-2",
+          "label": "Todas as 10 lâmpadas da sala apagariam instantaneamente."
+        },
+        {
+          "id": "opt-3",
+          "label": "As outras 9 lâmpadas continuariam acesas e brilhariam ainda mais forte."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selected_option == 'opt-2'",
+      "correct_feedback": {
+        "title": "Conclusão brilhante",
+        "explanation": "Exatamente! Como todas dependem do mesmo fio contínuo, a queima de uma única lâmpada corta a passagem da corrente para o circuito inteiro. É por isso que as casas e escolas não usam circuitos em série na iluminação!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno selecionou que apenas as que vêm depois apagariam",
+          "feedback": {
+            "title": "Pense no circuito completo",
+            "explanation": "Lembre-se de que as cargas elétricas precisam conseguir voltar para o outro lado da fonte. Se o caminho se quebra no meio, ninguém consegue se mover em nenhuma parte do trajeto."
+          }
+        },
+        {
+          "condition_description": "aluno selecionou que as outras brilhariam mais forte",
+          "feedback": {
+            "title": "Onde está o caminho?",
+            "explanation": "Para brilhar, a lâmpada precisa que a corrente passe por ela. Se o fio está aberto, a corrente cai imediatamente para zero."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Lembre-se da fila",
+        "explanation": "Pense na regra fundamental que você acabou de testar nas etapas anteriores: romper uma parte é parar o circuito inteiro."
+      }
+    }
+  ]
+}

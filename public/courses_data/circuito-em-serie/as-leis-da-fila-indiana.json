@@ -1,0 +1,233 @@
+{
+  "lesson_id": "as-leis-da-fila-indiana",
+  "title": "As Regras da Fila Indiana",
+  "description": "Descubra como o fluxo de cargas e o empurrão da pilha se comportam em uma fila indiana, organizando de vez as duas grandes regras do circuito em série.",
+  "steps": [
+    {
+      "step_id": "medindo-o-fluxo-na-fila",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "svg_interactive",
+      "title": "O fluxo em cada trecho",
+      "hook": "Se todas as cargas marcham pelo mesmo fio estreito, será que o fluxo diminui depois de atravessar a primeira lâmpada?",
+      "instruction": "Arraste o medidor de fluxo para os três pontos indicados no fio (A, B e C) para registrar quantas cargas passam por segundo em cada lugar.",
+      "initial_state_description": "O circuito exibe uma pilha ligada a duas lâmpadas em fila indiana. O sensor móvel de corrente está estacionado fora do fio, na posição neutra de espera. Três marcadores discretos (A: antes da primeira lâmpada, B: entre as lâmpadas, C: após a segunda lâmpada) aguardam o encaixe do sensor.",
+      "svg_specification": "viewBox 0 0 500 320. Circuito retangular fechado em linha sólida cinza-escura (#334155). No lado esquerdo, uma pilha cilíndrica de 6 volts. Na linha superior, duas lâmpadas idênticas acesas com brilho moderado e cor âmbar suave (#f59e0b). Ao longo do fio, pequenos pontos azuis (#3b82f6) movem-se em velocidade constante representando as cargas. No canto inferior direito, há uma ferramenta móvel em formato de pinça de teste com visor digital (#0f172a). Três alvos tracejados cinza-claros marcam os pontos A, B e C. O estudante arrasta a pinça diretamente sobre cada ponto. Ao encaixar no ponto A, o visor mostra 0,5 A; no ponto B, mostra 0,5 A; no ponto C, mostra 0,5 A.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sensor_position_visited == ['A', 'B', 'C'] && student_confirmed == true",
+      "correct_feedback": {
+        "title": "Fluxo constante em toda a marcha",
+        "explanation": "Como existe apenas um único caminho sem desvios, cada carga que sai da pilha precisa passar por cada trecho na mesma cadência. As lâmpadas dificultam o tráfego geral, mas não engolem cargas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante testou apenas um ponto antes de confirmar",
+          "feedback": {
+            "title": "Compare os outros trechos",
+            "explanation": "Para ter certeza de que o ritmo não muda após o primeiro obstáculo, posicione o medidor também entre as lâmpadas e depois delas."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Investigue todos os pontos",
+        "explanation": "Arraste o medidor para os pontos A, B e C para checar se o número de cargas por segundo varia ou continua o mesmo ao longo do caminho."
+      }
+    },
+    {
+      "step_id": "a-corrente-se-gasta",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "multiple_choice",
+      "title": "O mistério da fila em movimento",
+      "hook": "Muita gente imagina que a primeira lâmpada consome a corrente e deixa menos sobras para a segunda. O que realmente acontece?",
+      "instruction": "Com base no que você acabou de medir com o sensor, escolha a explicação que descreve corretamente o fluxo de cargas na fila.",
+      "initial_state_description": "Quatro opções de múltipla escolha são apresentadas, sem nenhuma pré-selecionada.",
+      "svg_specification": "viewBox 0 0 500 220. Ilustração em estilo editorial flat de uma fileira ordenada de caminhantes azuis atravessando duas pontes estreitas de madeira, mantendo a mesma distância e o mesmo passo antes, entre e depois das pontes.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A corrente vai aumentando conforme avança pelo fio, porque as cargas ganham velocidade ao descer o circuito."
+        },
+        {
+          "id": "opt-2",
+          "label": "A primeira lâmpada consome a maior parte da corrente, entregando apenas uma fração fraca para a segunda."
+        },
+        {
+          "id": "opt-3",
+          "label": "A corrente no meio do circuito é zero, pois as duas lâmpadas se anulam mutuamente."
+        },
+        {
+          "id": "opt-4",
+          "label": "A corrente é rigorosamente a mesma em todos os pontos do fio, pois as cargas apenas circulam sem sumir."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selected_option == 'opt-4'",
+      "correct_feedback": {
+        "title": "Primeira regra de ouro dominada",
+        "explanation": "Em um circuito em série, a corrente é uma só para todo mundo. As cargas funcionam como elos de uma corrente de bicicleta: se um elo avança um centímetro, todos os outros avançam exatamente o mesmo centímetro."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selected_option == 'opt-2'",
+          "feedback": {
+            "title": "Atenção ao que realmente é consumido",
+            "explanation": "Pense nas pessoas em uma fila de catraca: a catraca cansa as pessoas, mas nenhuma pessoa desaparece no caminho. O que se gasta é a energia do empurrão, não a quantidade de cargas que marcham."
+          }
+        },
+        {
+          "condition_description": "selected_option == 'opt-1'",
+          "feedback": {
+            "title": "Lembre-se do tráfego em fila",
+            "explanation": "Se as cargas do final andassem mais rápido que as do começo, abriria um vácuo no fio. Em um circuito fechado, o ritmo se ajusta por igual em todo o trajeto."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Relembre o medidor anterior",
+        "explanation": "O visor digital mostrou números diferentes nos pontos A, B e C ou o mesmo valor em todos eles?"
+      }
+    },
+    {
+      "step_id": "dividindo-o-empurrao-total",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "svg_interactive",
+      "title": "Medindo o empurrão em cada lâmpada",
+      "hook": "Se as cargas não somem no caminho, o que afinal a pilha entrega e como isso é dividido?",
+      "instruction": "Encaixe os terminais do voltímetro nas extremidades da Pilha, depois na Lâmpada 1 e na Lâmpada 2 para descobrir como o empurrão se distribui.",
+      "initial_state_description": "O circuito mostra uma pilha de 6 volts alimentando duas lâmpadas idênticas. O voltímetro digital tem duas pontas móveis posicionadas no suporte neutro. Três botões de seleção de medição permitem guiar as pontas para: Pilha Inteira, Lâmpada 1 ou Lâmpada 2.",
+      "svg_specification": "viewBox 0 0 500 320. Fundo neutro (#f8fafc). Circuito com trilho retangular superior e inferior. Pilha no ramo esquerdo com etiqueta de 6 V. Duas lâmpadas de mesma resistência dispostas no ramo superior. Um voltímetro elegante com tela digital grande ao centro (#0f172a com dígitos amarelos brilhantes). O usuário toca no par de contatos que deseja testar: ao medir a pilha, lê-se 6,0 V; ao medir a lâmpada 1, lê-se 3,0 V; ao medir a lâmpada 2, lê-se 3,0 V.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "has_measured_battery == true && has_measured_lamp1 == true && has_measured_lamp2 == true",
+      "correct_feedback": {
+        "title": "A conta fecha com precisão",
+        "explanation": "A pilha ofereceu um empurrão total de 6 volts. Como as lâmpadas oferecem a mesma dificuldade, cada uma ficou com 3 volts. Somando 3 volts mais 3 volts, temos exatamente os 6 volts entregues pela fonte."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante mediu apenas a pilha",
+          "feedback": {
+            "title": "Falta medir as lâmpadas",
+            "explanation": "Você já viu quanto a pilha empurra no total. Agora confira quanto desse empurrão fica com a lâmpada 1 e quanto fica com a lâmpada 2."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Complete todas as medições",
+        "explanation": "Toque nas três regiões para comparar o empurrão total da pilha com os empurrões individuais nas duas lâmpadas."
+      }
+    },
+    {
+      "step_id": "adicionando-mais-uma-fatia",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "before_after_slider",
+      "title": "O que muda com três lâmpadas?",
+      "hook": "Se o empurrão total da pilha precisa ser compartilhado entre todos os obstáculos do caminho, o que acontece quando a fila ganha mais um integrante?",
+      "instruction": "Arraste o controle deslizante para comparar o circuito de 2 lâmpadas com o circuito de 3 lâmpadas e observe como a tensão em cada uma se adapta.",
+      "initial_state_description": "O controle deslizante está na posição inicial (Antes: 2 lâmpadas com 3 V cada em uma pilha de 6 V). Ao arrastar para a direita (Depois), uma terceira lâmpada idêntica é inserida no mesmo fio, fazendo com que cada uma passe a receber 2 V da mesma pilha de 6 V.",
+      "svg_specification": "viewBox 0 0 500 320. Painel dividido com controle deslizante horizontal central. No estado 'Antes': 2 lâmpadas acesas com brilho médio, cada uma com etiqueta de 3 V sob a pilha de 6 V (3 V + 3 V = 6 V). No estado 'Depois': 3 lâmpadas em fila, agora com brilho mais suave, cada uma exibindo etiqueta de 2 V (2 V + 2 V + 2 V = 6 V). Os medidores mostram claramente a soma sempre igual ao total da pilha.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slider_position >= 0.95",
+      "correct_feedback": {
+        "title": "Segunda regra de ouro comprovada",
+        "explanation": "O empurrão total nunca se multiplica: ele se reparte. Quanto mais lâmpadas na fila, menor é a fatia de empurrão que sobra para cada uma, mantendo a soma sempre igual ao valor total da fonte."
+      },
+      "common_errors": [
+        {
+          "condition_description": "slider_position < 0.95",
+          "feedback": {
+            "title": "Mova até o final",
+            "explanation": "Deslize o controle completamente para o lado 'Depois' para enxergar como as três lâmpadas repartem a força da pilha."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Explore a comparação",
+        "explanation": "Arraste o marcador para comparar como a mesma energia da pilha é fatiada entre 2 ou 3 lâmpadas em fila."
+      }
+    },
+    {
+      "step_id": "as-duas-regras-de-ouro",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "categorize_buckets",
+      "title": "Separando o fluxo e o empurrão",
+      "hook": "Agora que você investigou as duas grandezas com as próprias mãos, vamos organizar as regras fundamentais do circuito em série.",
+      "instruction": "Arraste cada afirmação para o seu respectivo balde conceitual: 'Regra da Corrente' ou 'Regra da Tensão (Empurrão)'.",
+      "initial_state_description": "Quatro cartões desordenados na parte inferior da tela é dois recipientes identificados no topo: 'Regra da Corrente' e 'Regra da Tensão'.",
+      "svg_specification": "viewBox 0 0 500 320. Dois baldes retangulares estilizados no topo com bordas suaves: Balde A em azul-celeste (#0284c7, Regra da Corrente) e Balde B em âmbar (#d97706, Regra da Tensão). Na parte inferior, quatro cartões arrastáveis com texto legível sobre fundo cinza-claro (#f1f5f9).",
+      "interaction_options": [
+        {
+          "id": "card-1",
+          "label": "Tem rigorosamente o mesmo valor em todos os pontos do fio"
+        },
+        {
+          "id": "card-2",
+          "label": "O valor total da pilha é dividido entre as lâmpadas do caminho"
+        },
+        {
+          "id": "card-3",
+          "label": "A soma das partes individuais é igual ao total fornecido pela pilha"
+        },
+        {
+          "id": "card-4",
+          "label": "Não diminui e nem se desgasta ao atravessar uma lâmpada"
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "bucket_corrente == ['card-1', 'card-4'] && bucket_tensao == ['card-2', 'card-3']",
+      "correct_feedback": {
+        "title": "Organização mental impecável",
+        "explanation": "Você separou perfeitamente: a corrente é o fluxo de cargas que se mantém idêntico por todo o trilho fechado, enquanto a tensão é a energia do empurrão que é compartilhada entre os obstáculos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "bucket_corrente contendo 'card-2' ou 'card-3'",
+          "feedback": {
+            "title": "Cuidado com o que se divide",
+            "explanation": "Lembre-se das medições no início da lição: foi o número de cargas que se dividiu ou foi o empurrão em volts de cada lâmpada?"
+          }
+        },
+        {
+          "condition_description": "bucket_tensao contendo 'card-1' ou 'card-4'",
+          "feedback": {
+            "title": "Verifique o que é constante",
+            "explanation": "Quando medimos a lâmpada sozinha, ela tinha os mesmos 6 volts da pilha ou ficou apenas com um pedaço desse empurrão?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise os baldes",
+        "explanation": "Coloque nos baldes azuis tudo o que fala da marcha de cargas (corrente) e nos baldes âmbar tudo o que fala do empurrão repartido (tensão)."
+      }
+    },
+    {
+      "step_id": "sintese-das-regras-da-fila",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "conceptual_screen",
+      "title": "As Duas Leis da Fila Indiana",
+      "hook": "Toda vez que você olhar para componentes enfileirados no mesmo trilho, duas certezas absolutas sempre valerão.",
+      "instruction": "Guarde este resumo visual como sua bússola para analisar qualquer circuito em série com clareza e rapidez.",
+      "initial_state_description": "Painel de síntese conceitual com infográfico visual em estilo editorial flat reunindo a Regra do Fluxo Único e a Regra do Empurrão Dividido.",
+      "svg_specification": "viewBox 0 0 500 320. Diagrama editorial flat com duas colunas simétricas sobre fundo claro (#f8fafc). Coluna esquerda em tom azul (#e0f2fe com contorno #0284c7): ícone de uma fila indiana contínua com setas circulares indicando 'Corrente Única (I total = I1 = I2)'. Coluna direita em tom âmbar (#fef3c7 com contorno #d97706): ícone de uma barra de energia dividida em dois blocos somados indicando 'Empurrão Dividido (V total = V1 + V2)'. No rodapé, um circuito compacto ilustra a pilha alimentando as duas lâmpadas em harmonia.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "true",
+      "correct_feedback": {
+        "title": "Missão cumprida com maestria",
+        "explanation": "Você agora domina as leis fundamentais da fila indiana: mesma corrente para todos e empurrão compartilhado entre as partes."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Excelente progresso",
+        "explanation": "Pronto para aplicar essas regras nos próximos desafios de circuitos."
+      }
+    }
+  ]
+}

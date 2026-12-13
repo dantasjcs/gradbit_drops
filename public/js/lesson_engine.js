@@ -16,19 +16,48 @@ class LessonEngine {
     // Inicializa a telemetria
     this.telemetry = new LessonTelemetry(lessonModule.courseId, lessonModule.lessonId);
 
-    // Helpers injetados para cada passo
-    this.helpers = {
-      playSound: (type) => {
-        if (!window.audioEngine) return;
-        if (type === 'click') window.audioEngine.playClick();
-        else if (type === 'correct') window.audioEngine.playCorrect();
-        else if (type === 'error') window.audioEngine.playError();
-        else if (type === 'grab') window.audioEngine.playGrab();
-        else if (type === 'release') window.audioEngine.playRelease();
-        else if (type === 'snap') window.audioEngine.playSnap();
-        else if (type === 'tick') window.audioEngine.playStepTick();
-      }
+    // Helpers unificados injetados para cada passo (Áudio + Física de Interação)
+    const basePlaySound = (type) => {
+      if (!window.audioEngine) return;
+      if (type === 'click') window.audioEngine.playClick();
+      else if (type === 'correct') window.audioEngine.playCorrect();
+      else if (type === 'error') window.audioEngine.playError();
+      else if (type === 'grab') window.audioEngine.playGrab();
+      else if (type === 'release') window.audioEngine.playRelease();
+      else if (type === 'snap') window.audioEngine.playSnap();
+      else if (type === 'tick') window.audioEngine.playStepTick();
     };
+
+    const ih = (typeof window !== 'undefined' && window.InteractionHelpers) ? window.InteractionHelpers : {};
+
+    this.helpers = {
+      playSound: basePlaySound,
+      getSVGPoint: (svg, e) => ih.getSVGPoint ? ih.getSVGPoint(svg, e) : { x: 0, y: 0 },
+      makeDraggable: (el, opts) => ih.makeDraggable ? ih.makeDraggable(el, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      makeSVGSlider: (el, opts) => ih.makeSVGSlider ? ih.makeSVGSlider(el, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      setupMultiSelect: (cards, opts) => ih.setupMultiSelect ? ih.setupMultiSelect(cards, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      setupBuckets: (container, opts) => ih.setupBuckets ? ih.setupBuckets(container, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      setupOrderList: (container, opts) => ih.setupOrderList ? ih.setupOrderList(container, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      setupDragMatch: (container, opts) => ih.setupDragMatch ? ih.setupDragMatch(container, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      setupBeforeAfter: (container, opts) => ih.setupBeforeAfter ? ih.setupBeforeAfter(container, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      setupFormulaBuilder: (container, opts) => ih.setupFormulaBuilder ? ih.setupFormulaBuilder(container, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      setupHotspots: (svg, opts) => ih.setupHotspots ? ih.setupHotspots(svg, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      setupTapToShade: (els, opts) => ih.setupTapToShade ? ih.setupTapToShade(els, Object.assign({ playSound: basePlaySound }, opts)) : null,
+      renderDeclarativeStep: (...args) => ih.renderDeclarativeStep ? ih.renderDeclarativeStep(...args) : null
+    };
+
+    // Repassa dinamicamente quaisquer novos helpers disponíveis
+    Object.keys(ih).forEach(key => {
+      if (typeof ih[key] === 'function' && !this.helpers[key]) {
+        this.helpers[key] = (...args) => {
+          const last = args[args.length - 1];
+          if (last && typeof last === 'object' && !Array.isArray(last) && !(last instanceof Element)) {
+            if (!last.playSound) last.playSound = basePlaySound;
+          }
+          return ih[key](...args);
+        };
+      }
+    });
 
     this.initDOM();
     this.loadStep(0);
@@ -285,7 +314,9 @@ class LessonEngine {
         this.currentState = { ...this.currentState, ...newState };
       };
 
-      if (typeof step.render === 'function') {
+      if (step.declarativeConfig && typeof this.helpers.renderDeclarativeStep === 'function') {
+        this.helpers.renderDeclarativeStep(step.stepType, step.declarativeConfig, viewport, this.currentState, onInteractCallback, this.helpers);
+      } else if (typeof step.render === 'function') {
         step.render(viewport, this.currentState, onInteractCallback, this.helpers);
       }
 
