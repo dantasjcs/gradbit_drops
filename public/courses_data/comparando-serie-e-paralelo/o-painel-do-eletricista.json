@@ -1,0 +1,216 @@
+{
+  "lesson_id": "o-painel-do-eletricista",
+  "title": "O Painel do Eletricista",
+  "description": "Descubra e organize as regras de ouro que governam a corrente, a tensão e a resistência em qualquer circuito elétrico.",
+  "steps": [
+    {
+      "step_id": "step-1-o-fluxo-no-caminho-unico",
+      "pedagogical_intent": "Construir a intuição fundamental de que em um circuito em série a corrente elétrica não tem atalhos e é rigorosamente a mesma em todos os pontos do fio condutor.",
+      "why_this_mechanic": "Arrastar uma sonda amperímetro ao longo de diferentes trechos do circuito em série permite ao estudante constatar com as próprias mãos que nenhum elétron se perde no trajeto, fixando a conservação do fluxo antes de qualquer formalização teórica.",
+      "step_type": "svg_interactive",
+      "title": "A corrente no caminho único",
+      "hook": "Quando a eletricidade tem apenas uma trilha para seguir, para onde vão as cargas?",
+      "instruction": "Arraste o medidor de corrente para a posição indicada logo após a segunda lâmpada para medir o fluxo que sai dela.",
+      "initial_state_description": "O medidor está desacoplado na bancada marcando 0 A. O circuito tem uma pilha de 9 V ligada em série a duas lâmpadas idênticas. Há três posições de medição: ponto A (antes da primeira lâmpada, mostrando 1,5 A), ponto B (entre as lâmpadas) e ponto C (após a segunda lâmpada, desocupado).",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro. Desenho em estilo limpo: à esquerda, uma pilha cilíndrica de 9 V conectada por fios azuis contínuos a duas lâmpadas em série no topo. Uma sonda móvel retangular com mostrador digital pode ser arrastada diretamente pelo usuário até três soquetes circulares (A, B e C). O ponto C possui um anel cinza discreto de encaixe magnético. Ao encaixar a sonda no ponto C, o display exibe '1,5 A'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "meterPosition === 'socket-C'",
+      "correct_feedback": {
+        "title": "Fluxo contínuo confirmado",
+        "explanation": "Como existe apenas um caminho fechado, toda carga que parte da pilha precisa atravessar cada uma das lâmpadas. A corrente elétrica é idêntica em qualquer ponto de uma ligação em série."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante solta a sonda fora do ponto C ou retorna para o ponto A já medido.",
+          "feedback": {
+            "title": "Observe o final da fila",
+            "explanation": "Queremos verificar o que acontece depois da segunda lâmpada. O que você espera encontrar no mostrador se nenhuma carga puder escapar pelo caminho?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Posicione o medidor",
+        "explanation": "Encaixe a sonda na abertura logo após a segunda lâmpada para registrar o valor da corrente naquele trecho."
+      }
+    },
+    {
+      "step_id": "step-2-divisao-nas-encruzilhadas",
+      "pedagogical_intent": "Compreender que em ligações em paralelo o fluxo principal se divide nas bifurcações e que a soma dos ramos equivale à corrente total fornecida pela fonte.",
+      "why_this_mechanic": "Um circuito interativo com chaves de ramos paralelas permite que o estudante veja a corrente total subir e descer conforme novos caminhos são abertos, experimentando a soma dos fluxos de forma prática e imediata.",
+      "step_type": "svg_interactive",
+      "title": "Bifurcações e divisão de fluxo",
+      "hook": "E se a corrente encontrar duas pontes paralelas para atravessar o rio?",
+      "instruction": "Feche a segunda chave para abrir um novo caminho paralelo e observe o que acontece com a corrente total que sai da bateria.",
+      "initial_state_description": "Circuito em paralelo alimentado por bateria. O ramo 1 está fechado com uma lâmpada acesa consumindo 2 A, e o amperímetro principal na bateria indica 2 A. O ramo 2 está com a chave aberta (desconectada) e sua lâmpada apagada.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro. Mostra uma bateria de 12 V na esquerda conectada a um nó que se divide em dois trilhos horizontais paralelos. O trilho superior tem uma lâmpada acesa. O trilho inferior tem uma chave de alavanca interativa aberta com manípulo móvel. No tronco principal da bateria há um mostrador digital de corrente total. Ao puxar o manípulo e fechar o contato, a segunda lâmpada acende e o mostrador do tronco passa para 4 A.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switchBranch2 === true",
+      "correct_feedback": {
+        "title": "Caminhos que somam forças",
+        "explanation": "Cada novo caminho aberto em paralelo oferece uma passagem a mais para os elétrons. A corrente total que sai da fonte é a soma das correntes individuais de cada ramal."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante clica na bateria ou tenta reabrir o ramo 1 que já estava funcionando.",
+          "feedback": {
+            "title": "Procure a alavanca aberta",
+            "explanation": "Para criar a bifurcação paralela, precisamos conectar o segundo ramo tocando diretamente na chave aberta."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Feche o circuito paralelo",
+        "explanation": "Mova a alavanca da chave inferior para conectar o segundo ramo e registrar a resposta da corrente total."
+      }
+    },
+    {
+      "step_id": "step-3-o-empurrao-repartido-ou-inteiro",
+      "pedagogical_intent": "Construir a distinção essencial de tensão: em série o empurrão da bateria é compartilhado entre as cargas, enquanto em paralelo cada aparelho recebe o empurrão total da fonte.",
+      "why_this_mechanic": "Um controle deslizante comparador antes/depois coloca frente a frente os dois tipos de ligação alimentados pela mesma pilha de 12 V, permitindo ao aluno inspecionar visualmente a tensão em cada lâmpada sem sobrecarga cognitiva.",
+      "step_type": "before_after_slider",
+      "title": "O empurrão elétrico em cada lâmpada",
+      "hook": "A mesma bateria de 12 V pode empurrar as lâmpadas com intensidades bem diferentes.",
+      "instruction": "Deslize o comparador para contrastar a tensão recebida por cada lâmpada no circuito em série e no circuito em paralelo.",
+      "initial_state_description": "A tela inicia com a divisória centralizada. O lado esquerdo exibe o circuito em série com 12 V divididos em 6 V para cada lâmpada. O lado direito exibe o circuito em paralelo com 12 V integrais em ambas as lâmpadas.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro. No lado esquerdo (Série): bateria de 12 V ligada a duas lâmpadas em fila; voltímetros sobre cada lâmpada marcam '6 V' e as lâmpadas têm brilho suave. No lado direito (Paralelo): bateria de 12 V conectada em ramos independentes; voltímetros sobre cada lâmpada marcam '12 V' e o brilho é muito mais intenso. Uma linha vertical com alça circular permite arrastar a cortina divisória horizontalmente de 0% a 100%.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderPosition >= 0.8 || sliderPosition <= 0.2",
+      "correct_feedback": {
+        "title": "Regra da tensão decifrada",
+        "explanation": "Em série, a energia da fonte precisa ser repartida entre os obstáculos ao longo do caminho (6 V + 6 V = 12 V). Em paralelo, como cada lâmpada está ligada diretamente aos dois polos da bateria, todas recebem os 12 V completos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante clica em verificar sem mover o controle deslizante.",
+          "feedback": {
+            "title": "Explore a comparação",
+            "explanation": "Arraste a linha divisória para inspecionar com atenção as leituras de voltagem de cada modelo antes de confirmar."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Mova o controle deslizante",
+        "explanation": "Deslize a cortina lateralmente para visualizar a diferença de tensão entre as duas montagens."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-das-regras-de-ouro",
+      "pedagogical_intent": "Formalizar conceitualmente as quatro regras cardeais de corrente e tensão para conexões em série e paralelo de forma visual e memorável.",
+      "why_this_mechanic": "Após experimentar o comportamento físico nos passos anteriores, uma tela conceitual com esquema gráfico editorial limpo fixa o modelo mental definitivo que servirá de guia para qualquer análise elétrica.",
+      "step_type": "conceptual_screen",
+      "title": "O mapa mental do eletricista",
+      "hook": "Dois caminhos, duas lógicas: todo circuito do mundo obedece a essas regras de convivência.",
+      "instruction": "Observe o quadro-resumo com o comportamento da corrente e da tensão em cada arranjo.",
+      "initial_state_description": "Tela conceitual com infográfico comparativo claro estruturado em dois blocos paralelos (Série vs Paralelo).",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro neutro. Dois cartões retangulares arredondados lado a lado: Bloco 1 (Azul Ardósia) intitulado 'Ligação em Série' com dois ícones: uma linha contínua ('Corrente: igual em tudo') e uma régua repartida ('Tensão: divide-se entre as peças'). Bloco 2 (Azul Cobalto) intitulado 'Ligação em Paralelo' com dois ícones: setas bifurcadas ('Corrente: divide-se nos ramos') e duas barras de mesmo nível ('Tensão: igual em todos os ramos').",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Princípios fundamentais consolidados",
+        "explanation": "Guardar essa simetria é o grande segredo da elétrica: o que é igual em série (a corrente) se divide em paralelo; o que se divide em série (a tensão) é igual em paralelo."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Revise o quadro",
+        "explanation": "Análise a oposição entre corrente e tensão nas duas colunas antes de prosseguir."
+      }
+    },
+    {
+      "step_id": "step-5-pareamento-das-regras",
+      "pedagogical_intent": "Consolidar ativamente a associação entre o tipo de circuito e o comportamento físico das grandezas elétricas sem ambiguidades.",
+      "why_this_mechanic": "O pareamento tátil (drag_match) exige que o aluno processe ativamente a relação entre configuração e grandeza, convertendo a leitura passiva em discernimento categórico prático.",
+      "step_type": "drag_match",
+      "title": "Organizando as leis no painel",
+      "hook": "Coloque cada regra de ouro no seu devido compartimento antes de acionar a rede.",
+      "instruction": "Arraste cada comportamento elétrico até a conexão correspondente ou toque no cartão e depois no seu par.",
+      "initial_state_description": "Três cartões de comportamento embaralhados na bandeja inferior aguardando correspondência com os slots de classificação.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slot-1 === card-corrente-serie && slot-2 === card-tensao-paralelo && slot-3 === card-tensao-serie",
+      "correct_feedback": {
+        "title": "Regras perfeitamente emparelhadas",
+        "explanation": "Você associou com exatidão: corrente única no caminho em série, tensão total e idêntica em cada ramal paralelo e soma de degraus de tensão na fila em série."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante confunde a tensão em paralelo com divisão de voltagem.",
+          "feedback": {
+            "title": "Lembre-se das tomadas de casa",
+            "explanation": "Em casa todos os aparelhos estão em paralelo e recebem a mesma voltagem da tomada (110 V ou 220 V). A tensão se divide ou é igual para todos?"
+          }
+        },
+        {
+          "condition_description": "O estudante associa corrente igual ao circuito em paralelo.",
+          "feedback": {
+            "title": "Pense nas bifurcações",
+            "explanation": "Quando o fio se divide em dois caminhos, os elétrons precisam escolher por onde ir. A corrente pode continuar sendo a mesma em cada ramo se o fluxo se espalha?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise as correspondências",
+        "explanation": "Lembre-se da regra inversa: em série a corrente é única; em paralelo a voltagem é idêntica."
+      }
+    },
+    {
+      "step_id": "step-6-desafio-diagnostico-do-eletricista",
+      "pedagogical_intent": "Aplicar as regras sistematizadas para prever o impacto na corrente e no brilho ao adicionar uma nova lâmpada em paralelo na rede doméstica.",
+      "why_this_mechanic": "Uma questão de múltipla escolha reflexiva confronta o equívoco mais persistente entre estudantes: a ideia intuitiva, porém errônea, de que ligar mais lâmpadas na casa enfraqueceria as lâmpadas que já estavam acesas.",
+      "step_type": "multiple_choice",
+      "title": "A prova real da instalação",
+      "hook": "Sua sala já tem uma lâmpada acesa em paralelo. Você acaba de ligar uma segunda lâmpada idêntica no mesmo circuito.",
+      "instruction": "Com base nas regras de ouro, o que acontece com o brilho da primeira lâmpada e com a corrente total fornecida pela rede?",
+      "initial_state_description": "Diagrama de uma rede residencial de 127 V com uma lâmpada funcionando é um ponto pronto para a conexão de um segundo aparelho em paralelo.",
+      "svg_specification": "viewBox='0 0 480 240'. Fundo claro. Mostra a fiação principal de uma casa (dois fios grossos, fase e neutro, com indicação de 127 V). Uma lâmpada A está ligada entre os fios emitindo luz amarela brilhante. Um segundo soquete B com uma chave está sendo fechado em paralelo ao lado. Setas mostram a corrente chegando do relógio medidor.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O brilho da primeira lâmpada permanece inalterado e a corrente total fornecida pela rede dobra."
+        },
+        {
+          "id": "opt-2",
+          "label": "O brilho da primeira lâmpada diminui pela metade e a corrente total da rede não se altera."
+        },
+        {
+          "id": "opt-3",
+          "label": "O brilho de ambas dobra de intensidade enquanto a corrente total é dividida por dois."
+        },
+        {
+          "id": "opt-4",
+          "label": "As duas lâmpadas apagam porque a resistência total do circuito aumentou demais."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Diagnóstico de mestre",
+        "explanation": "Como a tensão nos ramos paralelos continua sendo a mesma (127 V), a primeira lâmpada recebe a mesmíssima energia e brilha igual. Já a fonte precisa agora fornecer o dobro de corrente para alimentar os dois caminhos independentes."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante seleciona opt-2 acreditando que a energia se divide como em um circuito em série.",
+          "feedback": {
+            "title": "Aparelhos independentes",
+            "explanation": "Se a geladeira enfraquecesse toda vez que alguém acendesse a luz da sala, a fiação estaria em série! Em paralelo, a voltagem em cada ramo muda quando outro é ligado?"
+          }
+        },
+        {
+          "condition_description": "O estudante seleciona opt-4 confundindo conexão paralela com aumento de resistência.",
+          "feedback": {
+            "title": "Mais pistas de trânsito",
+            "explanation": "Abrir uma nova via paralela facilita ou dificulta a passagem do tráfego total? Mais caminhos significam mais corrente saindo da fonte."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Consulte as regras de ouro",
+        "explanation": "Lembre-se: em paralelo a voltagem em cada ramo é independente e a corrente total é a soma dos ramos."
+      }
+    }
+  ]
+}

@@ -786,7 +786,21 @@
       const wrap = document.createElement('div');
       wrap.className = 'comparison-container';
 
-      // Camada "Antes" (base)
+      // Normaliza SVG em camadas comparativas para ocupar o mesmo quadro sem distorcer ou vazar fundo transparente
+      function normalizeComparisonLayer(layerEl) {
+        if (!layerEl) return;
+        const svg = layerEl.querySelector('svg');
+        if (svg) {
+          svg.style.width = '100%';
+          svg.style.height = '100%';
+          svg.style.display = 'block';
+          if (!svg.getAttribute('preserveAspectRatio')) {
+            svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+          }
+        }
+      }
+
+      // Camada "Antes" (esquerda: 0% até pos%)
       const layerBefore = document.createElement('div');
       layerBefore.className = 'comparison-layer-before';
       if (typeof options.beforeContent === 'function') {
@@ -796,6 +810,7 @@
       } else if (typeof options.beforeContent === 'string') {
         layerBefore.innerHTML = options.beforeContent;
       }
+      normalizeComparisonLayer(layerBefore);
 
       if (options.beforeLabel) {
         const lblB = document.createElement('div');
@@ -805,7 +820,7 @@
       }
       wrap.appendChild(layerBefore);
 
-      // Camada "Depois" (sobreposta com clip-path)
+      // Camada "Depois" (direita: pos% até 100%, com fundo opaco e clip-path simétrico)
       const layerAfter = document.createElement('div');
       layerAfter.className = 'comparison-layer-after';
       if (typeof options.afterContent === 'function') {
@@ -815,6 +830,7 @@
       } else if (typeof options.afterContent === 'string') {
         layerAfter.innerHTML = options.afterContent;
       }
+      normalizeComparisonLayer(layerAfter);
 
       if (options.afterLabel) {
         const lblA = document.createElement('div');
@@ -837,8 +853,16 @@
       function applyPos(p) {
         pos = Math.max(0, Math.min(100, p));
         track.style.left = pos + '%';
-        layerAfter.style.clipPath = 'polygon(0% 0%, ' + pos + '% 0%, ' + pos + '% 100%, 0% 100%)';
-        layerAfter.style.webkitClipPath = 'polygon(0% 0%, ' + pos + '% 0%, ' + pos + '% 100%, 0% 100%)';
+        const beforeClip = 'polygon(0% 0%, ' + pos + '% 0%, ' + pos + '% 100%, 0% 100%)';
+        const afterClip = 'polygon(' + pos + '% 0%, 100% 0%, 100% 100%, ' + pos + '% 100%)';
+        layerBefore.style.clipPath = beforeClip;
+        layerBefore.style.webkitClipPath = beforeClip;
+        layerAfter.style.clipPath = afterClip;
+        layerAfter.style.webkitClipPath = afterClip;
+
+        state.sliderPosition = pos;
+        state.minSeen = (typeof state.minSeen === 'number') ? Math.min(state.minSeen, pos) : pos;
+        state.maxSeen = (typeof state.maxSeen === 'number') ? Math.max(state.maxSeen, pos) : pos;
       }
 
       applyPos(pos);
@@ -876,6 +900,8 @@
         isDragging = false;
         try { wrap.releasePointerCapture(e.pointerId); } catch (err) {}
         state.sliderPosition = pos;
+        state.minSeen = (typeof state.minSeen === 'number') ? Math.min(state.minSeen, pos) : pos;
+        state.maxSeen = (typeof state.maxSeen === 'number') ? Math.max(state.maxSeen, pos) : pos;
         onInteract(Object.assign({}, state));
       }
 
@@ -922,7 +948,7 @@
           } else if (item.type === 'slot') {
             const slot = document.createElement('div');
             const filledTokenId = state.slots[item.id];
-            slot.className = 'formula-slot' + (filledTokenId ? ' filled' : '') + (selectedTokenId ? ' active-target' : '');
+            slot.className = 'formula-slot' + (filledTokenId ? ' filled occupied' : '') + (selectedTokenId ? ' active-target' : '');
             slot.setAttribute('data-slot-id', item.id);
 
             if (filledTokenId) {
@@ -943,7 +969,8 @@
               }
             }
 
-            slot.addEventListener('click', () => {
+            slot.addEventListener('click', (e) => {
+              e.stopPropagation();
               if (!selectedTokenId) return;
               // Se o token já estiver em outro slot, remove de lá
               Object.keys(state.slots).forEach(k => {
@@ -977,6 +1004,7 @@
 
           tokenEl.addEventListener('click', (e) => {
             e.preventDefault();
+            e.stopPropagation();
             if (selectedTokenId === t.id) {
               selectedTokenId = null;
               if (playSound) playSound('release');
@@ -1010,6 +1038,43 @@
       const playSound = options.playSound || (window.audioEngine ? () => window.audioEngine.playClick() : null);
 
       const hotspots = options.hotspots || [];
+      const isMulti = Boolean(options.multiSelect || Array.isArray(state.selectedHotspots));
+      if (isMulti && !Array.isArray(state.selectedHotspots)) {
+        state.selectedHotspots = [];
+      }
+
+      const vb = svgEl && svgEl.viewBox && svgEl.viewBox.baseVal;
+      const vbX = (vb && vb.width > 0) ? vb.x : 0;
+      const vbY = (vb && vb.height > 0) ? vb.y : 0;
+      const vbW = (vb && vb.width > 0) ? vb.width : 500;
+      const vbH = (vb && vb.height > 0) ? vb.height : 320;
+      const placedBoxes = [];
+
+      function resolveNonOverlappingCenter(cx, cy, w, h) {
+        let bx = Math.max(vbX + w / 2 + 6, Math.min(vbX + vbW - w / 2 - 6, cx));
+        let by = Math.max(vbY + h / 2 + 6, Math.min(vbY + vbH - h / 2 - 6, cy));
+        for (let iter = 0; iter < 6; iter++) {
+          let collided = false;
+          for (let j = 0; j < placedBoxes.length; j++) {
+            const p = placedBoxes[j];
+            const ox = Math.min(bx + w / 2, p.x + p.w / 2) - Math.max(bx - w / 2, p.x - p.w / 2);
+            const oy = Math.min(by + h / 2, p.y + p.h / 2) - Math.max(by - h / 2, p.y - p.h / 2);
+            if (ox > -4 && oy > -4) {
+              collided = true;
+              const shiftY = (by >= p.y) ? (oy + 8) : -(oy + 8);
+              const candY = by + shiftY;
+              if (candY >= vbY + h / 2 + 6 && candY <= vbY + vbH - h / 2 - 6) {
+                by = candY;
+              } else {
+                bx = Math.max(vbX + w / 2 + 6, Math.min(vbX + vbW - w / 2 - 6, bx + (bx >= p.x ? 1 : -1) * (w / 2 + 10)));
+              }
+            }
+          }
+          if (!collided) break;
+        }
+        placedBoxes.push({ x: bx, y: by, w: w, h: h });
+        return { x: bx, y: by };
+      }
 
       hotspots.forEach(spot => {
         let g = svgEl.querySelector('.hotspot-zone[data-hotspot-id="' + spot.id + '"]');
@@ -1018,67 +1083,137 @@
           g.setAttribute('class', 'hotspot-zone');
           g.setAttribute('data-hotspot-id', spot.id);
 
-          const touchCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          touchCircle.setAttribute('class', 'hotspot-touch-area');
-          touchCircle.setAttribute('cx', spot.cx);
-          touchCircle.setAttribute('cy', spot.cy);
-          touchCircle.setAttribute('r', spot.rTouch || 28);
-          touchCircle.setAttribute('fill', 'transparent');
-          touchCircle.setAttribute('stroke', 'transparent');
-          g.appendChild(touchCircle);
+          const labelStr = spot.label ? String(spot.label).trim() : '';
+          const isPill = labelStr.length > 2;
 
-          const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          halo.setAttribute('class', 'hotspot-halo');
-          halo.setAttribute('cx', spot.cx);
-          halo.setAttribute('cy', spot.cy);
-          halo.setAttribute('r', spot.rHalo || 20);
-          g.appendChild(halo);
+          if (isPill) {
+            const pillW = Math.max(48, Math.round(labelStr.length * 7.2 + 20));
+            const pillH = 26;
+            const pos = resolveNonOverlappingCenter(spot.cx, spot.cy, pillW, pillH);
 
-          const visual = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          visual.setAttribute('class', 'hotspot-visual');
-          visual.setAttribute('cx', spot.cx);
-          visual.setAttribute('cy', spot.cy);
-          visual.setAttribute('r', spot.rVisual || 14);
-          visual.setAttribute('fill', '#f8fafc');
-          visual.setAttribute('stroke', '#475569');
-          visual.setAttribute('stroke-width', '2.5');
-          g.appendChild(visual);
+            // Se o marcador foi deslocado para não sobrepor outro, cria pino âncora discreto no ponto real
+            if (Math.hypot(pos.x - spot.cx, pos.y - spot.cy) > 6) {
+              const guideLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+              guideLine.setAttribute('x1', spot.cx);
+              guideLine.setAttribute('y1', spot.cy);
+              guideLine.setAttribute('x2', pos.x);
+              guideLine.setAttribute('y2', pos.y);
+              guideLine.setAttribute('stroke', '#94a3b8');
+              guideLine.setAttribute('stroke-width', '1.5');
+              guideLine.setAttribute('stroke-dasharray', '3,2');
+              g.appendChild(guideLine);
+            }
 
-          if (spot.label) {
+            const touchRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            touchRect.setAttribute('class', 'hotspot-touch-area');
+            touchRect.setAttribute('x', pos.x - Math.max(28, pillW / 2 + 6));
+            touchRect.setAttribute('y', pos.y - 24);
+            touchRect.setAttribute('width', Math.max(56, pillW + 12));
+            touchRect.setAttribute('height', 48);
+            touchRect.setAttribute('fill', 'transparent');
+            touchRect.setAttribute('stroke', 'transparent');
+            g.appendChild(touchRect);
+
+            const pillRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            pillRect.setAttribute('class', 'hotspot-visual');
+            pillRect.setAttribute('x', pos.x - pillW / 2);
+            pillRect.setAttribute('y', pos.y - pillH / 2);
+            pillRect.setAttribute('width', pillW);
+            pillRect.setAttribute('height', pillH);
+            pillRect.setAttribute('rx', '13');
+            pillRect.setAttribute('fill', '#ffffff');
+            pillRect.setAttribute('stroke', '#334155');
+            pillRect.setAttribute('stroke-width', '2');
+            g.appendChild(pillRect);
+
             const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-            txt.setAttribute('x', spot.cx);
-            txt.setAttribute('y', spot.cy);
+            txt.setAttribute('class', 'hotspot-label');
+            txt.setAttribute('x', pos.x);
+            txt.setAttribute('y', pos.y);
             txt.setAttribute('text-anchor', 'middle');
             txt.setAttribute('dominant-baseline', 'central');
             txt.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-            txt.setAttribute('font-size', '13');
+            txt.setAttribute('font-size', '11.5');
             txt.setAttribute('font-weight', '700');
             txt.setAttribute('fill', '#0f172a');
-            txt.textContent = spot.label;
+            txt.textContent = labelStr;
             g.appendChild(txt);
+          } else {
+            const rVis = spot.rVisual || 14;
+            placedBoxes.push({ x: spot.cx, y: spot.cy, w: rVis * 2, h: rVis * 2 });
+
+            const touchCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            touchCircle.setAttribute('class', 'hotspot-touch-area');
+            touchCircle.setAttribute('cx', spot.cx);
+            touchCircle.setAttribute('cy', spot.cy);
+            touchCircle.setAttribute('r', spot.rTouch || 28);
+            touchCircle.setAttribute('fill', 'transparent');
+            touchCircle.setAttribute('stroke', 'transparent');
+            g.appendChild(touchCircle);
+
+            const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            halo.setAttribute('class', 'hotspot-halo');
+            halo.setAttribute('cx', spot.cx);
+            halo.setAttribute('cy', spot.cy);
+            halo.setAttribute('r', spot.rHalo || 20);
+            g.appendChild(halo);
+
+            const visual = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            visual.setAttribute('class', 'hotspot-visual');
+            visual.setAttribute('cx', spot.cx);
+            visual.setAttribute('cy', spot.cy);
+            visual.setAttribute('r', rVis);
+            visual.setAttribute('fill', '#ffffff');
+            visual.setAttribute('stroke', '#334155');
+            visual.setAttribute('stroke-width', '2.5');
+            g.appendChild(visual);
+
+            if (labelStr) {
+              const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+              txt.setAttribute('class', 'hotspot-label');
+              txt.setAttribute('x', spot.cx);
+              txt.setAttribute('y', spot.cy);
+              txt.setAttribute('text-anchor', 'middle');
+              txt.setAttribute('dominant-baseline', 'central');
+              txt.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
+              txt.setAttribute('font-size', '13');
+              txt.setAttribute('font-weight', '700');
+              txt.setAttribute('fill', '#0f172a');
+              txt.textContent = labelStr;
+              g.appendChild(txt);
+            }
           }
 
           svgEl.appendChild(g);
         }
 
-        if (state.selectedHotspot === spot.id) {
-          g.classList.add('selected');
-        } else {
-          g.classList.remove('selected');
-        }
+        const isSelected = isMulti
+          ? (Array.isArray(state.selectedHotspots) && state.selectedHotspots.includes(spot.id))
+          : (state.selectedHotspot === spot.id);
+        g.classList.toggle('selected', isSelected);
 
         g.addEventListener('click', (e) => {
           e.preventDefault();
-          state.selectedHotspot = spot.id;
-          if (playSound) playSound();
-
-          svgEl.querySelectorAll('.hotspot-zone').forEach(el => {
-            if (el.getAttribute('data-hotspot-id') === spot.id) {
-              el.classList.add('selected');
+          e.stopPropagation();
+          if (isMulti) {
+            if (!Array.isArray(state.selectedHotspots)) state.selectedHotspots = [];
+            const idx = state.selectedHotspots.indexOf(spot.id);
+            if (idx >= 0) {
+              state.selectedHotspots.splice(idx, 1);
             } else {
-              el.classList.remove('selected');
+              state.selectedHotspots.push(spot.id);
             }
-          });
+            svgEl.querySelectorAll('.hotspot-zone').forEach(el => {
+              const hid = el.getAttribute('data-hotspot-id');
+              el.classList.toggle('selected', state.selectedHotspots.includes(hid));
+            });
+          } else {
+            state.selectedHotspot = spot.id;
+            svgEl.querySelectorAll('.hotspot-zone').forEach(el => {
+              el.classList.toggle('selected', el.getAttribute('data-hotspot-id') === spot.id);
+            });
+          }
+          if (playSound) playSound();
 
           if (typeof options.onSelect === 'function') {
             options.onSelect(spot.id);
@@ -1167,7 +1302,34 @@
       helpers = helpers || ((typeof window !== 'undefined' && window.InteractionHelpers) ? window.InteractionHelpers : {});
       const playSound = (helpers && typeof helpers.playSound === 'function') ? helpers.playSound : (window.audioEngine ? (t) => window.audioEngine.playClick() : null);
 
-      // 1. Renderiza SVG ilustrativo opcional no topo
+      // 1. Renderiza SVG ilustrativo opcional no topo (e garante contraste em fundos escuros legados)
+      function ensureSvgContrast(rootEl) {
+        if (!rootEl) return;
+        const svgs = rootEl.querySelectorAll('svg');
+        svgs.forEach(svg => {
+          svg.style.maxWidth = '100%';
+          if (!svg.style.height) svg.style.height = 'auto';
+          const rects = svg.querySelectorAll('rect');
+          let hasDarkBg = false;
+          rects.forEach(r => {
+            const fill = (r.getAttribute('fill') || '').toLowerCase();
+            const w = r.getAttribute('width') || '';
+            if (/^#(0[0-9a-f]{5}|1[0-9a-f]{5})$/.test(fill) && (w === '100%' || parseFloat(w) >= 350)) {
+              hasDarkBg = true;
+            }
+          });
+          if (hasDarkBg) {
+            svg.querySelectorAll('text').forEach(t => {
+              if (t.classList.contains('hotspot-label')) return;
+              const tf = (t.getAttribute('fill') || '').toLowerCase();
+              if (tf === '#64748b' || tf === '#475569' || tf === '#334155') {
+                t.setAttribute('fill', '#cbd5e1');
+              }
+            });
+          }
+        });
+      }
+
       if (config.svg) {
         const svgWrap = document.createElement('div');
         svgWrap.className = 'declarative-svg-top';
@@ -1177,14 +1339,16 @@
         svgWrap.style.display = 'flex';
         svgWrap.style.justifyContent = 'center';
         svgWrap.innerHTML = config.svg;
+        ensureSvgContrast(svgWrap);
         containerEl.appendChild(svgWrap);
       }
 
-      // 2. Renderiza citação ou enunciado conceitual se houver
-      if (config.statement || config.quote) {
+      // 2. Renderiza citação ou enunciado conceitual se houver (fallback textual para conceptual_screen sem SVG)
+      const statementText = config.statement || config.quote || (stepType === 'conceptual_screen' ? (config.text || config.body || config.explanation || '') : '');
+      if (statementText) {
         const quoteEl = document.createElement('div');
         quoteEl.className = 'statement-quote';
-        quoteEl.textContent = config.statement || config.quote;
+        quoteEl.textContent = statementText;
         containerEl.appendChild(quoteEl);
       }
 

@@ -1,0 +1,223 @@
+{
+  "lesson_id": "bons-e-maus-caminhos",
+  "title": "Bons e Maus Caminhos",
+  "description": "Descubra por que alguns materiais abrem caminho livre para as cargas elétricas enquanto outros bloqueiam totalmente a passagem.",
+  "steps": [
+    {
+      "step_id": "step-1-ponte-metalica",
+      "pedagogical_intent": "Perceber experimentalmente que um objeto metálico comum pode substituir um fio e permitir a passagem contínua das cargas no circuito.",
+      "why_this_mechanic": "A manipulação tátil de arrastar um objeto de metal diretamente para o vão do circuito faz o estudante vivenciar a continuidade material sem intermediários abstratos.",
+      "step_type": "svg_interactive",
+      "title": "A ponte de metal",
+      "hook": "Um circuito com uma fresta aberta impede a lâmpada de brilhar. Será que qualquer coisa serve para fechar esse vão?",
+      "instruction": "Arraste o clipe de metal até os dois terminais abertos para completar o caminho.",
+      "initial_state_description": "Um circuito com bateria na esquerda, lâmpada apagada no topo é um vão de 60px na parte inferior com dois terminais de contato. Um clipe de papel metálico cinza repousa abaixo do circuito, fora do vão.",
+      "svg_specification": "viewBox='0 0 480 280', fundo claro #f8fafc. Circuito retangular com fios azul-escuro (#1e293b, espessura 6). Lado esquerdo: bateria desenhada com polos demarcados. Topo: lâmpada com filamento apagado. Base: fresta de 60px delimitada por dois pontos de contato de cobre (#d97706). Clipe de metal móvel (#94a3b8) com cantos curvados, arrastável por ponteiro diretamente sobre a tela até encaixar entre os pontos de contato.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "clipeEncaixado === true",
+      "correct_feedback": {
+        "title": "Caminho restabelecido",
+        "explanation": "O metal do clipe ofereceu uma trilha livre para as cargas se movimentarem, permitindo que a energia da bateria alcançasse a lâmpada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou o clipe longe dos pontos de contato.",
+          "feedback": {
+            "title": "Fresta ainda aberta",
+            "explanation": "Lembre-se de que as cargas precisam de uma ponte contínua de ponta a ponta. O clipe precisa encostar nos dois lados ao mesmo tempo."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste o encaixe",
+        "explanation": "Posicione o clipe exatamente sobre o vão para tocar ambos os terminais do circuito."
+      }
+    },
+    {
+      "step_id": "step-2-testando-materiais",
+      "pedagogical_intent": "Constatar que nem todos os materiais sólidos conduzem cargas elétricas, isolando a diferença de comportamento entre metal, grafite, borracha e plástico.",
+      "why_this_mechanic": "Permitir que o aluno troque fisicamente os materiais no circuito gera a surpresa empírica de ver que objetos aparentemente sólidos reagem de formas opostas.",
+      "step_type": "svg_interactive",
+      "title": "Bancada de testes",
+      "hook": "Se o clipe de metal funcionou, será que qualquer objeto do seu estojo também deixa a corrente passar?",
+      "instruction": "Arraste uma barra de borracha é uma haste de grafite até o vão do circuito e selecione a peça que faz a lâmpada acender.",
+      "initial_state_description": "O mesmo circuito com o vão aberto. Na bandeja inferior repousam três amostras: uma borracha escolar rosa, uma tira de plástico transparente é uma haste cilíndrica de grafite escuro.",
+      "svg_specification": "viewBox='0 0 480 300', fundo neutro #f8fafc. Circuito elétrico com bateria e lâmpada. No vão central, área de encaixe destacada com linhas suaves. Abaixo, três peças arrastáveis: borracha rosa (#fb7185), fita plástica (#93c5fd com transparência) e ponta de grafite (#334155). Ao posicionar grafite, o filamento da lâmpada acende em amarelo (#f59e0b) emitindo feixes de luz.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "amostraNoVao === 'grafite'",
+      "correct_feedback": {
+        "title": "Passagem liberada",
+        "explanation": "Mesmo sem parecer com um metal brilhante, o grafite permite que as cargas elétricas atravessem livremente sua estrutura e acendam a lâmpada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante testou a borracha escolar no vão.",
+          "feedback": {
+            "title": "Lâmpada apagada",
+            "explanation": "A borracha fecha o espaço físico, mas será que as cargas elétricas conseguem se deslocar através desse material?"
+          }
+        },
+        {
+          "condition_description": "O estudante testou a fita plástica no vão.",
+          "feedback": {
+            "title": "Bloqueio na passagem",
+            "explanation": "O plástico forma uma barreira intransponível para o fluxo elétrico neste circuito. Que outro material da bandeja tem comportamento diferente?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Continue investigando",
+        "explanation": "Experimente colocar cada uma das peças no vão até encontrar aquela que permite à lâmpada acender."
+      }
+    },
+    {
+      "step_id": "step-3-padrao-dos-materiais",
+      "pedagogical_intent": "Generalizar os resultados dos testes empíricos, reconhecendo que materiais pertencem a famílias com propriedades elétricas opostas.",
+      "why_this_mechanic": "A múltipla escolha reflexiva exige comparar mentalmente as observações dos testes anteriores e formular uma hipótese explicativa sobre a natureza dos materiais.",
+      "step_type": "multiple_choice",
+      "title": "Decifrando o comportamento",
+      "hook": "Dois objetos sólidos podem ter o mesmo tamanho, mas um deixa as cargas correrem e o outro ergue uma muralha.",
+      "instruction": "Com base nos testes que você acabou de realizar, qual afirmação descreve corretamente o que aconteceu no circuito?",
+      "initial_state_description": "Quatro opções conceituais em cards reflexivos, sem nenhuma selecionada inicialmente.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Apenas objetos que brilham como ouro ou prata conseguem transportar cargas elétricas."
+        },
+        {
+          "id": "opt-2",
+          "label": "A lâmpada só acende se o objeto colocado no vão for feito do mesmo fio da bateria."
+        },
+        {
+          "id": "opt-3",
+          "label": "Certos materiais oferecem trilha livre para as cargas, enquanto outros impedem totalmente o movimento delas."
+        },
+        {
+          "id": "opt-4",
+          "label": "Qualquer material rígido conduz eletricidade, enquanto materiais flexíveis sempre bloqueiam."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Distinção fundamental",
+        "explanation": "A capacidade de conduzir não depende de o objeto ser duro, mole ou brilhante, mas sim de como sua estrutura interna lida com o movimento das cargas elétricas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O aluno relacionou a condução com rigidez mecânica (opt-4).",
+          "feedback": {
+            "title": "Pense nos exemplos testados",
+            "explanation": "O plástico da régua é rígido e mesmo assim bloqueou as cargas, enquanto fios finos de metal dobram facilmente e conduzem muito bem."
+          }
+        },
+        {
+          "condition_description": "O aluno achou que apenas metais brilhantes conduzem (opt-1).",
+          "feedback": {
+            "title": "Lembre-se do grafite",
+            "explanation": "O grafite do lápis é escuro, opaco e quebradiço, mas permitiu que a lâmpada acendesse com facilidade."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reavalie as evidências",
+        "explanation": "Considere o que o clipe e o grafite tiveram em comum em comparação com a borracha e o plástico."
+      }
+    },
+    {
+      "step_id": "step-4-condutores-e-isolantes",
+      "pedagogical_intent": "Nomear e consolidar os conceitos formais de condutores e isolantes a partir da experiência vivida nas etapas anteriores.",
+      "why_this_mechanic": "Uma tela conceitual elegante com diagrama comparativo sintetiza as descobertas experimentais e ancora os nomes científicos sem sobrecarga.",
+      "step_type": "conceptual_screen",
+      "title": "Condutores e isolantes",
+      "hook": "No mundo da eletricidade, dividimos os caminhos em duas grandes categorias: pistas livres e barreiras de proteção.",
+      "instruction": "Observe como os materiais se dividem de acordo com a facilidade com que as cargas elétricas circulam através deles.",
+      "initial_state_description": "Diagrama com dois painéis em estilo editorial ilustrando um condutor com passagem desimpedida de cargas é um isolante retendo o fluxo.",
+      "svg_specification": "viewBox='0 0 480 260', fundo neutro #f8fafc. Painel esquerdo: barra metálica cinza-azulada (#64748b) com setas suaves (#38bdf8) indicando passagem contínua de partículas carregadas, rotulada como 'Condutores'. Painel direito: bloco de borracha avermelhada (#fb7185) com linhas de fluxo que se curvam e não conseguem atravessar, rotulada como 'Isolantes'. Detalhes nítidos com traço editorial sem poluição.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Metais e grafite são exemplos de condutores. Borracha, vidro e plástico são exemplos clássicos de isolantes."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Compreensão da síntese",
+        "explanation": "Observe o esquema com atenção antes de avançar para a classificação prática."
+      }
+    },
+    {
+      "step_id": "step-5-classificando-caminhos",
+      "pedagogical_intent": "Aplicar a distinção entre condutores e isolantes em objetos comuns do cotidiano através de classificação discriminativa.",
+      "why_this_mechanic": "Classificar em baldes exige do aluno transferir o princípio microscópico de condução para o discernimento tátil de objetos reais variados.",
+      "step_type": "categorize_buckets",
+      "title": "Separando as pistas das barreiras",
+      "hook": "Uma moeda de cobre é uma colher de pau caíram na sua bancada. Qual delas poderia fechar um circuito?",
+      "instruction": "Distribua cada item no recipiente adequado de acordo com a capacidade de conduzir ou bloquear cargas elétricas.",
+      "initial_state_description": "Quatro cartões na bandeja inicial: Moeda de cobre, Cabo de madeira, Chave de ferro e Luva de látex. Dois baldes identificados: 'Condutores (deixam passar)' e 'Isolantes (bloqueiam)'.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "buckets['condutores'].includes('moeda-cobre', 'chave-ferro') && buckets['isolantes'].includes('cabo-madeira', 'luva-latex')",
+      "correct_feedback": {
+        "title": "Separação impecável",
+        "explanation": "A moeda e a chave são feitas de metais que abrem passagem para as cargas. A madeira seca e o látex da luva atuam como bloqueios eficientes."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante colocou a luva de látex no balde de condutores.",
+          "feedback": {
+            "title": "Pense na função da luva",
+            "explanation": "Por que eletricistas usam luvas grossas de borracha ao fazer reparos em fios com corrente elétrica?"
+          }
+        },
+        {
+          "condition_description": "O estudante colocou a chave de ferro no balde de isolantes.",
+          "feedback": {
+            "title": "Análise o material da chave",
+            "explanation": "O ferro é um metal. Como os metais se comportaram nos testes com o circuito?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise os pares",
+        "explanation": "Lembre-se de qual material compõe cada objeto antes de colocá-lo no balde correspondente."
+      }
+    },
+    {
+      "step_id": "step-6-o-segredo-do-fio",
+      "pedagogical_intent": "Compreender a utilidade combinada de condutores e isolantes na engenharia prática de cabos elétricos comuns.",
+      "why_this_mechanic": "Identificar diretamente no diagrama em corte de um cabo qual parte conduz e qual protege ancora a física aprendida no manuseio seguro de aparelhos reais.",
+      "step_type": "hotspot_click",
+      "title": "Anatomia de um cabo seguro",
+      "hook": "Todo fio elétrico em sua casa é na verdade uma dupla inseparável: um condutor por dentro é um isolante por fora.",
+      "instruction": "Toque na parte do cabo por onde as cargas elétricas realmente se deslocam para alimentar os aparelhos.",
+      "initial_state_description": "Ilustração técnica e limpa de um fio elétrico cortado em ângulo, exibindo a capa plástica colorida externa e os filamentos internos de cobre brilhante.",
+      "svg_specification": "viewBox='0 0 480 260', fundo neutro #f8fafc. Em destaque horizontal, um cabo elétrico flexível com a ponta desencapada. Área externa: capa cilíndrica de plástico azul (#2563eb, hotspot 'capa-plastica'). Área interna revelada: feixe trançado de fios finos de cobre metálico avermelhado (#f97316, hotspot 'nucleo-cobre'). Linhas limpas de corte sem textos ou setas indicativas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'nucleo-cobre'",
+      "correct_feedback": {
+        "title": "Núcleo condutor",
+        "explanation": "O cobre interno transporta as cargas com facilidade até os aparelhos, enquanto a capa de plástico impede que as cargas escapem para as nossas mãos ao tocarmos no fio."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O aluno tocou na capa de plástico externa.",
+          "feedback": {
+            "title": "Camada de proteção",
+            "explanation": "A capa externa é feita de plástico justamente para impedir que a eletricidade passe. Onde ficam as cargas que viajam pelo circuito?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe o interior",
+        "explanation": "Procure a região metálica projetada para servir de estrada livre para as cargas elétricas."
+      }
+    }
+  ]
+}

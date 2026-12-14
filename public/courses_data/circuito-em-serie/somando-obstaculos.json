@@ -1,0 +1,240 @@
+{
+  "lesson_id": "somando-obstaculos",
+  "title": "Somando Obstáculos na Fila Única",
+  "description": "Adicione mais lâmpadas na fila e sinta como cada nova lâmpada dificulta a passagem da corrente.",
+  "steps": [
+    {
+      "step_id": "step-1-adicionando-lampadas",
+      "pedagogical_intent": "Vivenciar empiricamente que cada nova lâmpada inserida no mesmo circuito reduz o fluxo global de corrente e enfraquece o brilho de todas as lâmpadas.",
+      "why_this_mechanic": "A manipulação tátil direta de acrescentar lâmpadas na fiação e ver o medidor de corrente responder na hora cria uma intuição física visceral de oposição ao tráfego elétrico.",
+      "step_type": "svg_interactive",
+      "title": "Adicionando lâmpadas à fila",
+      "hook": "Em uma pista estreita, cada lombada extra atrasa o percurso inteiro.",
+      "instruction": "Arraste novas lâmpadas para os soquetes vazios da bancada até formar uma fila com 3 lâmpadas e observe a corrente no medidor.",
+      "initial_state_description": "O circuito inicia com apenas 1 lâmpada acesa intensamente e o medidor marcando fluxo alto (6 amperes relativos). Há dois soquetes vazios com pontes desconectadas é duas lâmpadas reservas na bandeja inferior.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo em tom suave (#f8fafc). No lado esquerdo, uma pilha editorial (#2563eb e topo #f59e0b). Três soquetes circulares alinhados horizontalmente no topo (#cbd5e1). No centro inferior, um medidor analógico arredondado com ponteiro móvel e mostrador numérico (#0f172a). Fios de cobre elegantes ligam a pilha aos soquetes. O estudante arrasta com o dedo as lâmpadas da bandeja diretamente para os soquetes do circuito.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "totalLampsInCircuit === 3",
+      "correct_feedback": {
+        "title": "Fluxo reduzido",
+        "explanation": "Cada lâmpada que entra no caminho exige que a eletricidade atravesse mais um filamento apertado. Mais obstáculos na mesma fila diminuem o ritmo de todo o circuito."
+      },
+      "common_errors": [
+        {
+          "condition_description": "totalLampsInCircuit === 2",
+          "feedback": {
+            "title": "Continue conectando",
+            "explanation": "Você já colocou a segunda lâmpada e viu o fluxo diminuir. O que acontece com a corrente se colocar mais uma lâmpada na fila?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a bancada",
+        "explanation": "Encaixe as lâmpadas reservas nos soquetes vazios para ver o efeito cumulativo de três lâmpadas enfileiradas."
+      }
+    },
+    {
+      "step_id": "step-2-o-efeito-da-acumulacao",
+      "pedagogical_intent": "Concluir que as lâmpadas não gastam a corrente isoladamente, mas criam um obstáculo conjunto que afeta o circuito por inteiro.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta o equívoco comum de achar que a corrente diminui apenas depois de passar pelas primeiras lâmpadas.",
+      "step_type": "multiple_choice",
+      "title": "Para onde foi a corrente?",
+      "hook": "Três lâmpadas na mesma fila brilham visivelmente menos do que apenas uma.",
+      "instruction": "Por que o valor marcado no medidor caiu quando você adicionou mais lâmpadas ao circuito?",
+      "initial_state_description": "Quatro opções de resposta estruturadas para avaliar o raciocínio físico sobre a resistência acumulada na fila.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Porque cada filamento de lâmpada é um obstáculo a mais, tornando a travessia total mais difícil."
+        },
+        {
+          "id": "opt-2",
+          "label": "Porque a primeira lâmpada consumiu toda a eletricidade antes que ela chegasse às outras."
+        },
+        {
+          "id": "opt-3",
+          "label": "Porque a bateria descarrega instantaneamente ao ver mais de duas lâmpadas."
+        },
+        {
+          "id": "opt-4",
+          "label": "Porque a corrente elétrica prefere circular apenas em fios que não possuem lâmpadas."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Raciocínio certeiro",
+        "explanation": "Na fila única, a corrente precisa passar obrigatoriamente por dentro de cada filamento. Cada nova peça funciona como um pedágio a mais no mesmo caminho, reduzindo o fluxo total."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Lembre-se da fila única",
+            "explanation": "Na lição anterior vimos que a corrente que passa em todas as lâmpadas em série é exatamente a mesma. O filamento não consome a corrente, ele oferece oposição à sua passagem."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Observe a fonte",
+            "explanation": "A pilha continua fornecendo o mesmo empurrão elétrico. O que mudou no circuito para o tráfego ficar mais lento?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no caminho",
+        "explanation": "Imagine pessoas tentando atravessar uma sequência de portas giratórias. O que acontece com a velocidade da fila conforme adicionamos mais portas no caminho?"
+      }
+    },
+    {
+      "step_id": "step-3-comparando-filas",
+      "pedagogical_intent": "Perceber visual e quantitativamente a relação direta entre a quantidade de lâmpadas em série e o valor da corrente.",
+      "why_this_mechanic": "Um manipulador interativo onde o estudante seleciona o comprimento da fila de lâmpadas e vê a agulha do amperímetro responder continuamente consolida a regra empírica.",
+      "step_type": "svg_interactive",
+      "title": "Testando o tamanho da fila",
+      "hook": "Quanto maior a fila de obstáculos, menor é a taxa de passagem da eletricidade.",
+      "instruction": "Mova a chave seletora sobre o circuito para a posição que faz a corrente atingir exatamente a metade do seu valor original com 2 lâmpadas.",
+      "initial_state_description": "A chave seletora está conectada na posição de 2 lâmpadas, onde a corrente marca 4 unidades relativas. Há pontos de contato para 1, 2, 3 e 4 lâmpadas.",
+      "svg_specification": "viewBox='0 0 480 270'. Circuito esquemático nítido com fundo claro. À esquerda, uma fonte de energia editorial. No topo, uma régua de 4 lâmpadas idênticas em série com soquetes numerados de 1 a 4. Uma chave seletora de contato deslizante em tom cobre (#d97706) pode ser arrastada horizontalmente entre os 4 pontos de derivação. Na base, um visor numérico exibe a corrente em tempo real conforme a chave toca os terminais.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedSelectorPosition === 4",
+      "correct_feedback": {
+        "title": "Dobro de obstáculos, metade do fluxo",
+        "explanation": "Com 4 lâmpadas idênticas em fila, o circuito tem o dobro de obstáculos do que tinha com 2 lâmpadas. Como a oposição dobrou, a corrente caiu exatamente pela metade."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedSelectorPosition === 1",
+          "feedback": {
+            "title": "Menos obstáculos?",
+            "explanation": "Com apenas 1 lâmpada, o caminho ficou mais livre, então a corrente aumentou em vez de cair pela metade."
+          }
+        },
+        {
+          "condition_description": "selectedSelectorPosition === 3",
+          "feedback": {
+            "title": "Quase lá",
+            "explanation": "Com 3 lâmpadas a corrente diminuiu, mas queremos que ela caia exatamente para a metade do valor que tinha com 2 lâmpadas. Quantos obstáculos precisamos ter no total para dobrar a dificuldade?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise a proporção",
+        "explanation": "Pense em quantas lâmpadas são necessárias para dobrar a oposição que 2 lâmpadas ofereciam juntas."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-da-soma-de-obstaculos",
+      "pedagogical_intent": "Formalizar conceitualmente que resistências em série se somam para criar um obstáculo total único.",
+      "why_this_mechanic": "Uma tela conceitual com esquema gráfico editorial cristaliza a ideia de que cada peça contribui com sua própria oposição para o total do circuito, preparando para os desafios seguintes.",
+      "step_type": "conceptual_screen",
+      "title": "A soma dos obstáculos",
+      "hook": "Na ligação em série, os obstáculos nunca competem: eles se somam.",
+      "instruction": "Cada componente colocado na mesma fila adiciona sua própria oposição ao percurso inteiro.",
+      "initial_state_description": "Tela conceitual com diagrama ilustrativo limpo comparando o acúmulo de resistências ao longo do único fio condutor.",
+      "svg_specification": "viewBox='0 0 480 220'. Fundo suave e bordas arredondadas. À esquerda, um bloco representando 'Obstáculo 1' com valor visual de barreira. No centro, um sinal de adição elegante (+) e um bloco 'Obstáculo 2'. À direita, uma seta editorial apontando para uma barra única e mais longa com textura listrada representando o 'Obstáculo Total'. Abaixo de cada bloco, pequenas setas de fluxo azul mostram a corrente se estreitando proporcionalmente.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Como a eletricidade não tem rotas alternativas na ligação em série, ela é obrigada a vencer um obstáculo após o outro. O obstáculo total enfrentado pela bateria é simplesmente a soma de todos eles."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Prossiga na exploração",
+        "explanation": "Avance para testar seu raciocínio organizando circuitos de diferentes tamanhos."
+      }
+    },
+    {
+      "step_id": "step-5-ordenando-pelo-fluxo",
+      "pedagogical_intent": "Aplicar o princípio de soma de obstáculos para comparar diferentes circuitos e deduzir a intensidade de corrente resultante.",
+      "why_this_mechanic": "A mecânica de drag_order exige que o estudante encadeie logicamente os circuitos do mais desimpedido para o mais bloqueado, consolidando a ordenação causal do fluxo elétrico.",
+      "step_type": "drag_order",
+      "title": "Organizando do maior para o menor fluxo",
+      "hook": "Circuitos com a mesma bateria podem ter ritmos de corrente completamente diferentes.",
+      "instruction": "Ordene os circuitos do MAIOR fluxo de corrente para o MENOR fluxo de corrente arrastando os cartões.",
+      "initial_state_description": "Quatro cartões aparecem fora de ordem: 'Circuito com 3 lâmpadas em série', 'Circuito com 1 lâmpada', 'Circuito com 4 lâmpadas em série' e 'Circuito com 2 lâmpadas em série'.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "ordem exata: ['circuito-1-lampada', 'circuito-2-lampadas', 'circuito-3-lampadas', 'circuito-4-lampadas']",
+      "correct_feedback": {
+        "title": "Ordem perfeita",
+        "explanation": "Quanto menos lâmpadas no caminho, menor é o obstáculo total é maior é a corrente que consegue circular. Conforme acrescentamos mais lâmpadas, o fluxo vai encolhendo gradualmente."
+      },
+      "common_errors": [
+        {
+          "condition_description": "ordem invertida: ['circuito-4-lampadas', 'circuito-3-lampadas', 'circuito-2-lampadas', 'circuito-1-lampada']",
+          "feedback": {
+            "title": "Atenção ao sentido do fluxo",
+            "explanation": "Você ordenou do circuito com mais obstáculos para o que tem menos. O desafio pede para começar pelo MAIOR fluxo de corrente (o caminho mais livre)."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na facilidade de passagem",
+        "explanation": "Qual circuito impõe menos barreiras para a passagem das cargas? Esse terá a corrente mais intensa e deve ficar no topo."
+      }
+    },
+    {
+      "step_id": "step-6-desafio-da-quinta-lampada",
+      "pedagogical_intent": "Desconstruir a concepção equivocada de que novas lâmpadas só afetam as vizinhas ou as peças finais do circuito, reforçando a natureza coletiva da fila única.",
+      "why_this_mechanic": "A múltipla escolha socrática testa a compreensão global do circuito em série, exigindo que o aluno aplique o que aprendeu em uma situação de previsão sem recorrer a memorização.",
+      "step_type": "multiple_choice",
+      "title": "O impacto da quinta lâmpada",
+      "hook": "Um circuito já possui 4 lâmpadas brilhando fracamente em série.",
+      "instruction": "Se conectarmos uma 5ª lâmpada no final dessa mesma fila, o que acontecerá com o brilho da primeira lâmpada da fila?",
+      "initial_state_description": "Opções reflexivas sobre como a adição de uma lâmpada extra afeta os componentes já existentes no circuito.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O brilho da primeira lâmpada diminuirá, exatamente igual ao de todas as outras."
+        },
+        {
+          "id": "opt-2",
+          "label": "Apenas a quinta lâmpada acenderá, pois roubará toda a energia das lâmpadas anteriores."
+        },
+        {
+          "id": "opt-3",
+          "label": "O brilho da primeira lâmpada permanecerá inalterado, pois ela recebe a corrente da bateria antes."
+        },
+        {
+          "id": "opt-4",
+          "label": "O brilho da primeira lâmpada aumentará para compensar o peso da nova lâmpada."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Visão sistêmica impecável",
+        "explanation": "Em um circuito em série, a corrente é única em todos os pontos. Quando você adiciona um obstáculo em qualquer ponto da fila, o tráfego inteiro desacelera. Assim, a primeira lâmpada também sente a presença da quinta lâmpada e enfraquece junto com todas as outras."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Cuidado com a ideia de prioridade",
+            "explanation": "A corrente não sai com força máxima e depois vai se cansando. Ela se move como um anel fechado e rígido: se houver um obstáculo a mais em qualquer parte da volta, todo o anel gira mais devagar."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "Pense no esforço do circuito",
+            "explanation": "Com mais um obstáculo na fila, o caminho ficou mais difícil ou mais fácil? Uma passagem mais difícil não pode fazer o fluxo aumentar."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Lembre-se da fila única",
+        "explanation": "Se todo mundo está preso na mesma fila, o que acontece quando alguém coloca mais um obstáculo no caminho? Todas as partes da fila sofrem a mesma consequência."
+      }
+    }
+  ]
+}

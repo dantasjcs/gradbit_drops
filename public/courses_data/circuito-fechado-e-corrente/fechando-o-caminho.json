@@ -1,0 +1,240 @@
+{
+  "lesson_id": "fechando-o-caminho",
+  "title": "Fechando o Caminho",
+  "description": "Descubra por que a lâmpada só acende quando existe uma trilha contínua de ida e volta conectada à bateria.",
+  "steps": [
+    {
+      "step_id": "step-1-primeiro-toque",
+      "pedagogical_intent": "Vivenciar que a eletricidade precisa tocar as duas extremidades da pilha para que a lâmpada funcione, desmistificando a ideia de que apenas um polo é suficiente.",
+      "why_this_mechanic": "O ato de arrastar fisicamente a ponta do fio solto até o polo da pilha cria uma conexão cinestésica direta entre toque físico e o acendimento da luz, algo que a simples leitura não transmite.",
+      "step_type": "svg_interactive",
+      "title": "A primeira faísca de luz",
+      "hook": "Uma lâmpada comum é uma pilha estão sobre a mesa. Um fio já está ligado na base da lâmpada, mas a sala continua no escuro.",
+      "instruction": "Arraste a ponta solta do fio até o polo metálico superior da pilha para ver o que acontece.",
+      "initial_state_description": "O fio azul parte da rosca da lâmpada e sua ponta móvel está solta a meia distância do topo da pilha. A lâmpada está apagada (filamento escuro e bojo cinza claro).",
+      "svg_specification": "viewBox='0 0 480 280', fundo limpo em #f8fafc. À esquerda, uma pilha cilíndrica vertical estilizada em tons de ardósia #1e293b com tampa metálica cinza #94a3b8 e marcadores de polo positivo no topo e negativo na base. À direita, uma lâmpada incandescente transparente com base metálica prateada. Um fio vermelho já conecta a base inferior da pilha ao pé da lâmpada. O segundo fio, azul, sai da lateral metálica da lâmpada e possui um pino móvel circular em #2563eb na ponta, posicionado a 60px de distância do polo superior da pilha.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "fioPonta.x >= poloTopo.x - 15 && fioPonta.x <= poloTopo.x + 15 && fioPonta.y >= poloTopo.y - 15 && fioPonta.y <= poloTopo.y + 15",
+      "correct_feedback": {
+        "title": "A lâmpada brilhou",
+        "explanation": "Assim que a ponta do fio encostou no polo superior, a lâmpada se acendeu. Ambos os lados da pilha precisam estar conectados para que algo aconteça."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou o fio no meio do caminho ou encostou no corpo plástico da pilha.",
+          "feedback": {
+            "title": "O contato não foi feito",
+            "explanation": "A energia não salta pelo ar nem pelo invólucro da pilha. Tente encostar a ponta metálica exatamente no terminal superior da pilha."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Tente mais uma vez",
+        "explanation": "Leve o pino do fio até o terminal metálico superior da pilha para fechar a conexão."
+      }
+    },
+    {
+      "step_id": "step-2-o-mito-do-fio-unico",
+      "pedagogical_intent": "Desconstruir a concepção errônea comum de que a eletricidade sai da pilha como água de uma mangueira e se esgota na lâmpada sem precisar voltar.",
+      "why_this_mechanic": "A múltipla escolha socrática confronta diretamente as teorias intuitivas incorretas dos jovens com uma reflexão guiada sobre o papel dos dois polos da pilha.",
+      "step_type": "multiple_choice",
+      "title": "Por que precisamos de dois fios?",
+      "hook": "Quando você encostou o segundo fio, a lâmpada acendeu na mesma hora. Mas afinal, por que um único fio não é suficiente?",
+      "instruction": "Se a energia sai da pilha para a lâmpada, qual é a função indispensável do segundo fio?",
+      "initial_state_description": "Quatro opções conceituais disponíveis para seleção, sem nenhuma pré-selecionada.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Ele impede que a lâmpada receba eletricidade em excesso e acabe queimando."
+        },
+        {
+          "id": "opt-2",
+          "label": "O segundo fio serve apenas como reserva de segurança caso o primeiro quebre."
+        },
+        {
+          "id": "opt-3",
+          "label": "Ele transporta o ar necessário para que o fogo dentro do filamento da lâmpada queime."
+        },
+        {
+          "id": "opt-4",
+          "label": "Ele oferece uma trilha de retorno para que a eletricidade possa circular continuamente."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-4'",
+      "correct_feedback": {
+        "title": "Pensamento certeiro",
+        "explanation": "A eletricidade não é como água jorrando de uma torneira que cai no ralo: ela se move em um ciclo contínuo. Ela só viaja se tiver uma rota completa de saída é uma rota de retorno."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante escolheu a opção de reserva de segurança (opt-2).",
+          "feedback": {
+            "title": "Pense no teste anterior",
+            "explanation": "Lembra quando havia apenas um fio conectado na etapa anterior? A lâmpada acendeu de forma mais fraca ou permaneceu totalmente apagada?"
+          }
+        },
+        {
+          "condition_description": "O estudante associou a luz da lâmpada ao ar ou combustão (opt-3).",
+          "feedback": {
+            "title": "A lâmpada é selada",
+            "explanation": "O interior de uma lâmpada é praticamente vácuo, sem chamas de fogo. A luz surge do aquecimento metálico causado pelo trânsito elétrico contínuo."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reflita sobre o caminho",
+        "explanation": "Se a eletricidade precisa viajar sem parar, o que acontece quando a rota de volta para a pilha está bloqueada?"
+      }
+    },
+    {
+      "step_id": "step-3-onde-esta-a-falha",
+      "pedagogical_intent": "Desenvolver a habilidade de inspecionar visualmente um sistema elétrico e diagnosticar onde o caminho foi interrompido.",
+      "why_this_mechanic": "O clique em ponto crítico (hotspot) exige que o aluno faça uma varredura atenta da trilha física condutora, identificando exatamente a descontinuidade no circuito.",
+      "step_type": "hotspot_click",
+      "title": "Caçando o ponto quebrado",
+      "hook": "Uma pequena lanterna de brinquedo parou de funcionar de repente após cair no chão.",
+      "instruction": "Examine a trilha metálica que conecta a pilha à lâmpada e toque no ponto exato onde a rota contínua foi rompida.",
+      "initial_state_description": "Diagrama de uma lanterna aberta mostrando a pilha, a lâmpada é três pontos clicáveis (spot-1 no polo inferior, spot-2 em uma rachadura no fio condutor, spot-3 na base da lâmpada). A lâmpada está apagada.",
+      "svg_specification": "viewBox='0 0 480 280', fundo limpo em #f8fafc. Carcaça estilizada de lanterna em azul petróleo #0f172a com transparência interna. No interior, uma pilha centralizada em tons de ardósia. Linhas sólidas de cobre #f59e0b representam os fios condutores. O ponto spot-1 fica no contato da base da pilha (em perfeito contato). O ponto spot-2 fica no meio da fita lateral superior, apresentando um corte visível de 8px com as pontas afastadas. O ponto spot-3 fica no terminal da lâmpada (encaixado firmemente).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-2'",
+      "correct_feedback": {
+        "title": "Ponto de interrupção encontrado",
+        "explanation": "A fita condutora se partiu nessa dobra. Qualquer abertura física na trilha, por menor que seja, interrompe o fluxo de toda a corrente elétrica."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante tocou no ponto da base da pilha (spot-1).",
+          "feedback": {
+            "title": "Observe o contato físico",
+            "explanation": "Na base da pilha, a mola metálica continua perfeitamente encostada na chapa. Procure um lugar onde o metal esteja partido com uma folga no meio."
+          }
+        },
+        {
+          "condition_description": "O estudante tocou na base da lâmpada (spot-3).",
+          "feedback": {
+            "title": "A lâmpada está bem rosqueada",
+            "explanation": "O soquete da lâmpada está tocando perfeitamente a ponta do fio. Siga a linha de cobre com os olhos para achar onde ela se divide."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Siga o trajeto",
+        "explanation": "Acompanhe a linha de metal com o dedo desde a pilha até a lâmpada. Toque no lugar onde essa linha se interrompe no ar."
+      }
+    },
+    {
+      "step_id": "step-4-o-circulo-que-da-nome",
+      "pedagogical_intent": "Consolidar a definição de 'circuito elétrico' a partir da analogia da pista de corrida contínua, conectando a raiz da palavra à exigência física de ida e volta.",
+      "why_this_mechanic": "Uma tela conceitual focada com diagrama de pista de corrida fixa a metáfora mental de forma visual e memorável, preparando o aluno para montagens mais complexas.",
+      "step_type": "conceptual_screen",
+      "title": "A pista sem fim",
+      "hook": "A própria palavra circuito tem a mesma origem de círculo: uma volta completa que parte de um lugar e termina nele mesmo.",
+      "instruction": "Entenda por que qualquer ponte levantada impede o movimento de todos os viajantes na pista.",
+      "initial_state_description": "Ilustração conceitual comparando um circuito elétrico com uma pista oval de trenzinho sobre uma bancada limpa.",
+      "svg_specification": "viewBox='0 0 480 280', fundo limpo em #f8fafc. Em primeiro plano, uma pista oval estilizada em formato de circuito fechado com trilhos em cinza grafite #334155. De um lado da pista, uma estação que representa a fonte de energia (pilha). Do outro lado, um moinho de vento com lâmpada integrada que consome movimento. Pequenas esferas azuis #2563eb estão enfileiradas ao longo de toda a extensão do trilho, indicando que todos os elétrons se deslocam juntos em cadeia quando o caminho está contínuo.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Quando o caminho se fecha, os viajantes elétricos que já estão dentro do fio avançam ao mesmo tempo ao longo de toda a trilha."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "",
+        "explanation": ""
+      }
+    },
+    {
+      "step_id": "step-5-o-comando-do-interruptor",
+      "pedagogical_intent": "Entender empiricamente como um interruptor funciona, percebendo que ligar e desligar nada mais é do que fechar ou abrir a ponte do circuito.",
+      "why_this_mechanic": "A rotação ou arraste da lâmina do interruptor na tela permite ao estudante agir como projetista, controlando o estado de condução e vendo a reação imediata do sistema.",
+      "step_type": "svg_interactive",
+      "title": "A ponte levadiça do circuito",
+      "hook": "Em nossas casas, não precisamos soltar fios para apagar as luzes. Usamos interruptores de parede.",
+      "instruction": "Gire a alavanca do interruptor para conectá-la ao contato fixo e fechar a trilha da lâmpada.",
+      "initial_state_description": "O circuito possui uma lâmina metálica inclinada para cima em 40 graus (interruptor aberto). A lâmpada está apagada.",
+      "svg_specification": "viewBox='0 0 480 280', fundo limpo em #f8fafc. Um circuito retangular elegante com bateria à esquerda e lâmpada no topo. Na linha inferior, há um interruptor com um terminal fixo à esquerda onde a haste metálica está pivotada é um terminal fixo receptor à direita em cinza prateado #64748b. A haste móvel amarela de cobre #f59e0b tem uma manopla circular na ponta que pode ser arrastada para baixo, formando uma ponte horizontal contínua.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "hasteAngulo >= -3 && hasteAngulo <= 3",
+      "correct_feedback": {
+        "title": "Circuito fechado com sucesso",
+        "explanation": "Ao baixar a alavanca, você encostou os dois metais. O interruptor nada mais é do que uma ponte que se fecha para a corrente passar e se abre quando queremos interromper o fluxo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante moveu a alavanca mas a soltou antes de encostar no contato receptor direito.",
+          "feedback": {
+            "title": "Ainda há uma fresta de ar",
+            "explanation": "O ar comum é um péssimo condutor. A alavanca precisa encostar fisicamente no terminal metálico do outro lado para a eletricidade passar."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Feche a conexão",
+        "explanation": "Abaixe a lâmina condutora até que ela toque o terminal prateado na base do circuito."
+      }
+    },
+    {
+      "step_id": "step-6-separando-os-circuitos",
+      "pedagogical_intent": "Consolidar a habilidade de discriminar entre circuitos operantes (caminho fechado com pilha e carga) e inoperantes (curto, caminho aberto ou polos incorretos).",
+      "why_this_mechanic": "A classificação em recipientes (categorize_buckets) exige análise comparativa de quatro situações práticas diferentes, consolidando o critério universal de caminho contínuo de ida e volta.",
+      "step_type": "categorize_buckets",
+      "title": "Lâmpada acende ou fica apagada?",
+      "hook": "Veja quatro tentativas de ligar uma lâmpada em uma pilha usando pedaços de fio condutor.",
+      "instruction": "Classifique cada montagem de acordo com o resultado: a lâmpada vai acender ou vai continuar apagada?",
+      "initial_state_description": "Quatro cartões com descrições visuais de esquemas elétricos estão na bandeja inferior aguardando classificação em duas caixas: Lâmpada Acende e Lâmpada Apagada.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "item-1",
+          "label": "Fio saindo do topo da pilha até a ponta da lâmpada e outro fio da lateral da lâmpada até a base da pilha."
+        },
+        {
+          "id": "item-2",
+          "label": "Dois fios saindo juntos do mesmo polo superior da pilha e indo para as duas partes da lâmpada."
+        },
+        {
+          "id": "item-3",
+          "label": "Fio conectando a pilha à lâmpada, mas com o interruptor no meio do caminho erguido no ar."
+        },
+        {
+          "id": "item-4",
+          "label": "Base da lâmpada encostada direto no polo da pilha é um fio ligando o outro polo à rosca da lâmpada."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "buckets['acende'].includes('item-1') && buckets['acende'].includes('item-4') && buckets['apagada'].includes('item-2') && buckets['apagada'].includes('item-3')",
+      "correct_feedback": {
+        "title": "Mestre dos circuitos",
+        "explanation": "Exato! Para acender, precisamos sempre de dois polos diferentes da pilha conectados às duas partes da lâmpada sem nenhuma quebra no caminho. Seja usando fios compridos ou encostando diretamente as peças, a regra de ouro é sempre a mesma: fechar a trilha de ida e volta!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante colocou a opção de dois fios saindo do mesmo polo superior (item-2) na caixa de lâmpada acende.",
+          "feedback": {
+            "title": "Olhe para a pilha",
+            "explanation": "Se os dois fios saem do mesmo polo da pilha, a eletricidade tem rota de volta para o polo oposto? Uma pilha só funciona quando usamos seus dois terminais diferentes."
+          }
+        },
+        {
+          "condition_description": "O estudante colocou o contato direto sem um dos fios (item-4) na caixa de lâmpada apagada.",
+          "feedback": {
+            "title": "O metal pode tocar direto",
+            "explanation": "Não precisamos obrigatoriamente de fios compridos em todos os trechos! Se a base da lâmpada toca diretamente a pilha de um lado é um fio fecha o outro lado, a trilha contínua ainda existe."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise o caminho contínuo",
+        "explanation": "Lembre-se da regra fundamental: o caminho deve partir de um polo da pilha, passar pelo filamento da lâmpada e retornar ao polo oposto da pilha."
+      }
+    }
+  ]
+}

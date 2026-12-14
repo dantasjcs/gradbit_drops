@@ -1,0 +1,199 @@
+{
+  "lesson_id": "a-mesma-corrente-em-todo-lugar",
+  "title": "A Mesma Corrente em Todo Lugar",
+  "description": "Meça o tráfego de eletricidade antes, entre e depois das lâmpadas ligadas em série.",
+  "steps": [
+    {
+      "step_id": "step-1-medindo-no-meio",
+      "pedagogical_intent": "Fazer o estudante observar diretamente que o fluxo elétrico entre duas lâmpadas em série é exatamente igual ao fluxo antes da primeira lâmpada, desafiando a intuição de que a primeira lâmpada 'gastou' corrente.",
+      "why_this_mechanic": "A manipulação direta de uma ponteira de teste em um circuito funcional coloca o aluno no papel de investigador prático, permitindo que ele descubra a leitura real no mostrador em vez de aceitar uma afirmação teórica.",
+      "step_type": "svg_interactive",
+      "title": "O teste no meio do caminho",
+      "hook": "Muitas pessoas acham que a primeira lâmpada consome parte da eletricidade e deixa menos para a seguinte.",
+      "instruction": "Arraste a ponteira do medidor até o ponto B, localizado exatamente entre as duas lâmpadas, para registrar o tráfego elétrico nesse trecho.",
+      "initial_state_description": "O circuito possui uma pilha à esquerda é duas lâmpadas conectadas no mesmo fio contínuo. A ponteira de medição amarela inicia no ponto A (antes da primeira lâmpada), onde o visor digital marca 12 unidades de corrente. Os pontos B (entre as lâmpadas) e C (após a segunda lâmpada) estão destacados com anéis cinzas receptores.",
+      "svg_specification": "viewBox='0 0 480 280'. Linhas de circuito limpas em cinza escuro (#334155) com traço de 4px. À esquerda, uma pilha editorial (#f59e0b e #0f172a). Na parte superior do fio, duas lâmpadas redondas idênticas com filamento sutil e brilho suave. Ponto A à esquerda da primeira lâmpada, Ponto B no meio do fio entre elas, Ponto C à direita da segunda lâmpada. No canto inferior, um medidor retangular moderno (#1e293b) com display numérico nítido (#10b981) e uma ponteira amarela conectada por fio flexível que pode ser arrastada livremente até os pontos receptores.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "meterProbePosition === 'point-B'",
+      "correct_feedback": {
+        "title": "Leitura registrada com sucesso",
+        "explanation": "O visor marcou exatamente 12 unidades entre as lâmpadas, o mesmo valor medido no início do circuito. Isso mostra que as cargas que atravessaram a primeira lâmpada continuam marchando em igual quantidade."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou a ponteira fora dos conectores de teste.",
+          "feedback": {
+            "title": "Ponteira desconectada",
+            "explanation": "Para medir a corrente, a ponta de teste precisa tocar com firmeza em um dos anéis do circuito. Encaixe a ponteira no anel marcado como ponto B."
+          }
+        },
+        {
+          "condition_description": "O estudante manteve a ponteira no ponto A inicial.",
+          "feedback": {
+            "title": "Ponto de teste inalterado",
+            "explanation": "Você já conhece o valor no ponto A. Desloque a ponteira até o ponto B, entre as duas lâmpadas, para investigar se o tráfego mudou de intensidade."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Posicione o medidor",
+        "explanation": "Arraste a ponteira amarela até o ponto B situado entre as duas lâmpadas e verifique o resultado."
+      }
+    },
+    {
+      "step_id": "step-2-medindo-na-saida",
+      "pedagogical_intent": "Constatar empiricamente que a corrente elétrica após a segunda lâmpada continua inalterada, consolidando a evidência de que não há perda de cargas ao longo do trajeto.",
+      "why_this_mechanic": "Completar a medição nos três pontos do circuito pelo próprio estudante fecha o ciclo experimental necessário para desbancar a ideia de consumo de corrente.",
+      "step_type": "svg_interactive",
+      "title": "Conferindo o final da fila",
+      "hook": "Depois de passar por duas lâmpadas acesas, será que a quantidade de cargas diminui antes de voltar para a pilha?",
+      "instruction": "Arraste a ponteira do medidor para o ponto C, logo após a segunda lâmpada, e confira o valor exibido no visor.",
+      "initial_state_description": "O circuito permanece com o mesmo arranjo e as duas lâmpadas acesas. A ponteira de teste inicia conectada ao ponto B (marcando 12 unidades no visor). O ponto C, situado entre a segunda lâmpada e o retorno da pilha, aguarda o encaixe da ponteira.",
+      "svg_specification": "viewBox='0 0 480 280'. Mesmo circuito contínuo com as duas lâmpadas emitindo brilho amarelo suave (#fbbf24). Ponto A com marcação de 12 unidades já anotada, ponto B com marcação de 12 unidades anotada. Ponto C iluminado com contorno tracejado neutro convidando ao encaixe. Medidor com tela digital responsiva.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "meterProbePosition === 'point-C'",
+      "correct_feedback": {
+        "title": "Valor conferido",
+        "explanation": "O mostrador registrou mais uma vez exatamente 12 unidades. Nem uma única carga sumiu no caminho: o tráfego que entra em cada lâmpada é rigorosamente idêntico ao tráfego que sai dela."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou a ponteira de volta no ponto A.",
+          "feedback": {
+            "title": "Volta ao ponto inicial",
+            "explanation": "O ponto A já foi verificado no início da experiência. Queremos inspecionar o trecho final do caminho, no ponto C, após a segunda lâmpada."
+          }
+        },
+        {
+          "condition_description": "O estudante soltou a ponteira no espaço vazio do circuito.",
+          "feedback": {
+            "title": "Contato fora do terminal",
+            "explanation": "Encaixe a ponta de teste diretamente sobre o terminal C para fechar o contato com o instrumento de medição."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Encaixe no ponto C",
+        "explanation": "Mova a ponteira amarela até o ponto C, localizado após a segunda lâmpada, e faça a verificação."
+      }
+    },
+    {
+      "step_id": "step-3-o-grande-enigma-das-cargas",
+      "pedagogical_intent": "Desconstruir a concepção errônea de que a lâmpada consome a corrente elétrica, distinguindo entre a energia transferida pela corrente e a quantidade de cargas em circulação.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta diretamente os modelos mentais intuitivos e força o estudante a justificar por que a corrente não diminui.",
+      "step_type": "multiple_choice",
+      "title": "Para onde foi o gasto?",
+      "hook": "Se as duas lâmpadas brilham intensamente gerando luz e calor, por que o medidor marcou exatamente o mesmo valor antes, entre e depois delas?",
+      "instruction": "Selecione a explicação que descreve corretamente o que acontece com a eletricidade nesse circuito.",
+      "initial_state_description": "Quatro opções conceituais dispostas em cartões verticais legíveis.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O medidor quebrou durante o teste, pois toda lâmpada acesa é obrigada a reter metade das cargas elétricas que entram nela."
+        },
+        {
+          "id": "opt-2",
+          "label": "A corrente só permanece igual porque a primeira lâmpada transfere matéria física para o fio antes de passar o restante para a segunda."
+        },
+        {
+          "id": "opt-3",
+          "label": "As lâmpadas usam as cargas como combustível e as destroem, mas a pilha repõe novas cargas instantaneamente com velocidade dobrada."
+        },
+        {
+          "id": "opt-4",
+          "label": "As cargas apenas atravessam as lâmpadas transferindo sua energia, funcionando como uma fila de caminhões que descarrega caixas mas não desaparece."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-4'",
+      "correct_feedback": {
+        "title": "Excelente reflexão",
+        "explanation": "A corrente elétrica representa o fluxo de cargas marchando pelo fio. As lâmpadas aproveitam a energia que essas cargas transportam para produzir luz e calor, mas as próprias cargas continuam intactas e seguem viagem."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante selecionou a opção de que cargas são combustível consumido e destruído.",
+          "feedback": {
+            "title": "Pense nas cargas como mensageiros",
+            "explanation": "Se as cargas fossem destruídas na primeira lâmpada, quantas poderiam sobrar para atravessar o ponto B e acender a segunda? Lembre-se do valor que o seu medidor acabou de registrar."
+          }
+        },
+        {
+          "condition_description": "O estudante supôs defeito do instrumento de medição.",
+          "feedback": {
+            "title": "O instrumento está perfeito",
+            "explanation": "O mesmo resultado de 12 unidades aparece em laboratórios reais de todo o mundo. O que esse número constante revela sobre o caminho único do circuito?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise o que circula",
+        "explanation": "Diferencie a quantidade de partículas que marcham no fio da energia que elas entregam ao passar pelas lâmpadas."
+      }
+    },
+    {
+      "step_id": "step-4-a-regra-da-fila-unica",
+      "pedagogical_intent": "Formalizar o modelo mental da corrente em circuito em série através da metáfora de um cano fechado de água ou de uma fila indiana contínua e sem desvios.",
+      "why_this_mechanic": "Uma tela conceitual elegante com diagrama explicativo conecta o resultado experimental das etapas 1 e 2 à formulação teórica sólida da conservação da corrente.",
+      "step_type": "conceptual_screen",
+      "title": "A marcha da fila única",
+      "hook": "Em uma fila única sem atalhos nem bifurcações, o número de pessoas que passa pela entrada, pelo meio e pela saída precisa ser rigorosamente o mesmo.",
+      "instruction": "Observe como o circuito em série forma um circuito fechado e contínuo onde nenhuma carga pode escapar ou se acumular.",
+      "initial_state_description": "Diagrama conceitual do circuito em série em estilo flat, exibindo pequenas esferas azuis uniformemente distribuídas ao longo de todo o fio condutor.",
+      "svg_specification": "viewBox='0 0 480 260'. Circuito retangular fechado em traço cinza escuro (#334155). No topo, duas lâmpadas esquemáticas (#f59e0b). Ao longo de todo o anel condutor, 16 pequenas esferas azuis (#2563eb) perfeitamente espaçadas com setas suaves indicando sentido horário único. Na base, uma pilha (#0f172a e #3b82f6). Três placas indicativas marcadas 'A', 'B' e 'C' com caixas de texto com o mesmo valor: 'Corrente = 12'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Princípio compreendido",
+        "explanation": "Em qualquer circuito ligado em série, existe apenas um caminho disponível. Por isso, a corrente elétrica tem exatamente o mesmo valor em todos os pontos."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Continue a jornada",
+        "explanation": "Análise a distribuição uniforme das cargas antes de avançar para o teste prático final."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-dos-tres-pontos",
+      "pedagogical_intent": "Aplicar o princípio deduzido em um novo circuito com três lâmpadas e prever o valor da corrente em um ponto intermediário sem auxílio direto.",
+      "why_this_mechanic": "O preenchimento numérico direto exige que o aluno confie na lei descoberta e a aplique numericamente, sem pistas visuais ou opções para simples eliminação.",
+      "step_type": "fill_in_the_blank",
+      "title": "Prevendo o tráfego com três lâmpadas",
+      "hook": "Montamos um novo circuito com três lâmpadas em série. O medidor no início da linha registra uma corrente de 8 unidades.",
+      "instruction": "Digite qual será o valor registrado pelo medidor se você conectá-lo no ponto situado exatamente entre a segunda e a terceira lâmpada.",
+      "initial_state_description": "Um circuito contendo uma pilha é três lâmpadas em série. Uma etiqueta no ponto de partida mostra 'Ponto 1: 8 unidades'. Um ponto de interrogação destaca o trecho entre a lâmpada 2 e a lâmpada 3.",
+      "svg_specification": "viewBox='0 0 480 260'. Circuito retangular com três lâmpadas em fila na barra superior (#334155 e filamentos dourados). À esquerda, medidor com leitura '8'. Entre a segunda e a terceira lâmpada, um marcador amarelo com ponto de interrogação '?' e terminal de teste.",
+      "interaction_options": [],
+      "fill_blank_target": "8",
+      "correct_condition": "userInput === '8'",
+      "correct_feedback": {
+        "title": "Previsão exata",
+        "explanation": "Como todos os componentes continuam na mesma fila sem atalhos, o fluxo não pode mudar: a corrente é de 8 unidades do começo ao fim do circuito."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante dividiu o valor pelo número de lâmpadas (digitou 4, 2 ou frações).",
+          "feedback": {
+            "title": "Cuidado para não dividir a corrente",
+            "explanation": "A corrente não é dividida entre as lâmpadas porque elas não estão em caminhos separados, mas na mesma fila. Lembre-se do que você mediu antes e depois de cada lâmpada."
+          }
+        },
+        {
+          "condition_description": "O estudante subtraiu unidades imaginando que a corrente diminui a cada lâmpada.",
+          "feedback": {
+            "title": "Haveria acúmulo de cargas?",
+            "explanation": "Se menos cargas saíssem do que entram, as cargas que faltam ficariam presas dentro da lâmpada até explodir. Como o tráfego flui sem parar, o valor precisa ser o mesmo."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na regra da fila",
+        "explanation": "Em um circuito com um só caminho, qual é a relação entre a quantidade de corrente em qualquer ponto e a corrente de entrada?"
+      }
+    }
+  ]
+}

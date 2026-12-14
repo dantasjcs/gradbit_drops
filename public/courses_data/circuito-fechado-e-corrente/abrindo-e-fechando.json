@@ -1,0 +1,185 @@
+{
+  "lesson_id": "abrindo-e-fechando",
+  "title": "A Ponte Móvel do Circuito",
+  "description": "Descubra como um interruptor funciona como uma ponte levadiça móvel, capaz de abrir ou fechar o caminho contínuo por onde as cargas elétricas circulam.",
+  "steps": [
+    {
+      "step_id": "step-1-ponte-fechada",
+      "pedagogical_intent": "Compreender intuitivamente que o interruptor atua como uma ponte física móvel que completa a trilha contínua necessária para as cargas circularem.",
+      "why_this_mechanic": "Arrastar a haste metálica diretamente até o vão do fio permite ao estudante sentir a conexão mecânica imediata entre fechar o vão e o acendimento da lâmpada, sem intermediários abstratos.",
+      "step_type": "svg_interactive",
+      "title": "A Ponte no Caminho",
+      "hook": "Uma lâmpada precisa de um caminho fechado e contínuo para acender. O que acontece se houver uma fresta no fio?",
+      "instruction": "Arraste a lâmina metálica móvel até encostar no contato livre para fechar a passagem do circuito.",
+      "initial_state_description": "O circuito possui uma bateria à esquerda, fios conectando uma lâmpada no topo é uma abertura aberta na parte inferior com uma lâmina metálica inclinada para cima em 40 graus, sem encostar no terminal direito.",
+      "svg_specification": "viewBox='0 0 480 280'. Fios azuis escuros (#334155) formando um circuito retangular. À esquerda, uma pilha com polos marcados (+ e -). No topo, uma lâmpada com filamento apagado. Na base, dois terminais de cobre arredondados (#d97706) separados por 70px. Uma alça metálica pivotada à esquerda pode ser arrastada livremente até o terminal direito. Quando encostada (ângulo próximo a zero), o filamento da lâmpada brilha suavemente em tom amarelo (#f59e0b) com linhas de brilho, mantendo as cores dos fios neutras.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switchAngle <= 5 && switchConnected === true",
+      "correct_feedback": {
+        "title": "Trilha Restaurada",
+        "explanation": "Ao encostar a lâmina metálica no terminal oposto, você fechou o vão. As cargas em repouso nos fios agora contam com um caminho contínuo completo e entram em movimento sob o empurrão da bateria."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou a alça no meio do caminho sem encostar no terminal direito.",
+          "feedback": {
+            "title": "Ainda Existe um Vão",
+            "explanation": "Observe o espaço entre a lâmina e o terminal. Se ainda restar ar entre eles, as cargas conseguem passar de um lado para o outro?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Complete a Travessia",
+        "explanation": "Conecte a extremidade livre da lâmina metálica até encostar perfeitamente no terminal oposto para completar a ponte."
+      }
+    },
+    {
+      "step_id": "step-2-circuito-aberto-vs-fechado",
+      "pedagogical_intent": "Diferenciar os termos operacionais circuito aberto (interrompido/desligado) e circuito fechado (contínuo/ligado) através de manipulação tátil.",
+      "why_this_mechanic": "O uso do slider antes e depois permite ao estudante contrapor diretamente o estado aberto ao estado fechado, focando na interrupção do fluxo em todo o laço ao mesmo tempo.",
+      "step_type": "before_after_slider",
+      "title": "Aberto versus Fechado",
+      "hook": "Na linguagem comum dizemos abrir a torneira para a água correr, mas na eletricidade o significado de aberto é bem diferente.",
+      "instruction": "Deslize o comparador para a esquerda e para a direita para examinar o que ocorre com o movimento das cargas quando a ponte se levanta.",
+      "initial_state_description": "O divisor do slider inicia centralizado em 50%, mostrando metade do circuito com a chave levantada e metade com a chave abaixada.",
+      "svg_specification": "viewBox='0 0 480 280'. Divisor vertical móvel. No estado 'Aberto', a lâmina está erguida, o ar bloqueia o vão e as pequenas esferas que representam as cargas estão imóveis em todos os fios. No estado 'Fechado', a lâmina apoia-se no contato, o caminho fica contínuo e todas as cargas circulam em sincronia, com a lâmpada acesa.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderMovedLeft === true && sliderMovedRight === true",
+      "correct_feedback": {
+        "title": "Caminho Interrompido",
+        "explanation": "Quando o interruptor se ergue, dizemos que o circuito está aberto. O ar é um péssimo condutor para as cargas sob a tensão de uma pilha comum, de modo que o movimento cessa imediatamente em toda a extensão do laço."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Examine os Dois Estados",
+        "explanation": "Arraste o divisor até os dois extremos para observar o comportamento das cargas no circuito aberto e no circuito fechado."
+      }
+    },
+    {
+      "step_id": "step-3-posicao-do-interruptor",
+      "pedagogical_intent": "Compreender que em um caminho simples de laço único, a posição do interruptor não altera seu controle: interromper qualquer ponto interrompe o fluxo no circuito inteiro.",
+      "why_this_mechanic": "Ao poder reposicionar a chave móvel em diferentes soquetes de teste no circuito e verificar o efeito na lâmpada, o estudante descobre empiricamente que não existe um ponto privilegiado no laço simples.",
+      "step_type": "svg_interactive",
+      "title": "O Lugar da Chave",
+      "hook": "Será que o interruptor só funciona se estiver posicionado exatamente antes da lâmpada?",
+      "instruction": "Mova o bloco do interruptor para o encaixe localizado depois da lâmpada e feche a chave.",
+      "initial_state_description": "O circuito apresenta três soquetes de engate rápido marcados no fio: Posição A (antes da lâmpada), Posição B (depois da lâmpada) e Posição C (próximo ao polo negativo). O interruptor inicia na Posição A, mas com a lâmina erguida.",
+      "svg_specification": "viewBox='0 0 480 280'. Circuito retangular com fios em cinza ardósia (#334155). Bateria de 1,5V à esquerda. No topo, uma lâmpada. No fio superior à direita (após a lâmpada), há um soquete de encaixe vazio (Posição B). O módulo móvel do interruptor pode ser arrastado com o dedo da Posição A para a Posição B. Uma vez encaixado na Posição B, sua lâmina pode ser pressionada para fechar o contato, acendendo a lâmpada.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switchPosition === 'slot-B' && switchClosed === true",
+      "correct_feedback": {
+        "title": "O Laço é Único",
+        "explanation": "A lâmpada acende da mesma forma. Como as cargas precisam completar uma volta inteira contínua para manter o fluxo, interromper o caminho em qualquer ponto faz o circuito inteiro parar."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante encaixou o módulo na Posição B, mas deixou a lâmina aberta.",
+          "feedback": {
+            "title": "Lembre-se da Ponte",
+            "explanation": "O interruptor já está na nova posição, mas a haste ainda está levantada. O que precisa acontecer entre os dois terminais para a corrente passar?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Mova e Conecte",
+        "explanation": "Arraste o módulo do interruptor para o soquete que fica depois da lâmpada e feche o contato da haste."
+      }
+    },
+    {
+      "step_id": "step-4-desconstruindo-o-vazamento",
+      "pedagogical_intent": "Desconstruir a concepção incorreta de que as cargas elétricas se acumulam ou vazam pela ponta do fio quando a chave é aberta.",
+      "why_this_mechanic": "A múltipla escolha socrática confronta diretamente concepções intuitivas equivocadas (como analogias com canos furados) com a física de cargas em repouso no condutor neutro.",
+      "step_type": "multiple_choice",
+      "title": "Para Onde Vão as Cargas?",
+      "hook": "Se você cortar um cano de água, a água jorra pelo buraco. O que acontece com a eletricidade quando você ergue a lâmina do interruptor?",
+      "instruction": "Selecione a explicação que descreve com precisão o que ocorre no fio assim que a chave se abre.",
+      "initial_state_description": "Nenhuma alternativa selecionada inicialmente. Quatro opções conceituais disponíveis para escolha do estudante.",
+      "svg_specification": "viewBox='0 0 480 220'. Ilustração minimalista mostrando o vão aberto do interruptor com dois terminais de metal e o ar entre eles. Pequenas partículas com sinal de menos permanecem paradas dentro do metal condutor sem sair dele.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "As cargas continuam presas dentro do metal dos fios, mas simplesmente param de circular."
+        },
+        {
+          "id": "opt-2",
+          "label": "As cargas escorrem pela ponta da lâmina e se perdem no ar ao redor."
+        },
+        {
+          "id": "opt-3",
+          "label": "A lâmpada continua gastando as cargas que já estavam acumuladas dentro do filamento."
+        },
+        {
+          "id": "opt-4",
+          "label": "Todas as cargas do circuito são puxadas de volta para dentro da bateria instantaneamente."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Parada Coletiva",
+        "explanation": "Perfeito. As cargas são partes naturais do próprio metal dos fios. Quando o caminho é quebrado, o empurrão da bateria não consegue mais movimentá-las pelo ar, e todas elas simplesmente entram em repouso no lugar onde estão."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "O Ar Funciona como Parede",
+            "explanation": "Na eletricidade comum de pilhas, o ar atua como uma barreira quase intransponível. As cargas não conseguem saltar livremente para fora do metal como água saindo de uma mangueira."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "As Cargas Já Estão nos Fios",
+            "explanation": "Lembre-se de que os fios sempre possuem suas próprias cargas. A bateria apenas empurra o conjunto; ela não suga de volta as partículas que formam a estrutura do cobre."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no Fio Parado",
+        "explanation": "Considere o que aprendemos sobre os elétrons pertencerem ao próprio material condutor: se o empurrão cessa porque a trilha foi interrompida, o que acontece com essas partículas?"
+      }
+    },
+    {
+      "step_id": "step-5-controle-independente",
+      "pedagogical_intent": "Consolidar a função da ponte móvel aplicando-a para controlar dois caminhos distintos alimentados pela mesma bateria.",
+      "why_this_mechanic": "Ao manipular dois interruptores independentes em um circuito com duas lâmpadas, o estudante põe em prática a lógica de abrir e fechar caminhos específicos sem desligar o circuito inteiro.",
+      "step_type": "svg_interactive",
+      "title": "Duas Pontes, Duas Lâmpadas",
+      "hook": "Em uma casa, apagar a luz da cozinha não apaga a da sala. Como organizar as pontes para que cada lâmpada tenha seu próprio controle?",
+      "instruction": "Feche apenas a ponte que comanda a lâmpada amarela, mantendo a lâmpada azul apagada.",
+      "initial_state_description": "O circuito se ramifica a partir da bateria em dois ramos paralelos. O ramo superior possui a Chave 1 e uma lâmpada com cúpula amarela. O ramo inferior possui a Chave 2 e uma lâmpada com cúpula azul. Ambas as chaves iniciam levantadas (abertas) e as lâmpadas apagadas.",
+      "svg_specification": "viewBox='0 0 480 280'. Uma bateria à esquerda fornece dois ramos que se dividem. Ramo de cima: fio com terminal de Chave 1 articulada e lâmpada amarela. Ramo de baixo: fio com terminal de Chave 2 articulada e lâmpada azul. As hastes das duas chaves podem ser tocadas ou arrastadas individualmente para abrir ou fechar. Quando a Chave 1 encosta no terminal, apenas a lâmpada amarela acende. Quando a Chave 2 fecha, a lâmpada azul acende.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switch1Closed === true && switch2Closed === false",
+      "correct_feedback": {
+        "title": "Controle Preciso",
+        "explanation": "Excelente trabalho. O caminho da lâmpada amarela agora forma um laço contínuo e fechado com a bateria, enquanto o caminho da lâmpada azul continua com uma abertura no ar que impede o fluxo de suas cargas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante fechou as duas chaves ao mesmo tempo, acendendo as duas lâmpadas.",
+          "feedback": {
+            "title": "Observe a Meta",
+            "explanation": "Você fechou as duas pontes, de modo que ambos os caminhos ficaram contínuos. Como deixar a passagem liberada apenas para a lâmpada amarela?"
+          }
+        },
+        {
+          "condition_description": "O estudante fechou a Chave 2 em vez da Chave 1.",
+          "feedback": {
+            "title": "Siga o Trajeto do Fio",
+            "explanation": "Acompanhe visualmente para qual lâmpada o fio da chave fechada se dirige. Essa é a lâmpada que você deseja acender?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste os Contatos",
+        "explanation": "Certifique-se de que a haste da Chave 1 esteja encostada no contato e que a Chave 2 permaneça levantada."
+      }
+    }
+  ]
+}

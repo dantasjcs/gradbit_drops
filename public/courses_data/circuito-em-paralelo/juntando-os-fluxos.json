@@ -1,0 +1,216 @@
+{
+  "lesson_id": "juntando-os-fluxos",
+  "title": "Juntando os Fluxos de Corrente",
+  "description": "Descubra como a corrente elétrica total que sai da bateria é exatamente a soma dos fluxos que percorrem cada ramo independente.",
+  "steps": [
+    {
+      "step_id": "step-1-medindo-um-ramo",
+      "pedagogical_intent": "Constatar que com apenas um caminho fechado, toda a corrente que sai da bateria vai diretamente para a primeira lâmpada.",
+      "why_this_mechanic": "A manipulação tátil da chave de um circuito elétrico simples dá controle direto ao estudante para observar a leitura do amperômetro responder em tempo real sem sobrecarga cognitiva.",
+      "step_type": "svg_interactive",
+      "title": "O primeiro caminho",
+      "hook": "Quando a corrente elétrica sai da bateria, ela precisa fazer o percurso completo para voltar.",
+      "instruction": "Toque na chave do primeiro ramo para fechar o circuito e observe a corrente registrada no medidor principal.",
+      "initial_state_description": "Circuito em paralelo desenhado com duas lâmpadas; a chave 1 está aberta e a chave 2 está aberta. O medidor logo na saída da bateria marca 0 A e os pontos luminosos estão imóveis.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo transparente. À esquerda, uma bateria em azul escuro (#1e293b) e dourado (#f59e0b). Da bateria sai um fio condutor grosso (#94a3b8) com um medidor digital circular em destaque no tronco principal. O fio se divide em dois ramos horizontais: ramo 1 (superior) com chave articulada e lâmpada; ramo 2 (inferior) com chave aberta e lâmpada. Pequenas esferas âmbar representam as cargas elétricas ao longo dos fios. Ao fechar a chave 1, o medidor principal salta suavemente para 2 A e as esferas do ramo superior fluem com velocidade moderada.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switch1 === true && switch2 === false",
+      "correct_feedback": {
+        "title": "Primeiro fluxo em movimento",
+        "explanation": "Com o primeiro ramo fechado, a bateria impulsiona uma corrente de 2 A. Como só existe esse caminho aberto, todos os 2 A passam pelo medidor do tronco principal e por essa lâmpada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante fechou a chave 2 em vez da chave 1",
+          "feedback": {
+            "title": "Observe qual caminho foi ativado",
+            "explanation": "Você fechou o segundo caminho. Para começarmos investigando passo a passo a partir do topo, experimente fechar apenas o primeiro ramo."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique as chaves",
+        "explanation": "Feche a chave do primeiro ramo para permitir que a corrente comece a circular."
+      }
+    },
+    {
+      "step_id": "step-2-abrindo-o-segundo-ramo",
+      "pedagogical_intent": "Perceber que ao abrir um segundo caminho paralelo, a corrente do novo ramo se soma à corrente do tronco principal.",
+      "why_this_mechanic": "O laboratório virtual interativo permite acionar o segundo interruptor e ver imediatamente os dois medidores individuais e o medidor conjunto, tornando a conservação de fluxo evidente.",
+      "step_type": "svg_interactive",
+      "title": "Abrindo uma nova passagem",
+      "hook": "Na lição anterior, vimos que uma nova lâmpada em paralelo não diminui o brilho da primeira.",
+      "instruction": "Feche agora a chave do segundo ramo para descobrir o que acontece com a corrente total registrada na saída da bateria.",
+      "initial_state_description": "Ramo 1 já está fechado conduzindo 2 A (lâmpada 1 acesa). Chave 2 aberta (lâmpada 2 apagada). O medidor principal marca 2 A.",
+      "svg_specification": "viewBox='0 0 480 260'. Circuito com bateria à esquerda. Tronco principal com medidor digital principal. Ramo 1 superior ativo com medidor de ramo marcando 2 A e lâmpada brilhando. Ramo 2 inferior com medidor de ramo marcando 0 A, chave aberta e lâmpada apagada. Ao tocar na chave 2, ela se fecha, o medidor do ramo 2 passa a marcar 2 A, a segunda lâmpada acende com o mesmo brilho e o medidor principal sobe de 2 A para 4 A, com esferas douradas dobrando a densidade no tronco comum.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switch1 === true && switch2 === true",
+      "correct_feedback": {
+        "title": "Os fluxos se reuniram",
+        "explanation": "Cada lâmpada puxa 2 A de corrente de forma independente. No tronco principal que sai da bateria, os dois fluxos precisam passar juntos, totalizando 4 A."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante abriu a chave 1 ao tentar fechar a chave 2",
+          "feedback": {
+            "title": "Mantenha ambos os caminhos funcionando",
+            "explanation": "Queremos os dois caminhos ativos ao mesmo tempo. Certifique-se de que as duas lâmpadas fiquem acesas juntas."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Feche ambos os caminhos",
+        "explanation": "Toque na chave do segundo ramo para que ambos fiquem conectados à bateria simultaneamente."
+      }
+    },
+    {
+      "step_id": "step-3-desconstruindo-o-mito",
+      "pedagogical_intent": "Desconstruir o erro conceitual comum de que a corrente da bateria seria fixa e se dividiria em partes menores quando novos ramos são adicionados.",
+      "why_this_mechanic": "Uma questão de múltipla escolha reflexiva força o estudante a confrontar explicitamente a suposição errônea de corrente constante que muitos trazem intuitivamente.",
+      "step_type": "multiple_choice",
+      "title": "A corrente é fixa ou aumenta?",
+      "hook": "Pense no encanamento de uma casa: se você abrir uma segunda torneira, o que acontece com a água que sai da caixa d'água?",
+      "instruction": "Com base no que você acabou de observar no circuito, o que realmente acontece quando ligamos mais aparelhos em caminhos paralelos?",
+      "initial_state_description": "Quatro opções de cartões verticais sem seleção prévia.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A corrente só existe no ramo mais curto, deixando o outro caminho sem eletricidade."
+        },
+        {
+          "id": "opt-2",
+          "label": "A corrente total que sai da fonte continua igual e as lâmpadas ficam mais fracas."
+        },
+        {
+          "id": "opt-3",
+          "label": "A corrente no tronco principal diminui porque a eletricidade se perde nas curvas dos fios."
+        },
+        {
+          "id": "opt-4",
+          "label": "A corrente total que sai da fonte aumenta, sendo a soma da corrente de cada caminho."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-4'",
+      "correct_feedback": {
+        "title": "Exatamente isso",
+        "explanation": "Cada novo caminho aberto exige sua própria cota de eletricidade. Como a bateria alimenta todos os caminhos independentes, ela precisa fornecer a soma de todas as correntes individuais."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante selecionou opt-2 achando que a corrente total é fixa",
+          "feedback": {
+            "title": "Lembre-se da leitura do medidor",
+            "explanation": "Quando você fechou o segundo caminho na etapa anterior, o medidor principal continuou em 2 A ou o visor subiu para 4 A? Como o brilho das lâmpadas se comportou?"
+          }
+        },
+        {
+          "condition_description": "Estudante selecionou opt-3 ou opt-1",
+          "feedback": {
+            "title": "Observe os caminhos independentes",
+            "explanation": "Em paralelo, ambos os caminhos recebem a mesma força da bateria e nenhum deles é ignorado."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na união dos fluxos",
+        "explanation": "Se cada caminho consome uma porção de corrente e ambos estão funcionando juntos, de onde sai toda essa corrente reunida?"
+      }
+    },
+    {
+      "step_id": "step-4-lupas-diferentes-ramos-desiguais",
+      "pedagogical_intent": "Generalizar a regra da soma para ramos com intensidades de corrente diferentes (cargas desiguais).",
+      "why_this_mechanic": "Arrastar uma ponta de prova/amperômetro móvel sobre diferentes nós do circuito permite ao estudante investigar ativamente valores não idênticos e confirmar a regra da soma por experimentação própria.",
+      "step_type": "svg_interactive",
+      "title": "Caminhos com fluxos diferentes",
+      "hook": "Nem todas as lâmpadas puxam a mesma quantidade de corrente; algumas são mais potentes que outras.",
+      "instruction": "Arraste o sensor de corrente até o fio principal que sai da bateria para medir a corrente total do circuito.",
+      "initial_state_description": "Circuito montado com duas lâmpadas desiguais já acesas: ramo superior com medidor marcando 3 A e ramo inferior com medidor marcando 1 A. O sensor de teste está repousando na parte inferior da bancada, pronto para ser posicionado.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo transparente. À esquerda, bateria estilizada. Fio superior conduzindo 3 A (lâmpada grande com filamento espesso e rótulo '3 A'). Fio inferior conduzindo 1 A (lâmpada menor com rótulo '1 A'). No tronco comum logo após a saída positiva da bateria há uma área de encaixe destacada com contorno suave (#cbd5e1). O estudante arrasta com o dedo o sensor circular (#2563eb) até essa área. Ao encaixar, o sensor acende seu display digital mostrando o valor 4 A.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "probePosition === 'main_wire'",
+      "correct_feedback": {
+        "title": "Soma perfeita",
+        "explanation": "Mesmo com lâmpadas diferentes, a regra se mantém: 3 A vindos do primeiro ramo mais 1 A vindo do segundo ramo resultam em exatamente 4 A saindo da bateria."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante soltou o sensor fora do fio principal",
+          "feedback": {
+            "title": "Posicione no tronco principal",
+            "explanation": "Leve o sensor para o fio que conecta a bateria antes do ponto onde ele se divide em dois caminhos."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Conecte o medidor",
+        "explanation": "Arraste o sensor até o tronco comum na saída da bateria para ler a corrente total reunida."
+      }
+    },
+    {
+      "step_id": "step-5-montando-a-regra-dos-fluxos",
+      "pedagogical_intent": "Formalizar matematicamente a relação aditiva da conservação de corrente em circuitos paralelos como síntese das etapas investigativas.",
+      "why_this_mechanic": "O construtor de expressões permite consolidar a equação por encaixe conceitual de termos deduzidos, sem atritos de digitação ou erros de sintaxe.",
+      "step_type": "formula_builder",
+      "title": "A regra da corrente total",
+      "hook": "Como em dois riachos que desembocam no mesmo grande rio, nenhuma gota de eletricidade se perde no caminho.",
+      "instruction": "Monte a relação matemática que descreve a corrente total que sai da bateria a partir dos fluxos de cada ramo.",
+      "initial_state_description": "Bandeja de fichas contendo 'Corrente Total', 'Ramo 1', 'Ramo 2', 'Tensão da Bateria'. A estrutura fixa da equação apresenta: [slot-1] = [slot-2] + [slot-3].",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slots['slot-1'] === 'Corrente Total' && ((slots['slot-2'] === 'Ramo 1' && slots['slot-3'] === 'Ramo 2') || (slots['slot-2'] === 'Ramo 2' && slots['slot-3'] === 'Ramo 1'))",
+      "correct_feedback": {
+        "title": "Conservação do fluxo",
+        "explanation": "A corrente total é rigorosamente a soma das correntes individuais: toda carga que sai da bateria passa por um dos caminhos e depois se junta novamente para voltar."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante colocou 'Tensão da Bateria' em algum slot",
+          "feedback": {
+            "title": "Foco na corrente",
+            "explanation": "A tensão da bateria é a pressão elétrica que impulsiona as cargas. Aqui estamos somando a quantidade de fluxo (as correntes) que percorre cada caminho."
+          }
+        },
+        {
+          "condition_description": "Estudante inverteu os lados colocando 'Ramo 1' no slot isolado",
+          "feedback": {
+            "title": "Qual valor representa o todo?",
+            "explanation": "Pense em qual grandeza reúne todos os caminhos. O fluxo do tronco principal é o resultado da união das partes."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Encaixe as partes e o todo",
+        "explanation": "Coloque a grandeza que representa o fluxo completo antes do sinal de igual e as correntes dos caminhos separados nos outros dois espaços."
+      }
+    },
+    {
+      "step_id": "step-6-o-encontro-dos-rios",
+      "pedagogical_intent": "Consolidar a intuição de conservação de carga através de um modelo visual memorável de confluência de rios de elétrons.",
+      "why_this_mechanic": "Uma tela conceitual elegante com esquema vetorial limpo sintetiza a lição, fechando a narrativa e preparando o aluno para os próximos desafios práticos sem testes burocráticos.",
+      "step_type": "conceptual_screen",
+      "title": "O grande rio da eletricidade",
+      "hook": "Em uma ligação em paralelo, os caminhos funcionam como afluentes de um rio.",
+      "instruction": "Observe como os fluxos se dividem na ida e se reencontram na volta ao polo oposto da bateria.",
+      "initial_state_description": "Ilustração completa do circuito mostrando a confluência dos fios com setas de intensidade proporcionais à corrente.",
+      "svg_specification": "viewBox='0 0 480 260'. Diagrama vetorial em camadas com estilo limpo. Bateria estilizada em azul escuro (#1e293b) com polos dourados (#f59e0b). O tronco principal apresenta uma faixa azul celeste translúcida larga (#93c5fd, largura 16px) que se ramifica em duas faixas menores: uma superior de 12px (representando 3 A) e uma inferior de 4px (representando 1 A). As duas faixas contornam as lâmpadas e se encontram novamente em um ponto de junção à direita, recompondo a faixa larga de 16px (4 A) que retorna à bateria. Anotações nítidas com fontes legíveis indicam 'Saída: 4 A', 'Ramo 1: 3 A', 'Ramo 2: 1 A' e 'Retorno: 4 A'.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Domínio consolidado",
+        "explanation": "Você descobriu um dos princípios fundamentais dos circuitos elétricos: a corrente nunca desaparece nem surge do nada. O que sai da bateria é sempre a soma de tudo o que os caminhos consomem."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Compreensão conceitual",
+        "explanation": "Observe a continuidade do fluxo de cargas pelo circuito antes de avançar."
+      }
+    }
+  ]
+}

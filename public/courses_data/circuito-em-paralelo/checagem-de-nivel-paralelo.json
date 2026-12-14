@@ -1,0 +1,269 @@
+{
+  "lesson_id": "checagem-de-nivel-paralelo",
+  "title": "Mestres dos Circuitos: O Desafio dos Ramos",
+  "description": "Coloque à prova sua intuição prática: diagnostique falhas, meça fluxos e equilibre aparelhos em circuitos ramificados independentes.",
+  "steps": [
+    {
+      "step_id": "step-1-fechando-segundo-ramo",
+      "pedagogical_intent": "Reativar a intuição prática de que conectar um novo caminho independente cria uma nova rota de corrente sem alterar a passagem pelo caminho que já existia.",
+      "why_this_mechanic": "O laboratório interativo permite que o aluno feche a chave diretamente com a ponta dos dedos e veja o fluxo visual se bifurcar em tempo real, comprovando que o primeiro ramo continua inalterado.",
+      "step_type": "svg_interactive",
+      "title": "Abrindo um novo caminho",
+      "hook": "Uma lâmpada já brilha na bancada puxando 2 unidades de corrente. O que acontece quando conectamos uma segunda lâmpada idêntica ao lado?",
+      "instruction": "Toque na chave do segundo ramo para fechar o contato e observe como a corrente se distribui nos caminhos.",
+      "initial_state_description": "O circuito possui uma bateria à esquerda é dois ramos verticais em paralelo. O ramo 1 está fechado com uma lâmpada acesa (brilho constante, 2 unidades de fluxo). O ramo 2 possui uma chave aberta e lâmpada apagada.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo neutro claro #f8fafc. Bateria à esquerda estilizada em azul (#2563eb) com terminais positivo e negativo. Linhas de circuito nítidas em cinza grafite (#334155). Ramo 1 centralizado com lâmpada circular amarela acesa (#f59e0b) emitindo fluxo animado suave de partículas. Ramo 2 à direita com lâmpada cinza apagada (#cbd5e1) e uma chave mecânica com alavanca aberta em ângulo de 45 graus, diretamente clicável para alternar entre aberta e fechada. Visores digitais nas linhas indicando as correntes.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switchBranch2 === true",
+      "correct_feedback": {
+        "title": "Caminho completado",
+        "explanation": "Cada lâmpada ligada diretamente aos polos da bateria recebe a mesma força para puxar corrente. O novo caminho funciona de forma totalmente autônoma, sem roubar o fluxo da primeira lâmpada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O aluno clicou em verificar sem fechar a chave do segundo ramo",
+          "feedback": {
+            "title": "Circuito ainda aberto",
+            "explanation": "A eletricidade só consegue se deslocar se houver uma pista contínua de volta à bateria. Feche o interruptor do segundo caminho para permitir a passagem."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique os contatos",
+        "explanation": "Acione a chave móvel no segundo trilho para permitir que a corrente passe pela nova lâmpada."
+      }
+    },
+    {
+      "step_id": "step-2-localizando-o-defeito",
+      "pedagogical_intent": "Diferenciar falhas locais em ramos independentes de falhas globais no tronco principal do circuito.",
+      "why_this_mechanic": "O hotspot direto no circuito exige que o estudante faça uma inspeção visual ativa de eletricista, identificando onde a trilha foi interrompida com base nas lâmpadas que continuam funcionando.",
+      "step_type": "hotspot_click",
+      "title": "Detetive de circuitos",
+      "hook": "Três lâmpadas estavam em paralelo, mas a lâmpada do meio apagou de repente. As outras duas continuam brilhando a todo vapor!",
+      "instruction": "Toque no ponto exato do circuito onde ocorreu o rompimento que causou esse problema.",
+      "initial_state_description": "Circuito com 3 ramos paralelos. Lâmpada 1 (superior) acesa; lâmpada 2 (meio) apagada com fio rompido visível apenas em seu trecho exclusivo; lâmpada 3 (inferior) acesa. Três pontos clicáveis: tronco da bateria (spot-1), ramo intermediário da lâmpada apagada (spot-2), e tronco de retorno comum (spot-3).",
+      "svg_specification": "viewBox='0 0 480 280'. Linhas de fios em ardósia #334155 sobre fundo #f8fafc. À esquerda, bateria de 12V. Três ramos paralelos: topo com lâmpada amarela acesa, meio com lâmpada apagada é um corte visível no fio condutor exclusivo, base com lâmpada amarela acesa. Três áreas de toque circulares translúcidas com borda pontilhada suave: spot-1 no cabo principal, spot-2 no fio exclusivo do meio, spot-3 no cabo de retorno.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-2'",
+      "correct_feedback": {
+        "title": "Diagnóstico cirúrgico",
+        "explanation": "Se o rompimento estivesse nos cabos principais da bateria, nenhuma das lâmpadas conseguiria acender. Como apenas a lâmpada do meio apagou, o defeito só podia estar na pista exclusiva dela."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno selecionou o tronco comum que sai da bateria (spot-1)",
+          "feedback": {
+            "title": "Olhe para as outras lâmpadas",
+            "explanation": "Se a saída principal da bateria estivesse cortada, a corrente conseguiria chegar até as outras duas lâmpadas que continuam brilhando?"
+          }
+        },
+        {
+          "condition_description": "Aluno selecionou o retorno comum (spot-3)",
+          "feedback": {
+            "title": "Pense no caminho de volta",
+            "explanation": "Se o caminho de volta comum estivesse quebrado, a corrente das lâmpadas 1 e 3 conseguiria retornar à bateria?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Isole o problema",
+        "explanation": "Procure a interrupção que afeta apenas a lâmpada apagada, mantendo o caminho livre para as companheiras."
+      }
+    },
+    {
+      "step_id": "step-3-medindo-o-tronco-principal",
+      "pedagogical_intent": "Construir a compreensão de que a corrente no cabo principal que sai da fonte é a soma exata das correntes de todos os caminhos em funcionamento.",
+      "why_this_mechanic": "Arrastar a pinça do amperímetro até diferentes posições do circuito permite ao estudante contrastar a leitura de um ramo isolado com a leitura do cabo que alimenta todos os ramos reunidos.",
+      "step_type": "svg_interactive",
+      "title": "Onde o fluxo se reúne",
+      "hook": "Cada um dos 3 ramos puxa 2 unidades de corrente. O que nosso medidor vai registrar se colocarmos a pinça no cabo principal logo na saída da bateria?",
+      "instruction": "Arraste a pinça medidora até o sensor do cabo principal próximo à bateria para inspecionar a corrente total.",
+      "initial_state_description": "A pinça amperimétrica começa posicionada no ramo 3, marcando '2 A'. Há um conector alvo destacado com contorno neutro no cabo principal antes de qualquer bifurcação.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo #f8fafc. Circuito de 3 lâmpadas em paralelo, cada uma com etiqueta '2 A'. Cabo principal superior saindo da bateria com um ponto de engate. A pinça de medição é um instrumento portátil amarelo (#f59e0b) com visor digital LED legível, que o aluno arrasta diretamente pela tela. Ao ser solta sobre o ponto do cabo principal, o visor se atualiza.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "meterPosition === 'main_trunk'",
+      "correct_feedback": {
+        "title": "Toda a corrente reunida",
+        "explanation": "Antes da primeira encruzilhada, todo o fluxo que vai abastecer as três lâmpadas viaja junto pelo mesmo cabo: 2 A + 2 A + 2 A resultam em 6 A saindo da bateria."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O aluno deixou o medidor em um dos ramos individuais",
+          "feedback": {
+            "title": "Medindo apenas um caminho",
+            "explanation": "Aí passa apenas a corrente dessa lâmpada. Para medir o esforço total da bateria, leve a pinça para o cabo principal antes da bifurcação."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Posicione o medidor",
+        "explanation": "Arraste a pinça amarela até o cabo de saída da bateria, onde todos os caminhos ainda estão juntos."
+      }
+    },
+    {
+      "step_id": "step-4-calculo-do-ramo-misterioso",
+      "pedagogical_intent": "Aplicar a conservação de fluxo para deduzir a corrente de um aparelho desconhecido a partir da corrente total e dos demais ramos conhecidos.",
+      "why_this_mechanic": "O preenchimento numérico direto exige que o aluno faça ativamente a dedução de subtração de fluxos sem relying em opções prontas para adivinhar.",
+      "step_type": "fill_in_the_blank",
+      "title": "O consumo do ventilador",
+      "hook": "Adicionamos um mini ventilador em um quarto ramo. O medidor total na bateria pulou para 9 unidades de corrente. As três lâmpadas continuam gastando 2 unidades cada.",
+      "instruction": "Calcule quantas unidades de corrente o ventilador está puxando sozinho no seu ramo e digite o valor abaixo.",
+      "initial_state_description": "Um card exibe o esquema do circuito: Corrente total = 9 A; Ramo 1 = 2 A; Ramo 2 = 2 A; Ramo 3 = 2 A; Ramo 4 (Ventilador) = ? A. Campo de texto vazio para digitação.",
+      "svg_specification": "viewBox='0 0 480 200'. Fundo #f8fafc. Diagrama editorial simples mostrando a barra principal com '9 A' fluindo da bateria para quatro caminhos paralelos: três lâmpadas com '2 A' cada é um ventilador estilizado com ponto de interrogação no consumo.",
+      "interaction_options": [],
+      "fill_blank_target": "3",
+      "correct_condition": "userAnswer === '3'",
+      "correct_feedback": {
+        "title": "Balanço exato",
+        "explanation": "As três lâmpadas juntas somam 6 A (2 + 2 + 2). Se a bateria fornece 9 A no total, o que resta para o quarto ramo é exatamente 9 - 6 = 3 A."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno digitou 6 (apenas a soma das lâmpadas)",
+          "feedback": {
+            "title": "Isso é o que as lâmpadas gastam",
+            "explanation": "6 A é o consumo somado das três lâmpadas. Quanto falta para chegar aos 9 A totais medidos na bateria?"
+          }
+        },
+        {
+          "condition_description": "Aluno digitou 15 (somou 9 com 6)",
+          "feedback": {
+            "title": "Cuidado com o sentido do fluxo",
+            "explanation": "Os 9 A já são o total que sai da bateria. O ventilador é apenas uma das partes desse total, não algo a mais somado por fora."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na divisão dos caminhos",
+        "explanation": "Subtraia da corrente total da bateria a corrente consumida pelas lâmpadas para descobrir o que sobrou para o ventilador."
+      }
+    },
+    {
+      "step_id": "step-5-desligando-o-ventilador",
+      "pedagogical_intent": "Desconstruir a ideia incorreta de que desligar um aparelho faz sobrar mais corrente para os outros brilharem com mais intensidade em paralelo.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta diretamente o mito de que aparelhos competem por uma quantia fixa de corrente em um circuito paralelo de tensão constante.",
+      "step_type": "multiple_choice",
+      "title": "Sobrou corrente?",
+      "hook": "Se desligarmos a chave do ventilador, o que acontece com o brilho das três lâmpadas e com a corrente total que sai da bateria?",
+      "instruction": "Análise o comportamento do circuito e selecione a alternativa correta.",
+      "initial_state_description": "O circuito com quatro ramos apresenta o interruptor do quarto ramo sendo desligado. Quatro opções conceituais são oferecidas para seleção.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O brilho das lâmpadas aumenta porque a corrente do ventilador é dividida entre elas."
+        },
+        {
+          "id": "opt-2",
+          "label": "O brilho das lâmpadas não muda, mas a corrente total que sai da bateria diminui para 6 A."
+        },
+        {
+          "id": "opt-3",
+          "label": "Todas as lâmpadas enfraquecem porque a bateria perde força ao desligar um aparelho."
+        },
+        {
+          "id": "opt-4",
+          "label": "A corrente total na bateria continua sendo 9 A, acumulando carga nos fios."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Independência total",
+        "explanation": "Como cada ramo está ligado diretamente à bateria, desligar o ventilador apenas elimina a necessidade daquele fluxo de 3 A. A bateria simplesmente trabalha menos, fornecendo apenas os 6 A que as lâmpadas pedem."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno escolheu que as lâmpadas brilham mais (opt-1)",
+          "feedback": {
+            "title": "A bateria não empurra uma cota fixa",
+            "explanation": "A bateria não força 9 A para dentro do circuito a qualquer custo. São os aparelhos conectados que determinam quanta corrente é puxada. As lâmpadas continuam puxando exatamente os mesmos 2 A de sempre."
+          }
+        },
+        {
+          "condition_description": "Aluno escolheu que a corrente total permanece 9 A (opt-4)",
+          "feedback": {
+            "title": "Corrente não se acumula",
+            "explanation": "A eletricidade não fica parada represada nos fios. Se um caminho é fechado, a bateria simplesmente deixa de enviar corrente para ele."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Lembre-se dos caminhos independentes",
+        "explanation": "Em paralelo, o que acontece em um caminho não afeta a força recebida pelos outros caminhos."
+      }
+    },
+    {
+      "step_id": "step-6-diagnostico-de-bancada",
+      "pedagogical_intent": "Consolidar as relações de causa e efeito entre eventos físicos no circuito e suas consequências operacionais.",
+      "why_this_mechanic": "O pareamento tátil permite sintetizar os três grandes cenários aprendidos (falha geral, falha individual e nova ramificação) associando cada ação à sua resposta física correspondente.",
+      "step_type": "drag_match",
+      "title": "Mapeando causas e efeitos",
+      "hook": "Um bom técnico reconhece o que aconteceu no circuito apenas observando as lâmpadas e o amperímetro principal.",
+      "instruction": "Arraste cada acontecimento até o seu respectivo efeito observado no circuito.",
+      "initial_state_description": "Três cartões de causas desordenados à esquerda é três caixas de destino de efeitos à direita.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "matches['corte-tronco'] === 'efeito-todas-apagam' && matches['corte-ramo'] === 'efeito-uma-apaga' && matches['adicionar-ramo'] === 'efeito-aumento-total'",
+      "correct_feedback": {
+        "title": "Padrões consolidados",
+        "explanation": "Mexer no tronco comum afeta o circuito inteiro de uma só vez. Mexer em um ramo específico altera apenas aquele aparelho e ajusta a conta final da bateria."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno trocou a consequência do corte no tronco com a do corte no ramo",
+          "feedback": {
+            "title": "Pense no alcance da interrupção",
+            "explanation": "Um corte que bloqueia todas as lâmpadas simultaneamente precisa estar em um lugar por onde passa o fluxo de todas elas."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise as correspondências",
+        "explanation": "Relacione onde a alteração foi feita com a quantidade de caminhos que foram afetados."
+      }
+    },
+    {
+      "step_id": "step-7-desafio-da-corrente-limite",
+      "pedagogical_intent": "Aplicar de forma ativa e integrada o controle de múltiplos ramos para atingir uma meta de corrente total sem desarmar a fonte.",
+      "why_this_mechanic": "A simulação interativa com interruptores independentes coloca o aluno no papel de engenheiro que precisa ligar e desligar cargas somando mentalmente os fluxos parciais para atingir a meta exata de 8 A.",
+      "step_type": "svg_interactive",
+      "title": "O teste do eletricista",
+      "hook": "O sistema da feira precisa de exatamente 8 A para funcionar com perfeição. Se passar de 9 A, o fusível geral desarma!",
+      "instruction": "Acione as chaves certas dos ramos para somar exatamente 8 A no medidor principal da bateria.",
+      "initial_state_description": "Quatro ramos em paralelo com chaves abertas: Lâmpada A (2 A), Refletor B (3 A), Lâmpada C (2 A) e Motor D (3 A). O medidor na bateria marca 0 A. Todas as cargas começam desligadas.",
+      "svg_specification": "viewBox='0 0 480 300'. Fundo #f8fafc. Bateria à esquerda com visor digital grande indicando a corrente total calculada em tempo real conforme as chaves são ligadas. Quatro ramos horizontais com chaves de alavanca interativas clicáveis. Cada ramo possui o rótulo do aparelho e seu consumo individual claramente legível: 'Lâmpada A: 2 A', 'Refletor B: 3 A', 'Lâmpada C: 2 A', 'Motor D: 3 A'. Sem pistas de cores sobre qual combinação é a correta.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "(branchA && branchB && branchD && !branchC) || (branchC && branchB && branchD && !branchA)",
+      "correct_feedback": {
+        "title": "Circuito calibrado com precisão",
+        "explanation": "Combinando um ramo de 2 A com dois ramos de 3 A (2 + 3 + 3 = 8 A), você atingiu a corrente ideal para o sistema funcionar no limite seguro sem acionar o fusível."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno ligou todos os aparelhos somando 10 A (ultrapassou o limite)",
+          "feedback": {
+            "title": "Sobrecarga na bateria",
+            "explanation": "Somar 2 + 3 + 2 + 3 resulta em 10 A, ultrapassando o limite seguro. Desligue um dos aparelhos para diminuir o consumo total para 8 A."
+          }
+        },
+        {
+          "condition_description": "Aluno ligou apenas as duas lâmpadas de 2 A somando 4 A",
+          "feedback": {
+            "title": "Corrente insuficiente",
+            "explanation": "Com apenas 4 A o sistema não atinge a potência necessária de 8 A. Experimente acionar aparelhos que consomem 3 A para complementar o fluxo."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste as chaves",
+        "explanation": "Lembre-se de que a corrente total é a soma das correntes de cada ramo ligado. Encontre a combinação que soma exatamente 8 A."
+      }
+    }
+  ]
+}

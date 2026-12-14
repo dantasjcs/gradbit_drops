@@ -1,0 +1,216 @@
+{
+  "lesson_id": "o-misterio-do-pisca-pisca",
+  "title": "O Mistério do Pisca-Pisca",
+  "description": "Descubra por que uma única lâmpada queimada fazia uma árvore de Natal inteira apagar no passado e veja a solução engenhosa criada para resolver esse problema.",
+  "steps": [
+    {
+      "step_id": "step-1-puxando-a-lampada",
+      "pedagogical_intent": "Vivenciar empiricamente que em um cordão de lâmpadas conectado em sequência, a quebra de um elo interrompe completamente o fluxo de energia para todas as outras.",
+      "why_this_mechanic": "A manipulação tátil direta de puxar a lâmpada do soquete dá ao estudante a sensação física imediata de causa e efeito: remover uma única peça apaga instantaneamente todas as demais.",
+      "step_type": "svg_interactive",
+      "title": "A corrente interrompida",
+      "hook": "Uma árvore cheia de luzes e, de repente, tudo fica escuro porque uma única lâmpadinha se soltou.",
+      "instruction": "Arraste a lâmpada do meio para fora de seu soquete e observe o que acontece com o brilho de toda a fileira.",
+      "initial_state_description": "Três lâmpadas conectadas em uma única linha contínua entre dois polos de bateria. As três lâmpadas começam acesas emitindo brilho suave.",
+      "svg_specification": "ViewBox '0 0 480 240'. Fundo claro neutro. Um par de trilhos condutores saindo de uma bateria de 9V à esquerda. Três soquetes verdes fixos em linha reta numerados de 1 a 3. A lâmpada 2 possui alça interativa vertical. Ao arrastar a lâmpada 2 para cima (desencaixando-a do soquete), o filamento interno desconecta os dois terminais do soquete e todas as lâmpadas perdem o brilho imediatamente.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "lampada2_desencaixada === true && todas_apagadas === true",
+      "correct_feedback": {
+        "title": "O elo foi quebrado",
+        "explanation": "Quando você retirou a lâmpada central, abriu um vão no caminho por onde a eletricidade precisava passar. Sem uma rota completa, nada consegue circular."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante clica na bateria em vez de desencaixar a lâmpada.",
+          "feedback": {
+            "title": "Procure a peça solta",
+            "explanation": "A fonte de energia ainda funciona. Tente puxar a lâmpada do meio para ver o que acontece com o restante do cordão."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste o encaixe",
+        "explanation": "Mova a lâmpada número 2 para fora do soquete para verificar o comportamento do circuito."
+      }
+    },
+    {
+      "step_id": "step-2-o-caminho-unico",
+      "pedagogical_intent": "Deduzir que a corrente elétrica exige um trajeto ininterrupto e contínuo, compreendendo o conceito fundamental de circuito em série sem necessidade de fórmulas.",
+      "why_this_mechanic": "A múltipla escolha reflexiva força o estudante a comparar modelos mentais concorrentes sobre como a eletricidade viaja no cordão, desconstruindo a ideia de que a energia 'acaba' antes de chegar ao fim.",
+      "step_type": "multiple_choice",
+      "title": "Por que todas apagaram?",
+      "hook": "Apenas a lâmpada do meio foi retirada, mas nem a primeira nem a última continuaram brilhando.",
+      "instruction": "Selecione a explicação que descreve com clareza a causa desse apagão geral.",
+      "initial_state_description": "Quatro opções conceituais embaralhadas, sem seleção inicial.",
+      "svg_specification": "ViewBox '0 0 480 200'. Ilustração plana mostrando uma corrente fechada de elos metálicos com um elo central aberto, destacando o fluxo contínuo interrompido.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Existe apenas um caminho possível para a eletricidade, e abrir qualquer ponto desse caminho bloqueia toda a passagem."
+        },
+        {
+          "id": "opt-2",
+          "label": "A última lâmpada rouba a corrente das outras duas quando uma falha ocorre."
+        },
+        {
+          "id": "opt-3",
+          "label": "A eletricidade consome toda a sua força na primeira lâmpada e fica sem energia para as outras."
+        },
+        {
+          "id": "opt-4",
+          "label": "O soquete vazio descarrega a bateria de uma vez em forma de faísca invisível."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Um caminho obrigatório",
+        "explanation": "Exatamente. Como as lâmpadas estão em fila indiana num caminho único, qualquer quebra em um ponto impede que as cargas completem a viagem pelo circuito."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Pense no fluxo contínuo",
+            "explanation": "Se a energia acabasse na primeira, as seguintes nunca acenderiam nem no início. O que acontece com a água num cano único se você fecha uma torneira no meio dele?"
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Observe a sequência",
+            "explanation": "A eletricidade não escolhe uma lâmpada favorita para puxar mais carga; ela só consegue se mover se o trajeto inteiro estiver fechado do começo ao fim."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Relembre o circuito fechado",
+        "explanation": "Para que uma lâmpada brilhe, as cargas elétricas precisam de um caminho completo e contínuo para circular de um polo ao outro da fonte."
+      }
+    },
+    {
+      "step_id": "step-3-criando-um-desvio",
+      "pedagogical_intent": "Descobrir ativamente que adicionar uma via alternativa (ponte condutora) permite manter o restante do circuito funcionando mesmo se o filamento principal quebrar.",
+      "why_this_mechanic": "Manipular uma chave seletora de desvio no circuito permite ao estudante experimentar em primeira mão a invenção do 'shunt' metálico que salvou os pisca-piscas modernos.",
+      "step_type": "svg_interactive",
+      "title": "A rota alternativa",
+      "hook": "Engenheiros pensaram: se uma lâmpada queimar, a corrente precisa de um atalho para não deixar todo mundo no escuro.",
+      "instruction": "Feche a chave do fio de desvio sob a lâmpada queimada e observe a corrente contornar a falha.",
+      "initial_state_description": "Três lâmpadas em série. A lâmpada central tem o filamento rompido e todas estão apagadas. Há uma chave aberta em um fio de desvio logo abaixo da lâmpada queimada.",
+      "svg_specification": "ViewBox '0 0 480 240'. Fundo claro. Circuito com três lâmpadas. A lâmpada 2 exibe um filamento cinza partido. Abaixo do soquete 2, corre um ramo condutor com uma alça de contato metálica móvel. Ao tocar e fechar a alça na posição conectada, linhas de corrente voltam a fluir pelas lâmpadas 1 e 3, que acendem com brilho total, enquanto a lâmpada 2 permanece apagada.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "chave_desvio_fechada === true",
+      "correct_feedback": {
+        "title": "Caminho restaurado",
+        "explanation": "Com o desvio fechado, a corrente contorna o filamento quebrado e continua viagem para iluminar as outras lâmpadas da árvore."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante tenta reconectar o filamento partido diretamente sem acionar a chave de desvio.",
+          "feedback": {
+            "title": "O filamento já se rompeu",
+            "explanation": "Uma lâmpada queimada não pode ser consertada por dentro. Use o caminho paralelo logo abaixo dela para que a corrente siga adiante."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Acione o atalho",
+        "explanation": "Toque na chave do desvio para fechar o contato e permitir que as outras lâmpadas voltem a receber corrente."
+      }
+    },
+    {
+      "step_id": "step-4-o-segredo-do-shunt",
+      "pedagogical_intent": "Comparar a anatomia de uma lâmpada antiga comum com a de uma lâmpada moderna equipada com o mecanismo interno de desvio automático.",
+      "why_this_mechanic": "O controle deslizante de antes e depois permite dissecar microscopicamente o interior do bulbo de vidro, revelando a fita metálica sensível ao calor que passa despercebida a olho nu.",
+      "step_type": "before_after_slider",
+      "title": "Por dentro da lâmpadinha",
+      "hook": "Os fabricantes não colocaram fios externos na árvore; eles esconderam o atalho dentro do próprio vidro.",
+      "instruction": "Arraste o cursor horizontal para comparar a lâmpada antiga sem proteção com a lâmpada moderna dotada de desvio interno.",
+      "initial_state_description": "Cursor posicionado no meio mostrando metade da estrutura tradicional e metade da estrutura moderna com a ponte de derivação.",
+      "svg_specification": "ViewBox '0 0 480 260'. Lado esquerdo (Antes): bulbo de vidro transparente com duas hastes e filamento fino suspenso; quando quebra, fica apenas ar entre as hastes. Lado direito (Depois): bulbo moderno idêntico, mas com um pequeno filamento enrolado na base revestido por óxido isolante que vira condutor se o filamento principal queimar.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slider_explorado === true",
+      "correct_feedback": {
+        "title": "Engenharia microscópica",
+        "explanation": "Nas lâmpadas modernas, quando o filamento se parte, a tensão sobre a base aumenta e queima uma fina camada isolante de um araminho interno, fundindo-o e fechando o circuito automaticamente."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Deslize para comparar",
+        "explanation": "Mova a barra completamente da esquerda para a direita para contrastar os dois modelos de bulbo."
+      }
+    },
+    {
+      "step_id": "step-5-caca-a-lampada-queimada",
+      "pedagogical_intent": "Aplicar a lógica de verificação em cadeia para localizar o ponto exato de defeito em um cordão tradicional sem desvio automático.",
+      "why_this_mechanic": "O estudante atua como um detetive técnico tocando nos pontos do circuito para testar a continuidade, percebendo o trabalho exaustivo que as pessoas tinham antigamente.",
+      "step_type": "hotspot_click",
+      "title": "O teste do detetive",
+      "hook": "Em um cordão antigo de 50 lâmpadas apagadas, descobrir qual lâmpada queimou parecia achar uma agulha no palheiro.",
+      "instruction": "Toque na lâmpada que apresenta o filamento visivelmente rompido para substituí-la e reacender o conjunto.",
+      "initial_state_description": "Quatro lâmpadas em série apagadas. Três delas possuem o filamento íntegro é uma delas (a lâmpada 3) tem o filamento partido com um ponto escurecido no vidro.",
+      "svg_specification": "ViewBox '0 0 480 220'. Quatro lâmpadas numeradas de 1 a 4 sobre uma guirlanda verde. Lâmpadas 1, 2 e 4 mostram filamentos finos e contínuos. A lâmpada 3 possui uma fissura nítida no meio do filamento de tungstênio é uma discreta fuligem interna.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'lampada-3'",
+      "correct_feedback": {
+        "title": "Culpada encontrada",
+        "explanation": "Excelente observação. A lâmpada número 3 tinha o filamento partido, impedindo a passagem da corrente para todas as suas vizinhas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedHotspot === 'lampada-1'",
+          "feedback": {
+            "title": "Verifique com atenção",
+            "explanation": "A lâmpada 1 está apagada, mas observe o fio dentro do vidro: ele ainda está inteiro. O defeito está em outro ponto da linha."
+          }
+        },
+        {
+          "condition_description": "selectedHotspot === 'lampada-4'",
+          "feedback": {
+            "title": "Filamento intacto",
+            "explanation": "Essa lâmpada só está apagada porque a corrente não chega até ela. Olhe para as lâmpadas anteriores para encontrar o fio partido."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Inspecione os filamentos",
+        "explanation": "Procure a lâmpada cujo pequeno fio interno foi quebrado ao meio."
+      }
+    },
+    {
+      "step_id": "step-6-sintese-dos-dois-mundos",
+      "pedagogical_intent": "Consolidar a distinção entre a montagem em série simples, o sistema com atalho de segurança e a independência de rotas na iluminação doméstica.",
+      "why_this_mechanic": "O pareamento tátil consolida os modelos funcionais estudados, associando o arranjo físico do circuito à consequência prática observada na vida real.",
+      "step_type": "drag_match",
+      "title": "Conectando as descobertas",
+      "hook": "Agora você domina a diferença entre uma corrente que depende de cada elo e circuitos com rotas independentes.",
+      "instruction": "Arraste cada tipo de circuito até a consequência correspondente quando uma lâmpada queima.",
+      "initial_state_description": "Três cartões de circuitos à esquerda é três caixas de destino com as consequências práticas à direita, desemparelhados.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "par_1 === 'serie_pura' && par_2 === 'serie_com_shunt' && par_3 === 'paralelo_independente'",
+      "correct_feedback": {
+        "title": "Mistério solucionado",
+        "explanation": "Você desvendou por completo o segredo dos pisca-piscas: o caminho único exige que cada elemento conduza, a não ser que exista um atalho inteligente pronto para agir."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Troca entre o comportamento da série simples e da série com desvio interno.",
+          "feedback": {
+            "title": "Lembre-se da evolução",
+            "explanation": "No modelo antigo mais simples, não havia nenhum atalho. Pense em qual deles provocava o apagão de todas as lâmpadas de uma só vez."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reveja as consequências",
+        "explanation": "Associe cada arranjo com o que acontece com as demais lâmpadas quando uma delas queima."
+      }
+    }
+  ]
+}

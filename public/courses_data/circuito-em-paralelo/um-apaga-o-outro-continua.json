@@ -1,0 +1,169 @@
+{
+  "lesson_id": "um-apaga-o-outro-continua",
+  "title": "Um Apaga, o Outro Continua",
+  "description": "Descubra como os ramos independentes permitem que uma lâmpada continue acesa mesmo se a vizinha for desrosqueada.",
+  "steps": [
+    {
+      "step_id": "step-1-desrosquear-ramo",
+      "pedagogical_intent": "Constatar visual e empiricamente que interromper a corrente em um dos ramos do circuito paralelo não afeta a circulacao de corrente no outro ramo.",
+      "why_this_mechanic": "A interacao direta de tocar e desrosquear a lampada simula a experiência tátil de um laboratório real, permitindo ao estudante testemunhar imediatamente a causa localizada e o efeito isolado sem intermediários.",
+      "step_type": "svg_interactive",
+      "title": "Desconectando um Caminho",
+      "hook": "Em uma bifurcacao de transito, se uma rua fecha para obras, os carros na outra rua continuam andando normalmente. O que acontece com a eletricidade?",
+      "instruction": "Toque na lampada superior para desrosquea-la do soquete e observe o comportamento da lampada de baixo.",
+      "initial_state_description": "Duas lampadas conectadas em paralelo a uma pilha de 9V. As duas iniciam acesas com filamentos brilhando em amarelo. A lampada superior possui uma indicacao tátil suave para clique.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo neutro e claro. A esquerda, uma pilha com polos positivo e negativo claramente identificados. Dois fios condutores se estendem até uma bifurcacao central. O ramo superior contem um soquete com lampada tocavel. O ramo inferior contem um soquete com outra lampada idêntica acesa. Ao clicar na lampada superior, ela sobe levemente inclinada representando o ato de desrosquear, seu brilho cessa e o filamento apaga, enquanto o ramo inferior permanece inalterado com brilho firme.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "upperBulbUnscrewed === true",
+      "correct_feedback": {
+        "title": "Caminho independente mantido",
+        "explanation": "Ao retirar a lampada de cima, você abriu apenas aquele ramo especifico. A corrente que flui pela lampada de baixo continua tendo um caminho completo e fechado de ida e volta até a pilha."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Experimente desrosquear",
+        "explanation": "Toque diretamente na lampada de cima para remove-la do soquete e acompanhar o que ocorre com o restante do circuito."
+      }
+    },
+    {
+      "step_id": "step-2-identificar-laco-fechado",
+      "pedagogical_intent": "Rastrear o laço fechado continuo que garante a passagem da corrente eletrica no ramo que permaneceu em funcionamento.",
+      "why_this_mechanic": "O clique direto na regiao funcional exige que o aluno análise a geometria das conexões e diferencie um circuito rompido de um circuito que continua fechado.",
+      "step_type": "hotspot_click",
+      "title": "O Rastro da Corrente",
+      "hook": "A lampada de cima esta fora do circuito e seu caminho virou um beco sem saida. Mas por onde a eletricidade continua passando?",
+      "instruction": "Toque na regiao do circuito que forma o caminho completo e fechado mantendo a lampada inferior acesa.",
+      "initial_state_description": "O circuito anterior com a lampada superior desrosqueada (apagada e aberta). Duas regioes interativas estão disponiveis: a volta superior (aberta) e a volta inferior (fechada e brilhante).",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro. Mostra a bateria a esquerda, os fios azuis e o no de derivacao. O ramo superior tem espaço aberto no soquete com ID 'spot-ramo-aberto'. O ramo inferior forma uma volta perfeita passando pela lampada acesa com ID 'spot-ramo-fechado'. Não ha setas coloridas ou pistas evidentes denunciando a regiao correta.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-ramo-fechado'",
+      "correct_feedback": {
+        "title": "Circuito fechado identificado",
+        "explanation": "Exatamente. A corrente eletrica só consegue circular quando sai de um polo da fonte e encontra uma rota sem quebras de volta ao outro polo. O ramo inferior continua oferecendo esse caminho continuo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedHotspot === 'spot-ramo-aberto'",
+          "feedback": {
+            "title": "Observe o espaço vazio",
+            "explanation": "Naquele ramo superior, a lampada foi desrosqueada e o ar interrompeu a ligacao metalica. A corrente consegue pular pelo ar nesse caso?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Procure a rota completa",
+        "explanation": "Análise qual das duas alcas comeca na pilha, passa por uma lampada e retorna sem nenhum corte até a pilha."
+      }
+    },
+    {
+      "step_id": "step-3-tres-caminhos-paralelos",
+      "pedagogical_intent": "Generalizar a independencia de caminhos para mais de duas rotas, percebendo que cada ramificacao opera como um laço autonomo.",
+      "why_this_mechanic": "A simulacao com três ramos demonstra que a propriedade de independencia e escalavel e independe da posição da lampada (seja no meio ou nas bordas).",
+      "step_type": "svg_interactive",
+      "title": "Três Caminhos Livres",
+      "hook": "E se tivermos três lampadas, cada uma em seu próprio trilho independente ligado a mesma fonte?",
+      "instruction": "Desrosqueie a lampada do meio tocando nela e observe a reacao das lampadas vizinhas.",
+      "initial_state_description": "Circuito com três ramos paralelos (superior, central e inferior). Todas as três lampadas iniciam acesas com brilho uniforme.",
+      "svg_specification": "viewBox='0 0 480 280'. Três ramos horizontais paralelos conectados a dois barramentos verticais ligados a bateria. Cada ramo possui uma lampada acesa. A lampada central e tocavel. Ao tocar nela, ela e removida do soquete, apagando apenas o filamento central. As lampadas de cima e de baixo continuam acesas com a mesma intensidade luminosa original.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "middleBulbUnscrewed === true",
+      "correct_feedback": {
+        "title": "Independencia confirmada",
+        "explanation": "Perfeito. Mesmo tirando a lampada do meio, tanto a de cima quanto a de baixo permanecem acesas com o mesmo brilho. Cada uma esta ligada diretamente aos mesmos dois terminais da fonte."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Toque na lampada central",
+        "explanation": "Interaja com a lampada posicionada no meio da estrutura para interromper exclusivamente aquele caminho."
+      }
+    },
+    {
+      "step_id": "step-4-aplicacao-domestica-reflexao",
+      "pedagogical_intent": "Desconstruir a ideia incorreta de que a corrente eletrica é um fluxo unico que precisa passar por todos os aparelhos de uma casa para funcionar.",
+      "why_this_mechanic": "Uma questao de múltipla escolha reflexiva confronta diretamente o modelo mental intuitivo, porem equivocado, de dependencia entre aparelhos em uma instalacao real.",
+      "step_type": "multiple_choice",
+      "title": "A Lampada e a Geladeira",
+      "hook": "Na sua casa, todos os aparelhos estão ligados em paralelo na mesma rede eletrica.",
+      "instruction": "Quando alguém apaga a luz do quarto no interruptor, por que a geladeira na cozinha não desliga junto?",
+      "initial_state_description": "Quatro opções reflexivas apresentadas em cards com seletores neutros.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Porque a eletricidade acumula força extra ao encontrar o interruptor do quarto desligado e salta para a cozinha."
+        },
+        {
+          "id": "opt-2",
+          "label": "Porque a geladeira esta em seu próprio caminho fechado ligado a rede, sem depender da passagem pelo quarto."
+        },
+        {
+          "id": "opt-3",
+          "label": "Porque a geladeira usa uma eletricidade diferente que não precisa de circuito fechado para operar."
+        },
+        {
+          "id": "opt-4",
+          "label": "Porque as lampadas gastam menos corrente, entao sua falta não e sentida pelos aparelhos maiores."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Rotas separadas e autônomas",
+        "explanation": "Exatamente. Cada tomada e ponto de iluminacao funciona como um daqueles ramos que você testou no circuito. Abrir o interruptor do quarto interrompe apenas aquele ramal, deixando a rota da geladeira intacta."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Pense no princípio básico",
+            "explanation": "Será que existe corrente eletrica que flui sem caminho fechado? Lembre-se do que vimos no laboratorio: todo aparelho necessita de ida e volta completas até a fonte."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "A corrente pula pelo ar?",
+            "explanation": "Quando um interruptor abre, o caminho e interrompido fisicamente. A corrente não ganha impulso para pular, ela simplesmente deixa de circular por aquele trecho."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "A questao e o caminho",
+            "explanation": "O funcionamento não depende de quem gasta mais ou menos energia, mas sim de existir ou não um condutor continuo ligando o aparelho aos polos da rede."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Considere as rotas independentes",
+        "explanation": "Lembre-se da experiência que você acabou de fazer com as três lampadas: o que acontecia com as outras quando uma era desligada?"
+      }
+    },
+    {
+      "step_id": "step-5-sintese-ramos-independentes",
+      "pedagogical_intent": "Sintetizar o princípio fundamental dos circuitos em paralelo: a independencia operacional de cada ramo ligado aos mesmos nós da fonte.",
+      "why_this_mechanic": "Uma tela conceitual elegante com diagrama limpo fecha a jornada de aprendizado, articulando as observações empiricas anteriores em uma regra mental sólida e memoravel.",
+      "step_type": "conceptual_screen",
+      "title": "O Princípio da Autonomia dos Ramos",
+      "hook": "Uma quebra em um caminho não afeta o destino dos outros caminhos.",
+      "instruction": "Observe como os dois pontos principais garantem o fornecimento continuo de energia para cada ramo separadamente.",
+      "initial_state_description": "Diagrama de síntese comparando um circuito em paralelo aberto em um ramo e funcional no outro.",
+      "svg_specification": "viewBox='0 0 480 260'. Diagrama esquematico estilizado. A esquerda, os dois barramentos principais de distribuicao representados em azul escuro (#1e293b). Dois ramos horizontais partem desses barramentos: o ramo de cima mostra um interruptor aberto com a indicacao 'Ramo Desconectado (Sem Corrente)' e a lampada apagada. O ramo de baixo mostra um caminho continuo fechado com a indicacao 'Ramo Fechado (Corrente Ativa)' e a lampada radiante com raios amarelos (#f59e0b).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Domínio consolidado",
+        "explanation": "Você compreendeu a grande vantagem das ligacoes em paralelo: autonomia total. Cada dispositivo consome corrente por sua própria conta sem exigir que os outros estejam ligados."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Conceito essencial",
+        "explanation": "Revise o esquema visual para fixar como a bifurcacao da corrente mantem cada aparelho independente."
+      }
+    }
+  ]
+}

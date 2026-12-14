@@ -1,245 +1,277 @@
 {
   "lesson_id": "checagem-de-nivel-serie",
-  "title": "Checagem de Nível: O Enigma da Fila Indiana",
-  "description": "Supere quebra-cabeças de pisca-piscas antigos e teste seu domínio sobre a corrente e o empurrão em circuitos em série.",
+  "title": "Desafio do Eletricista: O Grande Teste da Fila Única",
+  "description": "Coloque à prova tudo o que você descobriu sobre lâmpadas em série investigando falhas, prevendo o brilho e dominando a fila única de corrente.",
   "steps": [
     {
-      "step_id": "step-1-o-misterio-do-pisca-pisca",
-      "pedagogical_intent": "Conectar a experiência prática das lições anteriores a um problema clássico do cotidiano: o apagão completo de cordões de luz antigos quando apenas uma lâmpada queima.",
-      "why_this_mechanic": "Uma introdução narrativa e visual organiza a missão investigativa da checagem de nível, acolhendo o aluno sem cobranças imediatas de cálculo.",
-      "step_type": "conceptual_screen",
-      "title": "O Mistério das Luzes Apagadas",
-      "hook": "Você pendura o cordão de luzes na árvore de Natal, coloca o plugue na tomada e nenhuma lâmpada acende por causa de um único defeito.",
-      "instruction": "Nas árvores de Natal antigas, dezenas de lâmpadas dividiam um único fio contínuo. Se o filamento de uma quebrar, todo o caminho se abre.",
-      "initial_state_description": "Ilustração mostrando uma árvore de Natal decorada com um cordão de luzes apagadas, com foco em uma pequena lâmpada cujo filamento interno está rompido.",
-      "svg_specification": "viewBox 0 0 500 320. Fundo azul-escuro com silhueta suave de pinheiro. Cordão com cinco lâmpadas translúcidas estilizadas em linha contínua unidas por um único fio verde. A lâmpada central tem uma ampliação circular mostrando o filamento partido com um ponto de interrupção em destaque. Cores elegantes e sem sombras excessivas.",
-      "interaction_options": [],
-      "fill_blank_target": "",
-      "correct_condition": "user_clicked_continue",
-      "correct_feedback": {
-        "title": "Caminho único identificado",
-        "explanation": "Como existe apenas uma pista para os elétrons passarem, qualquer corte no trajeto impede que a corrente chegue a qualquer outra lâmpada."
-      },
-      "common_errors": [],
-      "generic_error_feedback": {
-        "title": "Observe a fiação",
-        "explanation": "Lembre-se de como os elétrons se movimentam quando há somente uma via contínua disponível."
-      }
-    },
-    {
-      "step_id": "step-2-encontre-a-queimada",
-      "pedagogical_intent": "Identificar ativamente qual lâmpada causou a interrupção da corrente ao testar substituições em uma fila indiana.",
-      "why_this_mechanic": "A interação direta de substituição no circuito permite que o estudante sinta na prática o efeito de chave aberta que uma lâmpada queimada provoca no circuito em série.",
+      "step_id": "step-1-localizando-a-falha",
+      "pedagogical_intent": "Constatar visualmente e na prática que, em uma fila única, desatar ou quebrar qualquer elo interrompe imediatamente o tráfego de eletricidade para todos os outros componentes.",
+      "why_this_mechanic": "O laboratório interativo permite que o estudante retire fisicamente uma lâmpada do bocal com as próprias mãos e sinta na hora a reação de todo o sistema elétrico, algo impossível de fixar apenas memorizando uma frase.",
       "step_type": "svg_interactive",
-      "title": "O Teste da Lâmpada Queimada",
-      "hook": "Quatro lâmpadas dividem a mesma trilha, mas todas estão apagadas. Apenas uma delas está com o filamento rompido.",
-      "instruction": "Arraste a lâmpada de teste para o soquete que você suspeita estar defeituoso para reatar o caminho da corrente.",
-      "initial_state_description": "Circuito retangular com bateria de 12V à esquerda e 4 soquetes com lâmpadas apagadas (A, B, C e D) no topo e à direita. O soquete C contém a lâmpada com filamento partido. No canto inferior há uma lâmpada sobressalente funcional pronta para ser arrastada.",
-      "svg_specification": "viewBox 0 0 500 320. Fio cinza-escuro em circuito fechado. Quatro soquetes identificados com letras A, B, C e D. Lâmpadas A, B e D possuem filamentos íntegros; lâmpada C possui filamento visivelmente interrompido em escala sutil. Lâmpada nova amarela posicionada na base para arraste direto.",
+      "title": "O Mistério da Luz que Apagou",
+      "hook": "Em um cordão de três lâmpadas idênticas ligadas na mesma fila, uma delas parece frouxa no bocal.",
+      "instruction": "Puxe a lâmpada do meio para desencaixá-la do suporte e observe o que acontece com as lâmpadas vizinhas.",
+      "initial_state_description": "Três lâmpadas idênticas montadas em sequência sobre uma bancada clara, todas conectadas por fios azuis a uma bateria de 9 volts e acesas com brilho suave. A lâmpada do meio possui uma marcação sutil de pega para ser desencaixada.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo em tom neutro claro (#f8fafc). Uma bancada de laboratório cinza-clara (#e2e8f0). À esquerda, uma bateria retangular com polos positivo e negativo (#0f172a com bornes dourados). Fios condutores azuis (#2563eb, stroke-width 4) saem do polo positivo, passam por três soquetes de lâmpadas montados em linha horizontal (posições x=150, x=240, x=330; y=140) e retornam ao polo negativo. Cada lâmpada possui um bulbo de vidro transparente com filamento brilhante e halo amarelado translúcido. A lâmpada do meio (x=240) é um elemento arrastável verticalmente para cima via PointerEvents. Ao ser puxada para y <= 90, o contato de metal no soquete se abre visivelmente e os halos luminosos de todas as três lâmpadas se desfazem, indicando corte imediato de corrente.",
       "interaction_options": [],
       "fill_blank_target": "",
-      "correct_condition": "dragged_item == 'socket_C'",
+      "correct_condition": "lampada_2_desconectada === true && estado_circuito === 'aberto'",
       "correct_feedback": {
-        "title": "Caminho restaurado",
-        "explanation": "Ao trocar a lâmpada do soquete C, o único caminho contínuo foi restabelecido e todas as quatro lâmpadas voltaram a acender com brilho suave e idêntico."
+        "title": "Caminho interrompido",
+        "explanation": "Como existe apenas um único trilho para a eletricidade circular, retirar qualquer lâmpada abre um abismo no fio. Sem uma rota fechada de volta à bateria, a corrente para de andar por completo."
       },
       "common_errors": [
         {
-          "condition_description": "aluno substituiu a lâmpada A, B ou D",
+          "condition_description": "O estudante tentou arrastar os fios em vez de desencaixar a lâmpada solta.",
           "feedback": {
-            "title": "O circuito continua aberto",
-            "explanation": "Essa lâmpada já estava inteira. Se o fio continuar interrompido em outro ponto da fila, nenhuma corrente consegue circular."
+            "title": "Foco no componente móvel",
+            "explanation": "Os fios estão bem soldados à bancada. Experimente puxar diretamente a lâmpada do meio para fora de seu soquete."
           }
         }
       ],
       "generic_error_feedback": {
-        "title": "Procure a falha no fio",
-        "explanation": "A corrente só flui se a fila inteira for formada por componentes que deixam os elétrons passarem sem bloqueio."
+        "title": "Mova a peça",
+        "explanation": "Puxe a lâmpada do meio para cima para desencaixar seu conector e repare no caminho que a eletricidade precisava percorrer."
       }
     },
     {
-      "step_id": "step-3-dividindo-o-empurrao",
-      "pedagogical_intent": "Demonstrar quantitativamente como o empurrão elétrico total da fonte é dividido em fatias iguais entre lâmpadas idênticas em série.",
-      "why_this_mechanic": "Ao alterar a quantidade de lâmpadas na fila com um seletor e observar as leituras simultâneas de voltagem em cada uma, o aluno constrói a regra de conservação do empurrão por descoberta direta.",
-      "step_type": "svg_interactive",
-      "title": "Medindo as Fatias do Empurrão",
-      "hook": "Uma bateria oferece um empurrão total de 12 volts. Quanto mais obstáculos colocamos na fila, menor fica a fatia de empurrão para cada um.",
-      "instruction": "Ajuste o número de lâmpadas na fila para que cada lâmpada receba exatamente um empurrão de 4 volts da bateria de 12 volts.",
-      "initial_state_description": "Circuito em série com fonte de 12 volts e seletor mostrando inicialmente 2 lâmpadas no circuito, com voltímetros digitais marcando 6V em cada uma.",
-      "svg_specification": "viewBox 0 0 500 320. Fonte de 12V fixa na lateral esquerda. No topo e na base, fios conduzem a corrente por lâmpadas idênticas dispostas em linha. Um controle deslizante inferior permite escolher entre 1, 2, 3 ou 4 lâmpadas. Caixas de leitura digital indicam a voltagem sobre cada lâmpada e o brilho ajusta suavemente de acordo com a voltagem recebida.",
-      "interaction_options": [],
-      "fill_blank_target": "",
-      "correct_condition": "bulb_count == 3",
-      "correct_feedback": {
-        "title": "Divisão perfeita",
-        "explanation": "Com 3 lâmpadas iguais na mesma fila, o empurrão de 12 volts da bateria é dividido igualmente em 3 fatias de 4 volts para cada uma."
-      },
-      "common_errors": [
-        {
-          "condition_description": "bulb_count == 4",
-          "feedback": {
-            "title": "Empurrão pequeno demais",
-            "explanation": "Dividindo 12 volts por 4 lâmpadas, cada uma receberia apenas 3 volts, brilhando com menos força do que o desejado."
-          }
-        },
-        {
-          "condition_description": "bulb_count == 2",
-          "feedback": {
-            "title": "Empurrão ainda muito forte",
-            "explanation": "Com apenas 2 lâmpadas, o empurrão total de 12 volts se divide em duas metades de 6 volts cada."
-          }
-        }
-      ],
-      "generic_error_feedback": {
-        "title": "Pense na partilha",
-        "explanation": "O empurrão total da fonte precisa ser repartido em partes rigorosamente iguais entre todos os obstáculos idênticos da fila."
-      }
-    },
-    {
-      "step_id": "step-4-regras-da-fila",
-      "pedagogical_intent": "Consolidar as duas propriedades fundamentais do circuito em série: corrente idêntica em todos os pontos e divisão da voltagem total.",
-      "why_this_mechanic": "Classificar afirmações em caixas conceituais força o estudante a discriminar fatos reais de concepções erradas comuns sobre o comportamento dos circuitos em série.",
-      "step_type": "categorize_buckets",
-      "title": "Verdades e Mitos da Fila Indiana",
-      "hook": "Lâmpadas colocadas uma atrás da outra seguem regras muito rigorosas sobre corrente e empurrão.",
-      "instruction": "Separe cada comportamento na caixa correta de acordo com as leis do circuito em série.",
-      "initial_state_description": "Duas caixas rotuladas 'Acontece na Fila Indiana' e 'Não Acontece na Fila Indiana', com quatro cartões conceituais flutuando acima delas prontos para classificação.",
-      "svg_specification": "viewBox 0 0 500 320. Layout de separação limpo. Cartão 1: 'O fluxo de elétrons é idêntico em todas as lâmpadas'. Cartão 2: 'A primeira lâmpada consome toda a corrente e a última não recebe nada'. Cartão 3: 'O empurrão da bateria é dividido entre as lâmpadas'. Cartão 4: 'Se uma lâmpada queimar, as outras continuam acesas'. Caixas de destino em tons neutros com bordas arredondadas.",
-      "interaction_options": [],
-      "fill_blank_target": "",
-      "correct_condition": "bucket_series_true == ['O fluxo de elétrons é idêntico em todas as lâmpadas', 'O empurrão da bateria é dividido entre as lâmpadas'] and bucket_series_false == ['A primeira lâmpada consome toda a corrente e a última não recebe nada', 'Se uma lâmpada queimar, as outras continuam acesas']",
-      "correct_feedback": {
-        "title": "Regras dominadas",
-        "explanation": "A corrente é rigorosamente a mesma em qualquer ponto da fila porque não há desvios, enquanto o empurrão total é compartilhado entre todos os componentes."
-      },
-      "common_errors": [
-        {
-          "condition_description": "aluno colocou que a primeira lâmpada consome a corrente",
-          "feedback": {
-            "title": "Cargas não desaparecem",
-            "explanation": "Lembre-se de que a corrente não é gasta pelas lâmpadas; ela passa por todas elas com a mesma intensidade contínua."
-          }
-        },
-        {
-          "condition_description": "aluno colocou que se uma queima as outras continuam acesas",
-          "feedback": {
-            "title": "Pense no trilho único",
-            "explanation": "Se uma lâmpada queima em uma fila única, o circuito é rompido naquele ponto e a circulação inteira é interrompida."
-          }
-        }
-      ],
-      "generic_error_feedback": {
-        "title": "Revise as duas grandes regras",
-        "explanation": "Análise se a afirmação respeita o caminho único e a partilha do empurrão da fonte."
-      }
-    },
-    {
-      "step_id": "step-5-desafio-da-tomada",
-      "pedagogical_intent": "Aplicar a lógica indutiva de partilha de empurrão para projetar um cordão de pisca-pisca seguro conectado a uma tomada de 120 volts.",
-      "why_this_mechanic": "Uma escolha reflexiva contextualizada exige que o aluno aplique o princípio da divisão do empurrão sem depender de fórmulas prontas de física do ensino médio.",
+      "step_id": "step-2-o-dilema-da-ordem",
+      "pedagogical_intent": "Desconstruir o erro conceitual clássico de que a primeira lâmpada antes da falha deveria continuar acesa porque a eletricidade supostamente chega nela primeiro.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta diretamente o modelo mental intuitivo, mas incorreto, de fluxo unidirecional que gasta energia antes de retornar à fonte.",
       "step_type": "multiple_choice",
-      "title": "O Desafio da Tomada de 120 Volts",
-      "hook": "Você tem mini-lâmpadas muito frágeis que queimam na hora se receberem mais de 12 volts de empurrão.",
-      "instruction": "Para ligar essas lâmpadas em série com segurança em uma tomada de 120 volts, quantas lâmpadas idênticas precisam estar juntas na mesma fila?",
-      "initial_state_description": "Ilustração esquemática de uma tomada residencial marcada com 120V e um soquete com uma mini-lâmpada com etiqueta de limite 'máximo 12V'. Quatro opções de quantidade de lâmpadas.",
-      "svg_specification": "viewBox 0 0 500 320. Desenho estilizado de plugue e tomada residencial com texto '120V'. À direita, detalhe de mini-lâmpada colorida com indicação gráfica de tolerância de 12V. Visual editorial limpo em fundo neutro claro.",
+      "title": "Antes ou Depois da Falha?",
+      "hook": "Muitas pessoas imaginam que a lâmpada que vem antes do soquete vazio deveria continuar acesa, já que ela recebe a eletricidade primeiro.",
+      "instruction": "Com base no que você acabou de ver na bancada, por que a primeira lâmpada também apagou na hora?",
+      "initial_state_description": "Quatro cartões conceituais dispostos verticalmente para seleção do estudante, sem nenhuma opção pré-selecionada.",
+      "svg_specification": "",
       "interaction_options": [
         {
           "id": "opt-1",
-          "label": "10 lâmpadas na fila"
+          "label": "Porque a lâmpada retirada sugou toda a eletricidade restante do circuito para dentro de si."
         },
         {
           "id": "opt-2",
-          "label": "5 lâmpadas na fila"
+          "label": "Porque a eletricidade só se desloca se o caminho formar um laço contínuo e fechado de volta à bateria."
         },
         {
           "id": "opt-3",
-          "label": "12 lâmpadas na fila"
+          "label": "Porque a corrente elétrica sempre viaja do soquete quebrado em direção ao polo positivo da bateria."
         },
         {
           "id": "opt-4",
-          "label": "120 lâmpadas na fila"
+          "label": "Porque a primeira lâmpada gastou toda a carga da bateria antes que ela chegasse ao soquete quebrado."
         }
       ],
       "fill_blank_target": "",
-      "correct_condition": "selected_option == 'opt-1'",
+      "correct_condition": "selectedOption === 'opt-2'",
       "correct_feedback": {
-        "title": "Cálculo certeiro",
-        "explanation": "Com 10 lâmpadas em série, o empurrão de 120 volts da tomada é dividido em 10 partes iguais de 12 volts, protegendo perfeitamente cada uma contra queima."
+        "title": "A força do laço contínuo",
+        "explanation": "Exatamente. A corrente não viaja como um trem avulso que anda até descarrilar: ela se move em uníssono, como uma corrente de bicicleta. Se o elo se parte em qualquer ponto, ninguém consegue se mover."
       },
       "common_errors": [
         {
-          "condition_description": "selected_option == 'opt-2'",
+          "condition_description": "O estudante escolheu a alternativa que afirma que a primeira lâmpada consumiu toda a carga.",
           "feedback": {
-            "title": "Empurrão excessivo",
-            "explanation": "Com apenas 5 lâmpadas, cada uma receberia 24 volts da tomada, o dobro do limite seguro, e todas queimariam instantaneamente."
+            "title": "A eletricidade não é consumida",
+            "explanation": "Lembre-se de nossas medições anteriores: a mesma quantidade de corrente que entra em uma lâmpada sai dela pelo outro lado. A corrente só existe quando há um circuito completo."
           }
         },
         {
-          "condition_description": "selected_option == 'opt-3'",
+          "condition_description": "O estudante pensou que a lâmpada quebrada reteve toda a energia.",
           "feedback": {
-            "title": "Divisão aproximada",
-            "explanation": "Com 12 lâmpadas, cada uma receberia 10 volts. Embora não queimassem, você não estaria aproveitando a capacidade máxima de 12 volts prevista."
+            "title": "Observe a fenda no circuito",
+            "explanation": "Ao retirar a lâmpada, criamos uma barreira de ar isolante. O ar impede a passagem dos elétrons, parando toda a fila."
           }
         }
       ],
       "generic_error_feedback": {
-        "title": "Pense na partilha do total",
-        "explanation": "Divida o empurrão total fornecido pela tomada pelo empurrão ideal que cada lâmpada suporta."
+        "title": "Pense na corrente como um anel fechado",
+        "explanation": "O que acontece com o fluxo de água em uma mangueira em formato de anel com uma bomba quando uma torneira no meio do caminho é totalmente fechada?"
       }
     },
     {
-      "step_id": "step-6-diagnostico-com-voltimetro",
-      "pedagogical_intent": "Deduzir que, em um circuito em série interrompido, todo o empurrão da fonte aparece concentrado sobre o ponto aberto.",
-      "why_this_mechanic": "A mecânica de clicar em pontos de teste reproduz a investigação real com ferramentas de bancada, estimulando o raciocínio dedutivo sobre onde o empurrão se acumula.",
-      "step_type": "hotspot_click",
-      "title": "O Ponto de Acúmulo de Tensão",
-      "hook": "Quando a corrente para de passar por causa de uma lâmpada queimada, todo o empurrão da fonte fica represado exatamente onde o caminho se quebrou.",
-      "instruction": "Clique sobre a lâmpada que deve acusar a leitura completa de 12 volts nas pontas de prova do testador.",
-      "initial_state_description": "Circuito retangular com bateria de 12V e três lâmpadas em série identificadas como Lâmpada 1, Lâmpada 2 (com filamento visivelmente rompido) e Lâmpada 3. Duas pontas de teste aguardam a seleção de qual lâmpada medir.",
-      "svg_specification": "viewBox 0 0 500 320. Circuito em série com fonte de 12V à esquerda. Três áreas interativas delimitadas (hotspots) sobre cada lâmpada. A Lâmpada 2 apresenta uma pequena abertura em seu filamento central. As pontas de teste do multímetro estão ilustradas no centro prontas para serem conectadas à lâmpada clicada.",
+      "step_id": "step-3-somando-obstaculos-no-trilho",
+      "pedagogical_intent": "Constatar que cada nova lâmpada colocada na mesma fila aumenta o obstáculo total ao tráfego de eletricidade, fazendo o brilho de todas diminuir proporcionalmente.",
+      "why_this_mechanic": "O laboratório interativo com controle tátil único de encaixe de lâmpadas permite que o estudante veja o brilho se atenuar imediatamente a cada nova peça adicionada, tornando evidente a relação entre quantidade de lâmpadas e intensidade luminosa.",
+      "step_type": "svg_interactive",
+      "title": "Mais Lâmpadas, Menos Brilho",
+      "hook": "Uma lâmpada sozinha em uma bateria brilha com intensidade máxima. Mas o que acontece se colocarmos mais lâmpadas na mesma fila única?",
+      "instruction": "Encaixe lâmpadas nos soquetes vazios da bancada até completar três lâmpadas na mesma fila e veja como o brilho delas responde.",
+      "initial_state_description": "Um circuito na bancada alimentado por uma bateria constante de 12V com apenas uma lâmpada instalada e brilhando intensamente. Abaixo, uma bandeja de peças com duas lâmpadas idênticas prontas para serem arrastadas até os soquetes 2 e 3.",
+      "svg_specification": "viewBox='0 0 480 270'. Fundo claro neutro (#f8fafc). À esquerda, uma bateria azul-marinho de 12V (#1e293b). Três soquetes alinhados horizontalmente (x=150, x=260, x=370; y=120) interligados em fila única por fios pretos nítidos. O soquete 1 já possui uma lâmpada encaixada, emitindo um halo dourado grande e brilhante (raio=34, opacidade=0.85). Os soquetes 2 e 3 estão com conexões em aberto (fio pontilhado indicando o encaixe mecânico, sem corrente fluindo). Abaixo, em y=220, estão duas lâmpadas idênticas não ligadas. Ao arrastar e soltar a segunda lâmpada no soquete 2, o circuito se fecha com duas lâmpadas e os dois halos diminuem de tamanho e opacidade (raio=22, opacidade=0.55). Ao arrastar a terceira lâmpada no soquete 3, as três lâmpadas acendem com brilho suave e reduzido (raio=14, opacidade=0.30).",
       "interaction_options": [],
       "fill_blank_target": "",
-      "correct_condition": "clicked_hotspot == 'lamp_2'",
+      "correct_condition": "soquetes_ocupados === 3",
       "correct_feedback": {
-        "title": "Diagnóstico preciso",
-        "explanation": "Como a Lâmpada 2 está aberta, os elétrons não conseguem atravessá-la. A força da bateria fica inteiramente acumulada entre os seus terminais, marcando os 12 volts inteiros no aparelho."
+        "title": "A divisão da energia",
+        "explanation": "Perfeito. Cada nova lâmpada é mais um obstáculo para a passagem da corrente. Como a bateria precisa empurrar a eletricidade por três obstáculos em fila, a corrente total diminui e o impulso elétrico se reparte igualmente entre elas."
       },
       "common_errors": [
         {
-          "condition_description": "clicked_hotspot == 'lamp_1' or clicked_hotspot == 'lamp_3'",
+          "condition_description": "O estudante encaixou apenas duas lâmpadas e tentou verificar.",
           "feedback": {
-            "title": "Sem empurrão nessa lâmpada",
-            "explanation": "Como a corrente está zerada no circuito inteiro, não há fluxo passando por essa lâmpada intacta e o aparelho medirá zero volt sobre ela."
+            "title": "Complete a fila",
+            "explanation": "Você já observou o que acontece com duas lâmpadas. Encaixe agora a terceira lâmpada para notar a nova mudança no brilho coletivo."
           }
         }
       ],
       "generic_error_feedback": {
-        "title": "Onde está o bloqueio",
-        "explanation": "Todo o empurrão da bateria se manifesta onde existe a barreira intransponível que impede o fluxo de se completar."
+        "title": "Encaixe as peças",
+        "explanation": "Arraste as lâmpadas disponíveis da bandeja para os suportes vazios para acompanhar a variação do brilho de cada uma."
       }
     },
     {
-      "step_id": "step-7-conclusao-e-sintese",
-      "pedagogical_intent": "Sintetizar as aprendizagens fundamentais da checagem de nível e coroar o domínio do estudante sobre circuitos em série.",
-      "why_this_mechanic": "Uma tela conceitual de fechamento celebra o avanço cognitivo e consolida a visão integrada das duas grandes propriedades da fila indiana elétrica.",
-      "step_type": "conceptual_screen",
-      "title": "Mestre da Fila Indiana",
-      "hook": "Você desvendou todos os segredos dos circuitos em série: da corrente compartilhada à divisão milimétrica do empurrão.",
-      "instruction": "Um caminho só significa que todas as cargas caminham no mesmo ritmo, mas cada novo obstáculo exige que a fonte divida sua força.",
-      "initial_state_description": "Ilustração editorial de um circuito em série completo e brilhante em harmonia, com anotações visuais elegantes destacando 'Mesma Corrente em Todo o Fio' e 'Empurrão Total Compartilhado'.",
-      "svg_specification": "viewBox 0 0 500 320. Estilo editorial moderno. Bateria estilizada conectada a três lâmpadas acesas com brilho dourado uniforme. Setas azuis suaves e contínuas indicam o sentido do fluxo único. Dois cartões gráficos elegantes sintetizam visualmente as regras: um ícone de trilho único com fluxo constante é um gráfico de barras mostrando a divisão da voltagem total em fatias perfeitamente iguais.",
+      "step_id": "step-4-rastreador-de-interrupcao",
+      "pedagogical_intent": "Capacitar o estudante a identificar o ponto exato de falha em um circuito em série analisando onde a continuidade do fio foi rompida.",
+      "why_this_mechanic": "O hotspot direto no circuito simula o trabalho real de um técnico que investiga visualmente as conexões de uma linha apagada, exigindo atenção focada às descontinuidades.",
+      "step_type": "hotspot_click",
+      "title": "Onde Está a Fratura?",
+      "hook": "Um conjunto de quatro lâmpadas em série deveria estar aceso, mas todas continuam totalmente escuras. Algum ponto do condutor foi partido.",
+      "instruction": "Examine a linha de conexão e toque no ponto exato onde o fio condutor sofreu uma ruptura mecânica invisível à distância.",
+      "initial_state_description": "Um circuito retangular fechado com bateria e 4 lâmpadas apagadas dispostas em série. Ao longo do fio, há quatro pontos de conexão circulares sensíveis ao toque (pontos A, B, C e D). No ponto C, uma fenda sutil separa o metal.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo liso claro (#f1f5f9). Bateria de 9V posicionada na borda inferior esquerda (x=80, y=200). Quatro lâmpadas idênticas montadas no caminho retangular: Lâmpada 1 (x=140, y=70), Lâmpada 2 (x=240, y=70), Lâmpada 3 (x=340, y=70), Lâmpada 4 (x=410, y=160). Todas as quatro lâmpadas mostram filamentos cinzas apagados sem qualquer brilho. Os fios condutores em cinza-escuro (#334155, largura 4) conectam as peças. Quatro círculos alvos discretos com borda fina azul e centro transparente marcam conexões críticas: spot-1 (entre bateria e Lâmpada 1, x=90, y=110), spot-2 (entre Lâmpada 1 e Lâmpada 2, x=190, y=70), spot-3 (entre Lâmpada 2 e Lâmpada 3, x=290, y=70, onde há um corte visível no fio de 6px), spot-4 (entre Lâmpada 4 e a bateria, x=260, y=220).",
       "interaction_options": [],
       "fill_blank_target": "",
-      "correct_condition": "user_clicked_continue",
+      "correct_condition": "selectedHotspot === 'spot-3'",
       "correct_feedback": {
-        "title": "Missão cumprida",
-        "explanation": "Você concluiu com sucesso a checagem de nível e está pronto para explorar como a eletricidade se comporta quando os circuitos oferecem mais de um caminho possível."
+        "title": "Ponto de ruptura encontrado",
+        "explanation": "Você localizou a falha com precisão. O fio partido entre a segunda e a terceira lâmpada interrompeu a passagem da corrente, impedindo que qualquer carga elétrica circulasse pelo restante do circuito."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante selecionou o spot-1, antes da primeira lâmpada.",
+          "feedback": {
+            "title": "Conexão intacta",
+            "explanation": "Observe atentamente o metal no ponto selecionado. O cobre está contínuo e sem falhas nesse trecho. Procure onde o metal está visivelmente separado."
+          }
+        },
+        {
+          "condition_description": "O estudante selecionou o spot-2.",
+          "feedback": {
+            "title": "Linha contínua",
+            "explanation": "Nessa emenda, o contato elétrico está firme. Continue acompanhando o fio até encontrar uma separação evidente no trajeto."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Procure a fenda no caminho",
+        "explanation": "Siga com os olhos o trajeto do fio partindo do polo da bateria. Em qual dos pontos marcados você nota uma separação física no fio condutor?"
+      }
+    },
+    {
+      "step_id": "step-5-causa-e-efeito-na-fila",
+      "pedagogical_intent": "Sintetizar as relações de causa e consequência em circuitos em série, consolidando os conceitos de resistência acumulada, corrente única e divisão de energia.",
+      "why_this_mechanic": "O pareamento tátil estabelece pontes diretas entre eventos práticos no circuito e seus efeitos físicos observáveis, sem memorização mecânica de regras.",
+      "step_type": "drag_match",
+      "title": "Causa e Consequência na Fila Única",
+      "hook": "Cada modificação que você faz em um circuito em série altera a experiência de todas as peças conectadas.",
+      "instruction": "Arraste cada acontecimento no circuito até a consequência correspondente para emparelhar as relações.",
+      "initial_state_description": "Três cartões de ação na bandeja à esquerda é três caixas de destino à direita em ordem desemparelhada.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "matches['adicionar_terceira_lampada'] === 'todas_brilham_menos' && matches['desconectar_qualquer_lampada'] === 'todas_apagam_juntas' && matches['substituir_por_fio_direto'] === 'a_restante_brilha_mais'",
+      "correct_feedback": {
+        "title": "Compreensão sistêmica consolidada",
+        "explanation": "Você relacionou com exatidão as causas e efeitos. Em uma fila única, tudo está interligado: mexer em uma peça recalcula o tráfego e o brilho de todo o conjunto."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante inverteu o efeito de adicionar uma lâmpada com o efeito de substituir por um fio direto.",
+          "feedback": {
+            "title": "Mais obstáculos ou menos obstáculos?",
+            "explanation": "Pense no que dá mais trabalho para a bateria: empurrar a corrente através de mais lâmpadas ou permitir que ela passe livremente por um fio sem lâmpada?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na carga total da fila",
+        "explanation": "Lembre-se: mais lâmpadas significam mais resistência no único caminho existente, o que reduz a corrente que flui por todas elas."
+      }
+    },
+    {
+      "step_id": "step-6-o-teste-do-antes-e-depois",
+      "pedagogical_intent": "Comparar diretamente e em escala real o contraste visual de intensidade luminosa e distribuição da voltagem entre um circuito de 2 lâmpadas é um de 4 lâmpadas.",
+      "why_this_mechanic": "O deslizador de antes e depois permite que o estudante deslize a fronteira entre os dois circuitos idênticos na mesma tela, percebendo de imediato a dramática perda de brilho quando a fila dobra de tamanho sob a mesma bateria.",
+      "step_type": "before_after_slider",
+      "title": "O Contraste da Fila Longa",
+      "hook": "O que acontece quando você dobra a quantidade de lâmpadas mantendo exatamente a mesma bateria?",
+      "instruction": "Deslize o divisor central da esquerda para a direita para comparar o brilho de um circuito com apenas 2 lâmpadas com outro de 4 lâmpadas.",
+      "initial_state_description": "A tela está dividida verticalmente ao meio. Do lado esquerdo, vemos o circuito com 2 lâmpadas com brilho expressivo. Do lado direito, o mesmo tipo de bateria alimentando 4 lâmpadas em série com brilho tênue.",
+      "svg_specification": "viewBox='0 0 480 260'. Vista comparativa dividida por uma linha vertical deslizante no centro (x=240). Painel 'Antes' (esquerda): bateria de 12V alimentando duas lâmpadas idênticas em série; filamentos incandescentes com halos dourados expressivos (#f59e0b, raio 26, opacidade 0.8), cada lâmpada absorvendo metade do impulso da bateria (6V cada). Painel 'Depois' (direita): a mesma bateria de 12V alimentando quatro lâmpadas idênticas na mesma fila; os halos são pequenos e discretos (#d97706, raio 12, opacidade 0.35), indicando que a energia se repartiu em quatro fatias menores (3V cada). A alça central possui um botão circular de arraste com setas direcionais discretas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderMoved === true",
+      "correct_feedback": {
+        "title": "Divisão visual constatada",
+        "explanation": "Com o dobro de lâmpadas na mesma fila, o empurrão da bateria precisa se repartir em quatro partes iguais em vez de duas. Com menos impulso elétrico e menos corrente para cada uma, o brilho cai significativamente."
       },
       "common_errors": [],
       "generic_error_feedback": {
-        "title": "Parabéns pela dedução",
-        "explanation": "Você compreendeu os princípios fundamentais que regem os circuitos em série."
+        "title": "Explore o comparador",
+        "explanation": "Mova a alça deslizante de um lado para o outro para ver como o brilho das lâmpadas muda quando passamos de duas para quatro lâmpadas em fila."
+      }
+    },
+    {
+      "step_id": "step-7-o-diagnostico-final",
+      "pedagogical_intent": "Consolidar a autonomia diagnóstica do estudante ao prever o comportamento de um circuito sob uma situação real de intervenção técnica.",
+      "why_this_mechanic": "Uma questão de múltipla escolha reflexiva integradora que exige articular simultaneamente os conceitos de ponto de interrupção, conservação de corrente e redistribuição de energia.",
+      "step_type": "multiple_choice",
+      "title": "O Desafio do Eletricista",
+      "hook": "Você está diante de um painel de sinalização com três lâmpadas idênticas brilhando em série. Você decide retirar a lâmpada do meio e, no lugar dela, colocar um simples fio condutor contínuo de cobre.",
+      "instruction": "O que acontecerá com o brilho das duas lâmpadas que sobraram no circuito?",
+      "initial_state_description": "Quatro opções de análise física apresentadas de forma clara para o julgamento final do estudante.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O brilho das duas lâmpadas restantes continuará exatamente igual ao que era antes."
+        },
+        {
+          "id": "opt-2",
+          "label": "As duas lâmpadas restantes vão brilhar mais intensamente do que brilhavam antes."
+        },
+        {
+          "id": "opt-3",
+          "label": "Apenas a primeira lâmpada vai brilhar mais, enquanto a última ficará mais fraca."
+        },
+        {
+          "id": "opt-4",
+          "label": "As duas lâmpadas restantes vão apagar imediatamente porque o circuito foi adulterado."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Diagnóstico de mestre!",
+        "explanation": "Brilhante raciocínio! Ao substituir a lâmpada do meio por um fio direto, você manteve o caminho fechado (a corrente continuou passando), mas eliminou um grande obstáculo. Com menos obstáculos na fila, a corrente total aumentou e o empurrão da bateria agora é dividido entre apenas duas lâmpadas em vez de três!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante pensou que as duas lâmpadas apagariam (opt-4).",
+          "feedback": {
+            "title": "O caminho ainda está fechado",
+            "explanation": "Lembre-se de que no lugar da lâmpada você colocou um fio de cobre. O cobre é um excelente condutor, logo o circuito não ficou aberto!"
+          }
+        },
+        {
+          "condition_description": "O estudante achou que o brilho continuaria igual (opt-1).",
+          "feedback": {
+            "title": "Menos obstáculos na fila",
+            "explanation": "Antes a bateria precisava dividir sua energia entre três obstáculos. Se agora só existem dois obstáculos no caminho fechado, o que acontece com a força que cada um recebe?"
+          }
+        },
+        {
+          "condition_description": "O estudante achou que as lâmpadas brilhariam de formas diferentes (opt-3).",
+          "feedback": {
+            "title": "A corrente é idêntica em toda a fila",
+            "explanation": "Lembre-se da regra de ouro da fila única: não há preferência para quem vem primeiro ou por último. A corrente que passa por uma lâmpada é rigorosamente a mesma que passa pela outra."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise o circuito",
+        "explanation": "Pense em duas coisas: o caminho ainda está fechado para a eletricidade? Há mais ou menos lâmpadas dividindo a energia da bateria?"
       }
     }
   ]

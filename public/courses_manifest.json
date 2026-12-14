@@ -15,290 +15,290 @@
   ],
   "courses": [
     {
-      "id": "circuitos-eletricos-basicos",
+      "id": "circuitos-serie-paralelo",
       "title": "Circuitos em Série e Paralelo",
       "subject_id": "física",
-      "description": "Uma jornada interativa e prática para descobrir como a eletricidade se move, por que lâmpadas brilham mais ou menos e como funcionam os aparelhos na sua casa.",
+      "description": "Uma jornada interativa e investigativa para entender como a eletricidade flui através de caminhos simples, filas de componentes e ramificações pelo mundo real.",
       "icon_svg": "",
       "is_theme": true,
       "pillars": [
         {
-          "course_id": "o-caminho-da-eletricidade",
-          "title": "O Caminho da Eletricidade",
+          "course_id": "circuito-fechado-e-corrente",
+          "title": "A Trilha Elétrica",
           "subtitle": "Curso 1",
-          "concept": "Descubra como acender sua primeira lâmpada virtual criando caminhos seguros para a eletricidade circular sem interrupções."
+          "concept": "Explore laboratórios virtuais para descobrir o que faz uma lâmpada acender e como a corrente se comporta em um caminho fechado."
         },
         {
           "course_id": "circuito-em-serie",
-          "title": "Circuito em Série: Fila Indiana",
+          "title": "Ligados em Série: A Fila Única",
           "subtitle": "Curso 2",
-          "concept": "Coloque lâmpadas uma após a outra no mesmo fio e descubra por que o brilho diminui e o que acontece se uma queimar."
+          "concept": "Descubra o que acontece com o brilho e a corrente quando adicionamos lâmpadas uma atrás da outra em um só fio."
         },
         {
           "course_id": "circuito-em-paralelo",
-          "title": "Circuito em Paralelo: Caminhos Independentes",
+          "title": "Ligados em Paralelo: Caminhos Independentes",
           "subtitle": "Curso 3",
-          "concept": "Crie ramificações na fiação para que cada lâmpada tenha seu próprio caminho de ida e volta até a pilha."
+          "concept": "Explore circuitos com bifurcações e aprenda por que suas lâmpadas nunca perdem o brilho quando novas conexões são feitas."
         },
         {
-          "course_id": "comparando-e-combinando-circuitos",
-          "title": "Comparando e Misturando Circuitos",
+          "course_id": "comparando-serie-e-paralelo",
+          "title": "Série ou Paralelo? Aplicações do Mundo Real",
           "subtitle": "Curso 4",
-          "concept": "Coloque série e paralelo frente a frente, veja o consumo da bateria e decifre circuitos que misturam os dois tipos."
+          "concept": "Coloque os dois modelos frente a frente, solucione falhas em luzes de Natal, planeje a fiação de uma casa e evite curtos-circuitos perigosos."
         }
       ],
       "lessons": []
     },
     {
-      "id": "o-caminho-da-eletricidade",
+      "id": "circuito-fechado-e-corrente",
       "subject_id": "física",
-      "title": "O Caminho da Eletricidade",
-      "description": "Descubra como acender sua primeira lâmpada virtual criando caminhos seguros para a eletricidade circular sem interrupções.",
+      "title": "A Trilha Elétrica",
+      "description": "Explore laboratórios virtuais para descobrir o que faz uma lâmpada acender e como a corrente se comporta em um caminho fechado.",
       "icon_svg": "",
       "lessons": [
         {
-          "id": "acendendo-a-lampada",
-          "title": "Acendendo a Primeira Lampada",
-          "summary": "Descubra como combinar uma pilha, fios é uma pequena lampada para criar luz pela primeira vez, investigando o segredo por tras do caminho da eletricidade.",
+          "id": "fechando-o-caminho",
+          "title": "Fechando o Caminho",
+          "summary": "Descubra por que a lâmpada só acende quando existe uma trilha contínua de ida e volta conectada à bateria.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "o-empurrao-da-bateria",
+          "title": "O Empurrão da Bateria",
+          "summary": "Descubra como a bateria funciona como uma bomba que coloca em marcha as cargas elétricas já presentes nos fios.",
           "steps_count": 5,
           "is_generated": true
         },
         {
-          "id": "abrindo-o-caminho",
-          "title": "Abrindo o Caminho",
-          "summary": "Descubra o que acontece com a corrente eletrica quando um fio e cortado ou quando abrimos um interruptor.",
+          "id": "abrindo-e-fechando",
+          "title": "A Ponte Móvel do Circuito",
+          "summary": "Descubra como um interruptor funciona como uma ponte levadiça móvel, capaz de abrir ou fechar o caminho contínuo por onde as cargas elétricas circulam.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "bons-e-maus-caminhos",
+          "title": "Bons e Maus Caminhos",
+          "summary": "Descubra por que alguns materiais abrem caminho livre para as cargas elétricas enquanto outros bloqueiam totalmente a passagem.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "materiais-que-deixam-passar",
-          "title": "Materiais que Deixam a Corrente Passar",
-          "summary": "Descubra na prática por que alguns objetos comuns fecham o circuito elétrico e fazem a lâmpada acender, enquanto outros bloqueiam o caminho da eletricidade.",
+          "id": "o-fluxo-da-corrente",
+          "title": "O Rio de Cargas no Circuito",
+          "summary": "Investigue com as próprias mãos a velocidade e o sentido do fluxo contínuo de cargas elétricas que marcha através dos fios condutores.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "o-perigo-do-atalho",
-          "title": "O Perigo do Atalho",
-          "summary": "Descubra o que acontece ao conectar um fio direto de um polo ao outro da pilha sem nenhuma lâmpada no caminho.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "a-regra-do-circuito-fechado",
-          "title": "A Regra do Circuito Fechado",
-          "summary": "Descubra como organizar as conexões essenciais e entenda a condição obrigatória para que qualquer aparelho elétrico ganhe vida.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "checagem-de-nivel-caminho",
-          "title": "Desafio Final: O Mestre dos Circuitos",
-          "summary": "Resolva desafios práticos de montagem e encontre falhas em circuitos virtuais para provar seu domínio sobre o caminho da eletricidade.",
+          "id": "checagem-de-nivel-trilha",
+          "title": "O Grande Desafio do Circuito Fechado",
+          "summary": "Coloque à prova tudo o que você descobriu sobre fios, baterias, interruptores e o fluxo de cargas em uma bancada de desafios práticos.",
           "steps_count": 7,
           "is_generated": true
         }
       ],
       "is_subcourse": true,
-      "parent_theme_id": "circuitos-eletricos-basicos"
+      "parent_theme_id": "circuitos-serie-paralelo"
     },
     {
       "id": "circuito-em-serie",
       "subject_id": "física",
-      "title": "Circuito em Série: Fila Indiana",
-      "description": "Coloque lâmpadas uma após a outra no mesmo fio e descubra por que o brilho diminui e o que acontece se uma queimar.",
+      "title": "Ligados em Série: A Fila Única",
+      "description": "Descubra o que acontece com o brilho e a corrente quando adicionamos lâmpadas uma atrás da outra em um só fio.",
       "icon_svg": "",
       "lessons": [
         {
-          "id": "um-unico-trilho",
-          "title": "Um Único Trilho",
-          "summary": "Monte duas lâmpadas em fila no mesmo fio e descubra como o brilho delas muda quando dividem o mesmo caminho.",
+          "id": "duas-lampadas-uma-fila",
+          "title": "Duas Lâmpadas, Uma Fila",
+          "summary": "Descubra o que acontece com a intensidade da luz quando conectamos uma segunda lâmpada no mesmo caminho elétrico.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "a-mesma-corrente-em-todo-lugar",
+          "title": "A Mesma Corrente em Todo Lugar",
+          "summary": "Meça o tráfego de eletricidade antes, entre e depois das lâmpadas ligadas em série.",
           "steps_count": 5,
           "is_generated": true
         },
         {
-          "id": "dividindo-o-empurrao",
-          "title": "Dividindo o Empurrão",
-          "summary": "Descubra como o brilho muda quando duas lâmpadas dividem a força da mesma pilha em um único caminho.",
+          "id": "o-efeito-da-peca-quebrada",
+          "title": "O Efeito da Peça Quebrada",
+          "summary": "Descubra o que acontece com todo o circuito em série quando uma única lâmpada é desconectada do seu lugar.",
+          "steps_count": 5,
+          "is_generated": true
+        },
+        {
+          "id": "somando-obstaculos",
+          "title": "Somando Obstáculos na Fila Única",
+          "summary": "Adicione mais lâmpadas na fila e sinta como cada nova lâmpada dificulta a passagem da corrente.",
           "steps_count": 6,
           "is_generated": true
         },
         {
-          "id": "quando-uma-apaga",
-          "title": "Quando Uma Apaga",
-          "summary": "Descubra o que acontece com todo o circuito em fila indiana quando retiramos uma das lâmpadas do caminho.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "adicionando-mais-obstaculos",
-          "title": "Mais Lâmpadas na Fila: O Efeito da Fila Longa",
-          "summary": "Descubra o que acontece com o brilho de todo o circuito quando adicionamos uma terceira é uma quarta lâmpada no mesmo caminho compartilhado.",
-          "steps_count": 6,
-          "is_generated": true
-        },
-        {
-          "id": "as-leis-da-fila-indiana",
-          "title": "As Regras da Fila Indiana",
-          "summary": "Descubra como o fluxo de cargas e o empurrão da pilha se comportam em uma fila indiana, organizando de vez as duas grandes regras do circuito em série.",
+          "id": "repartindo-a-energia",
+          "title": "Repartindo a Energia",
+          "summary": "Descubra como a força da bateria se divide em pedaços exatamente iguais entre lampadas idênticas em uma fila unica.",
           "steps_count": 6,
           "is_generated": true
         },
         {
           "id": "checagem-de-nivel-serie",
-          "title": "Checagem de Nível: O Enigma da Fila Indiana",
-          "summary": "Supere quebra-cabeças de pisca-piscas antigos e teste seu domínio sobre a corrente e o empurrão em circuitos em série.",
+          "title": "Desafio do Eletricista: O Grande Teste da Fila Única",
+          "summary": "Coloque à prova tudo o que você descobriu sobre lâmpadas em série investigando falhas, prevendo o brilho e dominando a fila única de corrente.",
           "steps_count": 7,
           "is_generated": true
         }
       ],
       "is_subcourse": true,
-      "parent_theme_id": "circuitos-eletricos-basicos"
+      "parent_theme_id": "circuitos-serie-paralelo"
     },
     {
       "id": "circuito-em-paralelo",
       "subject_id": "física",
-      "title": "Circuito em Paralelo: Caminhos Independentes",
-      "description": "Crie ramificações na fiação para que cada lâmpada tenha seu próprio caminho de ida e volta até a pilha.",
+      "title": "Ligados em Paralelo: Caminhos Independentes",
+      "description": "Explore circuitos com bifurcações e aprenda por que suas lâmpadas nunca perdem o brilho quando novas conexões são feitas.",
       "icon_svg": "",
       "lessons": [
         {
-          "id": "a-bifurcacao-da-pista",
-          "title": "A Bifurcação da Pista",
-          "summary": "Divida o fio em dois caminhos independentes e veja o brilho de duas lâmpadas conectadas à mesma pilha.",
+          "id": "a-encruzilhada-da-corrente",
+          "title": "A Encruzilhada da Corrente",
+          "summary": "Descubra como a eletricidade se comporta quando encontra uma bifurcação no circuito e aprende a seguir por mais de um caminho ao mesmo tempo.",
+          "steps_count": 6,
+          "is_generated": true
+        },
+        {
+          "id": "brilho-sem-perdas",
+          "title": "Brilho sem Perdas",
+          "summary": "Descubra por que acender uma lâmpada em um novo caminho independente não enfraquece em nada o brilho da lâmpada que já estava acesa.",
           "steps_count": 5,
-          "is_generated": false
+          "is_generated": true
         },
         {
-          "id": "o-empurrao-completo",
-          "title": "O Empurrão Completo",
-          "summary": "Meça a voltagem em cada ramo do circuito usando um voltímetro interativo.",
-          "steps_count": 6,
-          "is_generated": false
+          "id": "um-apaga-o-outro-continua",
+          "title": "Um Apaga, o Outro Continua",
+          "summary": "Descubra como os ramos independentes permitem que uma lâmpada continue acesa mesmo se a vizinha for desrosqueada.",
+          "steps_count": 5,
+          "is_generated": true
         },
         {
-          "id": "independencia-total",
-          "title": "Independência Total",
-          "summary": "Apague uma lâmpada em um dos ramos e observe se a outra continua acesa.",
+          "id": "a-bateria-trabalha-mais",
+          "title": "A Bateria Trabalha Mais",
+          "summary": "Descubra por que adicionar mais caminhos independentes exige mais esforço da fonte e faz a bateria esgotar mais depressa.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
-          "id": "a-corrente-que-se-divide",
-          "title": "A Corrente se Divide",
-          "summary": "Acompanhe o fluxo de cargas que sai da pilha e veja como ele se distribui pelas esquinas do circuito.",
+          "id": "juntando-os-fluxos",
+          "title": "Juntando os Fluxos de Corrente",
+          "summary": "Descubra como a corrente elétrica total que sai da bateria é exatamente a soma dos fluxos que percorrem cada ramo independente.",
           "steps_count": 6,
-          "is_generated": false
-        },
-        {
-          "id": "o-circuito-da-sua-casa",
-          "title": "O Segredo da Sua Casa",
-          "summary": "Entenda por que as tomadas e lâmpadas da sua residência são ligadas em paralelo.",
-          "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
           "id": "checagem-de-nivel-paralelo",
-          "title": "Checagem de Nível",
-          "summary": "Projete uma instalação elétrica de quarto com interruptores independentes e resolva desafios práticos.",
+          "title": "Mestres dos Circuitos: O Desafio dos Ramos",
+          "summary": "Coloque à prova sua intuição prática: diagnostique falhas, meça fluxos e equilibre aparelhos em circuitos ramificados independentes.",
           "steps_count": 7,
-          "is_generated": false
+          "is_generated": true
         }
       ],
       "is_subcourse": true,
-      "parent_theme_id": "circuitos-eletricos-basicos"
+      "parent_theme_id": "circuitos-serie-paralelo"
     },
     {
-      "id": "comparando-e-combinando-circuitos",
+      "id": "comparando-serie-e-paralelo",
       "subject_id": "física",
-      "title": "Comparando e Misturando Circuitos",
-      "description": "Coloque série e paralelo frente a frente, veja o consumo da bateria e decifre circuitos que misturam os dois tipos.",
+      "title": "Série ou Paralelo? Aplicações do Mundo Real",
+      "description": "Coloque os dois modelos frente a frente, solucione falhas em luzes de Natal, planeje a fiação de uma casa e evite curtos-circuitos perigosos.",
       "icon_svg": "",
       "lessons": [
         {
-          "id": "o-duelo-das-pilhas",
-          "title": "O Duelo das Pilhas",
-          "summary": "Compare quanto tempo dura a mesma pilha ligada em série versus ligada em paralelo.",
+          "id": "o-misterio-do-pisca-pisca",
+          "title": "O Mistério do Pisca-Pisca",
+          "summary": "Descubra por que uma única lâmpada queimada fazia uma árvore de Natal inteira apagar no passado e veja a solução engenhosa criada para resolver esse problema.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
-          "id": "identificando-a-conexao",
-          "title": "Identificando a Conexão",
-          "summary": "Analise circuitos desenhados de formas incomuns e descubra rapidamente se estão em série ou em paralelo.",
-          "steps_count": 6,
-          "is_generated": false
+          "id": "a-fiacao-da-sua-casa",
+          "title": "A Fiação da Sua Casa: Por Que a Geladeira Não Desliga?",
+          "summary": "Descubra como os aparelhos da sua casa conseguem funcionar de forma totalmente independente sem que um desligue o outro.",
+          "steps_count": 5,
+          "is_generated": true
         },
         {
-          "id": "o-primeiro-circuito-misto",
-          "title": "O Primeiro Circuito Misto",
-          "summary": "Explore um circuito onde uma lâmpada principal está em série com duas outras em paralelo.",
+          "id": "o-atalho-perigoso",
+          "title": "O Atalho Perigoso",
+          "summary": "Descubra o que acontece quando criamos um caminho livre ligando diretamente os dois polos da bateria sem passar por nenhuma lâmpada.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
-          "id": "interruptor-geral-e-local",
-          "title": "Chave Geral e Chave Local",
-          "summary": "Posicione interruptores em diferentes partes de um circuito misto para controlar lâmpadas específicas.",
+          "id": "misturando-os-dois-mundos",
+          "title": "O Comando Geral da Casa",
+          "summary": "Descubra como combinar circuitos em série e em paralelo para criar uma chave geral capaz de controlar lâmpadas que funcionam de modo independente.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
-          "id": "o-mapa-do-eletricista",
-          "title": "O Mapa do Eletricista",
-          "summary": "Consolide um método infalível de passos para analisar qualquer circuito com lâmpadas e resistores.",
+          "id": "o-painel-do-eletricista",
+          "title": "O Painel do Eletricista",
+          "summary": "Descubra e organize as regras de ouro que governam a corrente, a tensão e a resistência em qualquer circuito elétrico.",
           "steps_count": 6,
-          "is_generated": false
+          "is_generated": true
         },
         {
-          "id": "checagem-de-nivel-misto",
-          "title": "Checagem de Nível",
-          "summary": "Enfrente o desafio do mestre eletricista resolvendo mistérios de circuitos combinados do início ao fim.",
+          "id": "checagem-de-nivel-mestre-dos-circuitos",
+          "title": "Checagem de Nível: Mestre dos Circuitos",
+          "summary": "Encare desafios realistas de montagem, manutenção e diagnóstico de circuitos completos para conquistar sua maestria.",
           "steps_count": 8,
-          "is_generated": false
+          "is_generated": true
         }
       ],
       "is_subcourse": true,
-      "parent_theme_id": "circuitos-eletricos-basicos"
+      "parent_theme_id": "circuitos-serie-paralelo"
     }
   ],
   "tracks": [
     {
-      "id": "circuitos-eletricos-basicos",
+      "id": "circuitos-serie-paralelo",
       "title": "Circuitos em Série e Paralelo",
-      "description": "Uma jornada interativa e prática para descobrir como a eletricidade se move, por que lâmpadas brilham mais ou menos e como funcionam os aparelhos na sua casa.",
+      "description": "Uma jornada interativa e investigativa para entender como a eletricidade flui através de caminhos simples, filas de componentes e ramificações pelo mundo real.",
       "subject_id": "física",
       "icon_svg": "",
       "course_ids": [
-        "o-caminho-da-eletricidade",
+        "circuito-fechado-e-corrente",
         "circuito-em-serie",
         "circuito-em-paralelo",
-        "comparando-e-combinando-circuitos"
+        "comparando-serie-e-paralelo"
       ],
       "pillars": [
         {
-          "course_id": "o-caminho-da-eletricidade",
-          "title": "O Caminho da Eletricidade",
+          "course_id": "circuito-fechado-e-corrente",
+          "title": "A Trilha Elétrica",
           "subtitle": "Curso 1",
-          "concept": "Descubra como acender sua primeira lâmpada virtual criando caminhos seguros para a eletricidade circular sem interrupções."
+          "concept": "Explore laboratórios virtuais para descobrir o que faz uma lâmpada acender e como a corrente se comporta em um caminho fechado."
         },
         {
           "course_id": "circuito-em-serie",
-          "title": "Circuito em Série: Fila Indiana",
+          "title": "Ligados em Série: A Fila Única",
           "subtitle": "Curso 2",
-          "concept": "Coloque lâmpadas uma após a outra no mesmo fio e descubra por que o brilho diminui e o que acontece se uma queimar."
+          "concept": "Descubra o que acontece com o brilho e a corrente quando adicionamos lâmpadas uma atrás da outra em um só fio."
         },
         {
           "course_id": "circuito-em-paralelo",
-          "title": "Circuito em Paralelo: Caminhos Independentes",
+          "title": "Ligados em Paralelo: Caminhos Independentes",
           "subtitle": "Curso 3",
-          "concept": "Crie ramificações na fiação para que cada lâmpada tenha seu próprio caminho de ida e volta até a pilha."
+          "concept": "Explore circuitos com bifurcações e aprenda por que suas lâmpadas nunca perdem o brilho quando novas conexões são feitas."
         },
         {
-          "course_id": "comparando-e-combinando-circuitos",
-          "title": "Comparando e Misturando Circuitos",
+          "course_id": "comparando-serie-e-paralelo",
+          "title": "Série ou Paralelo? Aplicações do Mundo Real",
           "subtitle": "Curso 4",
-          "concept": "Coloque série e paralelo frente a frente, veja o consumo da bateria e decifre circuitos que misturam os dois tipos."
+          "concept": "Coloque os dois modelos frente a frente, solucione falhas em luzes de Natal, planeje a fiação de uma casa e evite curtos-circuitos perigosos."
         }
       ]
     }

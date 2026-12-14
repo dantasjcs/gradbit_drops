@@ -1,0 +1,230 @@
+{
+  "lesson_id": "a-bateria-trabalha-mais",
+  "title": "A Bateria Trabalha Mais",
+  "description": "Descubra por que adicionar mais caminhos independentes exige mais esforço da fonte e faz a bateria esgotar mais depressa.",
+  "steps": [
+    {
+      "step_id": "step-1-o-trabalho-da-fonte",
+      "pedagogical_intent": "Perceber visualmente que a corrente total que sai da bateria dobra quando um segundo caminho independente e ligado.",
+      "why_this_mechanic": "A interacao direta ao fechar a chave de um segundo ramo permite ao aluno ver em tempo real o medidor principal reagir imediatamente a adição do novo caminho, algo que uma imagem estática não comunica.",
+      "step_type": "svg_interactive",
+      "title": "O medidor na saida da bateria",
+      "hook": "Uma lampada acesa consome uma quantidade constante de eletricidade da bateria.",
+      "instruction": "Feche a chave do segundo ramo para observar a mudanca no medidor principal posicionado logo na saida da bateria.",
+      "initial_state_description": "Circuito com uma bateria a esquerda é dois ramos verticais em paralelo. O primeiro ramo tem uma lampada acesa e o segundo tem uma chave aberta com uma lampada apagada. O medidor de corrente na saida da bateria marca 1 A.",
+      "svg_specification": "viewBox 0 0 480 280, fundo transparente. A esquerda, desenho de uma bateria retangular de 9 V com polos positivo e negativo destacados em tons suaves. Saindo do polo positivo, um fio azul conduz a um medidor redondo (amperimetro estilizado com ponteiro e visor digital marcando 1 A). Em seguida, o fio se bifurca em dois caminhos paralelos: o primeiro caminho tem uma lampada redonda amarela brilhando; o segundo caminho contem uma chave seccionadora interativa desenhada como uma alavanca articulada é uma lampada apagada. Ao tocar diretamente na chave, a alavanca fecha o circuito, acendendo a segunda lampada e elevando o visor do medidor para 2 A.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switchState === 'closed'",
+      "correct_feedback": {
+        "title": "Fluxo multiplicado",
+        "explanation": "Cada lampada independente precisa de 1 A de corrente para brilhar com força total. Por isso, a bateria precisou fornecer a soma dos dois fluxos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno tentou verificar com a chave ainda aberta",
+          "feedback": {
+            "title": "Circuito incompleto",
+            "explanation": "Toque na chave do segundo ramo para permitir que a corrente encontre o novo caminho antes de verificar."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe o medidor",
+        "explanation": "Feche a chave para conectar a segunda lampada e repare no valor indicado pelo mostrador logo acima da bateria."
+      }
+    },
+    {
+      "step_id": "step-2-o-terceiro-caminho",
+      "pedagogical_intent": "Deduzir indutivamente a aditividade da corrente total na bateria conforme mais ramos paralelos são acrescentados.",
+      "why_this_mechanic": "O seletor discreto permite ao estudante adicionar ramos um a um e constatar que a corrente total e a soma exata das demandas de cada ramo individual.",
+      "step_type": "svg_interactive",
+      "title": "Adicionando novos caminhos",
+      "hook": "Se cada caminho mantem seu brilho próprio, de onde vem toda essa energia adicional?",
+      "instruction": "Ajuste o seletor para conectar 3 lampadas em paralelo e observe a corrente total exigida na saida da bateria.",
+      "initial_state_description": "O circuito inicia com 2 ramos conectados e o medidor principal registrando 2 A. Ha um controle deslizante de passos discretos (1, 2, 3, 4 caminhos) ajustado atualmente em 2.",
+      "svg_specification": "viewBox 0 0 480 280, fundo transparente. Circuito com uma bateria a esquerda é um medidor digital no tronco principal. A direita, uma estrutura com 4 trilhos paralelos horizontais. Dois ramos já estão conectados com lampadas amarelas brilhando (1 A cada). Na parte inferior do circuito, ha um controle deslizante unico com marcacoes discretas de 1 a 4. Ao arrastar para a marca 3, um terceiro ramo se conecta com sua respectiva lampada acesa e o mostrador do medidor principal sobe proporcionalmente para 3 A.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderBranches === 3",
+      "correct_feedback": {
+        "title": "A conta chega na saida",
+        "explanation": "Como cada lampada recebe a tensao total e consome 1 A sem perder brilho, a bateria e obrigada a entregar 3 A no total para sustentar os três ramos simultaneamente."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno posicionou o seletor em 4 caminhos",
+          "feedback": {
+            "title": "Mais caminhos que o solicitado",
+            "explanation": "O medidor subiu ainda mais, mas o desafio pede especificamente para testar o circuito com exatamente 3 caminhos."
+          }
+        },
+        {
+          "condition_description": "aluno manteve em 1 ou 2 caminhos",
+          "feedback": {
+            "title": "Aumente a demanda",
+            "explanation": "Mova o seletor para a direita até conectar três ramos para ver a corrente total somada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste os ramos",
+        "explanation": "Posicione o controle na posição de 3 caminhos e verifique a resposta."
+      }
+    },
+    {
+      "step_id": "step-3-comparacao-desgaste",
+      "pedagogical_intent": "Associar visualmente a intensidade da corrente total fornecida ao ritmo de esvaziamento da reserva química da bateria.",
+      "why_this_mechanic": "O comparador antes e depois permite contrastar lado a lado o nivel de carga restante da bateria em dois cenarios idênticos de tempo: alimentando apenas 1 lampada versus alimentando 3 lampadas.",
+      "step_type": "before_after_slider",
+      "title": "O ritmo de descarga",
+      "hook": "Uma bateria guarda uma quantidade fixa de energia química em seu interior.",
+      "instruction": "Arraste a divisoria central para comparar o nivel da bateria após 1 hora de uso com apenas 1 lampada versus 3 lampadas em paralelo.",
+      "initial_state_description": "O divisor deslizante inicia exatamente no centro (50%). A esquerda mostra o circuito com 1 lampada é uma barra de bateria com 80% de carga restante. A direita mostra o circuito com 3 lampadas e a barra de bateria quase esgotada.",
+      "svg_specification": "viewBox 0 0 480 280, fundo transparente. Painel dividido verticalmente por uma linha guia com alca central de arraste. No lado esquerdo (1 caminho): uma bateria robusta com mostrador em verde indicando 80% restante é uma unica lampada brilhando suavemente. No lado direito (3 caminhos paralelos): a mesma bateria com a barra rebaixada em tom alaranjado indicando apenas 20% restante é três lampadas funcionando a pleno vapor.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderPosition >= 0.8 || sliderPosition <= 0.2",
+      "correct_feedback": {
+        "title": "Esgotamento acelerado",
+        "explanation": "Quando três caminhos drenam corrente simultaneamente, a reserva de energia e consumida três vezes mais depressa do que quando apenas um caminho esta ativo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno não moveu a alca divisoria além do ponto neutro",
+          "feedback": {
+            "title": "Explore os dois lados",
+            "explanation": "Deslize a alca até os extremos para inspecionar com clareza o nivel de energia restante em cada situação."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a comparacao",
+        "explanation": "Arraste a divisoria para conferir como a quantidade de caminhos ativos afeta diretamente a duracao da carga."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-o-preco-da-independencia",
+      "pedagogical_intent": "Formalizar conceitualmente que a independencia dos ramos tem como contrapartida a sobrecarga na fonte comum de energia.",
+      "why_this_mechanic": "Momento de consolidacao teórica e reflexao após a investigacao tátil. Uma síntese conceitual limpa ancora a ligacao entre corrente total, conservacao de energia e tempo de vida util da bateria.",
+      "step_type": "conceptual_screen",
+      "title": "O preco da independencia",
+      "hook": "Ligar aparelhos em paralelo traz conforto e autonomia, mas exige mais de quem fornece o fluxo.",
+      "instruction": "Compreenda como a soma das correntes individuais define o esforco total suportado pela bateria.",
+      "initial_state_description": "Tela conceitual com síntese explicativa e esquema visual mostrando o tronco principal da bateria se ramificando.",
+      "svg_specification": "viewBox 0 0 480 240, fundo transparente. Ilustração esquematica: a esquerda, um reservatorio com fluido azul rotulado Bateria que desemboca em um cano principal largo. Esse cano largo divide-se em três torneiras menores independentes, cada uma vertendo a mesma quantidade continua de fluido. Setas indicam que a vazao no cano principal e rigorosamente igual a soma das três vazoes individuais.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito integrado",
+        "explanation": "Cada ramo extra adiciona uma demanda própria de eletricidade sem interferir nos outros, e toda essa soma sai do mesmo reservatorio."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Avance na licao",
+        "explanation": "Continue para aplicar essa conclusão em uma situação prática."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-o-misterio-do-brilho",
+      "pedagogical_intent": "Desconstruir o erro conceitual comum de achar que, se o brilho das lampadas não muda, o esforco exigido da bateria também permanece inalterado.",
+      "why_this_mechanic": "A múltipla escolha reflexiva força o estudante a confrontar diretamente o paradoxo aparente entre brilho constante em cada ramo e consumo acelerado na fonte.",
+      "step_type": "multiple_choice",
+      "title": "O paradoxo do brilho constante",
+      "hook": "Se nenhuma lampada enfraquece ao ligarmos novas lampadas em paralelo, o que podemos afirmar sobre o consumo da bateria?",
+      "instruction": "Selecione a explicacao correta para o comportamento da bateria ao ligarmos mais aparelhos em paralelo.",
+      "initial_state_description": "Quatro alternativas conceituais embaralhadas para selecao.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A bateria trabalha menos, pois os novos caminhos facilitam a volta da corrente."
+        },
+        {
+          "id": "opt-2",
+          "label": "A bateria descarrega mais rapido, pois precisa fornecer corrente para cada novo caminho sem que os outros diminuam o consumo."
+        },
+        {
+          "id": "opt-3",
+          "label": "A bateria gasta a mesma energia, pois as lampadas dividem o mesmo brilho entre si."
+        },
+        {
+          "id": "opt-4",
+          "label": "A bateria dura mais tempo, porque a tensao diminui a cada aparelho adicional."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Raciocinio impecavel",
+        "explanation": "Manter todas as lampadas com brilho maximo significa que cada uma retira sua porção inteira de energia. A bateria precisa abastecer todas simultaneamente, esgotando sua reserva mais depressa."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Lembre-se do brilho sem perdas",
+            "explanation": "Nas licoes anteriores vimos que o brilho de uma lampada em paralelo não diminui quando ligamos outra. Se o brilho não divide, o que acontece com a quantidade de energia saindo da fonte?"
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "Pense no esforco da fonte",
+            "explanation": "Criar mais caminhos de fato da mais espaço para as cargas passarem, mas isso faz o volume total de corrente que sai da bateria aumentar ou diminuir?"
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "Atenção a tensao nos ramos",
+            "explanation": "Em paralelo, cada caminho esta ligado diretamente aos dois polos da bateria recebendo a mesma força motriz. A tensao não cai a cada aparelho adicionado."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise a demanda total",
+        "explanation": "Pense no que a bateria precisa produzir para que todas as lampadas continuem acesas com força total ao mesmo tempo."
+      }
+    },
+    {
+      "step_id": "step-6-correlacao-de-caminhos",
+      "pedagogical_intent": "Consolidar a relação de causa e efeito entre a quantidade de ramos em paralelo, a corrente total exigida e a autonomia da bateria.",
+      "why_this_mechanic": "O pareamento tátil exige que o aluno relacione cada configuracao de circuito com a consequencia exata no comportamento da fonte, fechando a licao com uma visao integrada.",
+      "step_type": "drag_match",
+      "title": "Equilibrando caminhos e autonomia",
+      "hook": "Cada configuracao de circuito impoe uma exigencia diferente a mesma bateria.",
+      "instruction": "Arraste cada configuracao de circuito até o seu respectivo efeito sobre a corrente total e a duracao da bateria.",
+      "initial_state_description": "3 cartões de circuitos a esquerda (1 lampada ligada, 2 lampadas em paralelo, 4 lampadas em paralelo) e 3 slots de destino com descricoes de impacto na bateria a direita, desemparelhados.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "match_pairs === {'circuito-1-lampada': 'efeito-menor-corrente-maior-duracao', 'circuito-2-lampadas': 'efeito-corrente-dobrada-duracao-pela-metade', 'circuito-4-lampadas': 'efeito-corrente-quadruplicada-esgotamento-muito-rapido'}",
+      "correct_feedback": {
+        "title": "Domínio completo",
+        "explanation": "Você compreendeu perfeitamente o princípio: mais caminhos em paralelo significam mais corrente total saindo da bateria e, portanto, um esgotamento proporcionalmente mais rapido."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno inverteu os efeitos de 1 lampada e 4 lampadas",
+          "feedback": {
+            "title": "Pense no consumo",
+            "explanation": "Qual das situações exige menos corrente da bateria: alimentar apenas um unico caminho ou alimentar quatro caminhos juntos?"
+          }
+        },
+        {
+          "condition_description": "aluno associou 2 lampadas ao esgotamento mais rapido de todos",
+          "feedback": {
+            "title": "Compare as proporções",
+            "explanation": "Duas lampadas exigem o dobro da corrente, mas o que acontece quando ligamos quatro lampadas em paralelo?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Relacione fluxo e duracao",
+        "explanation": "Lembre-se: quanto mais caminhos paralelos funcionando, maior e a corrente total exigida é menor e o tempo que a bateria consegue durar."
+      }
+    }
+  ]
+}

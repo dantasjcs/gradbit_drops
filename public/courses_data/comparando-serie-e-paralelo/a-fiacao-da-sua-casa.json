@@ -1,0 +1,185 @@
+{
+  "lesson_id": "a-fiacao-da-sua-casa",
+  "title": "A Fiação da Sua Casa: Por Que a Geladeira Não Desliga?",
+  "description": "Descubra como os aparelhos da sua casa conseguem funcionar de forma totalmente independente sem que um desligue o outro.",
+  "steps": [
+    {
+      "step_id": "step-1-o-desastre-do-caminho-unico",
+      "pedagogical_intent": "Perceber intuitivamente que ligar a casa inteira em uma fila única (em série, como no pisca-pisca) tornaria a convivência impossível, pois desligar uma lâmpada cortaria a energia de tudo.",
+      "why_this_mechanic": "Manipular um interruptor diretamente no circuito da casa permite ao estudante sentir imediatamente a frustração e a consequência direta de interromper um caminho único compartilhado.",
+      "step_type": "svg_interactive",
+      "title": "O teste do caminho único",
+      "hook": "Imagine se toda vez que você apagasse a luz do quarto antes de dormir, a geladeira da cozinha parasse de gelar.",
+      "instruction": "Toque na chave da lâmpada da sala para abri-la e observe o que acontece com o fluxo de energia até a geladeira.",
+      "initial_state_description": "O circuito inicia com a chave fechada, permitindo que pequenos pontos luminosos percorram um laço único contendo a lâmpada da sala e a geladeira, ambos ligados.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro neutro #f8fafc. À esquerda, uma caixa de entrada de energia cinza (#334155). Um fio azul escuro (#1e293b) sai da caixa, passa por uma chave basculante interativa na sala, segue até o soquete de uma lâmpada amarela (#f59e0b), continua em um único trajeto contínuo até o ícone de uma geladeira branca com visor azul (#3b82f6) e retorna à caixa. Partículas em movimento indicam a corrente quando fechado. A chave basculante responde diretamente ao toque (sem controles adicionais).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switchState === 'open' && refrigeratorState === 'off'",
+      "correct_feedback": {
+        "title": "Caminho interrompido",
+        "explanation": "Como havia apenas uma única estrada para a eletricidade circular, abrir a chave da lâmpada quebrou o circuito inteiro. Se a sua casa funcionasse assim, ninguém conseguiria manter nada ligado sozinho."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante manteve a chave fechada sem experimentar abrir o circuito.",
+          "feedback": {
+            "title": "Experimente desligar a chave",
+            "explanation": "Toque na chave que controla a lâmpada para ver se a corrente consegue ou não continuar circulando até a geladeira."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Abra a chave",
+        "explanation": "Abra o interruptor da lâmpada para testar o que acontece com o restante do trajeto."
+      }
+    },
+    {
+      "step_id": "step-2-criando-caminhos-independentes",
+      "pedagogical_intent": "Descobrir que criar caminhos paralelos ramificados permite que a corrente elétrica viaje até a geladeira mesmo se a lâmpada for desligada.",
+      "why_this_mechanic": "Conectar fisicamente uma nova ramificação de fio no circuito dá ao estudante a intuição tátil de criar rotas alternativas independentes a partir da mesma fonte.",
+      "step_type": "svg_interactive",
+      "title": "Construindo uma rota alternativa",
+      "hook": "Para a geladeira não depender da lâmpada, a energia precisa de mais de uma rota para ir e voltar da fonte.",
+      "instruction": "Arraste o conector do fio da geladeira diretamente até os fios principais da fonte de energia para criar um ramal próprio.",
+      "initial_state_description": "O fio da geladeira está solto com um terminal circular destacado, enquanto os fios principais da fonte correm horizontalmente pelo teto da maquete.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro neutro #f8fafc. No topo, dois trilhos principais de fios partem da fonte de alimentação (#2563eb e #64748b). A lâmpada já está ligada entre esses dois trilhos com seu interruptor independente. Abaixo, a geladeira possui um par de fios flexíveis com um manípulo arrastável em sua ponta superior. O estudante arrasta esse manípulo diretamente até a área de engate nos trilhos principais. Sem sliders externos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "refrigeratorAttachedToMainBus === true",
+      "correct_feedback": {
+        "title": "Duas pontes independentes",
+        "explanation": "Agora cada aparelho tem seu próprio par de fios conectado diretamente à fonte principal. A corrente para a geladeira não precisa mais passar pela lâmpada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante conectou a geladeira depois do interruptor da lâmpada, recaindo na ligação em fila.",
+          "feedback": {
+            "title": "Observe de onde vem a energia",
+            "explanation": "Se o fio da geladeira for ligado logo após o interruptor da sala, ela continuará dependendo daquele interruptor. Tente conectar diretamente nos trilhos principais que vêm do quadro de luz."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Conecte aos fios principais",
+        "explanation": "Arraste o terminal até os condutores centrais de alimentação para garantir uma rota direta até a fonte."
+      }
+    },
+    {
+      "step_id": "step-3-testando-a-independencia",
+      "pedagogical_intent": "Verificar a independência operacional em um circuito paralelo com três aparelhos, identificando qual chave desliga exclusivamente o aparelho alvo.",
+      "why_this_mechanic": "A identificação por clique direto nos interruptores da maquete exige que o estudante rastreie visualmente o trajeto de cada ramal e comprove que abrir um não afeta os outros.",
+      "step_type": "hotspot_click",
+      "title": "Apagando apenas a sala",
+      "hook": "Com caminhos separados para cada cômodo, qualquer aparelho pode ligar ou desligar na hora que você quiser.",
+      "instruction": "Toque exatamente no interruptor que desliga apenas a lâmpada da sala, mantendo a televisão e a geladeira funcionando.",
+      "initial_state_description": "Três ramais paralelos estão ativos: o ramal 1 tem a lâmpada da sala (chave A), o ramal 2 tem a televisão (chave B) e o ramal 3 tem a geladeira (chave C). Todas as três chaves estão fechadas com luzes acesas.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro neutro #f8fafc. Quadro geral à esquerda distribuindo dois barramentos horizontais. Três ramais descem em paralelo: Ramal 1 com interruptor A e lâmpada (#f59e0b); Ramal 2 com interruptor B e televisão (#3b82f6); Ramal 3 com interruptor C e geladeira (#10b981). Os três interruptores possuem círculos sutis de área clicável identificados como alvos interativos neutros.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'switch-lamp'",
+      "correct_feedback": {
+        "title": "Independência total",
+        "explanation": "Ao abrir o interruptor do ramal da lâmpada, você interrompeu somente aquele caminho específico. Os outros dois ramais continuaram com seus trajetos fechados e continuaram recebendo energia normalmente."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante tocou no interruptor geral do quadro de distribuição.",
+          "feedback": {
+            "title": "Esse interrompe a casa inteira",
+            "explanation": "A chave geral corta a saída de corrente para todos os ramais ao mesmo tempo. Procure o interruptor exclusivo do cômodo da lâmpada."
+          }
+        },
+        {
+          "condition_description": "O estudante tocou no interruptor da televisão ou da geladeira.",
+          "feedback": {
+            "title": "Siga os fios do aparelho certo",
+            "explanation": "Rastreie com os olhos a linha que vai da lâmpada até o seu próprio interruptor de parede."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Selecione o interruptor correto",
+        "explanation": "Procure a chave localizada no mesmo ramal exclusivo da lâmpada."
+      }
+    },
+    {
+      "step_id": "step-4-o-segredo-das-tomadas",
+      "pedagogical_intent": "Desconstruir a ideia de que a corrente perde força ao se dividir e consolidar a razão pela qual as tomadas residenciais são conectadas em paralelo.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta equívocos comuns sobre divisão de energia e consolida a vantagem de caminhos paralelos antes da síntese final.",
+      "step_type": "multiple_choice",
+      "title": "Por que todas as tomadas usam caminhos paralelos?",
+      "hook": "Se você puxar o plugue do liquidificador da tomada na cozinha, o micro-ondas ao lado continua funcionando como se nada tivesse acontecido.",
+      "instruction": "Qual é a principal razão pela qual todas as tomadas e lâmpadas da sua casa são ligadas em caminhos paralelos?",
+      "initial_state_description": "Quatro alternativas conceituais são apresentadas para análise reflexiva do estudante.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Para economizar fios, já que uma única linha contínua daria a volta em todos os cômodos."
+        },
+        {
+          "id": "opt-2",
+          "label": "Para impedir que a corrente elétrica volte até a caixa de força da casa."
+        },
+        {
+          "id": "opt-3",
+          "label": "Para permitir que cada aparelho feche seu próprio circuito com a rede elétrica, podendo ser ligado ou desligado sem interferir nos demais."
+        },
+        {
+          "id": "opt-4",
+          "label": "Para forçar todos os aparelhos a funcionarem obrigatoriamente na mesma potência e ao mesmo tempo."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Autonomia para cada aparelho",
+        "explanation": "Em um arranjo com caminhos paralelos, cada tomada se conecta de forma autônoma aos fios principais da rede. Desconectar um plugue abre apenas aquela tomada, deixando todas as outras rotas intactas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante escolheu a opção 1, confundindo com a montagem em série antiga.",
+          "feedback": {
+            "title": "Pense no que aconteceria se a linha fosse única",
+            "explanation": "Usar uma única linha contínua como nas árvores de natal antigas faria qualquer aparelho desligado apagar a casa toda. Caminhos separados exigem mais fios justamente para garantir autonomia."
+          }
+        },
+        {
+          "condition_description": "O estudante escolheu a opção 3.",
+          "feedback": {
+            "title": "Aparelhos diferentes precisam de liberdade",
+            "explanation": "Um ferro de passar é um carregador de celular consomem quantidades muito diferentes de energia e precisam funcionar em momentos diferentes."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na independência dos aparelhos",
+        "explanation": "Lembre-se da experiência anterior: o que acontece quando cada aparelho possui sua própria conexão direta com os fios principais?"
+      }
+    },
+    {
+      "step_id": "step-5-o-mapa-da-sua-casa",
+      "pedagogical_intent": "Sintetizar o modelo mental de circuitos residenciais em paralelo, contrastando a rota coletiva e frágil da série com as rotas independentes que alimentam a casa moderna.",
+      "why_this_mechanic": "Uma tela conceitual elegante com um esquema visual em estilo editorial oferece o momento ideal de contemplação e fechamento sem criar tarefas artificiais.",
+      "step_type": "conceptual_screen",
+      "title": "O grande circuito da sua casa",
+      "hook": "A fiação da sua casa funciona como uma grande rodovia com várias saídas independentes.",
+      "instruction": "Observe no esquema abaixo como os fios principais distribuem ramais diretos para cada cômodo sem criar dependências.",
+      "initial_state_description": "Diagrama esquemático editorial mostrando o quadro de distribuição é três ramais paralelos claramente identificados.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo claro #f8fafc. À esquerda, ilustração detalhada do quadro geral de disjuntores (#1e293b) com pequenos interruptores coloridos e visor. Do quadro partem duas barras horizontais limpas e espessas (#2563eb e #94a3b8) que cruzam a tela de ponta a ponta. Três ramais descem verticalmente como pontes perpendiculares: o primeiro alimenta a geladeira (#3b82f6), o segundo alimenta a lâmpada do teto (#f59e0b) e o terceiro alimenta uma tomada comum (#10b981). Cada ramal possui seu próprio interruptor local destacado.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Você descobriu por que cada aparelho elétrico da casa funciona de forma livre e autônoma: eles compartilham a mesma fonte, mas nunca o mesmo caminho."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Compreensão do circuito",
+        "explanation": "Observe como os barramentos principais alimentam cada ramal individualmente."
+      }
+    }
+  ]
+}

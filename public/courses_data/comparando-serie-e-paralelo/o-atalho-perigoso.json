@@ -1,0 +1,209 @@
+{
+  "lesson_id": "o-atalho-perigoso",
+  "title": "O Atalho Perigoso",
+  "description": "Descubra o que acontece quando criamos um caminho livre ligando diretamente os dois polos da bateria sem passar por nenhuma lâmpada.",
+  "steps": [
+    {
+      "step_id": "step-1-o-caminho-livre",
+      "pedagogical_intent": "Perceber de forma intuitiva que a corrente elétrica se divide e sempre opta pelo caminho mais fácil quando tem escolhas.",
+      "why_this_mechanic": "A manipulação direta de uma chave seletora permite ao estudante ver a lâmpada acender normalmente antes de ser confrontado com uma nova bifurcação desimpedida.",
+      "step_type": "svg_interactive",
+      "title": "A lâmpada e a encruzilhada",
+      "hook": "Nas lições anteriores, você descobriu que os elétrons adoram ter caminhos independentes para viajar.",
+      "instruction": "Feche o circuito principal tocando na chave seletora para ligar a lâmpada à bateria e veja a corrente começar a circular.",
+      "initial_state_description": "Um circuito simples desenhado com bateria à esquerda, lâmpada apagada à direita e uma chave de contato aberta no topo. Sem linhas pontilhadas ou respostas prontas.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo claro neutro #f8fafc. Bateria retangular azul marinho #1e293b à esquerda com polos marcados (+ em #ef4444 e - em #3b82f6). Fios sólidos cinza-escuro #475569. No ramo superior, um interruptor articulado aberto com manípulo interativo em #2563eb. À direita, um bulbo de lâmpada transparente com filamento interno visível cinza.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switchClosed === true",
+      "correct_feedback": {
+        "title": "Caminho fechado com sucesso",
+        "explanation": "Com o caminho fechado, as cargas elétricas fluem da bateria, atravessam o filamento da lâmpada e a fazem brilhar intensamente."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante clicou na lâmpada em vez da chave",
+          "feedback": {
+            "title": "Onde está a interrupção?",
+            "explanation": "A lâmpada precisa de passagem contínua para receber energia. Onde o fio está cortado neste momento?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Circuito ainda aberto",
+        "explanation": "Toque na chave móvel na parte superior do circuito para conectar as pontas do fio e permitir a passagem da corrente."
+      }
+    },
+    {
+      "step_id": "step-2-o-desvio-surpresa",
+      "pedagogical_intent": "Descobrir empiricamente que um fio livre em paralelo com uma lâmpada faz a lâmpada apagar instantaneamente (efeito do curto-circuito).",
+      "why_this_mechanic": "Conectar fisicamente um fio de atalho com o dedo e ver a lâmpada apagando de surpresa causa o impacto cognitivo necessário para entender o desvio de corrente.",
+      "step_type": "svg_interactive",
+      "title": "Criando um atalho sem obstáculos",
+      "hook": "E se oferecermos à corrente um caminho alternativo totalmente vazio, sem lâmpadas no meio?",
+      "instruction": "Arraste o conector do fio azul central até o polo oposto para criar um atalho direto entre os terminais da bateria.",
+      "initial_state_description": "A lâmpada do passo anterior continua acesa e radiante. Há um fio flexível solto no topo aguardando conexão em um terminal logo abaixo.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro #f8fafc. Circuito completo com bateria à esquerda, lâmpada acesa brilhando com aura amarela suave #fde047 à direita. No meio do circuito, antes de chegar à lâmpada, há um ramo com um fio móvel azul #2563eb com ponta magnética arrastável conectável a um ponto receptor #64748b.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "bypassConnected === true",
+      "correct_feedback": {
+        "title": "A lâmpada apagou na hora",
+        "explanation": "Assim que o atalho foi conectado, quase toda a corrente abandonou o caminho da lâmpada e correu em disparada pelo fio limpo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante soltou o conector fora do ponto de contato",
+          "feedback": {
+            "title": "Atalho incompleto",
+            "explanation": "Para a corrente escolher esse atalho, o fio precisa encostar no outro lado do circuito. Encaixe a ponta azul no conector cinza central."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Encaixe firme",
+        "explanation": "Arraste a ponta do fio solto até o conector central para unir diretamente os dois lados da bateria."
+      }
+    },
+    {
+      "step_id": "step-3-a-razao-da-escolha",
+      "pedagogical_intent": "Compreender que as cargas elétricas seguem o caminho de menor dificuldade (resistência nula ou quase nula).",
+      "why_this_mechanic": "Uma escolha reflexiva força o aluno a confrontar o motivo físico da lâmpada ter apagado, diferenciando ausência de energia de desvio total de fluxo.",
+      "step_type": "multiple_choice",
+      "title": "Por que a lâmpada apagou?",
+      "hook": "A bateria continuava cheia de energia, mas a lâmpada se apagou no mesmo instante em que você encostou o fio.",
+      "instruction": "Por que a corrente elétrica deixou de passar pela lâmpada depois que o atalho foi criado?",
+      "initial_state_description": "Quatro cartões conceituais dispostos verticalmente, sem seleção inicial.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A lâmpada queimou na hora porque o fio novo cortou a fabricação de energia da bateria."
+        },
+        {
+          "id": "opt-2",
+          "label": "Os polos da bateria trocaram de lugar, fazendo a corrente andar no sentido contrário."
+        },
+        {
+          "id": "opt-3",
+          "label": "O fio de atalho não oferece resistência nenhuma, atraindo praticamente todo o fluxo de elétrons."
+        },
+        {
+          "id": "opt-4",
+          "label": "A corrente sempre divide sua força igualmente por todos os caminhos, independente do que há neles."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "A lei do menor esforço",
+        "explanation": "Passar por dentro de uma lâmpada exige atravessar um filamento estreito que impõe resistência. Diante de um fio largo e desimpedido, praticamente todas as cargas preferem o caminho sem obstáculos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "Caminhos iguais ou diferentes?",
+            "explanation": "A corrente só se divide igualmente se os dois caminhos oferecerem a mesma dificuldade. Um fio vazio oferece a mesma dificuldade que uma lâmpada?"
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "Será que queimou?",
+            "explanation": "Se você retirar o atalho, a lâmpada voltará a acender. O problema não foi a destruição da lâmpada, mas sim para onde a energia foi desviada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Analise a facilidade do trajeto",
+        "explanation": "Pense em uma multidão saindo de um estádio: se abrirem uma avenida enorme e vazia ao lado de uma porta giratória apertada, por onde as pessoas vão preferir sair?"
+      }
+    },
+    {
+      "step_id": "step-4-o-calor-do-atalho",
+      "pedagogical_intent": "Constatar que corrente em excesso num fio sem carga gera calor perigoso e descarrega a bateria quase instantaneamente.",
+      "why_this_mechanic": "Uma simulação com slider de tempo permite ao aluno ver a consequência física real (fumaça, fio avermelhado e superaquecimento) ao manter um atalho fechado.",
+      "step_type": "svg_interactive",
+      "title": "A consequência perigosa",
+      "hook": "Se o fio não tem lâmpada para gastar a energia, para onde vai essa avalanche descontrolada de elétrons?",
+      "instruction": "Puxe o controle deslizante de tempo para manter o atalho conectado por alguns instantes e observe o que acontece com o fio.",
+      "initial_state_description": "Circuito em atalho direto com medidor térmico mostrando temperatura normal (ambiente) e slider na marca zero segundos.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo claro #f8fafc. Bateria e atalho direto central. Sobre o fio central, há um termômetro digital com display neutro #1e293b marcando 25 °C. Um slider horizontal único abaixo do circuito controla o tempo de 0 a 10 segundos. Conforme o slider avança para 10, o fio transita para vermelho vivo #dc2626 e pequenas ondas de vapor cinza #94a3b8 surgem.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "timeSlider >= 8",
+      "correct_feedback": {
+        "title": "Perigo de incêndio",
+        "explanation": "Sem nenhuma lâmpada para conter a passagem das cargas, uma quantidade colossal de elétrons passa pelo fio ao mesmo tempo, fazendo o metal esquentar a ponto de derreter a capa plástica e pegar fogo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "timeSlider < 5",
+          "feedback": {
+            "title": "Avanço insuficiente",
+            "explanation": "O aquecimento precisa de alguns instantes de passagem de corrente contínua para se manifestar. Avance o controle de tempo mais um pouco."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste o controle",
+        "explanation": "Mova o controle deslizante até o final para verificar o efeito térmico da corrente descontrolada ao longo do tempo."
+      }
+    },
+    {
+      "step_id": "step-5-identificando-curtos",
+      "pedagogical_intent": "Diferenciar um circuito em paralelo legítimo e seguro de uma ligação em curto-circuito.",
+      "why_this_mechanic": "A classificação em baldes testa a capacidade de reconhecer visualmente se um trajeto tem carga consumidora ou se é uma armadilha perigosa de fio solto.",
+      "step_type": "categorize_buckets",
+      "title": "Funcionamento seguro ou perigo?",
+      "hook": "Nem todo circuito com dois caminhos é perigoso. O perigo surge apenas quando um dos caminhos não tem aparelho algum.",
+      "instruction": "Classifique cada situação analisando se ela funciona de forma segura ou se representa um curto-circuito perigoso.",
+      "initial_state_description": "Quatro cartões na bandeja inicial: duas lâmpadas em paralelo, fio desencapado ligando os polos direto, ventilador e TV em tomadas separadas, e chave de metal caída encostando nas duas pontas da tomada.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "bucketSeguro.includes('item-lampadas-paralelo') && bucketSeguro.includes('item-aparelhos-casa') && bucketCurto.includes('item-fio-desencapado') && bucketCurto.includes('item-chave-tomada')",
+      "correct_feedback": {
+        "title": "Diagnóstico elétrico perfeito",
+        "explanation": "Sempre que existir um aparelho (lâmpada, motor, resistor) no caminho, a corrente é controlada com segurança. O perigo ocorre quando o metal liga os dois polos sem passar por nenhum obstáculo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Estudante colocou as duas lâmpadas em paralelo no balde de curto-circuito",
+          "feedback": {
+            "title": "Existe aparelho no caminho?",
+            "explanation": "Em paralelo normal, cada ramo possui uma lâmpada para consumir energia. Para ser um curto, um dos caminhos precisa estar completamente livre de aparelhos."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Procure o caminho livre",
+        "explanation": "Verifique se a corrente consegue sair de um polo e chegar ao outro sem passar por nenhuma lâmpada ou aparelho elétrico."
+      }
+    },
+    {
+      "step_id": "step-6-o-guardiao-do-circuito",
+      "pedagogical_intent": "Formalizar o conceito de curto-circuito e compreender por que nossas casas usam disjuntores e fusíveis como protetores automáticos.",
+      "why_this_mechanic": "Fechamento conceitual indispensável para conectar o perigo vivenciado nos passos anteriores à solução tecnológica real usada em todas as residências.",
+      "step_type": "conceptual_screen",
+      "title": "O que é o curto-circuito?",
+      "hook": "Você acabou de descobrir o famoso 'curto-circuito': o caminho mais curto e sem obstáculos entre os polos da energia.",
+      "instruction": "Compreenda como os disjuntores e fusíveis protegem sua casa contra o superaquecimento dos fios.",
+      "initial_state_description": "Tela conceitual com diagrama ilustrativo de um disjuntor desarmando o circuito assim que o calor sobe.",
+      "svg_specification": "viewBox='0 0 480 240'. Fundo claro #f8fafc. À esquerda, representação de uma caixa de disjuntor cinza #334155 com chave seletora vermelha que se desarmou para a posição OFF (#ef4444). No centro, um traço de corrente interrompido com segurança antes que os fios cheguem à tomada. À direita, um esquema limpo mostrando a barra bimetálica que entorta com o calor e desliga tudo antes de pegar fogo.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Segurança compreendida",
+        "explanation": "Quando um curto-circuito tenta puxar corrente em excesso, o disjuntor desarma em milésimos de segundo, cortando o atalho antes que o fogo comece."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe o esquema",
+        "explanation": "Veja como a trava de segurança interrompe o circuito instantaneamente quando percebe corrente perigosa."
+      }
+    }
+  ]
+}

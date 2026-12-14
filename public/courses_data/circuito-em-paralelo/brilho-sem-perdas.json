@@ -1,0 +1,202 @@
+{
+  "lesson_id": "brilho-sem-perdas",
+  "title": "Brilho sem Perdas",
+  "description": "Descubra por que acender uma lâmpada em um novo caminho independente não enfraquece em nada o brilho da lâmpada que já estava acesa.",
+  "steps": [
+    {
+      "step_id": "step-1-fechando-segundo-ramo",
+      "pedagogical_intent": "Vivenciar sensorialmente que conectar um novo caminho paralelo com outra lâmpada não diminui nem altera a intensidade luminosa da lâmpada original.",
+      "why_this_mechanic": "Apenas fechar o circuito com o próprio dedo e ver a lâmpada nova acender enquanto a primeira permanece firme e brilhante destrói o preconceito intuitivo de que a energia da primeira lâmpada é 'roubada'.",
+      "step_type": "svg_interactive",
+      "title": "Acendendo um novo caminho",
+      "hook": "Quando alguém acende a lâmpada da sala, a lâmpada do seu quarto fica mais fraca? Vamos testar em um circuito real.",
+      "instruction": "Toque na chave interruptora do segundo ramo para fechar o novo caminho e veja o que acontece com a primeira lâmpada.",
+      "initial_state_description": "Circuito elétrico com bateria à esquerda. O ramo 1 contém uma lâmpada acesa brilhando com intensidade normal. O ramo 2 está aberto por uma chave basculante móvel e contém uma segunda lâmpada apagada.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo transparente. Fios em cinza escuro (#334155). Bateria à esquerda (9V estilizada em azul e cinza). No centro superior, Ramo 1 fechado com Lâmpada A acesa emitindo brilho amarelo suave (#facc15). No centro inferior, Ramo 2 com chave basculante aberta e Lâmpada B apagada (vidro cinza claro #cbd5e1). A chave basculante possui contato interativo sensível ao toque. Ao fechar, o contato encosta no terminal e a Lâmpada B passa a brilhar com a mesma intensidade de A, sem nenhuma alteração no feixe de A.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switchBranch2State === 'closed'",
+      "correct_feedback": {
+        "title": "Brilho intacto",
+        "explanation": "Repare com atenção na primeira lâmpada: o brilho dela continuou rigorosamente igual! O novo caminho criado não roubou a energia do caminho que já existia."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno tocou na primeira lâmpada em vez da chave do segundo ramo",
+          "feedback": {
+            "title": "Observe o interruptor aberto",
+            "explanation": "A primeira lâmpada já tem seu caminho completo. Onde está a chave aberta que impede a corrente de alcançar a segunda lâmpada?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Feche o novo caminho",
+        "explanation": "Toque no interruptor do ramo de baixo para permitir que a corrente passe pela segunda lâmpada."
+      }
+    },
+    {
+      "step_id": "step-2-investigando-o-efeito",
+      "pedagogical_intent": "Construir a dedução de que caminhos paralelos recebem a mesma força direta da fonte, desconstruindo o erro de que a voltagem se divide igualmente entre ramos.",
+      "why_this_mechanic": "A múltipla escolha reflexiva força o estudante a verbalizar o que acabou de observar com os próprios olhos, desarmando o palpite comum de que duas lâmpadas deveriam brilhar pela metade.",
+      "step_type": "multiple_choice",
+      "title": "O mistério do brilho constante",
+      "hook": "Muitas pessoas acham que duas lâmpadas deveriam dividir a força da bateria e brilhar pela metade.",
+      "instruction": "Com base no que acabou de acontecer na tela anterior, o que ocorreu com a primeira lâmpada quando o segundo caminho foi acionado?",
+      "initial_state_description": "Nenhuma opção selecionada inicialmente. Quatro alternativas conceituais embaralhadas.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Ela apagou momentaneamente até a segunda lâmpada esquentar."
+        },
+        {
+          "id": "opt-2",
+          "label": "O brilho dela caiu pela metade, pois a corrente se dividiu igualmente."
+        },
+        {
+          "id": "opt-3",
+          "label": "O brilho permaneceu exatamente o mesmo de quando estava sozinha."
+        },
+        {
+          "id": "opt-4",
+          "label": "Ela passou a brilhar com o dobro da intensidade anterior."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Exatamente isso",
+        "explanation": "Cada lâmpada está ligada diretamente aos dois polos da bateria por fios próprios. Uma lâmpada não precisa 'esperar' a corrente passar pela outra para receber energia."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno selecionou opt-2 achando que o brilho caiu pela metade",
+          "feedback": {
+            "title": "Lembre do que você viu",
+            "explanation": "Em um circuito em série onde uma lâmpada fica atrás da outra, elas realmente dividem a força e ficam fracas. Mas aqui elas estão em ramos separados. Volte seu olhar para o teste anterior: a lâmpada de cima escureceu em algum momento?"
+          }
+        },
+        {
+          "condition_description": "aluno selecionou opt-4 achando que o brilho dobrou",
+          "feedback": {
+            "title": "Pense na fonte",
+            "explanation": "A bateria continua com a mesma voltagem. Uma lâmpada receberia mais força do que antes só porque ligamos outra ao lado?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a independência",
+        "explanation": "Pense no que aconteceu visualmente com a Lâmpada A quando a Lâmpada B começou a brilhar."
+      }
+    },
+    {
+      "step_id": "step-3-terceiro-ramo-e-chaves",
+      "pedagogical_intent": "Generalizar a regra de independência para N ramos e comprovar que abrir ou fechar qualquer interruptor afeta apenas o seu próprio ramo.",
+      "why_this_mechanic": "A manipulação ativa de múltiplos interruptores em um circuito ramificado permite testar todas as combinações possíveis, provando de forma indelével a independência total dos ramos.",
+      "step_type": "svg_interactive",
+      "title": "O teste dos três caminhos",
+      "hook": "E se adicionarmos mais um caminho com uma terceira lâmpada? A fonte dará conta de manter todas firmes?",
+      "instruction": "Ligue o interruptor do terceiro ramo e observe se as duas primeiras lâmpadas sofrem alguma alteração.",
+      "initial_state_description": "Três ramos em paralelo. Ramos 1 e 2 estão fechados com lâmpadas acesas. O ramo 3 está aberto com sua lâmpada apagada. Cada ramo possui uma chave dedicada.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo transparente. Bateria à esquerda. Três linhas horizontais paralelas conectadas pelos mesmos fios verticais principais. Ramo 1: chave fechada, lâmpada brilhando com intensidade 100%. Ramo 2: chave fechada, lâmpada brilhando com intensidade 100%. Ramo 3: chave aberta manipulável diretamente no contato, lâmpada apagada. Ao fechar a chave 3, a terceira lâmpada se acende com 100% de brilho, mantendo os ramos 1 e 2 inalterados.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "switchBranch3State === 'closed'",
+      "correct_feedback": {
+        "title": "Caminhos totalmente livres",
+        "explanation": "Todas as três lâmpadas brilham com intensidade máxima! Cada caminho novo aberto cria uma estrada própria para a corrente, sem estrangular as estradas vizinhas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno desligou o ramo 1 ou 2 em vez de ligar o 3",
+          "feedback": {
+            "title": "Queremos acender a terceira",
+            "explanation": "Você abriu um dos ramos já ativos. Toque no interruptor do terceiro ramo para fechar o circuito dele."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Conecte o terceiro ramo",
+        "explanation": "Feche o contato do interruptor do terceiro caminho para ver todas funcionando juntas."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-dos-dois-terminais",
+      "pedagogical_intent": "Sintetizar visualmente e conceitualmente a razão física do fenômeno: cada ramo toca diretamente nos polos positivo e negativo da fonte.",
+      "why_this_mechanic": "Uma tela conceitual com esquema claro dos trilhos de alimentação ancora o raciocínio físico sem distrações, formalizando a regra antes da aplicação prática.",
+      "step_type": "conceptual_screen",
+      "title": "Ligadas na mesma fonte",
+      "hook": "Por que o brilho não muda? Porque cada lâmpada está 'olhando' diretamente para a bateria.",
+      "instruction": "Veja como os fios principais funcionam como duas pistas contínuas que entregam a força total da bateria para cada lâmpada.",
+      "initial_state_description": "Visualização esquemática de dois barramentos principais (positivo em vermelho e negativo em azul) alimentando três lâmpadas idênticas em paralelo.",
+      "svg_specification": "viewBox='0 0 480 240'. Fundo transparente. Linha condutora superior conectada ao polo positivo com destaque sutil em tom alaranjado (#f97316). Linha condutora inferior conectada ao polo negativo em tom azul (#38bdf8). Três lâmpadas conectadas entre esses dois barramentos, cada uma com seus próprios conectores verticais recebendo exatamente a mesma diferença entre as pistas. Sem textos poluídos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Compreensão consolidada",
+        "explanation": "Como todos os caminhos começam no mesmo ponto de força e terminam no mesmo retorno, cada lâmpada recebe a pressão elétrica completa da bateria, como se estivesse sozinha no mundo!"
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Conceito essencial",
+        "explanation": "Acompanhe as conexões de cada lâmpada para perceber que todas encostam diretamente nos fios principais da bateria."
+      }
+    },
+    {
+      "step_id": "step-5-desafio-pratico-residencia",
+      "pedagogical_intent": "Aplicar o princípio de independência de ramos a uma situação concreta do cotidiano (instalação elétrica residencial).",
+      "why_this_mechanic": "A múltipla escolha problematiza o funcionamento de aparelhos domésticos, permitindo ao aluno transferir a intuição dos ramos independentes para a vida real e eliminar o receio de sobrecarga de brilho.",
+      "step_type": "multiple_choice",
+      "title": "Eletricidade na sua casa",
+      "hook": "Todas as tomadas e lâmpadas da sua casa são ligadas exatamente dessa forma: em caminhos paralelos.",
+      "instruction": "O que aconteceria na sua casa se você ligasse o ventilador enquanto a televisão e as lâmpadas da sala já estivessem funcionando?",
+      "initial_state_description": "Quatro opções de análise de circuito residencial apresentadas ao aluno.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A televisão e as lâmpadas continuariam funcionando normalmente, com o mesmo desempenho."
+        },
+        {
+          "id": "opt-2",
+          "label": "A televisão desligaria na hora, pois a rede só aguenta alimentar um aparelho por vez."
+        },
+        {
+          "id": "opt-3",
+          "label": "As lâmpadas ficariam bem mais fracas porque o ventilador roubaria a força delas."
+        },
+        {
+          "id": "opt-4",
+          "label": "O ventilador giraria com o dobro da velocidade programada."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Perfeita dedução",
+        "explanation": "Como cada tomada e bocal forma um ramo paralelo independente, ligar ou desligar aparelhos em novos cômodos não altera o funcionamento dos que já estavam ligados!"
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno escolheu opt-3 imaginando que aparelhos enfraquecem outros rotineiramente",
+          "feedback": {
+            "title": "Pense no que você vivenciou",
+            "explanation": "Quando você liga o carregador do celular na tomada, a lâmpada do teto perde o brilho? Lembre-se do que aconteceu no laboratório com os ramos paralelos."
+          }
+        },
+        {
+          "condition_description": "aluno escolheu opt-2 imaginando bloqueio mútuo",
+          "feedback": {
+            "title": "Caminhos separados",
+            "explanation": "Cada aparelho fica em um caminho exclusivo que toca nos fios da rua. Um aparelho precisa ser desligado para outro funcionar?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Independência total",
+        "explanation": "Lembre-se da lição principal: um novo ramo aberto não diminui a força elétrica disponível nos ramos vizinhos."
+      }
+    }
+  ]
+}

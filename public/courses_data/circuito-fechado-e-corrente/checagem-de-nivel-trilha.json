@@ -1,0 +1,233 @@
+{
+  "lesson_id": "checagem-de-nivel-trilha",
+  "title": "O Grande Desafio do Circuito Fechado",
+  "description": "Coloque à prova tudo o que você descobriu sobre fios, baterias, interruptores e o fluxo de cargas em uma bancada de desafios práticos.",
+  "steps": [
+    {
+      "step_id": "step-1-fechando-a-primeira-trilha",
+      "pedagogical_intent": "Reconhecer imediatamente que uma lâmpada só ganha vida quando existe uma rota física contínua ligando os dois polos opostos da bateria.",
+      "why_this_mechanic": "A manipulação tátil de arrastar a ponta solta do fio até o terminal correto permite que o estudante sinta fisicamente o fechamento do anel elétrico, convertendo um diagrama abstrato em ação direta.",
+      "step_type": "svg_interactive",
+      "title": "A Trilha Incompleta",
+      "hook": "Uma lâmpada apagada em cima da mesa guarda um mistério simples: as cargas estão prontas para marchar, mas falta uma ponte.",
+      "instruction": "Arraste a ponta do fio solto diretamente até a base metálica da lâmpada para completar a trilha de ida e volta.",
+      "initial_state_description": "O circuito exibe uma bateria à esquerda é uma lâmpada à direita. O fio vermelho sai do polo positivo e já toca a lateral da lâmpada, mas o fio azul do polo negativo está solto no meio do caminho, com sua ponta destacada para arrasto neutro.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo neutro claro (#f8fafc). À esquerda, uma pilha cilíndrica de 1.5V em estilo plano (#1e293b e #3b82f6) com polos marcados. À direita, uma lâmpada transparente com filamento de tungstênio apagado (#94a3b8) e soquete cinza metálico (#64748b). Um fio vermelho (#ef4444) liga o polo superior da pilha à rosca da lâmpada. Um fio azul (#2563eb) sai do polo inferior e termina em uma alça circular cinza (#475569) arrastável por PointerEvents sobre a tela. A lâmpada só acende após confirmação.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "fio_azul_conectado_ao_contato_inferior",
+      "correct_feedback": {
+        "title": "Caminho fechado com sucesso",
+        "explanation": "Ao encostar o fio no contato inferior, você garantiu que as cargas elétricas tenham um trajeto contínuo para sair de um polo, passar pelo filamento e retornar ao outro polo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou o fio azul no mesmo ponto onde o fio vermelho já estava conectado.",
+          "feedback": {
+            "title": "Atenção aos pontos de passagem",
+            "explanation": "Se os dois fios tocarem o mesmo ponto da rosca metálica, a corrente não precisa atravessar o filamento interno da lâmpada. Por onde as cargas precisam entrar e sair para fazê-la brilhar?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Trilha ainda aberta",
+        "explanation": "Observe bem onde o circuito ainda apresenta uma fresta. As cargas exigem uma conexão firme de ponta a ponta para iniciar o movimento."
+      }
+    },
+    {
+      "step_id": "step-2-ponte-do-interruptor",
+      "pedagogical_intent": "Compreender que o interruptor atua como uma barreira física que abre ou fecha o trânsito de cargas sem consumir material.",
+      "why_this_mechanic": "Puxar a lâmina do interruptor permite testar a transição entre circuito aberto e fechado de forma mecânica, conectando o gesto do dedo ao conceito de continuidade do condutor.",
+      "step_type": "svg_interactive",
+      "title": "O Comando da Marcha",
+      "hook": "Em uma cidade, uma ponte levadiça levantada interrompe todo o tráfego de carros. No circuito elétrico, a regra é exatamente a mesma.",
+      "instruction": "Mova a alça móvel da chave metálica para fechar o contato entre os dois terminais do circuito.",
+      "initial_state_description": "O circuito contém uma pilha, uma chave do tipo faca aberta inclinada a 40 graus é uma lâmpada apagada. Uma alça de toque na ponta da haste permite rotacioná-la para baixo.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo neutro (#f8fafc). Linha condutora escura interligando uma pilha à esquerda, uma chave metálica no topo central é uma lâmpada à direita. A chave consiste em dois bornes de latão (#d97706) e uma barra móvel cinza-ardósia (#334155) aberta em ângulo oblíquo com pino arrastável na extremidade. Pequenas esferas azuis estáticas representam cargas elétricas descansando ao longo de todo o fio.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "chave_fechada_no_borne",
+      "correct_feedback": {
+        "title": "Ponte abaixada",
+        "explanation": "Com o contato metálico restabelecido, o caminho voltou a ser contínuo. As cargas já presentes em todo o fio entram em marcha ordenada de forma instantânea."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante moveu a alça mas a deixou entreaberta sem encostar no borne direito.",
+          "feedback": {
+            "title": "Quase lá",
+            "explanation": "Mesmo uma folga invisível no ar impede a passagem das cargas elétricas. O contato entre os metais precisa ser completo."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique o contato",
+        "explanation": "Certifique-se de que a barra condutora tocou o terminal oposto para eliminar qualquer vão de ar no circuito."
+      }
+    },
+    {
+      "step_id": "step-3-classificando-o-caminho",
+      "pedagogical_intent": "Diferenciar materiais condutores de isolantes a partir da capacidade intrínseca de oferecer cargas livres para sustentar o circuito fechado.",
+      "why_this_mechanic": "Classificar em baldes exige que o estudante tome decisões conceituais para quatro materiais distintos, consolidando a intuição entre o que fecha e o que bloqueia a corrente elétrica.",
+      "step_type": "categorize_buckets",
+      "title": "Quem Deixa Passar?",
+      "hook": "Nem tudo o que você coloca entre dois fios permite que a marcha elétrica continue.",
+      "instruction": "Separe os materiais em dois grupos de acordo com a sua capacidade de permitir ou bloquear o fluxo de cargas.",
+      "initial_state_description": "Quatro cartões desordenados na parte inferior da tela aguardam classificação: Clipe de papel de aço, Fita isolante de plástico, Grafite de lápis e Borracha escolar. Dois recipientes no topo: 'Fecha o Circuito (Condutor)' e 'Bloqueia o Circuito (Isolante)'.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "bucket_condutores: ['clipe-aço', 'grafite-lapis']; bucket_isolantes: ['fita-plastica', 'borracha-escolar']",
+      "correct_feedback": {
+        "title": "Excelente distinção",
+        "explanation": "Metais e grafite contêm cargas com facilidade de locomoção, fechando a trilha elétrica. Já plásticos e borrachas amarram firmemente suas cargas, mantendo o circuito aberto."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante colocou o grafite de lápis no balde de isolantes.",
+          "feedback": {
+            "title": "Pense no grafite",
+            "explanation": "Embora o grafite não seja um metal reluzente como o aço ou o cobre, ele possui partículas livres capazes de marchar quando conectadas à bateria."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reveja os materiais",
+        "explanation": "Lembre-se dos experimentos anteriores: quais materiais mantêm a lâmpada acesa quando inseridos na lacuna dos fios?"
+      }
+    },
+    {
+      "step_id": "step-4-o-mito-do-consumo",
+      "pedagogical_intent": "Desconstruir o equívoco arraigado de que as cargas elétricas são consumidas pela lâmpada ou diminuem de quantidade ao longo da volta.",
+      "why_this_mechanic": "A múltipla escolha socrática força o confronto direto com a misconception clássica de desgaste de cargas, exigindo que o aluno valide a conservação do rio contínuo.",
+      "step_type": "multiple_choice",
+      "title": "Para Onde Vão as Cargas?",
+      "hook": "Quando a lâmpada brilha intensamente na sua mesa, muitos pensam que as cargas elétricas foram 'queimadas' e desapareceram.",
+      "instruction": "O que realmente acontece com a quantidade de cargas que sai da lâmpada pelo segundo fio e volta para a bateria?",
+      "initial_state_description": "Quatro cartões reflexivos com alternativas conceituais, sem nenhuma opção pré-selecionada.",
+      "svg_specification": "viewBox='0 0 480 200'. Fundo claro (#f8fafc). Ilustração esquemática e sóbria de um circuito fechado com setas suaves indicando uma marcha cíclica contínua. Pequenos círculos azuis distribuídos de forma homogênea antes e depois da lâmpada acesa, ilustrando o fluxo constante.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "As cargas voltam com o dobro da velocidade para repor a energia da bateria."
+        },
+        {
+          "id": "opt-2",
+          "label": "A quantidade de cargas diminui pela metade, pois parte delas foi transformada em calor e luz."
+        },
+        {
+          "id": "opt-3",
+          "label": "As cargas deixam de existir dentro do filamento e a bateria precisa fabricar novas cargas do nada."
+        },
+        {
+          "id": "opt-4",
+          "label": "A mesma quantidade exata de cargas que entra na lâmpada sai dela e retorna ao outro polo da bateria."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-4'",
+      "correct_feedback": {
+        "title": "Percepção fundamental",
+        "explanation": "As cargas elétricas são como água girando em uma roda d'água: a água não desaparece nem é destruída ao movimentar a roda; ela apenas transfere energia e continua seu trajeto pelo cano."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante selecionou a opção de que as cargas são consumidas ou diminuem.",
+          "feedback": {
+            "title": "Cargas versus Energia",
+            "explanation": "A lâmpada transforma a energia do empurrão das cargas em luz e calor, mas as próprias cargas continuam existindo e seguem em frente pelo fio de retorno."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no ciclo",
+        "explanation": "Se o circuito é fechado e contínuo, para haver fluxo constante nada pode sumir pelo caminho."
+      }
+    },
+    {
+      "step_id": "step-5-bancada-de-montagem",
+      "pedagogical_intent": "Integrar fonte de energia, condutores e consumidor em um circuito completo a partir de componentes soltos na bancada virtual.",
+      "why_this_mechanic": "O laboratório virtual de montagem exige síntese ativa: o aluno precisa conectar terminais distintos sem atalhos, consolidando o percurso de ida e volta.",
+      "step_type": "svg_interactive",
+      "title": "O Laboratório do Eletricista",
+      "hook": "Você recebeu uma pilha nova, uma lâmpada de teste é dois cabos flexíveis sobre a bancada.",
+      "instruction": "Arraste os dois cabos condutores para ligar os polos opostos da pilha aos dois contatos da lâmpada.",
+      "initial_state_description": "Na tela há uma pilha vertical no centro-esquerda é uma lâmpada no centro-direita. Dois cabos flexíveis começam desencaixados na parte inferior da tela, prontos para serem arrastados pelos terminais magnéticos.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro (#f8fafc). Uma pilha cilíndrica com terminal positivo no topo (#ef4444) e negativo na base (#3b82f6). Uma lâmpada em suporte com dois bornes de parafuso metálicos: borne A (ligado à rosca) e borne B (ligado à base). Dois fios em arco cinza-azulado (#475569) com extremidades móveis identificáveis. Zero pistas visuais de cor antes da verificação.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "circuito_completo_fechado_entre_polos_e_terminais",
+      "correct_feedback": {
+        "title": "Circuito perfeitamente estabelecido",
+        "explanation": "Você criou um anel condutor ininterrupto: as cargas saem de um terminal da pilha, percorrem o primeiro fio, atravessam o filamento gerando luz e retornam pelo segundo fio até o polo oposto."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante ligou os dois fios ao mesmo polo da bateria.",
+          "feedback": {
+            "title": "Falta de diferença de empurrão",
+            "explanation": "Se os dois fios partirem do mesmo polo da bateria, não haverá um lado empurrando e outro puxando as cargas. Cada fio precisa estar em um polo diferente."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique os dois caminhos",
+        "explanation": "Lembre-se de que o circuito precisa de um caminho de ida e outro de volta conectando polos opostos da bateria."
+      }
+    },
+    {
+      "step_id": "step-6-caca-ao-defeito",
+      "pedagogical_intent": "Diagnosticar e apontar visualmente a falha de continuidade em um circuito complexo com múltiplos pontos de inspeção.",
+      "why_this_mechanic": "O clique direto sobre o ponto de falha (hotspot) simula a atividade real de um técnico ou cientista investigando uma interrupção invisível à primeira vista.",
+      "step_type": "hotspot_click",
+      "title": "Onde Está a Falha?",
+      "hook": "Mesmo quando tudo parece montado, um único ponto rompido pode congelar a marcha de todo o sistema.",
+      "instruction": "Toque exatamente no ponto do circuito que está impedindo o fluxo contínuo de cargas.",
+      "initial_state_description": "Um circuito circular com bateria, fios, interruptor fechado e lâmpada. Há quatro pontos de inspeção circulares neutros (spot-1 no polo da bateria, spot-2 no corte escondido do fio, spot-3 na base da lâmpada, spot-4 no interruptor).",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo neutro (#f8fafc). Diagrama em linhas contínuas nítidas de 3px (#334155). No canto superior direito, o fio condutor possui uma fratura sutil de 4px coberta parcialmente por capa plástica rompida. Quatro marcadores circulares sutis de inspeção identificados como spot-1, spot-2 (local do corte), spot-3 e spot-4 sem diferenciação de cor.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-2'",
+      "correct_feedback": {
+        "title": "Ponto de interrupção localizado",
+        "explanation": "O fio quebrado cria uma barreira intransponível de ar. Como as cargas precisam de contato físico contínuo em toda a volta, qualquer corte congela a circulação do circuito inteiro."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante clicou na lâmpada achando que ela estava queimada.",
+          "feedback": {
+            "title": "Olhe com atenção para os fios",
+            "explanation": "O filamento interno da lâmpada está intacto. Observe cuidadosamente os cabos que trazem e levam as cargas até ela."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Procure a descontinuidade",
+        "explanation": "Procure onde a trilha física metálica foi cortada ou separada."
+      }
+    },
+    {
+      "step_id": "step-7-o-dominio-do-circuito",
+      "pedagogical_intent": "Sintetizar o modelo mental completo do circuito elétrico: marcha coletiva de cargas pré-existentes, necessidade de ciclo fechado e papel da bateria como propulsora.",
+      "why_this_mechanic": "Uma tela conceitual elegante com diagrama de síntese serve como coroamento do domínio prático conquistado ao longo do curso, sem barreiras operacionais.",
+      "step_type": "conceptual_screen",
+      "title": "Mestre da Trilha Elétrica",
+      "hook": "Você provou com as próprias mãos como o invisível mundo das cargas elétricas se organiza em perfeita harmonia.",
+      "instruction": "Compreenda como todos os elementos que você explorou trabalham juntos no circuito contínuo.",
+      "initial_state_description": "Tela conceitual expositiva com síntese visual integrada da pilha, chaves, materiais e lâmpada.",
+      "svg_specification": "viewBox='0 0 480 240'. Fundo claro (#f8fafc). Ilustração centralizada de uma bancada limpa e moderna em estilo plano com uma lâmpada acesa emitindo raios suaves de luz dourada (#f59e0b). Um anel contínuo azulado representa as cargas em marcha harmoniosa passando por uma pilha firme e por uma chave fechada em latão polido. Símbolos de verificação sutis em cinza-ardósia confirmam o domínio completo.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Domínio consolidado",
+        "explanation": "Você compreendeu os três grandes pilares: a bateria bombeia o movimento, os materiais condutores oferecem a estrada e a trilha ininterrupta garante que a marcha nunca pare."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Síntese concluída",
+        "explanation": "Você está pronto para os próximos desafios de eletricidade."
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "lesson_id": "repartindo-a-energia",
+  "title": "Repartindo a Energia",
+  "description": "Descubra como a força da bateria se divide em pedaços exatamente iguais entre lampadas idênticas em uma fila unica.",
+  "steps": [
+    {
+      "step_id": "step-1-medindo-a-fatia",
+      "pedagogical_intent": "Perceber tatilmente que duas lampadas idênticas em serie não recebem a voltagem inteira da bateria, mas sim a metade exata do empurrao total.",
+      "why_this_mechanic": "Arrastar as pontas de prova do voltimetro sobre os terminais de uma unica lampada no circuito permite ao aluno vivenciar o ato físico de inspecionar apenas um trecho da fila e notar a leitura reduzida.",
+      "step_type": "svg_interactive",
+      "title": "O medidor na primeira lampada",
+      "hook": "Uma bateria de 6 volts da um empurrao completo nas cargas. O que acontece quando duas lampadas idênticas dividem essa mesma viagem?",
+      "instruction": "Arraste as pontas de prova do visor para os dois lados da primeira lampada e veja quanto empurrao ela recebe.",
+      "initial_state_description": "O circuito possui uma bateria de 6 V é duas lampadas idênticas em serie. O voltimetro esta no centro da tela com suas duas pontas de prova desconectadas sobre a bancada.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro neutro #f8fafc. Circuito retangular com tracado escuro #334155: a esquerda uma bateria de 6 V identificada com '6 V'; no topo, duas lampadas idênticas em serie (L1 e L2) com soquetes cinza #cbd5e1 e bulbos emitindo brilho moderado. No centro inferior, um medidor retangular estilo instrumento de bancada com visor digital mostrando '-- V'. Duas pontas de prova coloridas (vermelha e preta) arrastaveis via PointerEvents com fios flexiveis. Ao posicionar as pontas nos terminais da lampada L1, o visor marca 3 V sem alterar a cor do circuito.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "probesAttachedToLamp1 === true",
+      "correct_feedback": {
+        "title": "Metade do empurrao",
+        "explanation": "A bateria de 6 V fornece a energia total do percurso. Como as duas lampadas oferecem exatamente a mesma dificuldade, cada uma fica com metade do empurrao total: 3 V para cada uma."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno conectou as duas pontas no mesmo ponto ou no mesmo fio sem abranger a lampada",
+          "feedback": {
+            "title": "Meca a passagem pela lampada",
+            "explanation": "Para saber quanto empurrao a lampada consome, uma ponta de prova deve ficar antes da lampada e a outra ponta logo depois dela."
+          }
+        },
+        {
+          "condition_description": "aluno conectou diretamente nos dois polos da bateria",
+          "feedback": {
+            "title": "Essa e a força total da bateria",
+            "explanation": "Nos polos da bateria você mede os 6 V inteiros. Nosso objetivo e medir apenas a fatia usada pela primeira lampada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Posicione as pontas na lampada",
+        "explanation": "Conecte uma ponta no terminal esquerdo e a outra no terminal direito da primeira lampada para registrar a fatia de energia dela."
+      }
+    },
+    {
+      "step_id": "step-2-mais-lampadas-na-fila",
+      "pedagogical_intent": "Deduzir indutivamente que o empurrao da bateria e repartido em tantas partes iguais quantas forem as lampadas idênticas ligadas na fila.",
+      "why_this_mechanic": "Alterar o seletor de lampadas em serie e observar o mostrador de tensao recalculando a fatia de cada uma reforca a nocao de partilha proporcional sem recorrer a formulas abstratas.",
+      "step_type": "svg_interactive",
+      "title": "Dividindo entre três",
+      "hook": "Se duas lampadas racham a conta em duas fatias iguais, o que acontece quando colocamos três lampadas gemeas na mesma bateria de 12 volts?",
+      "instruction": "Ajuste o controle para 3 lampadas na fila e observe quantos volts ficam marcados em cada uma.",
+      "initial_state_description": "Circuito com bateria fixa de 12 V e 1 lampada conectada recebendo 12 V no visor. Ha um seletor discreto de quantidade de lampadas com valores 1, 2 e 3.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro #f8fafc. A esquerda uma bateria marcando '12 V'. No topo, um suporte de conexão em serie onde lampadas adicionais se acoplam conforme o seletor de quantidade (1, 2 ou 3 lampadas). Sob cada lampada ha um pequeno mostrador retangular indicando a voltagem individual. Abaixo, um unico seletor de 3 posições (1, 2, 3 lampadas). Na posição 3, as três lampadas brilham suavemente e cada mostrador marca 4 V.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedBulbCount === 3",
+      "correct_feedback": {
+        "title": "Três partes iguais",
+        "explanation": "Os 12 volts da bateria foram divididos igualmente entre os três obstaculos idênticos: 4 V mais 4 V mais 4 V totalizam exatamente os 12 V fornecidos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno selecionou 2 lampadas em vez de 3",
+          "feedback": {
+            "title": "Teste com mais uma",
+            "explanation": "Com duas lampadas cada uma recebe 6 V. O que acontece quando colocamos a terceira lampada na mesma fila?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Selecione 3 lampadas",
+        "explanation": "Mude o controle para 3 lampadas e verifique como o empurrao total de 12 V se reorganiza entre elas."
+      }
+    },
+    {
+      "step_id": "step-3-previsao-com-quatro",
+      "pedagogical_intent": "Desconstruir a ideia de que a primeira lampada consome mais que as outras ou que a tensao não se divide na presenca de mais componentes.",
+      "why_this_mechanic": "A múltipla escolha reflexiva confronta diretamente o erro intuitivo comum de achar que a primeira lampada da fila 'engole' a maior fatia da energia antes das demais.",
+      "step_type": "multiple_choice",
+      "title": "A partilha em quatro partes",
+      "hook": "Continuando nossa investigacao com a mesma bateria de 12 volts: se conectarmos agora 4 lampadas gemeas em fila unica, qual será a voltagem em cada uma?",
+      "instruction": "Escolha a afirmacao que descreve corretamente como os 12 volts se comportam no circuito.",
+      "initial_state_description": "Quatro opções conceituais de resposta sem nenhuma selecionada inicialmente.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Todas as quatro lampadas recebem exatamente 3 V cada uma."
+        },
+        {
+          "id": "opt-2",
+          "label": "A ultima lampada da fila fica sem voltagem porque as anteriores consumiram tudo."
+        },
+        {
+          "id": "opt-3",
+          "label": "A primeira lampada recebe 6 V e as três seguintes dividem os 6 V restantes."
+        },
+        {
+          "id": "opt-4",
+          "label": "Cada lampada continua recebendo os 12 V inteiros da bateria."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Partilha justa",
+        "explanation": "Como todas as quatro lampadas são idênticas e estão no mesmo caminho unico, nenhuma tem privilegio: 12 V divididos por 4 da exatamente 3 V para cada uma."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno escolheu opt-3 imaginando que a primeira lampada pega mais",
+          "feedback": {
+            "title": "Lembre-se da fila unica",
+            "explanation": "A corrente que passa em todas e rigorosamente a mesma e as lampadas são gemeas. Por que a primeira consumiria uma fatia maior se a dificuldade de todas e idêntica?"
+          }
+        },
+        {
+          "condition_description": "aluno escolheu opt-4 achando que a tensao não se divide",
+          "feedback": {
+            "title": "A energia total e limitada",
+            "explanation": "A bateria tem apenas 12 V para distribuir ao longo de todo o caminho fechado. Se cada uma ficasse com 12 V, de onde viria tanta energia?"
+          }
+        },
+        {
+          "condition_description": "aluno escolheu opt-2 imaginando esgotamento progressivo",
+          "feedback": {
+            "title": "O circuito funciona em conjunto",
+            "explanation": "A corrente circula por todo o laco continuo ao mesmo tempo. Nenhuma lampada fica sem sua cota enquanto o circuito estiver fechado."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise a divisão",
+        "explanation": "Pense no empurrao de 12 V como uma barra repartida igualmente entre 4 pecas de mesmo tamanho."
+      }
+    },
+    {
+      "step_id": "step-4-comparando-fatias-de-energia",
+      "pedagogical_intent": "Visualizar a conservacao da energia como uma barra de tensao continua que se subdivide em fatias menores a medida que mais lampadas são inseridas.",
+      "why_this_mechanic": "O controle deslizante antes/depois permite alternar suavemente entre o cenario de 1 lampada e o de 3 lampadas, tornando inegavel o encolhimento de cada fatia individual enquanto a soma se mantem.",
+      "step_type": "before_after_slider",
+      "title": "A barra de energia se fatiando",
+      "hook": "Uma barra de energia representa os 9 volts da bateria. Veja como essa barra inteira se transforma quando a fila ganha mais companheiras.",
+      "instruction": "Deslize o comparador para a direita e observe o que acontece com o tamanho da fatia que cabe a cada lampada.",
+      "initial_state_description": "O comparador esta totalmente a esquerda mostrando o estado 'Antes': 1 lampada consumindo a barra inteira de 9 V.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo claro neutro #f8fafc. No estado 'Antes' (esquerda): uma lampada solitária brilhando intensamente ligada a uma barra sólida azul (#2563eb) de 9 V rotulada '9 V inteiros para 1 lampada'. No estado 'Depois' (direita): três lampadas em serie com brilho moderado e a mesma barra total particionada em três blocos iguais de cor azul suave (#60a5fa), cada bloco rotulado '3 V'. Divisoria central vertical arrastavel com alca circular cinza.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderPosition >= 0.8",
+      "correct_feedback": {
+        "title": "A barra foi fatiada",
+        "explanation": "O comprimento total da barra continua sendo 9 V, mas agora ela foi repartida em 3 pedaços de 3 V. Mais lampadas na fila significam fatias menores para cada uma."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno não moveu o deslizador até o final",
+          "feedback": {
+            "title": "Arraste até o outro lado",
+            "explanation": "Puxe a divisoria completamente para a direita para revelar o circuito com as 3 lampadas dividindo a barra."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Deslize para comparar",
+        "explanation": "Mova a alca da esquerda para a direita para contrastar o cenario de 1 lampada com o de 3 lampadas."
+      }
+    },
+    {
+      "step_id": "step-5-montando-a-regra-da-soma",
+      "pedagogical_intent": "Sintetizar formalmente que a tensao total da bateria e a soma das tensoes individuais nas lampadas da fila unica.",
+      "why_this_mechanic": "Montar a expressao com fichas arrastaveis consolida o modelo matemático como conclusão natural das observações das telas anteriores, evitando decorar formulas vazias.",
+      "step_type": "formula_builder",
+      "title": "Juntando as fatias",
+      "hook": "Você viu que cada lampada pega um pedaço do empurrao total. Como podemos resumir essa conta para qualquer circuito em serie?",
+      "instruction": "Complete a relação arrastando as fichas corretas para os espaços vazios.",
+      "initial_state_description": "A equacao apresenta a estrutura: [slot-1] = [slot-2] + [slot-3]. Na bandeja estão as fichas: 'Tensao da Bateria', 'Tensao na Lampada 1', 'Tensao na Lampada 2' e um distrator 'Corrente Total'.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slots['slot-1'] === 'Tensao da Bateria' && slots['slot-2'] === 'Tensao na Lampada 1' && slots['slot-3'] === 'Tensao na Lampada 2'",
+      "correct_feedback": {
+        "title": "A soma das partes",
+        "explanation": "O empurrao total da bateria e sempre igual a soma das fatias gastas em cada lampada ao longo do caminho: nada da energia se perde no trajeto."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno colocou 'Corrente Total' em um dos slots",
+          "feedback": {
+            "title": "Cuidado com grandezas diferentes",
+            "explanation": "Estamos somando as fatias de empurrao de energia (volts), não o fluxo de cargas que circula pela fila."
+          }
+        },
+        {
+          "condition_description": "aluno inverteu a bateria com uma das lampadas",
+          "feedback": {
+            "title": "Quem e o todo e quem são as partes?",
+            "explanation": "Pense na barra inteira de energia: a bateria e quem entrega o total, enquanto as lampadas individuais recebem as fatias que se somam."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise a equacao",
+        "explanation": "Posicione o empurrao total fornecido do lado esquerdo e as fatias consumidas em cada peca somadas do lado direito."
+      }
+    },
+    {
+      "step_id": "step-6-desafio-da-lanterna",
+      "pedagogical_intent": "Aplicar o princípio da divisão de voltagem para resolver um problema prático de dimensionamento de circuito em serie.",
+      "why_this_mechanic": "A múltipla escolha aplicada exige transferir o modelo recem-construido para uma situação do mundo real, testando a solidez da compreensão sem pistas visuais diretas.",
+      "step_type": "multiple_choice",
+      "title": "O projeto das lampadas",
+      "hook": "Você tem uma bateria de 9 volts é três lampadas pequenas de lanterna feitas para funcionar com seguranca a 3 volts cada.",
+      "instruction": "O que acontece se ligarmos essas três lampadas de 3 volts juntas em serie nessa bateria de 9 volts?",
+      "initial_state_description": "Quatro alternativas conceituais sobre o comportamento das três lampadas ligadas em serie na bateria de 9 V.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Elas mal vao acender porque 9 V não chegam nem perto do necessário para três pecas."
+        },
+        {
+          "id": "opt-2",
+          "label": "As lampadas vao queimar porque a bateria de 9 V e forte demais para pecas de 3 V."
+        },
+        {
+          "id": "opt-3",
+          "label": "Todas vao funcionar perfeitamente com seu brilho ideal, recebendo 3 V cada uma."
+        },
+        {
+          "id": "opt-4",
+          "label": "Apenas a primeira lampada vai acender e as outras duas ficarao apagadas."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Encaixe perfeito",
+        "explanation": "Como os 9 V da bateria são divididos igualmente entre as 3 lampadas idênticas na fila unica, cada uma fica exatamente com 3 V: o valor perfeito para o qual foram projetadas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno escolheu opt-2 temendo que as lampadas queimassem",
+          "feedback": {
+            "title": "As três dividem o empurrao",
+            "explanation": "Uma lampada de 3 V queimaria se estivesse sozinha nos 9 V. Mas agora são três lampadas em fila dividindo igualmente esse empurrao total."
+          }
+        },
+        {
+          "condition_description": "aluno escolheu opt-1 achando que faltaria tensao",
+          "feedback": {
+            "title": "Faca a soma das fatias",
+            "explanation": "Se cada uma precisa de 3 V e temos três lampadas, quanto da 3 V mais 3 V mais 3 V? Compare com a força da bateria."
+          }
+        },
+        {
+          "condition_description": "aluno escolheu opt-4 imaginando circuito unilateral",
+          "feedback": {
+            "title": "Caminho continuo",
+            "explanation": "Em uma fila unica a corrente atravessa todas as lampadas por igual, dividindo a tensao total de maneira uniforme."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise a partilha",
+        "explanation": "Divida os 9 volts da bateria igualmente entre as 3 lampadas e compare com a tensao ideal de cada uma."
+      }
+    }
+  ]
+}

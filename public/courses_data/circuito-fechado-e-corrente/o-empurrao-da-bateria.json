@@ -1,0 +1,200 @@
+{
+  "lesson_id": "o-empurrao-da-bateria",
+  "title": "O Empurrão da Bateria",
+  "description": "Descubra como a bateria funciona como uma bomba que coloca em marcha as cargas elétricas já presentes nos fios.",
+  "steps": [
+    {
+      "step_id": "passo-1-a-bomba-no-cano",
+      "pedagogical_intent": "Construir a intuição fundamental de que um circuito fechado precisa de uma fonte propulsora ativa para colocar o fluxo em movimento.",
+      "why_this_mechanic": "A manipulação tátil de uma bomba hidráulica simples permite ao estudante sentir fisicamente a relação de causa e efeito: o cano já contém água, mas nada se move até que uma força impulsione o circuito.",
+      "step_type": "svg_interactive",
+      "title": "Colocando o circuito em movimento",
+      "hook": "Imagine um cano circular completamente cheio de água com uma pequena turbina no caminho.",
+      "instruction": "Gire a manivela da bomba no sentido indicado para fazer a água circular e movimentar a turbina.",
+      "initial_state_description": "A manivela da bomba está em repouso na posição superior, as partículas de água no anel estão estáticas e as pás da turbina estão paradas.",
+      "svg_specification": "viewBox='0 0 480 280'. Circuito hidráulico em circuito oval fechado com tubulação translúcida azul clara (stroke '#93c5fd', stroke-width='24', fill='none'). No interior do tubo, pequenas esferas azuis ('#2563eb') representam o líquido preenchendo todo o percurso. No lado esquerdo, uma bomba circular cinza ('#334155') com manivela móvel destacada ('#f59e0b'). No lado direito, um moinho com pás laranjas e eixo central ('#e2e8f0'). A manivela é arrastável circularmente pelo aluno sobre a bomba, sem sliders externos.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "crankRotation >= 360",
+      "correct_feedback": {
+        "title": "Movimento iniciado",
+        "explanation": "A água não precisou ser criada: ela já estava em todo o cano. A bomba apenas forneceu o empurrão contínuo necessário para fazê-la circular e girar a turbina."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno soltou a manivela após menos de um quarto de volta.",
+          "feedback": {
+            "title": "Continue o impulso",
+            "explanation": "Para manter o moinho girando de forma estável, o empurrão da bomba precisa completar o ciclo fechado."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Gire a manivela",
+        "explanation": "Arraste a manivela ao redor do eixo da bomba para impulsionar o líquido por todo o caminho fechado."
+      }
+    },
+    {
+      "step_id": "passo-2-forca-do-empurrao",
+      "pedagogical_intent": "Perceber indutivamente que baterias com maior empurrão aumentam a velocidade das cargas e a energia entregue à lâmpada.",
+      "why_this_mechanic": "Um seletor interativo de pilhas permite ao estudante testar diretamente diferentes intensidades de empurrão elétrico e ver a resposta imediata na velocidade do fluxo e no brilho da lâmpada.",
+      "step_type": "svg_interactive",
+      "title": "Aumentando o empurrão elétrico",
+      "hook": "Nos fios elétricos acontece exatamente a mesma coisa: a bateria é a bomba que empurra as cargas.",
+      "instruction": "Encaixe pilhas extras no suporte até atingir o brilho ideal indicado pela linha de referência da lâmpada.",
+      "initial_state_description": "O circuito elétrico possuía apenas uma pilha conectada. As cargas azuis marcham lentamente pelos fios e a lâmpada emite um filamento fraco e avermelhado.",
+      "svg_specification": "viewBox='0 0 480 280'. Fio condutor retangular cinza ('#475569', stroke-width='10') formando um circuito fechado com pequenas partículas amarelas (cargas elétricas) visíveis em marcha. No topo, uma lâmpada com bulbo transparente cujo brilho se expande em anéis amarelados ('#fef08a'). Na base, um suporte com compartimento para pilhas cilíndricas ('#2563eb' e topo metálico '#f59e0b'). O aluno pode tocar nas pilhas do compartimento para adicionar ou remover pilhas (1, 2 ou 3 pilhas em série), alterando diretamente a velocidade das partículas e o raio de luz.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "batteryCount === 2",
+      "correct_feedback": {
+        "title": "Empurrão na medida certa",
+        "explanation": "Com duas pilhas em série, a pressão sobre as cargas dobrou, fazendo mais partículas passarem pelo filamento da lâmpada a cada segundo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno conectou 3 pilhas superando a linha de referência segura.",
+          "feedback": {
+            "title": "Empurrão excessivo",
+            "explanation": "Com força demais, o fluxo de cargas fica tão veloz que sobrecarrega a lâmpada. Tente um valor intermediário."
+          }
+        },
+        {
+          "condition_description": "Aluno manteve apenas 1 pilha.",
+          "feedback": {
+            "title": "Empurrão muito fraco",
+            "explanation": "Uma única pilha não fornece pressão suficiente para fazer a lâmpada brilhar com intensidade plena. O que acontece se adicionar mais uma?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste as pilhas",
+        "explanation": "Adicione ou retire pilhas no suporte para encontrar o empurrão que atinge exatamente a marca de brilho da lâmpada."
+      }
+    },
+    {
+      "step_id": "passo-3-origem-das-cargas",
+      "pedagogical_intent": "Desconstruir o erro conceitual de que a bateria fabrica cargas e as injeta no fio vazio.",
+      "why_this_mechanic": "Uma escolha reflexiva com alternativas desenhadas para confrontar o modelo mental ingênuo de que a bateria é uma caixa que esvazia matéria.",
+      "step_type": "multiple_choice",
+      "title": "De onde vêm as cargas em movimento?",
+      "hook": "Quando uma lâmpada acende instantaneamente no teto ao batermos o interruptor, parece mágica.",
+      "instruction": "Pense no exemplo do cano de água e selecione a explicação correta sobre o papel da bateria no circuito.",
+      "initial_state_description": "Quatro opções de múltipla escolha apresentadas verticalmente, sem seleção inicial.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "As cargas já existem distribuídas em todo o fio, e a bateria apenas as empurra em conjunto."
+        },
+        {
+          "id": "opt-2",
+          "label": "A bateria puxa o ar de dentro do fio para abrir passagem até o interruptor."
+        },
+        {
+          "id": "opt-3",
+          "label": "As cargas saem da lâmpada e correm em direção à bateria para serem recarregadas."
+        },
+        {
+          "id": "opt-4",
+          "label": "A bateria fabrica novas cargas do zero e as lança pelos fios vazios até a lâmpada."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Excelente dedução",
+        "explanation": "Assim como o cano já estava cheio de água antes de ligar a bomba, os fios de cobre já estão repletos de cargas elétricas. A bateria apenas fornece a força motriz para colocar todas em marcha ordenada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "Pense no cano de água",
+            "explanation": "Se a bomba precisasse encher todo um cano seco do zero, a água demoraria para chegar à ponta. Por que a lâmpada acende no mesmo instante em que fechamos o circuito?"
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-3'",
+          "feedback": {
+            "title": "Observe a fonte de energia",
+            "explanation": "A lâmpada é o dispositivo que consome o movimento para brilhar. Quem possui a capacidade química de empurrar o fluxo é a bateria."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reflita sobre o circuito",
+        "explanation": "Considere se o fio metálico é um tubo vazio ou se os próprios átomos do metal já possuem partículas prontas para se mover."
+      }
+    },
+    {
+      "step_id": "passo-4-fio-em-repouso-vs-marcha",
+      "pedagogical_intent": "Visualizar a transição microscópica intuitiva entre cargas estáticas e cargas impulsionadas pelo campo da bateria.",
+      "why_this_mechanic": "O controle deslizante de antes e depois permite ao estudante contrastar visualmente o interior do condutor elétrico sem empurrão versus com o empurrão da bateria ativa.",
+      "step_type": "before_after_slider",
+      "title": "Dentro do fio: antes e depois",
+      "hook": "O que acontece dentro do metal do fio no instante em que a bateria começa a agir?",
+      "instruction": "Arraste a linha divisória central para comparar o interior do fio desconectado com o fio sob o empurrão da bateria.",
+      "initial_state_description": "O divisor está posicionado no centro do fio condutor, mostrando metade do fio em repouso e metade com cargas em marcha.",
+      "svg_specification": "viewBox='0 0 480 280'. Um corte longitudinal de um fio condutor cilíndrico metálico ('#cbd5e1'). No lado esquerdo (Sem Bateria), as partículas azuis ('#2563eb') estão paradas ou em agitação desordenada sem direção definida. No lado direito (Com Bateria Conectada), setas sutis apontam para a direita e as partículas marcham todas em fila alinhada na mesma direção contínua. Uma linha vertical divisória ('#0f172a') com alça circular desliza suavemente de 0% a 100% da largura.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderPosition >= 0.85 || sliderPosition <= 0.15",
+      "correct_feedback": {
+        "title": "Transformação nítida",
+        "explanation": "Sem a bateria, as cargas não têm direção coordenada. Assim que o empurrão da bateria entra em ação, todas começam a marchar juntas ao longo de todo o comprimento do condutor."
+      },
+      "common_errors": [
+        {
+          "condition_description": "Aluno não moveu o divisor para explorar os dois lados por completo.",
+          "feedback": {
+            "title": "Explore o interior",
+            "explanation": "Deslize o marcador para os dois extremos para observar o comportamento completo das cargas com e sem a bateria."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Arraste a divisória",
+        "explanation": "Mova a alça horizontal para revelar os dois estados das partículas dentro do fio."
+      }
+    },
+    {
+      "step_id": "passo-5-analogia-hidraulica",
+      "pedagogical_intent": "Consolidar de forma estruturada a correspondência entre os elementos do modelo hidráulico e os componentes de um circuito elétrico.",
+      "why_this_mechanic": "O pareamento tátil fixa com clareza o papel funcional de cada peça do circuito, impedindo confusões entre quem impulsiona, quem conduz e quem recebe o trabalho.",
+      "step_type": "drag_match",
+      "title": "O mapa das correspondências",
+      "hook": "A analogia da água nos ajuda a nunca esquecer o papel de cada peça no circuito.",
+      "instruction": "Arraste cada elemento do sistema hidráulico até o seu correspondente no circuito elétrico.",
+      "initial_state_description": "Três cartões do sistema hidráulico repousam na coluna de opções sem conexões feitas aos slots elétricos.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "matches['bomba-dagua'] === 'bateria' && matches['cano-com-agua'] === 'fio-com-cargas' && matches['moinho-girando'] === 'lampada-acesa'",
+      "correct_feedback": {
+        "title": "Circuito dominado",
+        "explanation": "A bateria fornece o empurrão, o fio oferece a trilha cheia de cargas prontas para marchar e a lâmpada transforma esse movimento ordenado em luz."
+      },
+      "common_errors": [
+        {
+          "condition_description": "matches['bomba-dagua'] === 'lampada-acesa'",
+          "feedback": {
+            "title": "Quem gera o movimento?",
+            "explanation": "Lembre-se de quem faz a força para colocar tudo em marcha e quem apenas aproveita esse fluxo para funcionar."
+          }
+        },
+        {
+          "condition_description": "matches['cano-com-agua'] === 'bateria'",
+          "feedback": {
+            "title": "Pense no caminho",
+            "explanation": "O cano é a via por onde a água passa, assim como o fio condutor é o meio repleto de partículas condutoras."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Associe os pares",
+        "explanation": "Relacione quem produz o empurrão, quem conduz o fluxo e quem aproveita a passagem das cargas."
+      }
+    }
+  ]
+}

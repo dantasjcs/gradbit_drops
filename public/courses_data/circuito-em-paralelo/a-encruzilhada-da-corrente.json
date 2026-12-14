@@ -1,0 +1,216 @@
+{
+  "lesson_id": "a-encruzilhada-da-corrente",
+  "title": "A Encruzilhada da Corrente",
+  "description": "Descubra como a eletricidade se comporta quando encontra uma bifurcação no circuito e aprende a seguir por mais de um caminho ao mesmo tempo.",
+  "steps": [
+    {
+      "step_id": "step-1-caminho-unico",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "svg_interactive",
+      "title": "Uma única pista para a corrente",
+      "hook": "Pense na corrente elétrica como um desfile contínuo de patinetes em uma pista fechada.",
+      "instruction": "Arraste o plugue solto do fio até o terminal da lâmpada para fechar o circuito e liberar a passagem.",
+      "initial_state_description": "Um circuito simples com uma pilha à esquerda é uma lâmpada à direita. O fio condutor superior está interrompido com um plugue metálico cinza afastado 40 pixels do terminal da lâmpada. Nenhuma carga se move e a lâmpada está apagada.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo transparente. À esquerda, uma pilha com corpo azul (#2563eb) e polo positivo dourado (#f59e0b). Fio condutor azul-escuro (#1e293b) de espessura 4 contornando a tela. Lâmpada no lado direito em cinza-claro (#cbd5e1). No fio superior há uma ponta solta arrastável representada por um plugue cilíndrico (#475569) com alça magnética destacada. Sem slider externo; arrasto direto do plugue sobre o canvas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "plugPosition >= targetSocket - 12 && plugPosition <= targetSocket + 12",
+      "correct_feedback": {
+        "title": "Circuito conectado",
+        "explanation": "Com a pista contínua e sem desvios, cada partícula que sai da pilha é obrigada a passar exatamente pela mesma lâmpada para completar a volta."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno soltou o plugue longe do terminal",
+          "feedback": {
+            "title": "Caminho ainda interrompido",
+            "explanation": "A corrente só consegue circular se houver contato físico de ponta a ponta. Tente aproximar o plugue até encaixar no terminal da lâmpada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste o conector",
+        "explanation": "Encaixe a ponta solta diretamente sobre o polo da lâmpada para estabelecer a trilha completa."
+      }
+    },
+    {
+      "step_id": "step-2-criando-a-bifurcacao",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "svg_interactive",
+      "title": "Abrindo um novo atalho",
+      "hook": "O que acontece se dermos aos patinetes uma segunda opção de trajeto?",
+      "instruction": "Arraste a ponta do novo fio condutor até o nó principal para criar uma bifurcação com uma segunda lâmpada.",
+      "initial_state_description": "O circuito anterior está funcionando com uma lâmpada acesa. Um segundo ramal com outra lâmpada idêntica está montado logo abaixo, mas sua ponta superior está suspensa, sem tocar a linha principal.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo transparente. O circuito original segue no topo. Abaixo dele, um segundo ramo com uma lâmpada idêntica possui uma alça em formato de gancho metálico (#475569). Um ponto de junção circular neutro (#94a3b8) está demarcado no fio condutor superior. O aluno arrasta diretamente o gancho até a junção. Nenhum slider externo.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "hookConnectedToJunction === true",
+      "correct_feedback": {
+        "title": "Bifurcação ativa",
+        "explanation": "A corrente encontrou uma encruzilhada. Em vez de escolher apenas um dos lados e abandonar o outro, as cargas agora se dividem e percorrem os dois caminhos simultaneamente."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno soltou o fio antes de alcançar o nó condutor",
+          "feedback": {
+            "title": "Quase no ponto",
+            "explanation": "Para a corrente se dividir, o novo fio precisa tocar a linha principal onde as cargas estão passando. Leve o gancho até a marca de junção no fio superior."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Complete a emenda",
+        "explanation": "Arraste a ponta até encostar firmemente no fio principal para abrir a rota alternativa."
+      }
+    },
+    {
+      "step_id": "step-3-o-dilema-da-encruzilhada",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "multiple_choice",
+      "title": "Para onde vão as cargas?",
+      "hook": "Imagine um rio caudaloso que encontra uma ilha no meio e se divide em dois canais idênticos.",
+      "instruction": "O que acontece com a quantidade total de água que desce pelo rio quando a correnteza se divide nesses dois braços?",
+      "initial_state_description": "Quatro opções de cartões verticais neutros aguardando a seleção do estudante.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O volume de água em cada canal se duplica sozinho, gerando água a partir do nada."
+        },
+        {
+          "id": "opt-2",
+          "label": "Metade da água desaparece misteriosamente durante o impacto com a bifurcação."
+        },
+        {
+          "id": "opt-3",
+          "label": "Toda a água é forçada a escolher apenas um canal, secando completamente o outro."
+        },
+        {
+          "id": "opt-4",
+          "label": "A água se reparte entre os dois canais, de modo que a soma dos dois ramos é igual ao que chegou antes da ilha."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-4'",
+      "correct_feedback": {
+        "title": "Divisão perfeita",
+        "explanation": "Nada se perde e nada surge do nada. Assim como as águas de um rio contornam a ilha somando o mesmo total, a corrente elétrica se distribui pelos caminhos abertos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno escolheu opt-3",
+          "feedback": {
+            "title": "Observe o fluxo contínuo",
+            "explanation": "Se ambos os canais estão desimpedidos, por que uma barreira invisível bloquearia um deles? Lembre-se de que a água flui por onde encontra passagem livre."
+          }
+        },
+        {
+          "condition_description": "aluno escolheu opt-1",
+          "feedback": {
+            "title": "A matéria se conserva",
+            "explanation": "Pode surgir mais líquido sem que haja outra fonte despejando água? O que entra na bifurcação precisa bater exatamente com o que sai dela."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na conservação",
+        "explanation": "Compare o fluxo que se aproxima da encruzilhada com o que continua fluindo pelos caminhos após o desvio."
+      }
+    },
+    {
+      "step_id": "step-4-comparando-fluxos",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "before_after_slider",
+      "title": "O tronco e os galhos",
+      "hook": "Veja com os próprios olhos a diferença entre o fio que sai da pilha e os fios que passam por cada lâmpada.",
+      "instruction": "Mova o divisor central para comparar o fluxo no fio principal antes da bifurcação com o fluxo em um dos ramos individuais.",
+      "initial_state_description": "Uma visão dividida com alça central em 50%. Do lado esquerdo, o fio principal antes da curva mostra um fluxo denso com 6 bolinhas de carga por segundo. Do lado direito, um dos ramais paralelos mostra 3 bolinhas por segundo com velocidade constante.",
+      "svg_specification": "viewBox='0 0 480 260'. Fundo claro neutro (#f8fafc). Painel comparativo dividido por uma barra vertical arrastável (#2563eb). Lado esquerdo rotulado como 'Fio Principal (Antes do Nó)' com partículas amarelas (#f59e0b) em alta cadência. Lado direito rotulado como 'Ramo Superior (Após o Nó)' com partículas amarelas mais espaçadas. Textos nítidos em tom ardósia (#1e293b).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderMovedFully === true",
+      "correct_feedback": {
+        "title": "Ritmo revelado",
+        "explanation": "O fio principal pulsa com intensidade total porque sustenta todos os caminhos. Quando chega na bifurcação, essa corrente se divide, fazendo com que cada lâmpada receba uma fração do todo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno moveu pouco o comparador",
+          "feedback": {
+            "title": "Deslize até o fim",
+            "explanation": "Arraste o comparador de uma ponta à outra para contrastar a densidade de cargas no tronco principal com a de um ramal isolado."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe os dois lados",
+        "explanation": "Repare na quantidade de bolinhas que atravessam a seção do fio em cada uma das situações."
+      }
+    },
+    {
+      "step_id": "step-5-ponto-de-reuniao",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "hotspot_click",
+      "title": "A reunião das correntes",
+      "hook": "Depois de viajar por estradas separadas, as cargas precisam voltar para casa na pilha.",
+      "instruction": "Toque na junção do circuito onde as duas correntes separadas voltam a se unir em um único fio condutor.",
+      "initial_state_description": "Um circuito em paralelo completo na tela com quatro pontos circulares interativos neutros assinalados com letras discretas (A no polo positivo, B na primeira lâmpada, C na junção de reencontro à direita, D no meio do ramo inferior).",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo transparente. Circuito com dois caminhos paralelos horizontais que se convergem à direita em direção ao polo negativo da pilha. Quatro áreas de toque circulares cinzas (#94a3b8) com raio de 16 pixels nos pontos A (x: 80, y: 140), B (x: 240, y: 70), C (x: 370, y: 140) e D (x: 240, y: 210). Sem cores chamativas ou pistas visuais de gabarito.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-C'",
+      "correct_feedback": {
+        "title": "Ponto de reencontro identificado",
+        "explanation": "Assim como dois afluentes se encontram para formar novamente um grande rio, os elétrons vindos de cada lâmpada se juntam nesse nó e retornam juntos pelo fio comum até a pilha."
+      },
+      "common_errors": [
+        {
+          "condition_description": "aluno tocou no spot-B ou spot-D",
+          "feedback": {
+            "title": "Esse ponto fica dentro de uma das pistas",
+            "explanation": "Aí as cargas ainda estão trafegando de forma independente por apenas um dos lados. Procure o local onde os dois fios realmente se encontram e viram uma pista só."
+          }
+        },
+        {
+          "condition_description": "aluno tocou no spot-A",
+          "feedback": {
+            "title": "Início da jornada",
+            "explanation": "Nesse ponto as cargas estão apenas partindo da fonte de energia. Procure a emenda onde os dois caminhos separados se abraçam novamente."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Localize a união",
+        "explanation": "Siga o trajeto após as duas lâmpadas e encontre a costura onde as duas rotas voltam a ser um único fio."
+      }
+    },
+    {
+      "step_id": "step-6-a-lei-da-encruzilhada",
+      "pedagogical_intent": "",
+      "why_this_mechanic": "",
+      "step_type": "conceptual_screen",
+      "title": "O balanço da encruzilhada",
+      "hook": "Em qualquer nó de um circuito elétrico, a corrente que chega é sempre igual à soma de todas as correntes que saem.",
+      "instruction": "Observe como os dois caminhos dividem a tarefa sem perder uma única carga pelo caminho.",
+      "initial_state_description": "Tela conceitual com infográfico limpo ilustrando a conservação do fluxo em um nó.",
+      "svg_specification": "viewBox='0 0 480 240'. Fundo transparente. No centro, uma bifurcação em T estilizada em azul-ardósia (#334155). Uma seta larga vindo da esquerda indica o fluxo de entrada com rótulo 'Corrente Total'. Duas setas de espessura proporcional dividem-se para cima e para baixo rotuladas como 'Caminho 1' e 'Caminho 2'. Detalhes nítidos com paleta neutra e toques de azul vibrante (#2563eb).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Você descobriu o segredo das ligações em paralelo: caminhos independentes que compartilham a corrente de maneira harmoniosa e contínua."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Compreensão do fluxo",
+        "explanation": "Guarde essa imagem mental: nos nós elétricos, tudo o que entra se reparte exatamente entre os caminhos abertos."
+      }
+    }
+  ]
+}

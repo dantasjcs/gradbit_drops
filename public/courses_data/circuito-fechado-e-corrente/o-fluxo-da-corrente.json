@@ -1,0 +1,216 @@
+{
+  "lesson_id": "o-fluxo-da-corrente",
+  "title": "O Rio de Cargas no Circuito",
+  "description": "Investigue com as próprias mãos a velocidade e o sentido do fluxo contínuo de cargas elétricas que marcha através dos fios condutores.",
+  "steps": [
+    {
+      "step_id": "passo-1-a-marcha-coletiva",
+      "pedagogical_intent": "Perceber que a corrente elétrica não é o surgimento repentino de matéria, mas a transição de um movimento desordenado e caótico para uma marcha ordenada e coletiva de cargas ao longo do fio.",
+      "why_this_mechanic": "A simulação interativa permite ao estudante enxergar o interior invisível de um condutor, sentindo o efeito imediato de ligar a fonte de energia sobre o comportamento coletivo das partículas.",
+      "step_type": "svg_interactive",
+      "title": "A Marcha das Cargas",
+      "hook": "Dentro de uma mangueira transparente já cheia de água, nada se move até você abrir a torneira. O que acontece dentro do fio de metal?",
+      "instruction": "Arraste o plugue da bateria até a fresta do circuito para ativar a força condutora e observe a mudança no comportamento das cargas.",
+      "initial_state_description": "O circuito possui uma fresta aberta. No interior do fio ampliado, dezenas de partículas esféricas azuis oscilam em todas as direções aleatoriamente, sem nenhum deslocamento líquido em direção alguma.",
+      "svg_specification": "viewBox 0 0 480 280 com fundo neutro claro (#f8fafc). Representação de uma alça condutora arredondada com um trecho central em lente de aumento retangular. Dentro da lente, dezenas de pequenas esferas azuis (#2563eb) representam cargas livres. À esquerda, há um compartimento de bateria com uma presilha arrastável (#475569). Quando a presilha é solta sobre a fresta de contato, o circuito se completa mecanicamente sem pistas coloridas antecipadas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "batteryPlugConnected === true",
+      "correct_feedback": {
+        "title": "Movimento em marcha",
+        "explanation": "Antes do contato, as cargas colidiam sem rumo definido. Ao receberem o empurrão coletivo da bateria, todas começam a marchar no mesmo compasso ao longo do condutor."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou o plugue longe da fresta do circuito.",
+          "feedback": {
+            "title": "Caminho incompleto",
+            "explanation": "As cargas no interior do fio continuam trombando desordenadamente. O que é necessário para que a força propulsora alcance todo o condutor?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Encaixe o conector",
+        "explanation": "Conecte a presilha da bateria para estabelecer o empurrão contínuo em todo o anel condutor."
+      }
+    },
+    {
+      "step_id": "passo-2-a-velocidade-do-fluxo",
+      "pedagogical_intent": "Descobrir empiricamente que a intensidade da corrente elétrica corresponde à quantidade de cargas que atravessa uma seção do fio em determinado tempo.",
+      "why_this_mechanic": "Controlar a pressão da fonte de energia em um manípulo e visualizar a taxa de passagem em um sensor dá forma concreta ao conceito abstrato de taxa de fluxo.",
+      "step_type": "svg_interactive",
+      "title": "Ajustando o Empurrão",
+      "hook": "Se uma torneira empurra a água com mais vigor, mais litros passam pelo cano a cada segundo. Será que o mesmo ocorre com as cargas elétricas?",
+      "instruction": "Gire o botão seletor da bateria para aumentar o impulso e observe o marcador de contagem de cargas na linha de medição.",
+      "initial_state_description": "O circuito está ativo em velocidade lenta (impulso nível 1 de 3). Um sensor transversal com feixe pontilhado contabiliza a passagem de cargas em um visor digital.",
+      "svg_specification": "viewBox 0 0 480 280 em fundo claro (#f8fafc). Um anel de circuito fechado com partículas azuis circulando em fila contínua. No topo do circuito há uma linha transversal fina com um marcador numérico digital estilo painel (#0f172a). Na base, há uma estação de bateria com um botão giratório de 3 posições graduadas (1x, 2x, 3x) que acelera o fluxo das partículas e eleva a contagem no mostrador.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "batteryDialLevel === 3",
+      "correct_feedback": {
+        "title": "Fluxo acelerado",
+        "explanation": "Com um impulso mais forte da bateria, uma quantidade muito maior de cargas desfila pela linha demarcada a cada segundo. Essa quantidade de cargas em trânsito é o que chamamos de intensidade da corrente."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O botão giratório permaneceu nas posições 1 ou 2.",
+          "feedback": {
+            "title": "Observe o aumento do tráfego",
+            "explanation": "O visor já registra passagem de cargas, mas você ainda pode experimentar o empurrão máximo. Como o ritmo dos pontos azuis se comporta no nível mais alto?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Ajuste o botão",
+        "explanation": "Gire o comando da bateria até o limite máximo para notar o impacto direto no tráfego de cargas."
+      }
+    },
+    {
+      "step_id": "passo-3-origem-do-rio",
+      "pedagogical_intent": "Desconstruir a ideia equivocada de que a corrente é criada do nada ou de que a bateria é um reservatório de partículas que se esvazia como uma garrafa d'água.",
+      "why_this_mechanic": "A múltipla escolha reflexiva exige comparar modelos mentais concorrentes sobre a procedência da matéria que forma a corrente.",
+      "step_type": "multiple_choice",
+      "title": "De Onde Vêm as Cargas?",
+      "hook": "Quando você abre a torneira de casa, a água sai na mesma hora porque os canos já estão completamente cheios. E no circuito elétrico?",
+      "instruction": "Selecione a explicação que descreve com precisão de onde vêm as partículas que começam a marchar assim que o circuito fecha.",
+      "initial_state_description": "Quatro alternativas em cartões verticais neutros aguardando a seleção do estudante.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "As cargas viajam pelo ar ao redor do fio até encontrar a ponta da bateria."
+        },
+        {
+          "id": "opt-2",
+          "label": "As cargas ficam guardadas apenas dentro da bateria e correm para preencher um fio que estava vazio."
+        },
+        {
+          "id": "opt-3",
+          "label": "As cargas são criadas pela lâmpada no instante em que ela precisa brilhar."
+        },
+        {
+          "id": "opt-4",
+          "label": "As cargas já estavam espalhadas por todo o interior do metal do fio e apenas passam a marchar juntas."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-4'",
+      "correct_feedback": {
+        "title": "Caminho previamente povoado",
+        "explanation": "O fio condutor nunca está vazio. Ele é composto por átomos que possuem cargas livres prontas para se mover. A bateria funciona como uma bomba d'água em um circuito fechado: ela não fabrica o líquido, apenas faz a água preexistente circular."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante selecionou opt-2 (cargas guardadas apenas na bateria).",
+          "feedback": {
+            "title": "Pense no cano d'água",
+            "explanation": "Se o fio estivesse oco e vazio, a eletricidade demoraria muitos minutos para chegar da bateria até a lâmpada. Por que a lâmpada acende instantaneamente no momento da conexão?"
+          }
+        },
+        {
+          "condition_description": "O estudante selecionou opt-3 (cargas criadas pela lâmpada).",
+          "feedback": {
+            "title": "Quem produz a matéria?",
+            "explanation": "A lâmpada recebe a energia do movimento das cargas para produzir luz, mas ela não tem como gerar as partículas condutoras que percorrem o circuito."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise o condutor",
+        "explanation": "Lembre-se do que torna os metais bons condutores: a presença natural de partículas livres em toda a sua extensão."
+      }
+    },
+    {
+      "step_id": "passo-4-invertendo-o-sentido",
+      "pedagogical_intent": "Constatar visualmente que inverter a orientação dos polos da fonte inverte a direção de deslocamento de todo o rio de cargas ao longo do circuito.",
+      "why_this_mechanic": "A manipulação direta de virar a pilha no compartimento faz o estudante relacionar a polaridade da fonte com o sentido vetorial do fluxo contínuo.",
+      "step_type": "svg_interactive",
+      "title": "Invertendo o Sentido do Rio",
+      "hook": "Uma bomba d'água pode empurrar o fluxo para frente ou puxar na direção contrária. Como mudar o sentido da marcha elétrica?",
+      "instruction": "Arraste o suporte da bateria para girá-la e invertê-la no suporte, observando o que ocorre com o sentido de circulação das partículas.",
+      "initial_state_description": "O circuito está fechado com cargas circulando no sentido horário (polo positivo à direita). O suporte da bateria possui uma alça circular de rotação em sua extremidade.",
+      "svg_specification": "viewBox 0 0 480 280 com fundo claro (#f8fafc). Circuito fechado retangular com cantos suaves. Uma seção de fio mostra partículas azuis marchando no sentido horário. Na base central, há um berço para pilha cilíndrica com marcações discretas de polos (+ e -) e um pivô de giro arrastável. Ao girar a pilha em 180 graus, o fluxo de partículas diminui até parar e retoma o movimento no sentido anti-horário de forma contínua.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "batteryInverted === true",
+      "correct_feedback": {
+        "title": "Direção revertida",
+        "explanation": "Ao inverter a orientação da bateria, o sentido do empurrão se inverte por completo. Todo o rio de cargas agora marcha no sentido oposto, confirmando que a direção do fluxo depende da orientação da fonte."
+      },
+      "common_errors": [
+        {
+          "condition_description": "A pilha foi girada parcialmente sem travar na posição invertida.",
+          "feedback": {
+            "title": "Giro incompleto",
+            "explanation": "Gire a pilha até que seus polos fiquem completamente alinhados no sentido oposto do berço de encaixe."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Gire a bateria",
+        "explanation": "Vire os terminais da pilha para verificar como o fluxo reage à inversão dos polos."
+      }
+    },
+    {
+      "step_id": "passo-5-o-conceito-de-corrente",
+      "pedagogical_intent": "Consolidar formalmente a definição de corrente elétrica como uma taxa de vazão (quantidade de carga por segundo), sem recorrer a memorização mecânica de fórmulas.",
+      "why_this_mechanic": "A tela conceitual com ilustração esquemática organiza todas as descobertas visuais das etapas anteriores antes do teste integrador final.",
+      "step_type": "conceptual_screen",
+      "title": "O Conceito de Corrente",
+      "hook": "Assim como medimos a correnteza de um rio pela quantidade de litros de água que passam por uma ponte a cada segundo, na eletricidade temos a corrente elétrica.",
+      "instruction": "A corrente elétrica representa a taxa com que as cargas elétricas atravessam qualquer corte transversal do fio em um intervalo de tempo.",
+      "initial_state_description": "Tela conceitual com diagrama vetorial em camadas comparando um rio com medidor de vazão é um fio de cobre com medidor de cargas.",
+      "svg_specification": "viewBox 0 0 480 260 em fundo neutro (#f8fafc). À esquerda, um duto transparente estilizado com água é uma roda de moinho giratória marcando litros por segundo. À direita, um fio condutor cilíndrico em corte editorial com partículas azuis é um portão imaginário medindo cargas por segundo. Ambas as figuras compartilham paleta ardósia e azul (#1e293b, #2563eb, #94a3b8) com linhas limpas e nítidas.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Intuição consolidada",
+        "explanation": "Compreender a corrente como fluxo contínuo de cargas é a chave para prever o funcionamento de qualquer dispositivo conectado a uma rede elétrica."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe o diagrama",
+        "explanation": "Compare o fluxo de líquido no duto com a travessia das partículas pelo fio condutor."
+      }
+    },
+    {
+      "step_id": "passo-6-conexoes-do-fluxo",
+      "pedagogical_intent": "Aplicar o raciocínio socrático para associar cada fator físico do circuito com seu impacto direto nas características do rio de cargas.",
+      "why_this_mechanic": "O pareamento tátil consolida as três variáveis centrais investigadas na lição (força propulsora, sentido da fonte e integridade do caminho) com suas respectivas consequências observáveis.",
+      "step_type": "drag_match",
+      "title": "Conectando Causa e Efeito",
+      "hook": "Cada modificação que você fez no laboratório provocou uma reação imediata no rio de cargas. Vamos conectar essas relações fundamentais?",
+      "instruction": "Arraste cada ação física até o efeito correspondente observado no fluxo de cargas.",
+      "initial_state_description": "Três cartões de causas à esquerda aguardando conexão com três cartões de efeitos à direita, dispostos de maneira não ordenada.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "pair['acao-1'] === 'efeito-1' && pair['acao-2'] === 'efeito-2' && pair['acao-3'] === 'efeito-3'",
+      "correct_feedback": {
+        "title": "Relações dominadas",
+        "explanation": "Você deduziu com clareza as leis fundamentais do fluxo: a intensidade depende da pressão da fonte, o sentido segue a polaridade e a continuidade do condutor é o que permite a marcha existir."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante conectou o aumento do empurrão com a inversão da direção.",
+          "feedback": {
+            "title": "Sentido versus velocidade",
+            "explanation": "O que você alterou no circuito quando as partículas apenas começaram a correr mais depressa sem mudar a direção da marcha?"
+          }
+        },
+        {
+          "condition_description": "O estudante associou a abertura do circuito à desaceleração leve.",
+          "feedback": {
+            "title": "Caminho interrompido",
+            "explanation": "Lembre-se da primeira lição: quando uma ponte levadiça se abre em um circuito fechado, o fluxo apenas diminui ou a marcha é paralisada por completo?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reveja os pares",
+        "explanation": "Conecte cada ação prática executada nas etapas anteriores com a reação direta que você observou no comportamento das partículas."
+      }
+    }
+  ]
+}

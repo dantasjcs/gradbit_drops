@@ -1,5 +1,5 @@
 /**
- * Módulo de Lição Interativa: Checagem de Nível: O Enigma da Fila Indiana
+ * Módulo de Lição Interativa: Desafio do Eletricista: O Grande Teste da Fila Única
  * Curso: circuito-em-serie
  * Gerado automaticamente pelos agentes PedagogicalAgent e CodingAgent.
  */
@@ -7,773 +7,149 @@
 window.currentLessonModule = {
   courseId: "circuito-em-serie",
   lessonId: "checagem-de-nivel-serie",
-  title: "Checagem de Nível: O Enigma da Fila Indiana",
-  description: "Supere quebra-cabeças de pisca-piscas antigos e teste seu domínio sobre a corrente e o empurrão em circuitos em série.",
+  title: "Desafio do Eletricista: O Grande Teste da Fila Única",
+  description: "Coloque à prova tudo o que você descobriu sobre lâmpadas em série investigando falhas, prevendo o brilho e dominando a fila única de corrente.",
   steps: [
     {
-      stepId: "step-1-o-misterio-do-pisca-pisca",
-      stepType: "conceptual_screen",
-      title: "O Mistério das Luzes Apagadas",
-      pedagogicalIntent: "Conectar a experiência prática das lições anteriores a um problema clássico do cotidiano: o apagão completo de cordões de luz antigos quando apenas uma lâmpada queima.",
-      hook: "Você pendura o cordão de luzes na árvore de Natal, coloca o plugue na tomada e nenhuma lâmpada acende por causa de um único defeito.",
-      instruction: "Nas árvores de Natal antigas, dezenas de lâmpadas dividiam um único fio contínuo. Se o filamento de uma quebrar, todo o caminho se abre.",
-      fillBlankTarget: "",
-      declarativeConfig: {"svg": "<svg viewBox=\"0 0 500 320\" width=\"100%\" height=\"100%\"><rect width=\"500\" height=\"320\" fill=\"#0b1329\" rx=\"16\"/><path d=\"M250 40 L285 100 L265 100 L300 160 L275 160 L320 230 L180 230 L225 160 L200 160 L235 100 L215 100 Z\" fill=\"#142542\" opacity=\"0.7\"/><path d=\"M40 180 Q100 230 160 170 T280 180 T400 170 T460 200\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"translate(80, 195)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#334155\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 -2 L0 5 L5 -2\" stroke=\"#94a3b8\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\" -5\" y=\"-12\" width=\"10\" height=\"8\" fill=\"#94a3b8\" rx=\"2\"/></g><g transform=\"translate(160, 170)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#334155\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 -2 L0 5 L5 -2\" stroke=\"#94a3b8\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\" -5\" y=\"-12\" width=\"10\" height=\"8\" fill=\"#94a3b8\" rx=\"2\"/></g><g transform=\"translate(250, 182)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#1e293b\" stroke=\"#f87171\" stroke-width=\"2.5\"/><circle cx=\"0\" cy=\"0\" r=\"38\" fill=\"#0f172a\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><line x1=\"-14\" y1=\"0\" x2=\"-4\" y2=\"0\" stroke=\"#ef4444\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"4\" y1=\"0\" x2=\"14\" y2=\"0\" stroke=\"#ef4444\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#ef4444\" opacity=\"0.3\"/><text x=\"0\" y=\"22\" text-anchor=\"middle\" fill=\"#fca5a5\" font-size=\"10\" font-weight=\"700\">FILAMENTO PARTIDO</text></g><g transform=\"translate(340, 172)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#334155\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 -2 L0 5 L5 -2\" stroke=\"#94a3b8\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\" -5\" y=\"-12\" width=\"10\" height=\"8\" fill=\"#94a3b8\" rx=\"2\"/></g><g transform=\"translate(420, 185)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#334155\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 -2 L0 5 L5 -2\" stroke=\"#94a3b8\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\" -5\" y=\"-12\" width=\"10\" height=\"8\" fill=\"#94a3b8\" rx=\"2\"/></g><rect x=\"80\" y=\"260\" width=\"340\" height=\"38\" rx=\"10\" fill=\"#1e293b\" stroke=\"#334155\"/><text x=\"250\" y=\"284\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"13\" font-weight=\"600\">Circuito Aberto: nenhuma carga consegue atravessar</text></svg>", "quote": "Nas árvores de Natal antigas, dezenas de lâmpadas dividiam um único fio contínuo. Se o filamento de apenas uma quebrar, todo o caminho se abre e a corrente para por completo."},
-      initialState: {},
-      render: function(containerEl, state, onInteract, helpers) {
-  helpers.renderDeclarativeStep("conceptual_screen", {"svg": "<svg viewBox=\"0 0 500 320\" width=\"100%\" height=\"100%\"><rect width=\"500\" height=\"320\" fill=\"#0b1329\" rx=\"16\"/><path d=\"M250 40 L285 100 L265 100 L300 160 L275 160 L320 230 L180 230 L225 160 L200 160 L235 100 L215 100 Z\" fill=\"#142542\" opacity=\"0.7\"/><path d=\"M40 180 Q100 230 160 170 T280 180 T400 170 T460 200\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"translate(80, 195)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#334155\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 -2 L0 5 L5 -2\" stroke=\"#94a3b8\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\" -5\" y=\"-12\" width=\"10\" height=\"8\" fill=\"#94a3b8\" rx=\"2\"/></g><g transform=\"translate(160, 170)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#334155\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 -2 L0 5 L5 -2\" stroke=\"#94a3b8\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\" -5\" y=\"-12\" width=\"10\" height=\"8\" fill=\"#94a3b8\" rx=\"2\"/></g><g transform=\"translate(250, 182)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#1e293b\" stroke=\"#f87171\" stroke-width=\"2.5\"/><circle cx=\"0\" cy=\"0\" r=\"38\" fill=\"#0f172a\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><line x1=\"-14\" y1=\"0\" x2=\"-4\" y2=\"0\" stroke=\"#ef4444\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"4\" y1=\"0\" x2=\"14\" y2=\"0\" stroke=\"#ef4444\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#ef4444\" opacity=\"0.3\"/><text x=\"0\" y=\"22\" text-anchor=\"middle\" fill=\"#fca5a5\" font-size=\"10\" font-weight=\"700\">FILAMENTO PARTIDO</text></g><g transform=\"translate(340, 172)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#334155\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 -2 L0 5 L5 -2\" stroke=\"#94a3b8\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\" -5\" y=\"-12\" width=\"10\" height=\"8\" fill=\"#94a3b8\" rx=\"2\"/></g><g transform=\"translate(420, 185)\"><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#334155\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 -2 L0 5 L5 -2\" stroke=\"#94a3b8\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\" -5\" y=\"-12\" width=\"10\" height=\"8\" fill=\"#94a3b8\" rx=\"2\"/></g><rect x=\"80\" y=\"260\" width=\"340\" height=\"38\" rx=\"10\" fill=\"#1e293b\" stroke=\"#334155\"/><text x=\"250\" y=\"284\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"13\" font-weight=\"600\">Circuito Aberto: nenhuma carga consegue atravessar</text></svg>", "quote": "Nas árvores de Natal antigas, dezenas de lâmpadas dividiam um único fio contínuo. Se o filamento de apenas uma quebrar, todo o caminho se abre e a corrente para por completo."}, containerEl, state, onInteract, helpers);
-},
-      validate: function(state) {
-  return {
-    isCorrect: true,
-    title: 'O Caminho Único',
-    message: 'Em uma fila indiana, basta uma única interrupção para cortar o fluxo em todo o trajeto.'
-  };
-}
-    },
-    {
-      stepId: "step-2-encontre-a-queimada",
+      stepId: "step-1-localizando-a-falha",
       stepType: "svg_interactive",
-      title: "O Teste da Lâmpada Queimada",
-      pedagogicalIntent: "Identificar ativamente qual lâmpada causou a interrupção da corrente ao testar substituições em uma fila indiana.",
-      hook: "Quatro lâmpadas dividem a mesma trilha, mas todas estão apagadas. Apenas uma delas está com o filamento rompido.",
-      instruction: "Arraste a lâmpada de teste para o soquete que você suspeita estar defeituoso para reatar o caminho da corrente.",
+      title: "O Mistério da Luz que Apagou",
+      pedagogicalIntent: "Constatar visualmente e na prática que, em uma fila única, desatar ou quebrar qualquer elo interrompe imediatamente o tráfego de eletricidade para todos os outros componentes.",
+      hook: "Em um cordão de três lâmpadas idênticas ligadas na mesma fila, uma delas parece frouxa no bocal.",
+      instruction: "Puxe a lâmpada do meio para desencaixá-la do suporte e observe o que acontece com as lâmpadas vizinhas.",
       fillBlankTarget: "",
-      initialState: {"dragged_item": null, "bulbX": 190, "bulbY": 220},
-      render: function(containerEl, state, onInteract, helpers) {
-  containerEl.innerHTML = '';
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(svgNS, 'svg');
-  svg.setAttribute('viewBox', '0 0 380 260');
-  svg.style.width = '100%';
-  svg.style.touchAction = 'none';
-  svg.style.userSelect = 'none';
-
-  const sockets = [
-    { id: 'socket_A', label: 'A', cx: 115, cy: 65, broken: false },
-    { id: 'socket_B', label: 'B', cx: 185, cy: 65, broken: false },
-    { id: 'socket_C', label: 'C', cx: 255, cy: 65, broken: true },
-    { id: 'socket_D', label: 'D', cx: 325, cy: 65, broken: false }
-  ];
-
-  const wirePath = document.createElementNS(svgNS, 'path');
-  wirePath.setAttribute('d', 'M 50 100 L 50 65 L 350 65 L 350 155 L 50 155 L 50 120');
-  wirePath.setAttribute('fill', 'none');
-  wirePath.setAttribute('stroke', '#334155');
-  wirePath.setAttribute('stroke-width', '4');
-  wirePath.setAttribute('stroke-linecap', 'round');
-  wirePath.setAttribute('stroke-linejoin', 'round');
-  svg.appendChild(wirePath);
-
-  const batG = document.createElementNS(svgNS, 'g');
-  const batShadow = document.createElementNS(svgNS, 'rect');
-  batShadow.setAttribute('x', '26');
-  batShadow.setAttribute('y', '84');
-  batShadow.setAttribute('width', '48');
-  batShadow.setAttribute('height', '60');
-  batShadow.setAttribute('rx', '8');
-  batShadow.setAttribute('fill', '#0f172a');
-  batG.appendChild(batShadow);
-
-  const batBody = document.createElementNS(svgNS, 'rect');
-  batBody.setAttribute('x', '26');
-  batBody.setAttribute('y', '80');
-  batBody.setAttribute('width', '48');
-  batBody.setAttribute('height', '60');
-  batBody.setAttribute('rx', '8');
-  batBody.setAttribute('fill', '#1e293b');
-  batBody.setAttribute('stroke', '#cbd5e1');
-  batBody.setAttribute('stroke-width', '2');
-  batG.appendChild(batBody);
-
-  const batTop = document.createElementNS(svgNS, 'rect');
-  batTop.setAttribute('x', '40');
-  batTop.setAttribute('y', '74');
-  batTop.setAttribute('width', '20');
-  batTop.setAttribute('height', '6');
-  batTop.setAttribute('rx', '2');
-  batTop.setAttribute('fill', '#f59e0b');
-  batG.appendChild(batTop);
-
-  const batText = document.createElementNS(svgNS, 'text');
-  batText.setAttribute('x', '50');
-  batText.setAttribute('y', '110');
-  batText.setAttribute('fill', '#f8fafc');
-  batText.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-  batText.setAttribute('font-size', '16');
-  batText.setAttribute('font-weight', '700');
-  batText.setAttribute('text-anchor', 'middle');
-  batText.setAttribute('dominant-baseline', 'central');
-  batText.textContent = '12V';
-  batG.appendChild(batText);
-  svg.appendChild(batG);
-
-  const socketVisuals = {};
-
-  sockets.forEach(s => {
-    const g = document.createElementNS(svgNS, 'g');
-
-    const halo = document.createElementNS(svgNS, 'circle');
-    halo.setAttribute('cx', s.cx);
-    halo.setAttribute('cy', s.cy - 18);
-    halo.setAttribute('r', '26');
-    halo.setAttribute('fill', '#f59e0b');
-    halo.setAttribute('opacity', '0');
-    g.appendChild(halo);
-
-    const glass = document.createElementNS(svgNS, 'circle');
-    glass.setAttribute('cx', s.cx);
-    glass.setAttribute('cy', s.cy - 18);
-    glass.setAttribute('r', '18');
-    glass.setAttribute('fill', '#f8fafc');
-    glass.setAttribute('stroke', '#64748b');
-    glass.setAttribute('stroke-width', '2.5');
-    g.appendChild(glass);
-
-    const filament = document.createElementNS(svgNS, 'path');
-    filament.setAttribute('fill', 'none');
-    filament.setAttribute('stroke', '#475569');
-    filament.setAttribute('stroke-width', '2');
-    filament.setAttribute('stroke-linecap', 'round');
-    g.appendChild(filament);
-
-    const baseRect = document.createElementNS(svgNS, 'rect');
-    baseRect.setAttribute('x', s.cx - 10);
-    baseRect.setAttribute('y', s.cy - 3);
-    baseRect.setAttribute('width', '20');
-    baseRect.setAttribute('height', '12');
-    baseRect.setAttribute('rx', '3');
-    baseRect.setAttribute('fill', '#475569');
-    g.appendChild(baseRect);
-
-    const labelBadge = document.createElementNS(svgNS, 'rect');
-    labelBadge.setAttribute('x', s.cx - 13);
-    labelBadge.setAttribute('y', s.cy + 14);
-    labelBadge.setAttribute('width', '26');
-    labelBadge.setAttribute('height', '22');
-    labelBadge.setAttribute('rx', '6');
-    labelBadge.setAttribute('fill', '#e2e8f0');
-    g.appendChild(labelBadge);
-
-    const labelText = document.createElementNS(svgNS, 'text');
-    labelText.setAttribute('x', s.cx);
-    labelText.setAttribute('y', s.cy + 25);
-    labelText.setAttribute('fill', '#1e293b');
-    labelText.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-    labelText.setAttribute('font-size', '15');
-    labelText.setAttribute('font-weight', '700');
-    labelText.setAttribute('text-anchor', 'middle');
-    labelText.setAttribute('dominant-baseline', 'central');
-    labelText.textContent = s.label;
-    g.appendChild(labelText);
-
-    const touchTarget = document.createElementNS(svgNS, 'circle');
-    touchTarget.setAttribute('cx', s.cx);
-    touchTarget.setAttribute('cy', s.cy - 10);
-    touchTarget.setAttribute('r', '28');
-    touchTarget.setAttribute('fill', 'transparent');
-    touchTarget.style.cursor = 'pointer';
-    touchTarget.addEventListener('click', () => {
-      helpers.playSound('snap');
-      state.dragged_item = s.id;
-      state.bulbX = s.cx;
-      state.bulbY = s.cy - 18;
-      updateCircuitVisuals();
-      onInteract(Object.assign({}, state));
-    });
-    g.appendChild(touchTarget);
-
-    svg.appendChild(g);
-    socketVisuals[s.id] = { halo, glass, filament, baseRect, spec: s };
-  });
-
-  const trayBg = document.createElementNS(svgNS, 'rect');
-  trayBg.setAttribute('x', '105');
-  trayBg.setAttribute('y', '182');
-  trayBg.setAttribute('width', '170');
-  trayBg.setAttribute('height', '68');
-  trayBg.setAttribute('rx', '14');
-  trayBg.setAttribute('fill', '#f8fafc');
-  trayBg.setAttribute('stroke', '#cbd5e1');
-  trayBg.setAttribute('stroke-width', '2');
-  trayBg.setAttribute('stroke-dasharray', '5,5');
-  svg.appendChild(trayBg);
-
-  const spareG = document.createElementNS(svgNS, 'g');
-  spareG.style.cursor = 'grab';
-
-  const spareTouch = document.createElementNS(svgNS, 'circle');
-  spareTouch.setAttribute('cx', '0');
-  spareTouch.setAttribute('cy', '0');
-  spareTouch.setAttribute('r', '30');
-  spareTouch.setAttribute('fill', 'transparent');
-  spareG.appendChild(spareTouch);
-
-  const spareHalo = document.createElementNS(svgNS, 'circle');
-  spareHalo.setAttribute('cx', '0');
-  spareHalo.setAttribute('cy', '-4');
-  spareHalo.setAttribute('r', '24');
-  spareHalo.setAttribute('fill', '#2563eb');
-  spareHalo.setAttribute('opacity', '0.18');
-  spareG.appendChild(spareHalo);
-
-  const spareGlass = document.createElementNS(svgNS, 'circle');
-  spareGlass.setAttribute('cx', '0');
-  spareGlass.setAttribute('cy', '-4');
-  spareGlass.setAttribute('r', '18');
-  spareGlass.setAttribute('fill', '#fef08a');
-  spareGlass.setAttribute('stroke', '#2563eb');
-  spareGlass.setAttribute('stroke-width', '2.5');
-  spareG.appendChild(spareGlass);
-
-  const spareFil = document.createElementNS(svgNS, 'path');
-  spareFil.setAttribute('d', 'M -7 6 L -5 -8 L 0 -3 L 5 -8 L 7 6');
-  spareFil.setAttribute('fill', 'none');
-  spareFil.setAttribute('stroke', '#b45309');
-  spareFil.setAttribute('stroke-width', '2.2');
-  spareFil.setAttribute('stroke-linecap', 'round');
-  spareFil.setAttribute('stroke-linejoin', 'round');
-  spareG.appendChild(spareFil);
-
-  const spareBase = document.createElementNS(svgNS, 'rect');
-  spareBase.setAttribute('x', '-10');
-  spareBase.setAttribute('y', '11');
-  spareBase.setAttribute('width', '20');
-  spareBase.setAttribute('height', '11');
-  spareBase.setAttribute('rx', '3');
-  spareBase.setAttribute('fill', '#2563eb');
-  spareG.appendChild(spareBase);
-
-  svg.appendChild(spareG);
-
-  function updateCircuitVisuals() {
-    const isCircuitClosed = state.dragged_item === 'socket_C';
-
-    sockets.forEach(s => {
-      const vis = socketVisuals[s.id];
-      const isReplacedHere = state.dragged_item === s.id;
-      const isIntact = !s.broken || isReplacedHere;
-
-      if (isIntact) {
-        vis.filament.setAttribute('d', `M ${s.cx - 7} ${s.cy - 8} L ${s.cx - 5} ${s.cy - 22} L ${s.cx} ${s.cy - 17} L ${s.cx + 5} ${s.cy - 22} L ${s.cx + 7} ${s.cy - 8}`);
-      } else {
-        vis.filament.setAttribute('d', `M ${s.cx - 7} ${s.cy - 8} L ${s.cx - 5} ${s.cy - 20} M ${s.cx + 5} ${s.cy - 20} L ${s.cx + 7} ${s.cy - 8}`);
-      }
-
-      if (isCircuitClosed) {
-        vis.halo.setAttribute('opacity', '0.32');
-        vis.glass.setAttribute('fill', '#fef08a');
-        vis.glass.setAttribute('stroke', '#f59e0b');
-        vis.filament.setAttribute('stroke', '#d97706');
-      } else {
-        vis.halo.setAttribute('opacity', '0');
-        vis.glass.setAttribute('fill', '#f8fafc');
-        vis.glass.setAttribute('stroke', isReplacedHere ? '#2563eb' : '#64748b');
-        vis.filament.setAttribute('stroke', '#475569');
-      }
-    });
-
-    const bx = state.bulbX !== undefined ? state.bulbX : 190;
-    const by = state.bulbY !== undefined ? state.bulbY : 216;
-    spareG.setAttribute('transform', `translate(${bx}, ${by})`);
-  }
-
-  updateCircuitVisuals();
-
-  const draggable = helpers.makeDraggable(spareG, {
-    svg: svg,
-    bounds: { minX: 40, maxX: 340, minY: 30, maxY: 230 },
-    getPos: () => ({
-      x: state.bulbX !== undefined ? state.bulbX : 190,
-      y: state.bulbY !== undefined ? state.bulbY : 216
-    }),
-    setPos: (x, y) => {
-      spareG.setAttribute('transform', `translate(${x}, ${y})`);
-    },
-    onMove: (pos) => {
-      state.bulbX = pos.x;
-      state.bulbY = pos.y;
-    },
-    onEnd: (pos) => {
-      let matchedSocket = null;
-      let minDist = 999;
-      sockets.forEach(s => {
-        const dx = pos.x - s.cx;
-        const dy = pos.y - (s.cy - 14);
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 42 && dist < minDist) {
-          minDist = dist;
-          matchedSocket = s;
-        }
-      });
-
-      if (matchedSocket) {
-        helpers.playSound('snap');
-        state.dragged_item = matchedSocket.id;
-        state.bulbX = matchedSocket.cx;
-        state.bulbY = matchedSocket.cy - 14;
-      } else {
-        helpers.playSound('release');
-        state.dragged_item = null;
-        state.bulbX = 190;
-        state.bulbY = 216;
-      }
-      updateCircuitVisuals();
-      onInteract(Object.assign({}, state));
-    }
-  });
-
-  containerEl.appendChild(svg);
-},
-      validate: function(state) {
-  if (!state || !state.dragged_item) {
-    return {
-      isCorrect: false,
-      title: 'Posicione a Lâmpada de Teste',
-      message: 'Arraste a lâmpada reserva da bandeja inferior até o soquete que apresenta o filamento interrompido.'
-    };
-  }
-  if (state.dragged_item === 'socket_C') {
-    return {
-      isCorrect: true,
-      title: 'Caminho Reatado!',
-      message: 'Ao substituir a lâmpada com filamento partido no soquete C, você fechou o circuito em série e permitiu que a corrente passasse por todas as lâmpadas.'
-    };
-  }
-  return {
-    isCorrect: false,
-    title: 'O circuito continua aberto',
-    message: 'Essa lâmpada já estava inteira. Se o fio continuar interrompido em outro ponto da fila, nenhuma corrente consegue circular.'
-  };
-}
+      initialState: {"lamp2Y": 140, "lampada_2_desconectada": false, "estado_circuito": "fechado", "touchedWire": false,"initialized": true},
+      render: function(containerEl, state, onInteract, helpers) { containerEl.innerHTML = ''; const svgNS = 'http://www.w3.org/2000/svg'; const svg = document.createElementNS(svgNS, 'svg'); svg.setAttribute('viewBox', '0 0 480 260'); svg.style.width = '100%'; svg.style.maxWidth = '520px'; svg.style.display = 'block'; svg.style.margin = '0 auto'; svg.style.touchAction = 'none'; const el = (tag, attrs, parent) => { const node = document.createElementNS(svgNS, tag); Object.keys(attrs || {}).forEach(k => node.setAttribute(k, attrs[k])); if (parent) parent.appendChild(node); return node; }; el('rect', { x: 4, y: 4, width: 472, height: 252, rx: 14, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 2 }, svg); el('rect', { x: 18, y: 182, width: 444, height: 58, rx: 10, fill: '#e2e8f0' }, svg); el('rect', { x: 18, y: 232, width: 444, height: 8, rx: 4, fill: '#cbd5e1' }, svg); const wireGroup = el('g', { style: 'cursor:pointer;' }, svg); el('path', { d: 'M92 148 L134 148 M166 148 L224 148 M256 148 L314 148 M346 148 L416 148 L416 206 L63 206 L63 184', fill: 'none', stroke: '#2563eb', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, wireGroup); el('path', { d: 'M92 148 L416 148 L416 206 L63 206 L63 184', fill: 'none', stroke: 'transparent', 'stroke-width': 18 }, wireGroup); wireGroup.onclick = () => { helpers.playSound('click'); state.touchedWire = true; onInteract(Object.assign({}, state)); }; el('rect', { x: 34, y: 120, width: 58, height: 68, rx: 10, fill: '#0f172a' }, svg); el('rect', { x: 34, y: 114, width: 58, height: 68, rx: 10, fill: '#1e293b' }, svg); el('rect', { x: 92, y: 141, width: 8, height: 14, rx: 2, fill: '#f59e0b' }, svg); el('rect', { x: 56, y: 182, width: 14, height: 8, rx: 2, fill: '#94a3b8' }, svg); const batLabel = el('text', { x: 63, y: 150, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#ffffff', 'font-family': 'system-ui,-apple-system,sans-serif', 'font-size': 18, 'font-weight': 700 }, svg); batLabel.textContent = '9V'; const plusTxt = el('text', { x: 82, y: 132, 'text-anchor': 'middle', fill: '#fbbf24', 'font-family': 'system-ui,sans-serif', 'font-size': 15, 'font-weight': 700 }, svg); plusTxt.textContent = '+'; const minusTxt = el('text', { x: 63, y: 174, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-family': 'system-ui,sans-serif', 'font-size': 16, 'font-weight': 700 }, svg); minusTxt.textContent = '−'; [150, 240, 330].forEach(sx => { el('rect', { x: sx - 18, y: 140, width: 36, height: 22, rx: 5, fill: '#334155' }, svg); el('rect', { x: sx - 12, y: 142, width: 8, height: 5, rx: 1, fill: '#f59e0b' }, svg); el('rect', { x: sx + 4, y: 142, width: 8, height: 5, rx: 1, fill: '#f59e0b' }, svg); }); const openGapIndicator = el('g', { opacity: 0 }, svg); el('line', { x1: 235, y1: 135, x2: 245, y2: 127, stroke: '#ef4444', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, openGapIndicator); el('line', { x1: 235, y1: 127, x2: 245, y2: 135, stroke: '#ef4444', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, openGapIndicator); const pullCue = el('g', { opacity: 0.85 }, svg); el('line', { x1: 240, y1: 66, x2: 240, y2: 90, stroke: '#2563eb', 'stroke-width': 2.5, 'stroke-dasharray': '4,4' }, pullCue); el('path', { d: 'M232 72 L240 62 L248 72', fill: 'none', stroke: '#2563eb', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, pullCue); const createBulb = (x, y, movable) => { const g = el('g', { transform: 'translate(' + x + ',' + y + ')' }, svg); if (movable) g.style.cursor = 'grab'; const outerHalo = el('circle', { cx: 0, cy: -26, r: 34, fill: '#fbbf24', opacity: 0.36 }, g); const innerHalo = el('circle', { cx: 0, cy: -26, r: 22, fill: '#fef08a', opacity: 0.65 }, g); const glass = el('circle', { cx: 0, cy: -26, r: 18, fill: '#fef9c3', stroke: '#64748b', 'stroke-width': 2 }, g); const filament = el('path', { d: 'M-6 -10 L-5 -24 L-2 -19 L0 -28 L2 -19 L5 -24 L6 -10', fill: 'none', stroke: '#f59e0b', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); el('rect', { x: -9, y: -9, width: 18, height: 14, rx: 3, fill: '#94a3b8', stroke: '#475569', 'stroke-width': 1.5 }, g); el('line', { x1: -8, y1: -4, x2: 8, y2: -4, stroke: '#475569', 'stroke-width': 1.5 }, g); el('line', { x1: -8, y1: 0, x2: 8, y2: 0, stroke: '#475569', 'stroke-width': 1.5 }, g); el('rect', { x: -4, y: 5, width: 8, height: 3, rx: 1, fill: '#d97706' }, g); if (movable) { el('rect', { x: -13, y: -11, width: 26, height: 5, rx: 2.5, fill: '#2563eb' }, g); el('circle', { cx: 0, cy: -18, r: 38, fill: 'transparent' }, g); } return { g, outerHalo, innerHalo, glass, filament }; }; const bulbs = [createBulb(150, 140, false), createBulb(240, state.lamp2Y !== undefined ? state.lamp2Y : 140, true), createBulb(330, 140, false)]; const lamp2 = bulbs[1]; const updateVisuals = (y) => { const isOpen = y <= 90; bulbs.forEach(b => { b.outerHalo.setAttribute('opacity', isOpen ? '0' : '0.36'); b.innerHalo.setAttribute('opacity', isOpen ? '0' : '0.65'); b.glass.setAttribute('fill', isOpen ? '#f1f5f9' : '#fef9c3'); b.filament.setAttribute('stroke', isOpen ? '#94a3b8' : '#f59e0b'); }); openGapIndicator.setAttribute('opacity', isOpen ? '1' : '0'); pullCue.setAttribute('opacity', isOpen ? '0' : '0.85'); }; updateVisuals(state.lamp2Y !== undefined ? state.lamp2Y : 140); helpers.makeDraggable(lamp2.g, { svg: svg, bounds: { minX: 240, maxX: 240, minY: 58, maxY: 140 }, getPos: () => ({ x: 240, y: state.lamp2Y !== undefined ? state.lamp2Y : 140 }), setPos: (x, y) => { lamp2.g.setAttribute('transform', 'translate(' + x + ',' + y + ')'); }, onMove: (pos) => { const prevOpen = !!state.lampada_2_desconectada; const nowOpen = pos.y <= 90; state.lamp2Y = Math.round(pos.y); state.lampada_2_desconectada = nowOpen; state.estado_circuito = nowOpen ? 'aberto' : 'fechado'; if (prevOpen !== nowOpen) helpers.playSound(nowOpen ? 'snap' : 'tick'); updateVisuals(pos.y); onInteract(Object.assign({}, state)); }, onEnd: (pos) => { let finalY = Math.round(pos.y); if (finalY <= 90) { finalY = 66; helpers.playSound('snap'); } else if (finalY >= 122) { finalY = 140; helpers.playSound('release'); } else { helpers.playSound('release'); } state.lamp2Y = finalY; state.lampada_2_desconectada = finalY <= 90; state.estado_circuito = state.lampada_2_desconectada ? 'aberto' : 'fechado'; lamp2.g.setAttribute('transform', 'translate(240,' + finalY + ')'); updateVisuals(finalY); onInteract(Object.assign({}, state)); } }); containerEl.appendChild(svg); },
+      validate: function(state) { if (state && state.lampada_2_desconectada === true && state.estado_circuito === 'aberto') { return { isCorrect: true, title: 'Circuito Interrompido!', message: 'Excelente observação! Em uma fila única, a corrente atravessa cada componente em sequência. Ao desencaixar a lâmpada do meio, o caminho se abre e todas as vizinhas se apagam instantaneamente.' }; } if (state && state.touchedWire && !state.lampada_2_desconectada && (state.lamp2Y === undefined || state.lamp2Y > 130)) { return { isCorrect: false, title: 'Foco no componente móvel', message: 'Os fios estão bem soldados à bancada. Experimente puxar diretamente a lâmpada do meio para fora de seu soquete.' }; } if (state && state.lamp2Y !== undefined && state.lamp2Y < 135 && state.lamp2Y > 90) { return { isCorrect: false, title: 'Puxe um pouco mais', message: 'A base metálica da lâmpada ainda encosta nos contatos do soquete. Puxe a lâmpada do meio totalmente para cima até abrir o circuito.' }; } return { isCorrect: false, title: 'Teste o circuito', message: 'As três lâmpadas ainda estão conectadas e acesas. Puxe a lâmpada do meio para cima para desencaixá-la do suporte e observe o efeito.' }; }
     },
     {
-      stepId: "step-3-dividindo-o-empurrao",
-      stepType: "svg_interactive",
-      title: "Medindo as Fatias do Empurrão",
-      pedagogicalIntent: "Demonstrar quantitativamente como o empurrão elétrico total da fonte é dividido em fatias iguais entre lâmpadas idênticas em série.",
-      hook: "Uma bateria oferece um empurrão total de 12 volts. Quanto mais obstáculos colocamos na fila, menor fica a fatia de empurrão para cada um.",
-      instruction: "Ajuste o número de lâmpadas na fila para que cada lâmpada receba exatamente um empurrão de 4 volts da bateria de 12 volts.",
-      fillBlankTarget: "",
-      initialState: {"bulb_count": 2},
-      render: function(containerEl, state, onInteract, helpers) {
-  containerEl.innerHTML = '';
-  if (typeof state.bulb_count !== 'number') {
-    state.bulb_count = 2;
-  }
-
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(svgNS, 'svg');
-  svg.setAttribute('viewBox', '0 0 380 260');
-  svg.style.width = '100%';
-  svg.style.touchAction = 'none';
-  svg.style.userSelect = 'none';
-
-  const wirePath = document.createElementNS(svgNS, 'path');
-  wirePath.setAttribute('d', 'M 48 100 L 48 75 L 352 75 L 352 160 L 48 160 L 48 130');
-  wirePath.setAttribute('fill', 'none');
-  wirePath.setAttribute('stroke', '#334155');
-  wirePath.setAttribute('stroke-width', '4');
-  wirePath.setAttribute('stroke-linecap', 'round');
-  wirePath.setAttribute('stroke-linejoin', 'round');
-  svg.appendChild(wirePath);
-
-  const batG = document.createElementNS(svgNS, 'g');
-  const batShadow = document.createElementNS(svgNS, 'rect');
-  batShadow.setAttribute('x', '22');
-  batShadow.setAttribute('y', '91');
-  batShadow.setAttribute('width', '52');
-  batShadow.setAttribute('height', '56');
-  batShadow.setAttribute('rx', '8');
-  batShadow.setAttribute('fill', '#0f172a');
-  batG.appendChild(batShadow);
-
-  const batBody = document.createElementNS(svgNS, 'rect');
-  batBody.setAttribute('x', '22');
-  batBody.setAttribute('y', '87');
-  batBody.setAttribute('width', '52');
-  batBody.setAttribute('height', '56');
-  batBody.setAttribute('rx', '8');
-  batBody.setAttribute('fill', '#1e293b');
-  batBody.setAttribute('stroke', '#cbd5e1');
-  batBody.setAttribute('stroke-width', '2');
-  batG.appendChild(batBody);
-
-  const batTop = document.createElementNS(svgNS, 'rect');
-  batTop.setAttribute('x', '38');
-  batTop.setAttribute('y', '81');
-  batTop.setAttribute('width', '20');
-  batTop.setAttribute('height', '6');
-  batTop.setAttribute('rx', '2');
-  batTop.setAttribute('fill', '#f59e0b');
-  batG.appendChild(batTop);
-
-  const batText = document.createElementNS(svgNS, 'text');
-  batText.setAttribute('x', '48');
-  batText.setAttribute('y', '115');
-  batText.setAttribute('fill', '#f8fafc');
-  batText.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-  batText.setAttribute('font-size', '16');
-  batText.setAttribute('font-weight', '700');
-  batText.setAttribute('text-anchor', 'middle');
-  batText.setAttribute('dominant-baseline', 'central');
-  batText.textContent = '12V';
-  batG.appendChild(batText);
-  svg.appendChild(batG);
-
-  const bulbsLayer = document.createElementNS(svgNS, 'g');
-  svg.appendChild(bulbsLayer);
-
-  const sliderY = 215;
-  const trackMinX = 80;
-  const trackMaxX = 300;
-
-  const trackBg = document.createElementNS(svgNS, 'line');
-  trackBg.setAttribute('x1', trackMinX);
-  trackBg.setAttribute('y1', sliderY);
-  trackBg.setAttribute('x2', trackMaxX);
-  trackBg.setAttribute('y2', sliderY);
-  trackBg.setAttribute('stroke', '#cbd5e1');
-  trackBg.setAttribute('stroke-width', '6');
-  trackBg.setAttribute('stroke-linecap', 'round');
-  trackBg.style.cursor = 'pointer';
-  svg.appendChild(trackBg);
-
-  for (let i = 1; i <= 4; i++) {
-    const tx = trackMinX + ((i - 1) / 3) * (trackMaxX - trackMinX);
-    const tick = document.createElementNS(svgNS, 'circle');
-    tick.setAttribute('cx', tx);
-    tick.setAttribute('cy', sliderY);
-    tick.setAttribute('r', '5');
-    tick.setAttribute('fill', '#64748b');
-    svg.appendChild(tick);
-
-    const numLabel = document.createElementNS(svgNS, 'text');
-    numLabel.setAttribute('x', tx);
-    numLabel.setAttribute('y', sliderY + 25);
-    numLabel.setAttribute('fill', '#334155');
-    numLabel.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-    numLabel.setAttribute('font-size', '16');
-    numLabel.setAttribute('font-weight', '700');
-    numLabel.setAttribute('text-anchor', 'middle');
-    numLabel.setAttribute('dominant-baseline', 'central');
-    numLabel.textContent = String(i);
-    svg.appendChild(numLabel);
-  }
-
-  const handleG = document.createElementNS(svgNS, 'g');
-  handleG.style.cursor = 'grab';
-
-  const handleTouch = document.createElementNS(svgNS, 'circle');
-  handleTouch.setAttribute('cx', '0');
-  handleTouch.setAttribute('cy', '0');
-  handleTouch.setAttribute('r', '28');
-  handleTouch.setAttribute('fill', 'transparent');
-  handleG.appendChild(handleTouch);
-
-  const handleHalo = document.createElementNS(svgNS, 'circle');
-  handleHalo.setAttribute('cx', '0');
-  handleHalo.setAttribute('cy', '0');
-  handleHalo.setAttribute('r', '22');
-  handleHalo.setAttribute('fill', '#2563eb');
-  handleHalo.setAttribute('opacity', '0.18');
-  handleG.appendChild(handleHalo);
-
-  const handleCircle = document.createElementNS(svgNS, 'circle');
-  handleCircle.setAttribute('cx', '0');
-  handleCircle.setAttribute('cy', '0');
-  handleCircle.setAttribute('r', '15');
-  handleCircle.setAttribute('fill', '#2563eb');
-  handleCircle.setAttribute('stroke', '#ffffff');
-  handleCircle.setAttribute('stroke-width', '2.5');
-  handleG.appendChild(handleCircle);
-
-  svg.appendChild(handleG);
-
-  function renderBulbs(count) {
-    bulbsLayer.innerHTML = '';
-    const voltagePerBulb = Math.round((12 / count) * 10) / 10;
-    const startX = 110;
-    const endX = 315;
-    const span = endX - startX;
-
-    const glowRadius = 18 + (voltagePerBulb / 12) * 16;
-    const glowOpacity = 0.18 + (voltagePerBulb / 12) * 0.42;
-
-    for (let i = 0; i < count; i++) {
-      const bx = count === 1 ? (startX + endX) / 2 : startX + (i / (count - 1)) * span;
-      const by = 75;
-
-      const g = document.createElementNS(svgNS, 'g');
-
-      const meterBox = document.createElementNS(svgNS, 'rect');
-      meterBox.setAttribute('x', bx - 22);
-      meterBox.setAttribute('y', by - 64);
-      meterBox.setAttribute('width', '44');
-      meterBox.setAttribute('height', '24');
-      meterBox.setAttribute('rx', '6');
-      meterBox.setAttribute('fill', '#0f172a');
-      meterBox.setAttribute('stroke', '#93c5fd');
-      meterBox.setAttribute('stroke-width', '1.5');
-      g.appendChild(meterBox);
-
-      const meterText = document.createElementNS(svgNS, 'text');
-      meterText.setAttribute('x', bx);
-      meterText.setAttribute('y', by - 52);
-      meterText.setAttribute('fill', '#eff6ff');
-      meterText.setAttribute('font-family', 'system-ui, -apple-system, sans-serif');
-      meterText.setAttribute('font-size', '14');
-      meterText.setAttribute('font-weight', '700');
-      meterText.setAttribute('text-anchor', 'middle');
-      meterText.setAttribute('dominant-baseline', 'central');
-      meterText.textContent = voltagePerBulb + 'V';
-      g.appendChild(meterText);
-
-      const halo = document.createElementNS(svgNS, 'circle');
-      halo.setAttribute('cx', bx);
-      halo.setAttribute('cy', by - 16);
-      halo.setAttribute('r', String(glowRadius));
-      halo.setAttribute('fill', '#f59e0b');
-      halo.setAttribute('opacity', String(glowOpacity));
-      g.appendChild(halo);
-
-      const glass = document.createElementNS(svgNS, 'circle');
-      glass.setAttribute('cx', bx);
-      glass.setAttribute('cy', by - 16);
-      glass.setAttribute('r', '16');
-      glass.setAttribute('fill', '#fef08a');
-      glass.setAttribute('stroke', '#f59e0b');
-      glass.setAttribute('stroke-width', '2.5');
-      g.appendChild(glass);
-
-      const filament = document.createElementNS(svgNS, 'path');
-      filament.setAttribute('d', `M ${bx - 6} ${by - 6} L ${bx - 4} ${by - 20} L ${bx} ${by - 15} L ${bx + 4} ${by - 20} L ${bx + 6} ${by - 6}`);
-      filament.setAttribute('fill', 'none');
-      filament.setAttribute('stroke', '#d97706');
-      filament.setAttribute('stroke-width', '2');
-      filament.setAttribute('stroke-linecap', 'round');
-      g.appendChild(filament);
-
-      const socketRect = document.createElementNS(svgNS, 'rect');
-      socketRect.setAttribute('x', bx - 9);
-      socketRect.setAttribute('y', by - 2);
-      socketRect.setAttribute('width', '18');
-      socketRect.setAttribute('height', '11');
-      socketRect.setAttribute('rx', '3');
-      socketRect.setAttribute('fill', '#475569');
-      g.appendChild(socketRect);
-
-      bulbsLayer.appendChild(g);
-    }
-  }
-
-  renderBulbs(state.bulb_count);
-
-  helpers.makeSVGSlider(handleG, {
-    svg: svg,
-    axis: 'x',
-    minPos: trackMinX,
-    maxPos: trackMaxX,
-    minValue: 1,
-    maxValue: 4,
-    step: 1,
-    fixedOrthoPos: sliderY,
-    initialValue: state.bulb_count,
-    trackElement: trackBg,
-    onChange: (val) => {
-      const count = Math.round(val);
-      if (state.bulb_count !== count) {
-        state.bulb_count = count;
-        renderBulbs(count);
-        onInteract(Object.assign({}, state));
-      }
-    }
-  });
-
-  containerEl.appendChild(svg);
-},
-      validate: function(state) {
-  const count = state && typeof state.bulb_count === 'number' ? state.bulb_count : 2;
-  if (count === 3) {
-    return {
-      isCorrect: true,
-      title: 'Divisão Exata!',
-      message: 'Com 3 lâmpadas idênticas em série, a tensão total de 12 volts se reparte igualmente em três fatias de 4 volts para cada lâmpada.'
-    };
-  }
-  if (count === 4) {
-    return {
-      isCorrect: false,
-      title: 'Empurrão pequeno demais',
-      message: 'Dividindo 12 volts por 4 lâmpadas, cada uma receberia apenas 3 volts, brilhando com menos força do que o desejado.'
-    };
-  }
-  if (count === 2) {
-    return {
-      isCorrect: false,
-      title: 'Empurrão ainda muito forte',
-      message: 'Com apenas 2 lâmpadas, o empurrão total de 12 volts se divide em duas metades de 6 volts cada.'
-    };
-  }
-  return {
-    isCorrect: false,
-    title: 'Empurrão concentrado em uma só',
-    message: 'Com apenas 1 lâmpada no circuito, ela recebe todos os 12 volts sozinha. Quantas lâmpadas iguais dividem 12 volts em partes de 4 volts?'
-  };
-}
-    },
-    {
-      stepId: "step-4-regras-da-fila",
-      stepType: "categorize_buckets",
-      title: "Verdades e Mitos da Fila Indiana",
-      pedagogicalIntent: "Consolidar as duas propriedades fundamentais do circuito em série: corrente idêntica em todos os pontos e divisão da voltagem total.",
-      hook: "Lâmpadas colocadas uma atrás da outra seguem regras muito rigorosas sobre corrente e empurrão.",
-      instruction: "Separe cada comportamento na caixa correta de acordo com as leis do circuito em série.",
-      fillBlankTarget: "",
-      declarativeConfig: {"buckets": [{"id": "series_true", "title": "Acontece na Fila Indiana"}, {"id": "series_false", "title": "Não Acontece na Fila Indiana"}], "items": [{"id": "i1", "label": "O fluxo de elétrons é idêntico em todas as lâmpadas"}, {"id": "i2", "label": "A primeira lâmpada consome toda a corrente e a última não recebe nada"}, {"id": "i3", "label": "O empurrão da bateria é dividido entre as lâmpadas"}, {"id": "i4", "label": "Se uma lâmpada queimar, as outras continuam acesas"}]},
-      initialState: {"buckets": {"series_true": [], "series_false": []}},
-      render: function(containerEl, state, onInteract, helpers) {
-  helpers.renderDeclarativeStep("categorize_buckets", {"buckets": [{"id": "series_true", "title": "Acontece na Fila Indiana"}, {"id": "series_false", "title": "Não Acontece na Fila Indiana"}], "items": [{"id": "i1", "label": "O fluxo de elétrons é idêntico em todas as lâmpadas"}, {"id": "i2", "label": "A primeira lâmpada consome toda a corrente e a última não recebe nada"}, {"id": "i3", "label": "O empurrão da bateria é dividido entre as lâmpadas"}, {"id": "i4", "label": "Se uma lâmpada queimar, as outras continuam acesas"}]}, containerEl, state, onInteract, helpers);
-},
-      validate: function(state) {
-  const b = (state && state.buckets) ? state.buckets : {};
-  const sTrue = new Set(b.series_true || []);
-  const sFalse = new Set(b.series_false || []);
-
-  if (sTrue.has('i2')) {
-    return {
-      isCorrect: false,
-      title: 'Cargas não desaparecem',
-      message: 'Lembre-se de que a corrente não é consumida pelas lâmpadas; ela passa por todas elas com a mesma intensidade contínua.'
-    };
-  }
-  if (sTrue.has('i4')) {
-    return {
-      isCorrect: false,
-      title: 'Pense no trilho único',
-      message: 'Se uma lâmpada queima em uma fila única, o circuito é rompido naquele ponto e a circulação inteira é interrompida.'
-    };
-  }
-
-  const isAllAssigned = (sTrue.size + sFalse.size) === 4;
-  if (isAllAssigned && sTrue.has('i1') && sTrue.has('i3') && sFalse.has('i2') && sFalse.has('i4')) {
-    return {
-      isCorrect: true,
-      title: 'Domínio das Regras em Série!',
-      message: 'Perfeito! A corrente é idêntica por todo o fio único, a tensão é repartida entre os obstáculos e qualquer quebra interrompe o sistema inteiro.'
-    };
-  }
-
-  return {
-    isCorrect: false,
-    title: 'Revise as caixas',
-    message: 'Distribua todos os cartões analisando o que acontece quando existe apenas um caminho fechado para a eletricidade.'
-  };
-}
-    },
-    {
-      stepId: "step-5-desafio-da-tomada",
+      stepId: "step-2-o-dilema-da-ordem",
       stepType: "multiple_choice",
-      title: "O Desafio da Tomada de 120 Volts",
-      pedagogicalIntent: "Aplicar a lógica indutiva de partilha de empurrão para projetar um cordão de pisca-pisca seguro conectado a uma tomada de 120 volts.",
-      hook: "Você tem mini-lâmpadas muito frágeis que queimam na hora se receberem mais de 12 volts de empurrão.",
-      instruction: "Para ligar essas lâmpadas em série com segurança em uma tomada de 120 volts, quantas lâmpadas idênticas precisam estar juntas na mesma fila?",
+      title: "Antes ou Depois da Falha?",
+      pedagogicalIntent: "Desconstruir o erro conceitual clássico de que a primeira lâmpada antes da falha deveria continuar acesa porque a eletricidade supostamente chega nela primeiro.",
+      hook: "Muitas pessoas imaginam que a lâmpada que vem antes do soquete vazio deveria continuar acesa, já que ela recebe a eletricidade primeiro.",
+      instruction: "Com base no que você acabou de ver na bancada, por que a primeira lâmpada também apagou na hora?",
       fillBlankTarget: "",
-      declarativeConfig: {"options": [{"id": "opt-1", "text": "10 lâmpadas na fila"}, {"id": "opt-2", "text": "5 lâmpadas na fila"}, {"id": "opt-3", "text": "12 lâmpadas na fila"}, {"id": "opt-4", "text": "120 lâmpadas na fila"}]},
+      declarativeConfig: {"options": [{"id": "opt-1", "text": "Porque a lâmpada retirada sugou toda a eletricidade restante do circuito para dentro de si."}, {"id": "opt-2", "text": "Porque a eletricidade só se desloca se o caminho formar um laço contínuo e fechado de volta à bateria."}, {"id": "opt-3", "text": "Porque a corrente elétrica sempre viaja do soquete quebrado em direção ao polo positivo da bateria."}, {"id": "opt-4", "text": "Porque a primeira lâmpada gastou toda a carga da bateria antes que ela chegasse ao soquete quebrado."}]},
       initialState: {"selectedOption": null},
       render: function(containerEl, state, onInteract, helpers) {
-  helpers.renderDeclarativeStep("multiple_choice", {"options": [{"id": "opt-1", "text": "10 lâmpadas na fila"}, {"id": "opt-2", "text": "5 lâmpadas na fila"}, {"id": "opt-3", "text": "12 lâmpadas na fila"}, {"id": "opt-4", "text": "120 lâmpadas na fila"}]}, containerEl, state, onInteract, helpers);
+  helpers.renderDeclarativeStep("multiple_choice", {"options": [{"id": "opt-1", "text": "Porque a lâmpada retirada sugou toda a eletricidade restante do circuito para dentro de si."}, {"id": "opt-2", "text": "Porque a eletricidade só se desloca se o caminho formar um laço contínuo e fechado de volta à bateria."}, {"id": "opt-3", "text": "Porque a corrente elétrica sempre viaja do soquete quebrado em direção ao polo positivo da bateria."}, {"id": "opt-4", "text": "Porque a primeira lâmpada gastou toda a carga da bateria antes que ela chegasse ao soquete quebrado."}]}, containerEl, state, onInteract, helpers);
 },
       validate: function(state) {
   if (!state || !state.selectedOption) {
-    return {
-      isCorrect: false,
-      title: 'Escolha uma alternativa',
-      message: 'Selecione quantas lâmpadas de 12V precisam dividir os 120V da tomada.'
-    };
-  }
-  if (state.selectedOption === 'opt-1') {
-    return {
-      isCorrect: true,
-      title: 'Divisão Perfeita!',
-      message: 'Excelente! Ao colocar 10 lâmpadas idênticas em série, os 120 volts da tomada são divididos igualmente em 12 volts para cada uma (120 ÷ 10 = 12V), operando com segurança total.'
-    };
+    return { isCorrect: false, title: 'Selecione uma opção', message: 'Escolha uma das alternativas acima para verificar seu raciocínio.' };
   }
   if (state.selectedOption === 'opt-2') {
-    return {
-      isCorrect: false,
-      title: 'Empurrão excessivo',
-      message: 'Com apenas 5 lâmpadas, cada uma receberia 24 volts da tomada (120 ÷ 5 = 24V), o dobro do limite seguro, e todas queimariam instantaneamente.'
-    };
+    return { isCorrect: true, title: 'Excelente compreensão!', message: 'Exato! A corrente elétrica necessita de um circuito fechado e contínuo. Ao retirar qualquer lâmpada em série, o laço é interrompido e o fluxo cessa instantaneamente em todo o percurso.' };
   }
-  if (state.selectedOption === 'opt-3') {
-    return {
-      isCorrect: false,
-      title: 'Divisão aproximada',
-      message: 'Com 12 lâmpadas, cada uma receberia 10 volts. Embora não queimassem, você não estaria aproveitando a capacidade máxima de 12 volts prevista.'
-    };
+  if (state.selectedOption === 'opt-4') {
+    return { isCorrect: false, title: 'A eletricidade não é consumida', message: 'Lembre-se de nossas medições anteriores: a mesma quantidade de corrente que entra em uma lâmpada sai dela pelo outro lado. A corrente só existe quando há um circuito completo.' };
   }
-  return {
-    isCorrect: false,
-    title: 'Muito pouco empurrão',
-    message: 'Com 120 lâmpadas, cada uma ficaria com apenas 1 volt da tomada, e a luz ficaria praticamente imperceptível.'
-  };
+  if (state.selectedOption === 'opt-1') {
+    return { isCorrect: false, title: 'Observe a fenda no circuito', message: 'Ao retirar a lâmpada, criamos uma barreira de ar isolante. O ar impede a passagem dos elétrons, parando toda a fila.' };
+  }
+  return { isCorrect: false, title: 'Pense no caminho fechado', message: 'Para que haja corrente, a fila de elétrons precisa de uma via livre de um polo ao outro da bateria. O que acontece quando o caminho é quebrado?' };
 }
     },
     {
-      stepId: "step-6-diagnostico-com-voltimetro",
-      stepType: "hotspot_click",
-      title: "O Ponto de Acúmulo de Tensão",
-      pedagogicalIntent: "Deduzir que, em um circuito em série interrompido, todo o empurrão da fonte aparece concentrado sobre o ponto aberto.",
-      hook: "Quando a corrente para de passar por causa de uma lâmpada queimada, todo o empurrão da fonte fica represado exatamente onde o caminho se quebrou.",
-      instruction: "Clique sobre a lâmpada que deve acusar a leitura completa de 12 volts nas pontas de prova do testador.",
+      stepId: "step-3-somando-obstaculos-no-trilho",
+      stepType: "svg_interactive",
+      title: "Mais Lâmpadas, Menos Brilho",
+      pedagogicalIntent: "Constatar que cada nova lâmpada colocada na mesma fila aumenta o obstáculo total ao tráfego de eletricidade, fazendo o brilho de todas diminuir proporcionalmente.",
+      hook: "Uma lâmpada sozinha em uma bateria brilha com intensidade máxima. Mas o que acontece se colocarmos mais lâmpadas na mesma fila única?",
+      instruction: "Encaixe lâmpadas nos soquetes vazios da bancada até completar três lâmpadas na mesma fila e veja como o brilho delas responde.",
       fillBlankTarget: "",
-      declarativeConfig: {"svg": "<svg viewBox=\"0 0 500 320\" width=\"100%\" height=\"100%\"><rect width=\"500\" height=\"320\" fill=\"#0f172a\" rx=\"16\"/><rect x=\"50\" y=\"50\" width=\"400\" height=\"220\" rx=\"12\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><g transform=\"translate(50, 160)\"><rect x=\"-18\" y=\"-35\" width=\"36\" height=\"70\" rx=\"6\" fill=\"#1e293b\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"-12\" y1=\"-12\" x2=\"12\" y2=\"-12\" stroke=\"#38bdf8\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"-6\" y1=\"12\" x2=\"6\" y2=\"12\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-42\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"13\" font-weight=\"700\">12V</text></g><g transform=\"translate(140, 50)\"><circle cx=\"0\" cy=\"0\" r=\"22\" fill=\"#1e293b\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M-10 6 Q0 -12 10 6\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"0\" y=\"-30\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"600\">Lâmpada 1</text></g><g transform=\"translate(250, 50)\"><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"#1e293b\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><path d=\"M-12 6 Q-6 -6 -2 0\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M2 4 Q6 -6 12 6\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"-3\" y1=\"-8\" x2=\"3\" y2=\"-2\" stroke=\"#f87171\" stroke-width=\"2\"/><text x=\"0\" y=\"-32\" text-anchor=\"middle\" fill=\"#fca5a5\" font-size=\"12\" font-weight=\"700\">Lâmpada 2 (Rompida)</text></g><g transform=\"translate(360, 50)\"><circle cx=\"0\" cy=\"0\" r=\"22\" fill=\"#1e293b\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M-10 6 Q0 -12 10 6\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"0\" y=\"-30\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"600\">Lâmpada 3</text></g><g transform=\"translate(250, 190)\"><rect x=\"-60\" y=\"-30\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#0284c7\"/><rect x=\"-45\" y=\"-18\" width=\"90\" height=\"26\" rx=\"4\" fill=\"#082f49\"/><text x=\"0\" y=\"0\" text-anchor=\"middle\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"16\" font-weight=\"700\">TESTADOR</text><text x=\"0\" y=\"20\" text-anchor=\"middle\" fill=\"#e0f2fe\" font-size=\"10\" font-weight=\"600\">Pontas de Prova</text></g></svg>", "hotspots": [{"id": "lamp_1", "cx": 140, "cy": 50, "label": "1"}, {"id": "lamp_2", "cx": 250, "cy": 50, "label": "2"}, {"id": "lamp_3", "cx": 360, "cy": 50, "label": "3"}]},
+      initialState: {"slot2": null, "slot3": null, "soquetes_ocupados": 1},
+      render: function(containerEl, state, onInteract, helpers) { containerEl.innerHTML = ''; const svgNS = 'http://www.w3.org/2000/svg'; const svg = document.createElementNS(svgNS, 'svg'); svg.setAttribute('viewBox', '0 0 480 270'); svg.style.width = '100%'; svg.style.maxWidth = '520px'; svg.style.display = 'block'; svg.style.margin = '0 auto'; svg.style.touchAction = 'none'; const el = (tag, attrs, parent) => { const node = document.createElementNS(svgNS, tag); Object.keys(attrs || {}).forEach(k => node.setAttribute(k, attrs[k])); if (parent) parent.appendChild(node); return node; }; el('rect', { x: 4, y: 4, width: 472, height: 262, rx: 14, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 2 }, svg); el('path', { d: 'M88 126 L132 126', fill: 'none', stroke: '#1e293b', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, svg); const wire12 = el('path', { d: 'M168 126 L242 126', fill: 'none', stroke: '#94a3b8', 'stroke-width': 3.5, 'stroke-dasharray': '6,5', 'stroke-linecap': 'round' }, svg); const wire23 = el('path', { d: 'M278 126 L352 126', fill: 'none', stroke: '#94a3b8', 'stroke-width': 3.5, 'stroke-dasharray': '6,5', 'stroke-linecap': 'round' }, svg); el('path', { d: 'M388 126 L426 126 L426 172 L57 172 L57 160', fill: 'none', stroke: '#1e293b', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg); el('rect', { x: 28, y: 98, width: 58, height: 64, rx: 10, fill: '#0f172a' }, svg); el('rect', { x: 28, y: 92, width: 58, height: 64, rx: 10, fill: '#1e293b' }, svg); el('rect', { x: 86, y: 119, width: 8, height: 14, rx: 2, fill: '#f59e0b' }, svg); el('rect', { x: 50, y: 156, width: 14, height: 8, rx: 2, fill: '#94a3b8' }, svg); const bTxt = el('text', { x: 57, y: 124, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#ffffff', 'font-family': 'system-ui,sans-serif', 'font-size': 17, 'font-weight': 700 }, svg); bTxt.textContent = '12V'; const slotCoords = { slot2: { x: 260, y: 120 }, slot3: { x: 370, y: 120 } }; const homeCoords = { bulbA: { x: 190, y: 244 }, bulbB: { x: 290, y: 244 } }; const ring2 = el('circle', { cx: 260, cy: 96, r: 20, fill: '#ffffff', 'fill-opacity': 0.6, stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, svg); const ring3 = el('circle', { cx: 370, cy: 96, r: 20, fill: '#ffffff', 'fill-opacity': 0.6, stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, svg); [150, 260, 370].forEach((sx, idx) => { el('rect', { x: sx - 18, y: 118, width: 36, height: 20, rx: 5, fill: '#334155' }, svg); el('rect', { x: sx - 11, y: 120, width: 7, height: 4, rx: 1, fill: '#f59e0b' }, svg); el('rect', { x: sx + 4, y: 120, width: 7, height: 4, rx: 1, fill: '#f59e0b' }, svg); const lbl = el('text', { x: sx, y: 152, 'text-anchor': 'middle', fill: '#64748b', 'font-family': 'system-ui,sans-serif', 'font-size': 13, 'font-weight': 700 }, svg); lbl.textContent = String(idx + 1); }); el('rect', { x: 112, y: 192, width: 256, height: 64, rx: 12, fill: '#f1f5f9', stroke: '#cbd5e1', 'stroke-width': 2 }, svg); const buildBulb = (x, y, movable) => { const g = el('g', { transform: 'translate(' + x + ',' + y + ')' }, svg); if (movable) g.style.cursor = 'grab'; const halo = el('circle', { cx: 0, cy: -24, r: 0, fill: '#f59e0b', opacity: 0 }, g); const core = el('circle', { cx: 0, cy: -24, r: 0, fill: '#fef08a', opacity: 0 }, g); const glass = el('circle', { cx: 0, cy: -24, r: 16, fill: '#ffffff', stroke: '#64748b', 'stroke-width': 2 }, g); const fil = el('path', { d: 'M-5 -10 L-4 -22 L-1 -18 L0 -26 L1 -18 L4 -22 L5 -10', fill: 'none', stroke: '#94a3b8', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); el('rect', { x: -8, y: -9, width: 16, height: 13, rx: 3, fill: '#94a3b8', stroke: '#475569', 'stroke-width': 1.5 }, g); el('line', { x1: -7, y1: -4, x2: 7, y2: -4, stroke: '#475569', 'stroke-width': 1.5 }, g); if (movable) { el('rect', { x: -11, y: -10, width: 22, height: 4, rx: 2, fill: '#2563eb' }, g); el('circle', { cx: 0, cy: -16, r: 34, fill: 'transparent' }, g); } return { g, halo, core, glass, fil }; }; const bulb1 = buildBulb(150, 120, false); const movableBulbs = { bulbA: buildBulb(homeCoords.bulbA.x, homeCoords.bulbA.y, true), bulbB: buildBulb(homeCoords.bulbB.x, homeCoords.bulbB.y, true) }; const posMap = { bulbA: { x: homeCoords.bulbA.x, y: homeCoords.bulbA.y }, bulbB: { x: homeCoords.bulbB.x, y: homeCoords.bulbB.y } }; const syncPositions = () => { ['bulbA', 'bulbB'].forEach(id => { let target = homeCoords[id]; if (state.slot2 === id) target = slotCoords.slot2; else if (state.slot3 === id) target = slotCoords.slot3; posMap[id] = { x: target.x, y: target.y }; movableBulbs[id].g.setAttribute('transform', 'translate(' + target.x + ',' + target.y + ')'); }); }; const applyGlow = (b, lit, count) => { if (!lit) { b.halo.setAttribute('r', '0'); b.halo.setAttribute('opacity', '0'); b.core.setAttribute('r', '0'); b.core.setAttribute('opacity', '0'); b.glass.setAttribute('fill', '#ffffff'); b.fil.setAttribute('stroke', '#94a3b8'); return; } const cfg = count === 1 ? { hr: 34, ho: 0.85, cr: 20, co: 0.78, gf: '#fef08a', fs: '#f59e0b' } : (count === 2 ? { hr: 22, ho: 0.55, cr: 13, co: 0.55, gf: '#fef9c3', fs: '#f59e0b' } : { hr: 14, ho: 0.30, cr: 8, co: 0.35, gf: '#fefce8', fs: '#d97706' }); b.halo.setAttribute('r', String(cfg.hr)); b.halo.setAttribute('opacity', String(cfg.ho)); b.core.setAttribute('r', String(cfg.cr)); b.core.setAttribute('opacity', String(cfg.co)); b.glass.setAttribute('fill', cfg.gf); b.fil.setAttribute('stroke', cfg.fs); }; const updateCircuit = () => { const count = 1 + (state.slot2 ? 1 : 0) + (state.slot3 ? 1 : 0); state.soquetes_ocupados = count; applyGlow(bulb1, true, count); ['bulbA', 'bulbB'].forEach(id => { const installed = (state.slot2 === id || state.slot3 === id); applyGlow(movableBulbs[id], installed, count); }); wire12.setAttribute('stroke', state.slot2 ? '#1e293b' : '#94a3b8'); wire12.setAttribute('stroke-dasharray', state.slot2 ? 'none' : '6,5'); wire23.setAttribute('stroke', state.slot3 ? '#1e293b' : '#94a3b8'); wire23.setAttribute('stroke-dasharray', state.slot3 ? 'none' : '6,5'); ring2.setAttribute('opacity', state.slot2 ? '0' : '1'); ring3.setAttribute('opacity', state.slot3 ? '0' : '1'); }; syncPositions(); updateCircuit(); ['bulbA', 'bulbB'].forEach(id => { const item = movableBulbs[id]; helpers.makeDraggable(item.g, { svg: svg, bounds: { minX: 40, maxX: 440, minY: 48, maxY: 254 }, getPos: () => posMap[id], setPos: (x, y) => { posMap[id] = { x: x, y: y }; item.g.setAttribute('transform', 'translate(' + x + ',' + y + ')'); }, onMove: () => { svg.appendChild(item.g); }, onEnd: (pos, meta) => { if (meta && !meta.wasDragged) { if (state.slot2 === id) { state.slot2 = null; helpers.playSound('release'); } else if (state.slot3 === id) { state.slot3 = null; helpers.playSound('release'); } else if (!state.slot2) { state.slot2 = id; helpers.playSound('snap'); } else if (!state.slot3) { state.slot3 = id; helpers.playSound('snap'); } } else { if (state.slot2 === id) state.slot2 = null; if (state.slot3 === id) state.slot3 = null; const d2 = Math.hypot(pos.x - slotCoords.slot2.x, pos.y - slotCoords.slot2.y); const d3 = Math.hypot(pos.x - slotCoords.slot3.x, pos.y - slotCoords.slot3.y); if (d2 <= 54 && !state.slot2 && (d2 <= d3 || state.slot3)) { state.slot2 = id; helpers.playSound('snap'); } else if (d3 <= 54 && !state.slot3) { state.slot3 = id; helpers.playSound('snap'); } else { helpers.playSound('release'); } } syncPositions(); updateCircuit(); onInteract(Object.assign({}, state)); } }); }); containerEl.appendChild(svg); },
+      validate: function(state) { const n = state ? (state.soquetes_ocupados || 1) : 1; if (n === 3) { return { isCorrect: true, title: 'Fila Completa!', message: 'Excelente! Ao adicionar mais lâmpadas em série, a oposição total à passagem de corrente aumenta e o impulso da bateria de 12V se reparte entre os três componentes, reduzindo o brilho coletivo.' }; } if (n === 2) { return { isCorrect: false, title: 'Complete a fila', message: 'Você já observou o que acontece com duas lâmpadas. Encaixe agora a terceira lâmpada para notar a nova mudança no brilho coletivo.' }; } return { isCorrect: false, title: 'Encaixe as lâmpadas', message: 'Arraste ou toque nas lâmpadas da bandeja inferior para encaixá-las nos soquetes vazios da bancada.' }; }
+    },
+    {
+      stepId: "step-4-rastreador-de-interrupcao",
+      stepType: "hotspot_click",
+      title: "Onde Está a Fratura?",
+      pedagogicalIntent: "Capacitar o estudante a identificar o ponto exato de falha em um circuito em série analisando onde a continuidade do fio foi rompida.",
+      hook: "Um conjunto de quatro lâmpadas em série deveria estar aceso, mas todas continuam totalmente escuras. Algum ponto do condutor foi partido.",
+      instruction: "Examine a linha de conexão e toque no ponto exato onde o fio condutor sofreu uma ruptura mecânica invisível à distância.",
+      fillBlankTarget: "",
+      declarativeConfig: {"svg": "<svg viewBox=\"0 0 480 260\" width=\"100%\"><rect width=\"480\" height=\"260\" rx=\"12\" fill=\"#f1f5f9\"/><path d=\"M90 168 L90 70 L273 70 L277 63\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"277\" cy=\"63\" r=\"2.5\" fill=\"#d97706\"/><path d=\"M303 77 L307 70 L410 70 L410 220 L124 220\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"303\" cy=\"77\" r=\"2.5\" fill=\"#d97706\"/><rect x=\"44\" y=\"180\" width=\"72\" height=\"46\" rx=\"8\" fill=\"#0f172a\"/><rect x=\"44\" y=\"176\" width=\"72\" height=\"46\" rx=\"8\" fill=\"#1e293b\"/><rect x=\"83\" y=\"168\" width=\"14\" height=\"8\" rx=\"2\" fill=\"#f59e0b\"/><rect x=\"116\" y=\"213\" width=\"8\" height=\"14\" rx=\"2\" fill=\"#94a3b8\"/><text x=\"80\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#ffffff\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"700\">9V</text><rect x=\"128\" y=\"62\" width=\"24\" height=\"16\" rx=\"4\" fill=\"#475569\"/><circle cx=\"140\" cy=\"44\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M135 55 L136 45 L140 41 L144 45 L145 55\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"228\" y=\"62\" width=\"24\" height=\"16\" rx=\"4\" fill=\"#475569\"/><circle cx=\"240\" cy=\"44\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M235 55 L236 45 L240 41 L244 45 L245 55\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"328\" y=\"62\" width=\"24\" height=\"16\" rx=\"4\" fill=\"#475569\"/><circle cx=\"340\" cy=\"44\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M335 55 L336 45 L340 41 L344 45 L345 55\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"402\" y=\"148\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#475569\"/><circle cx=\"436\" cy=\"160\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M425 155 L435 156 L439 160 L435 164 L425 165\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/></svg>", "hotspots": [{"id": "spot-1", "cx": 90, "cy": 110, "label": "A"}, {"id": "spot-2", "cx": 190, "cy": 70, "label": "B"}, {"id": "spot-3", "cx": 290, "cy": 70, "label": "C"}, {"id": "spot-4", "cx": 260, "cy": 220, "label": "D"}]},
       initialState: {"selectedHotspot": null},
       render: function(containerEl, state, onInteract, helpers) {
-  helpers.renderDeclarativeStep("hotspot_click", {"svg": "<svg viewBox=\"0 0 500 320\" width=\"100%\" height=\"100%\"><rect width=\"500\" height=\"320\" fill=\"#0f172a\" rx=\"16\"/><rect x=\"50\" y=\"50\" width=\"400\" height=\"220\" rx=\"12\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><g transform=\"translate(50, 160)\"><rect x=\"-18\" y=\"-35\" width=\"36\" height=\"70\" rx=\"6\" fill=\"#1e293b\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"-12\" y1=\"-12\" x2=\"12\" y2=\"-12\" stroke=\"#38bdf8\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"-6\" y1=\"12\" x2=\"6\" y2=\"12\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-42\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"13\" font-weight=\"700\">12V</text></g><g transform=\"translate(140, 50)\"><circle cx=\"0\" cy=\"0\" r=\"22\" fill=\"#1e293b\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M-10 6 Q0 -12 10 6\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"0\" y=\"-30\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"600\">Lâmpada 1</text></g><g transform=\"translate(250, 50)\"><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"#1e293b\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><path d=\"M-12 6 Q-6 -6 -2 0\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M2 4 Q6 -6 12 6\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"-3\" y1=\"-8\" x2=\"3\" y2=\"-2\" stroke=\"#f87171\" stroke-width=\"2\"/><text x=\"0\" y=\"-32\" text-anchor=\"middle\" fill=\"#fca5a5\" font-size=\"12\" font-weight=\"700\">Lâmpada 2 (Rompida)</text></g><g transform=\"translate(360, 50)\"><circle cx=\"0\" cy=\"0\" r=\"22\" fill=\"#1e293b\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M-10 6 Q0 -12 10 6\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"0\" y=\"-30\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"600\">Lâmpada 3</text></g><g transform=\"translate(250, 190)\"><rect x=\"-60\" y=\"-30\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#0284c7\"/><rect x=\"-45\" y=\"-18\" width=\"90\" height=\"26\" rx=\"4\" fill=\"#082f49\"/><text x=\"0\" y=\"0\" text-anchor=\"middle\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"16\" font-weight=\"700\">TESTADOR</text><text x=\"0\" y=\"20\" text-anchor=\"middle\" fill=\"#e0f2fe\" font-size=\"10\" font-weight=\"600\">Pontas de Prova</text></g></svg>", "hotspots": [{"id": "lamp_1", "cx": 140, "cy": 50, "label": "1"}, {"id": "lamp_2", "cx": 250, "cy": 50, "label": "2"}, {"id": "lamp_3", "cx": 360, "cy": 50, "label": "3"}]}, containerEl, state, onInteract, helpers);
+  helpers.renderDeclarativeStep("hotspot_click", {"svg": "<svg viewBox=\"0 0 480 260\" width=\"100%\"><rect width=\"480\" height=\"260\" rx=\"12\" fill=\"#f1f5f9\"/><path d=\"M90 168 L90 70 L273 70 L277 63\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"277\" cy=\"63\" r=\"2.5\" fill=\"#d97706\"/><path d=\"M303 77 L307 70 L410 70 L410 220 L124 220\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"303\" cy=\"77\" r=\"2.5\" fill=\"#d97706\"/><rect x=\"44\" y=\"180\" width=\"72\" height=\"46\" rx=\"8\" fill=\"#0f172a\"/><rect x=\"44\" y=\"176\" width=\"72\" height=\"46\" rx=\"8\" fill=\"#1e293b\"/><rect x=\"83\" y=\"168\" width=\"14\" height=\"8\" rx=\"2\" fill=\"#f59e0b\"/><rect x=\"116\" y=\"213\" width=\"8\" height=\"14\" rx=\"2\" fill=\"#94a3b8\"/><text x=\"80\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#ffffff\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"700\">9V</text><rect x=\"128\" y=\"62\" width=\"24\" height=\"16\" rx=\"4\" fill=\"#475569\"/><circle cx=\"140\" cy=\"44\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M135 55 L136 45 L140 41 L144 45 L145 55\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"228\" y=\"62\" width=\"24\" height=\"16\" rx=\"4\" fill=\"#475569\"/><circle cx=\"240\" cy=\"44\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M235 55 L236 45 L240 41 L244 45 L245 55\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"328\" y=\"62\" width=\"24\" height=\"16\" rx=\"4\" fill=\"#475569\"/><circle cx=\"340\" cy=\"44\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M335 55 L336 45 L340 41 L344 45 L345 55\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"402\" y=\"148\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#475569\"/><circle cx=\"436\" cy=\"160\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M425 155 L435 156 L439 160 L435 164 L425 165\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/></svg>", "hotspots": [{"id": "spot-1", "cx": 90, "cy": 110, "label": "A"}, {"id": "spot-2", "cx": 190, "cy": 70, "label": "B"}, {"id": "spot-3", "cx": 290, "cy": 70, "label": "C"}, {"id": "spot-4", "cx": 260, "cy": 220, "label": "D"}]}, containerEl, state, onInteract, helpers);
+},
+      validate: function(state) { if (!state || !state.selectedHotspot) { return { isCorrect: false, title: 'Selecione um ponto', message: 'Inspecione cuidadosamente o fio condutor e toque em um dos pontos marcados (A, B, C ou D).' }; } if (state.selectedHotspot === 'spot-3') { return { isCorrect: true, title: 'Fratura Localizada!', message: 'Muito bem! No ponto C há uma ruptura física no metal. Em um circuito em série, um único corte no caminho basta para apagar todas as quatro lâmpadas.' }; } if (state.selectedHotspot === 'spot-1') { return { isCorrect: false, title: 'Conexão intacta', message: 'Observe atentamente o metal no ponto selecionado. O cobre está contínuo e sem falhas nesse trecho. Procure onde o metal está visivelmente separado.' }; } if (state.selectedHotspot === 'spot-2') { return { isCorrect: false, title: 'Linha contínua', message: 'Nessa emenda, o contato elétrico está firme. Continue acompanhando o fio até encontrar uma separação evidente no trajeto.' }; } return { isCorrect: false, title: 'Trecho contínuo', message: 'O fio de retorno até a bateria está intacto nesse ponto. Examine a parte superior da fila entre as lâmpadas.' }; }
+    },
+    {
+      stepId: "step-5-causa-e-efeito-na-fila",
+      stepType: "drag_match",
+      title: "Causa e Consequência na Fila Única",
+      pedagogicalIntent: "Sintetizar as relações de causa e consequência em circuitos em série, consolidando os conceitos de resistência acumulada, corrente única e divisão de energia.",
+      hook: "Cada modificação que você faz em um circuito em série altera a experiência de todas as peças conectadas.",
+      instruction: "Arraste cada acontecimento no circuito até a consequência correspondente para emparelhar as relações.",
+      fillBlankTarget: "",
+      declarativeConfig: {"pairs": [{"id": "adicionar_terceira_lampada", "label": "Adicionar uma 3ª lâmpada em série"}, {"id": "desconectar_qualquer_lampada", "label": "Desconectar qualquer lâmpada"}, {"id": "substituir_por_fio_direto", "label": "Substituir uma lâmpada por um fio direto"}], "cards": [{"id": "todas_brilham_menos", "text": "Todas passam a brilhar com menos intensidade"}, {"id": "todas_apagam_juntas", "text": "Todas as outras lâmpadas apagam imediatamente"}, {"id": "a_restante_brilha_mais", "text": "As lâmpadas restantes passam a brilhar mais"}]},
+      initialState: {"matches": {}},
+      render: function(containerEl, state, onInteract, helpers) {
+  helpers.renderDeclarativeStep("drag_match", {"pairs": [{"id": "adicionar_terceira_lampada", "label": "Adicionar uma 3ª lâmpada em série"}, {"id": "desconectar_qualquer_lampada", "label": "Desconectar qualquer lâmpada"}, {"id": "substituir_por_fio_direto", "label": "Substituir uma lâmpada por um fio direto"}], "cards": [{"id": "todas_brilham_menos", "text": "Todas passam a brilhar com menos intensidade"}, {"id": "todas_apagam_juntas", "text": "Todas as outras lâmpadas apagam imediatamente"}, {"id": "a_restante_brilha_mais", "text": "As lâmpadas restantes passam a brilhar mais"}]}, containerEl, state, onInteract, helpers);
 },
       validate: function(state) {
-  if (!state || !state.selectedHotspot) {
-    return {
-      isCorrect: false,
-      title: 'Selecione uma lâmpada',
-      message: 'Toque em uma das lâmpadas para encostar as pontas de prova do testador.'
-    };
+  const m = (state && state.matches) ? state.matches : {};
+  const isCorrect = m['adicionar_terceira_lampada'] === 'todas_brilham_menos' &&
+                    m['desconectar_qualquer_lampada'] === 'todas_apagam_juntas' &&
+                    m['substituir_por_fio_direto'] === 'a_restante_brilha_mais';
+  if (isCorrect) {
+    return { isCorrect: true, title: 'Relações perfeitas!', message: 'Você dominou a dinâmica da fila única: mais obstáculos reduzem a corrente global, eliminar um obstáculo mantendo o laço aumenta o fluxo, e romper o laço interrompe tudo.' };
   }
-  if (state.selectedHotspot === 'lamp_2') {
-    return {
-      isCorrect: true,
-      title: 'Tensão Toda Concentrada no Rompimento!',
-      message: 'Sensacional! Como o circuito está quebrado na Lâmpada 2, nenhuma corrente flui pelas outras. Todo o empurrão elétrico de 12V da bateria fica acumulado nos terminais da lâmpada rompida.'
-    };
+  if (m['adicionar_terceira_lampada'] === 'a_restante_brilha_mais' || m['substituir_por_fio_direto'] === 'todas_brilham_menos') {
+    return { isCorrect: false, title: 'Mais obstáculos ou menos obstáculos?', message: 'Pense no que dá mais trabalho para a bateria: empurrar a corrente através de mais lâmpadas ou permitir que ela passe livremente por um fio sem lâmpada?' };
   }
-  return {
-    isCorrect: false,
-    title: 'Sem empurrão nessa lâmpada',
-    message: 'Como a corrente está zerada no circuito inteiro, não há fluxo passando por essa lâmpada intacta e o aparelho medirá zero volt sobre ela.'
-  };
+  return { isCorrect: false, title: 'Revise as Conexões', message: 'Conecte cada ação física ao efeito correspondente na corrente e no brilho das lâmpadas.' };
 }
     },
     {
-      stepId: "step-7-conclusao-e-sintese",
-      stepType: "conceptual_screen",
-      title: "Mestre da Fila Indiana",
-      pedagogicalIntent: "Sintetizar as aprendizagens fundamentais da checagem de nível e coroar o domínio do estudante sobre circuitos em série.",
-      hook: "Você desvendou todos os segredos dos circuitos em série: da corrente compartilhada à divisão milimétrica do empurrão.",
-      instruction: "Um caminho só significa que todas as cargas caminham no mesmo ritmo, mas cada novo obstáculo exige que a fonte divida sua força.",
+      stepId: "step-6-o-teste-do-antes-e-depois",
+      stepType: "before_after_slider",
+      title: "O Contraste da Fila Longa",
+      pedagogicalIntent: "Comparar diretamente e em escala real o contraste visual de intensidade luminosa e distribuição da voltagem entre um circuito de 2 lâmpadas é um de 4 lâmpadas.",
+      hook: "O que acontece quando você dobra a quantidade de lâmpadas mantendo exatamente a mesma bateria?",
+      instruction: "Deslize o divisor central da esquerda para a direita para comparar o brilho de um circuito com apenas 2 lâmpadas com outro de 4 lâmpadas.",
       fillBlankTarget: "",
-      declarativeConfig: {"svg": "<svg viewBox=\"0 0 500 320\" width=\"100%\" height=\"100%\"><rect width=\"500\" height=\"320\" fill=\"#091322\" rx=\"16\"/><rect x=\"50\" y=\"40\" width=\"400\" height=\"140\" rx=\"12\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"3.5\" stroke-dasharray=\"8 6\"/><g transform=\"translate(50, 110)\"><rect x=\"-16\" y=\"-26\" width=\"32\" height=\"52\" rx=\"6\" fill=\"#0369a1\"/><text x=\"0\" y=\"5\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"12\" font-weight=\"800\">V</text></g><g transform=\"translate(150, 40)\"><circle cx=\"0\" cy=\"0\" r=\"26\" fill=\"#fbbf24\" opacity=\"0.25\"/><circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#f59e0b\" stroke=\"#fde68a\" stroke-width=\"2\"/><text x=\"0\" y=\"-24\" text-anchor=\"middle\" fill=\"#fef08a\" font-size=\"11\" font-weight=\"700\">1/3 V</text></g><g transform=\"translate(250, 40)\"><circle cx=\"0\" cy=\"0\" r=\"26\" fill=\"#fbbf24\" opacity=\"0.25\"/><circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#f59e0b\" stroke=\"#fde68a\" stroke-width=\"2\"/><text x=\"0\" y=\"-24\" text-anchor=\"middle\" fill=\"#fef08a\" font-size=\"11\" font-weight=\"700\">1/3 V</text></g><g transform=\"translate(350, 40)\"><circle cx=\"0\" cy=\"0\" r=\"26\" fill=\"#fbbf24\" opacity=\"0.25\"/><circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#f59e0b\" stroke=\"#fde68a\" stroke-width=\"2\"/><text x=\"0\" y=\"-24\" text-anchor=\"middle\" fill=\"#fef08a\" font-size=\"11\" font-weight=\"700\">1/3 V</text></g><rect x=\"50\" y=\"210\" width=\"185\" height=\"80\" rx=\"10\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><text x=\"142\" y=\"238\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"13\" font-weight=\"700\">CORRENTE ÚNICA</text><text x=\"142\" y=\"262\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11\">Mesmo fluxo em cada</text><text x=\"142\" y=\"278\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11\">ponto do circuito</text><rect x=\"265\" y=\"210\" width=\"185\" height=\"80\" rx=\"10\" fill=\"#1e293b\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/><text x=\"357\" y=\"238\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"13\" font-weight=\"700\">TENSÃO DIVIDIDA</text><text x=\"357\" y=\"262\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11\">O empurrão da fonte se</text><text x=\"357\" y=\"278\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11\">reparte entre as cargas</text></svg>", "quote": "Um caminho só significa que todas as cargas caminham no mesmo ritmo, mas cada novo obstáculo exige que a fonte divida sua força."},
-      initialState: {},
+      declarativeConfig: {"beforeLabel": "2 Lâmpadas", "afterLabel": "4 Lâmpadas", "beforeContent": "<svg viewBox=\"0 0 480 260\" width=\"100%\" height=\"100%\"><rect width=\"480\" height=\"260\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"196\" width=\"448\" height=\"48\" rx=\"10\" fill=\"#e2e8f0\"/><path d=\"M98 144 L434 144 L434 210 L60 210 L60 202\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"128\" width=\"60\" height=\"72\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"30\" y=\"122\" width=\"60\" height=\"72\" rx=\"10\" fill=\"#1e293b\"/><rect x=\"90\" y=\"138\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#f59e0b\"/><rect x=\"54\" y=\"194\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#94a3b8\"/><text x=\"60\" y=\"158\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#ffffff\" font-family=\"system-ui,sans-serif\" font-size=\"17\" font-weight=\"700\">12V</text><circle cx=\"195\" cy=\"114\" r=\"32\" fill=\"#f59e0b\" opacity=\"0.30\"/><circle cx=\"195\" cy=\"114\" r=\"26\" fill=\"#f59e0b\" opacity=\"0.78\"/><circle cx=\"195\" cy=\"114\" r=\"16\" fill=\"#fef08a\" opacity=\"0.92\"/><circle cx=\"195\" cy=\"114\" r=\"16\" fill=\"#fef9c3\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M190 128 L191 116 L195 111 L199 116 L200 128\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2.4\"/><rect x=\"181\" y=\"134\" width=\"28\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"195\" y=\"169\" text-anchor=\"middle\" fill=\"#b45309\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"700\">6V</text><circle cx=\"335\" cy=\"114\" r=\"32\" fill=\"#f59e0b\" opacity=\"0.30\"/><circle cx=\"335\" cy=\"114\" r=\"26\" fill=\"#f59e0b\" opacity=\"0.78\"/><circle cx=\"335\" cy=\"114\" r=\"16\" fill=\"#fef08a\" opacity=\"0.92\"/><circle cx=\"335\" cy=\"114\" r=\"16\" fill=\"#fef9c3\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M330 128 L331 116 L335 111 L339 116 L340 128\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2.4\"/><rect x=\"321\" y=\"134\" width=\"28\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"335\" y=\"169\" text-anchor=\"middle\" fill=\"#b45309\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"700\">6V</text><text x=\"250\" y=\"228\" text-anchor=\"middle\" fill=\"#1e293b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">2 lâmpadas • Brilho intenso</text></svg>", "afterContent": "<svg viewBox=\"0 0 480 260\" width=\"100%\" height=\"100%\"><rect width=\"480\" height=\"260\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"196\" width=\"448\" height=\"48\" rx=\"10\" fill=\"#e2e8f0\"/><path d=\"M98 144 L434 144 L434 210 L60 210 L60 202\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"128\" width=\"60\" height=\"72\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"30\" y=\"122\" width=\"60\" height=\"72\" rx=\"10\" fill=\"#1e293b\"/><rect x=\"90\" y=\"138\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#f59e0b\"/><rect x=\"54\" y=\"194\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#94a3b8\"/><text x=\"60\" y=\"158\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#ffffff\" font-family=\"system-ui,sans-serif\" font-size=\"17\" font-weight=\"700\">12V</text><circle cx=\"148\" cy=\"114\" r=\"12\" fill=\"#d97706\" opacity=\"0.35\"/><circle cx=\"148\" cy=\"114\" r=\"15\" fill=\"#fefce8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M144 127 L145 117 L148 113 L151 117 L152 127\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"135\" y=\"134\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"148\" y=\"169\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">3V</text><circle cx=\"226\" cy=\"114\" r=\"12\" fill=\"#d97706\" opacity=\"0.35\"/><circle cx=\"226\" cy=\"114\" r=\"15\" fill=\"#fefce8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M222 127 L223 117 L226 113 L229 117 L230 127\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"213\" y=\"134\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"226\" y=\"169\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">3V</text><circle cx=\"304\" cy=\"114\" r=\"12\" fill=\"#d97706\" opacity=\"0.35\"/><circle cx=\"304\" cy=\"114\" r=\"15\" fill=\"#fefce8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M300 127 L301 117 L304 113 L307 117 L308 127\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"291\" y=\"134\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"304\" y=\"169\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">3V</text><circle cx=\"382\" cy=\"114\" r=\"12\" fill=\"#d97706\" opacity=\"0.35\"/><circle cx=\"382\" cy=\"114\" r=\"15\" fill=\"#fefce8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M378 127 L379 117 L382 113 L385 117 L386 127\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"369\" y=\"134\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"382\" y=\"169\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">3V</text><text x=\"250\" y=\"228\" text-anchor=\"middle\" fill=\"#475569\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">4 lâmpadas • Brilho tênue</text></svg>"},
+      initialState: {"sliderPosition": 50, "minSeen": 50, "maxSeen": 50},
       render: function(containerEl, state, onInteract, helpers) {
-  helpers.renderDeclarativeStep("conceptual_screen", {"svg": "<svg viewBox=\"0 0 500 320\" width=\"100%\" height=\"100%\"><rect width=\"500\" height=\"320\" fill=\"#091322\" rx=\"16\"/><rect x=\"50\" y=\"40\" width=\"400\" height=\"140\" rx=\"12\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"3.5\" stroke-dasharray=\"8 6\"/><g transform=\"translate(50, 110)\"><rect x=\"-16\" y=\"-26\" width=\"32\" height=\"52\" rx=\"6\" fill=\"#0369a1\"/><text x=\"0\" y=\"5\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"12\" font-weight=\"800\">V</text></g><g transform=\"translate(150, 40)\"><circle cx=\"0\" cy=\"0\" r=\"26\" fill=\"#fbbf24\" opacity=\"0.25\"/><circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#f59e0b\" stroke=\"#fde68a\" stroke-width=\"2\"/><text x=\"0\" y=\"-24\" text-anchor=\"middle\" fill=\"#fef08a\" font-size=\"11\" font-weight=\"700\">1/3 V</text></g><g transform=\"translate(250, 40)\"><circle cx=\"0\" cy=\"0\" r=\"26\" fill=\"#fbbf24\" opacity=\"0.25\"/><circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#f59e0b\" stroke=\"#fde68a\" stroke-width=\"2\"/><text x=\"0\" y=\"-24\" text-anchor=\"middle\" fill=\"#fef08a\" font-size=\"11\" font-weight=\"700\">1/3 V</text></g><g transform=\"translate(350, 40)\"><circle cx=\"0\" cy=\"0\" r=\"26\" fill=\"#fbbf24\" opacity=\"0.25\"/><circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#f59e0b\" stroke=\"#fde68a\" stroke-width=\"2\"/><text x=\"0\" y=\"-24\" text-anchor=\"middle\" fill=\"#fef08a\" font-size=\"11\" font-weight=\"700\">1/3 V</text></g><rect x=\"50\" y=\"210\" width=\"185\" height=\"80\" rx=\"10\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><text x=\"142\" y=\"238\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"13\" font-weight=\"700\">CORRENTE ÚNICA</text><text x=\"142\" y=\"262\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11\">Mesmo fluxo em cada</text><text x=\"142\" y=\"278\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11\">ponto do circuito</text><rect x=\"265\" y=\"210\" width=\"185\" height=\"80\" rx=\"10\" fill=\"#1e293b\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/><text x=\"357\" y=\"238\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"13\" font-weight=\"700\">TENSÃO DIVIDIDA</text><text x=\"357\" y=\"262\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11\">O empurrão da fonte se</text><text x=\"357\" y=\"278\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11\">reparte entre as cargas</text></svg>", "quote": "Um caminho só significa que todas as cargas caminham no mesmo ritmo, mas cada novo obstáculo exige que a fonte divida sua força."}, containerEl, state, onInteract, helpers);
+  helpers.renderDeclarativeStep("before_after_slider", {"beforeLabel": "2 Lâmpadas", "afterLabel": "4 Lâmpadas", "beforeContent": "<svg viewBox=\"0 0 480 260\" width=\"100%\" height=\"100%\"><rect width=\"480\" height=\"260\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"196\" width=\"448\" height=\"48\" rx=\"10\" fill=\"#e2e8f0\"/><path d=\"M98 144 L434 144 L434 210 L60 210 L60 202\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"128\" width=\"60\" height=\"72\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"30\" y=\"122\" width=\"60\" height=\"72\" rx=\"10\" fill=\"#1e293b\"/><rect x=\"90\" y=\"138\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#f59e0b\"/><rect x=\"54\" y=\"194\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#94a3b8\"/><text x=\"60\" y=\"158\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#ffffff\" font-family=\"system-ui,sans-serif\" font-size=\"17\" font-weight=\"700\">12V</text><circle cx=\"195\" cy=\"114\" r=\"32\" fill=\"#f59e0b\" opacity=\"0.30\"/><circle cx=\"195\" cy=\"114\" r=\"26\" fill=\"#f59e0b\" opacity=\"0.78\"/><circle cx=\"195\" cy=\"114\" r=\"16\" fill=\"#fef08a\" opacity=\"0.92\"/><circle cx=\"195\" cy=\"114\" r=\"16\" fill=\"#fef9c3\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M190 128 L191 116 L195 111 L199 116 L200 128\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2.4\"/><rect x=\"181\" y=\"134\" width=\"28\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"195\" y=\"169\" text-anchor=\"middle\" fill=\"#b45309\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"700\">6V</text><circle cx=\"335\" cy=\"114\" r=\"32\" fill=\"#f59e0b\" opacity=\"0.30\"/><circle cx=\"335\" cy=\"114\" r=\"26\" fill=\"#f59e0b\" opacity=\"0.78\"/><circle cx=\"335\" cy=\"114\" r=\"16\" fill=\"#fef08a\" opacity=\"0.92\"/><circle cx=\"335\" cy=\"114\" r=\"16\" fill=\"#fef9c3\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M330 128 L331 116 L335 111 L339 116 L340 128\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2.4\"/><rect x=\"321\" y=\"134\" width=\"28\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"335\" y=\"169\" text-anchor=\"middle\" fill=\"#b45309\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"700\">6V</text><text x=\"250\" y=\"228\" text-anchor=\"middle\" fill=\"#1e293b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">2 lâmpadas • Brilho intenso</text></svg>", "afterContent": "<svg viewBox=\"0 0 480 260\" width=\"100%\" height=\"100%\"><rect width=\"480\" height=\"260\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"196\" width=\"448\" height=\"48\" rx=\"10\" fill=\"#e2e8f0\"/><path d=\"M98 144 L434 144 L434 210 L60 210 L60 202\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"128\" width=\"60\" height=\"72\" rx=\"10\" fill=\"#0f172a\"/><rect x=\"30\" y=\"122\" width=\"60\" height=\"72\" rx=\"10\" fill=\"#1e293b\"/><rect x=\"90\" y=\"138\" width=\"8\" height=\"12\" rx=\"2\" fill=\"#f59e0b\"/><rect x=\"54\" y=\"194\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#94a3b8\"/><text x=\"60\" y=\"158\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#ffffff\" font-family=\"system-ui,sans-serif\" font-size=\"17\" font-weight=\"700\">12V</text><circle cx=\"148\" cy=\"114\" r=\"12\" fill=\"#d97706\" opacity=\"0.35\"/><circle cx=\"148\" cy=\"114\" r=\"15\" fill=\"#fefce8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M144 127 L145 117 L148 113 L151 117 L152 127\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"135\" y=\"134\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"148\" y=\"169\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">3V</text><circle cx=\"226\" cy=\"114\" r=\"12\" fill=\"#d97706\" opacity=\"0.35\"/><circle cx=\"226\" cy=\"114\" r=\"15\" fill=\"#fefce8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M222 127 L223 117 L226 113 L229 117 L230 127\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"213\" y=\"134\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"226\" y=\"169\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">3V</text><circle cx=\"304\" cy=\"114\" r=\"12\" fill=\"#d97706\" opacity=\"0.35\"/><circle cx=\"304\" cy=\"114\" r=\"15\" fill=\"#fefce8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M300 127 L301 117 L304 113 L307 117 L308 127\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"291\" y=\"134\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"304\" y=\"169\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">3V</text><circle cx=\"382\" cy=\"114\" r=\"12\" fill=\"#d97706\" opacity=\"0.35\"/><circle cx=\"382\" cy=\"114\" r=\"15\" fill=\"#fefce8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M378 127 L379 117 L382 113 L385 117 L386 127\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"369\" y=\"134\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#334155\"/><text x=\"382\" y=\"169\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">3V</text><text x=\"250\" y=\"228\" text-anchor=\"middle\" fill=\"#475569\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"700\">4 lâmpadas • Brilho tênue</text></svg>"}, containerEl, state, onInteract, helpers);
+},
+      validate: function(state) { if (state && (state.sliderMoved === true || (state.minSeen <= 25 && state.maxSeen >= 75) || state.sliderPosition < 25 || state.sliderPosition > 75)) { return { isCorrect: true, title: 'Contraste Observado!', message: 'Muito bem! Com a mesma bateria de 12V, dobrar o número de lâmpadas na fila única divide a energia em fatias menores (de 6V para 3V por lâmpada), tornando o brilho bem mais tênue.' }; } return { isCorrect: false, title: 'Compare os dois circuitos', message: 'Deslize o divisor central para a esquerda e para a direita para observar a diferença de brilho entre 2 e 4 lâmpadas em série.' }; }
+    },
+    {
+      stepId: "step-7-o-diagnostico-final",
+      stepType: "multiple_choice",
+      title: "O Desafio do Eletricista",
+      pedagogicalIntent: "Consolidar a autonomia diagnóstica do estudante ao prever o comportamento de um circuito sob uma situação real de intervenção técnica.",
+      hook: "Você está diante de um painel de sinalização com três lâmpadas idênticas brilhando em série. Você decide retirar a lâmpada do meio e, no lugar dela, colocar um simples fio condutor contínuo de cobre.",
+      instruction: "O que acontecerá com o brilho das duas lâmpadas que sobraram no circuito?",
+      fillBlankTarget: "",
+      declarativeConfig: {"options": [{"id": "opt-1", "text": "O brilho das duas lâmpadas restantes continuará exatamente igual ao que era antes."}, {"id": "opt-2", "text": "As duas lâmpadas restantes vão brilhar mais intensamente do que brilhavam antes."}, {"id": "opt-3", "text": "Apenas a primeira lâmpada vai brilhar mais, enquanto a última ficará mais fraca."}, {"id": "opt-4", "text": "As duas lâmpadas restantes vão apagar imediatamente porque o circuito foi adulterado."}]},
+      initialState: {"selectedOption": null},
+      render: function(containerEl, state, onInteract, helpers) {
+  helpers.renderDeclarativeStep("multiple_choice", {"options": [{"id": "opt-1", "text": "O brilho das duas lâmpadas restantes continuará exatamente igual ao que era antes."}, {"id": "opt-2", "text": "As duas lâmpadas restantes vão brilhar mais intensamente do que brilhavam antes."}, {"id": "opt-3", "text": "Apenas a primeira lâmpada vai brilhar mais, enquanto a última ficará mais fraca."}, {"id": "opt-4", "text": "As duas lâmpadas restantes vão apagar imediatamente porque o circuito foi adulterado."}]}, containerEl, state, onInteract, helpers);
 },
       validate: function(state) {
-  return {
-    isCorrect: true,
-    title: 'Mestre da Fila Indiana!',
-    message: 'Você completou a Checagem de Nível e dominou o funcionamento essencial dos circuitos em série.'
-  };
+  if (!state || !state.selectedOption) {
+    return { isCorrect: false, title: 'Selecione uma opção', message: 'Escolha uma das alternativas acima para verificar sua previsão.' };
+  }
+  if (state.selectedOption === 'opt-2') {
+    return { isCorrect: true, title: 'Diagnóstico impecável!', message: 'Correto! Com apenas duas lâmpadas no laço em vez de três, a resistência total do circuito diminuiu. Como o circuito permaneceu fechado através do fio condutor, a corrente aumentou igualmente para as duas lâmpadas restantes.' };
+  }
+  if (state.selectedOption === 'opt-4') {
+    return { isCorrect: false, title: 'O caminho ainda está fechado', message: 'Lembre-se de que no lugar da lâmpada você colocou um fio de cobre. O cobre é um excelente condutor, logo o circuito não ficou aberto!' };
+  }
+  if (state.selectedOption === 'opt-1') {
+    return { isCorrect: false, title: 'Menos obstáculos na fila', message: 'Antes a bateria precisava dividir sua energia entre três obstáculos. Se agora só existem dois obstáculos no caminho fechado, o que acontece com a força que cada um recebe?' };
+  }
+  if (state.selectedOption === 'opt-3') {
+    return { isCorrect: false, title: 'A corrente é idêntica em toda a fila', message: 'Lembre-se da regra de ouro da fila única: não há preferência para quem vem primeiro ou por último. A corrente que passa por uma lâmpada é rigorosamente a mesma que passa pela outra.' };
+  }
+  return { isCorrect: false, title: 'Reflita sobre o circuito', message: 'Analise o que aconteceu com a quantidade total de obstáculos no caminho fechado.' };
 }
     }
   ]

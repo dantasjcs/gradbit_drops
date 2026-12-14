@@ -1,0 +1,185 @@
+{
+  "lesson_id": "o-efeito-da-peca-quebrada",
+  "title": "O Efeito da Peça Quebrada",
+  "description": "Descubra o que acontece com todo o circuito em série quando uma única lâmpada é desconectada do seu lugar.",
+  "steps": [
+    {
+      "step_id": "step-1-remocao-tatil",
+      "pedagogical_intent": "Vivenciar que em uma ligação em série a remoção de qualquer elemento apaga instantaneamente todas as outras lâmpadas.",
+      "why_this_mechanic": "O aluno precisa sentir a conexão física entre as peças. Ao puxar a lâmpada com as próprias mãos no laboratório virtual, ele testemunha que a falha não é pontual, mas afeta o sistema inteiro no mesmo instante.",
+      "step_type": "svg_interactive",
+      "title": "Uma peça a menos",
+      "hook": "Três lâmpadas brilham juntas em uma mesma trilha contínua. O que acontece se uma delas sumir?",
+      "instruction": "Arraste a lâmpada do meio para cima, retirando-a do soquete, e veja a reação de todo o conjunto.",
+      "initial_state_description": "Três lâmpadas idênticas montadas em linha sobre uma base de madeira clara. Todas as três estão acesas com brilho suave e há fios visíveis ligando a bateria ao soquete 1, do soquete 1 ao 2, do 2 ao 3 e do 3 de volta à bateria. A lâmpada 2 está perfeitamente encaixada no início.",
+      "svg_specification": "viewBox='0 0 480 260'. Base com cantos arredondados em tom cinza-claro (#f1f5f9) e contorno suave (#cbd5e1). À esquerda, uma bateria azul com terminais positivo e negativo. Três soquetes metálicos alinhados horizontalmente (x=120, x=240, x=360). Fios contínuos em azul (#2563eb) conectando os terminais e os soquetes em fileira única. As lâmpadas 1 e 3 são fixas em seus soquetes. A lâmpada 2 possui alça tátil superior arredondada e pode ser arrastada verticalmente no eixo y (de y=130 encaixada até y=60 retirada). Enquanto encaixada (y=130), as três cúpulas de vidro têm brilho amarelo (#fef08a) com filamentos acesos (#f59e0b). Quando a lâmpada 2 é erguida além de y=90, ela se desconecta do contato metálico: instantaneamente o brilho das três lâmpadas se apaga, mostrando vidros translúcidos neutros (#e2e8f0) e filamentos apagados (#94a3b8).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "lampada2_desconectada === true && posicao_y <= 90",
+      "correct_feedback": {
+        "title": "Apagão geral",
+        "explanation": "Mesmo que as outras duas lâmpadas estivessem perfeitas em seus lugares, nenhuma delas continuou acesa. O caminho da eletricidade foi rompido."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante moveu a lâmpada apenas ligeiramente sem tirá-la dos contatos do soquete",
+          "feedback": {
+            "title": "Puxe um pouco mais",
+            "explanation": "A lâmpada precisa sair completamente dos terminais metálicos do soquete para abrirmos o caminho. O que acontece quando o contato se desfaz por inteiro?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Tente desencaixar a lâmpada",
+        "explanation": "Arraste a lâmpada central para cima até que seus pinos de contato fiquem separados da base."
+      }
+    },
+    {
+      "step_id": "step-2-por-que-todas-apagaram",
+      "pedagogical_intent": "Desconstruir a ideia intuitiva de que a eletricidade se acumula ou viaja como água parando apenas depois da falha, reconhecendo a necessidade de um laço ininterrupto.",
+      "why_this_mechanic": "A múltipla escolha socrática força o confronto direto com o equívoco mais comum dos estudantes: acreditar que a primeira lâmpada ainda deveria acender porque a corrente sai da bateria e chega até ela antes de alcançar o soquete vazio.",
+      "step_type": "multiple_choice",
+      "title": "O mistério da primeira lâmpada",
+      "hook": "A lâmpada número 1 estava antes da que você retirou. Por que ela também apagou?",
+      "instruction": "Selecione a explicação que descreve com precisão por que nenhuma lâmpada consegue brilhar quando há uma lacuna na fila.",
+      "initial_state_description": "Quatro cartões conceituais dispostos verticalmente, sem seleção inicial.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A primeira lâmpada queimou na mesma hora por receber toda a carga que iria para as outras duas."
+        },
+        {
+          "id": "opt-2",
+          "label": "A bateria descarregou por completo no momento exato em que a peça foi retirada."
+        },
+        {
+          "id": "opt-3",
+          "label": "A eletricidade foi toda absorvida pelo soquete vazio antes que pudesse passar pela lâmpada inicial."
+        },
+        {
+          "id": "opt-4",
+          "label": "A corrente só consegue circular quando existe uma estrada contínua de volta à fonte, sem nenhuma lacuna no percurso."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-4'",
+      "correct_feedback": {
+        "title": "Caminho fechado é regra",
+        "explanation": "A eletricidade não é como uma fila de caminhões que avança até bater em um muro. Ela só se move em todo o circuito se houver uma pista totalmente contínua do início ao fim."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante escolheu opt-1 imaginando sobrecarga imediata",
+          "feedback": {
+            "title": "Observe os componentes",
+            "explanation": "A primeira lâmpada não sofreu nenhum dano físico. Se você colocar a lâmpada de volta no soquete, ela acende perfeitamente. O que impede a corrente de andar quando a pista é aberta?"
+          }
+        },
+        {
+          "condition_description": "O estudante escolheu opt-3 imaginando perda de energia pelo ar",
+          "feedback": {
+            "title": "Ar não conduz corrente comum",
+            "explanation": "O soquete vazio fica cercado de ar, que funciona como um excelente isolante. Será que a corrente foi consumida ou ela simplesmente não conseguiu circular?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no trajeto da corrente",
+        "explanation": "Lembre-se das lições anteriores: a corrente precisa ser a mesma em todos os trechos e necessita de um circuito completamente fechado para fluir."
+      }
+    },
+    {
+      "step_id": "step-3-filamento-partido",
+      "pedagogical_intent": "Compreender que uma lâmpada queimada equivale exatamente a uma lâmpada removida, pois seu filamento interno funciona como uma ponte física que foi cortada.",
+      "why_this_mechanic": "O comparador antes-depois permite dar um zoom visual microscópico dentro do bulbo de vidro, revelando a ponte metálica contínua versus a fenda física que bloqueia a passagem das cargas.",
+      "step_type": "before_after_slider",
+      "title": "A ponte invisível",
+      "hook": "Uma lâmpada queimada não parece diferente de longe, mas por dentro algo crucial mudou.",
+      "instruction": "Deslize o controle para comparar o interior de uma lâmpada em perfeito estado com o de uma lâmpada com o filamento rompido.",
+      "initial_state_description": "Comparador antes-depois posicionado no centro (50%). À esquerda, lâmpada com filamento contínuo; à direita, filamento quebrado com uma fenda nítida no meio.",
+      "svg_specification": "viewBox='0 0 480 260'. Cúpula de lâmpada ampliada em vidro transparente (#f8fafc) com base rosqueada metálica (#94a3b8). No lado esquerdo (Antes), dois suportes metálicos verticais seguram um filamento enrolado contínuo em espiral (#f59e0b) emitindo linhas radiantes de luz, com setas sutis em azul (#3b82f6) indicando a passagem desimpedida da corrente. No lado direito (Depois), o filamento está partido ao meio com uma lacuna visível de 15px entre as pontas soltas (#64748b), sem brilho e com uma barreira evidente mostrando a interrupção da passagem. O manípulo divisor vertical cinza (#475569) desliza suavemente revelando as duas situações.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "slider_position >= 80 || slider_position <= 20",
+      "correct_feedback": {
+        "title": "Ponte destruída",
+        "explanation": "O filamento de tungstênio é a ponte por onde a corrente atravessa a lâmpada. Quando ele se parte com o uso ou calor, cria um vão intransponível para as cargas elétricas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante mal moveu o slider divisor",
+          "feedback": {
+            "title": "Explore os detalhes",
+            "explanation": "Mova o cursor por toda a extensão para inspecionar de perto o fio de metal no centro da lâmpada."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Deslize o divisor",
+        "explanation": "Arraste o cursor horizontal para comparar os dois estados do filamento."
+      }
+    },
+    {
+      "step_id": "step-4-sintese-circuito-aberto",
+      "pedagogical_intent": "Formalizar o modelo de circuito aberto versus circuito fechado em ligações em série sem o uso de jargões pedantes.",
+      "why_this_mechanic": "Após a manipulação do soquete e a observação do filamento rompido, o estudante precisa de um momento de consolidação teórica que amarre a metáfora da ponte à definição física de circuito aberto.",
+      "step_type": "conceptual_screen",
+      "title": "Tudo ou nada na fila única",
+      "hook": "Em uma ligação em série, cada lâmpada não é apenas um consumidor de energia: ela é parte da própria estrada.",
+      "instruction": "Análise como a dependência mútua governa qualquer sistema montado em série.",
+      "initial_state_description": "Diagrama conceitual claro e nítido mostrando a diferença entre circuito fechado e circuito aberto.",
+      "svg_specification": "viewBox='0 0 480 240'. Painel dividido didaticamente em duas seções horizontais. No painel superior: circuito fechado esquemático com três lâmpadas e setas azuis contínuas (#2563eb) formando um circuito circular ininterrupto, com o rótulo 'Caminho Fechado: todos funcionam'. No painel inferior: o mesmo circuito, porém com a lâmpada do meio apagada e com uma fenda vermelha (#ef4444) em destaque entre seus terminais; as setas azuis somem por completo, com o rótulo 'Caminho Aberto: corrente interrompida em todo lugar'. Sem fundos escuros pesados, traços vetoriais limpos e elegantes.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Conceito dominado",
+        "explanation": "Quando todos os elos estão conectados, o circuito está fechado. Qualquer quebra em qualquer ponto transforma o conjunto inteiro em um circuito aberto."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Compreensão da síntese",
+        "explanation": "Observe atentamente como a quebra de um elo paralisa todo o percurso da corrente."
+      }
+    },
+    {
+      "step_id": "step-5-caca-ao-elo-perdido",
+      "pedagogical_intent": "Aplicar o princípio do circuito aberto para diagnosticar e restaurar uma linha em série contendo uma lâmpada com defeito oculto.",
+      "why_this_mechanic": "O hotspot investigativo coloca o estudante na pele de um detetive de circuitos. Ele deve inspecionar quatro lâmpadas aparentemente idênticas e tocar na que apresenta o filamento rompido para consertar o cordão de luz.",
+      "step_type": "hotspot_click",
+      "title": "Onde está a falha?",
+      "hook": "Quatro lâmpadas decorativas em série estão completamente apagadas por causa de uma única peça com defeito.",
+      "instruction": "Observe o interior dos bulbos e toque diretamente na lâmpada responsável por manter todo o circuito aberto.",
+      "initial_state_description": "Quatro lâmpadas numeradas de 1 a 4 dispostas em linha sobre uma bancada, todas apagadas. Três lâmpadas contêm filamentos perfeitamente contínuos e intactos, enquanto a lâmpada 3 apresenta uma interrupção visível no seu filamento interno.",
+      "svg_specification": "viewBox='0 0 480 260'. Uma linha horizontal de circuito conectando quatro soquetes com lâmpadas transparentes (#f8fafc) numeradas abaixo como Lâmpada 1 (x=80), Lâmpada 2 (x=180), Lâmpada 3 (x=280) e Lâmpada 4 (x=380). As lâmpadas 1, 2 e 4 exibem em seu interior um fio metálico contínuo conectando os dois suportes. A Lâmpada 3 (spot-3) exibe o filamento rompido com uma separação clara entre as duas metades do fio. Áreas de toque invisíveis e responsivas cobrem cada bulbo (spot-1, spot-2, spot-3 e spot-4).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-3'",
+      "correct_feedback": {
+        "title": "Elo defeituoso encontrado",
+        "explanation": "A lâmpada 3 estava com o filamento partido, impedindo a passagem da corrente para as outras três. Ao identificá-la e substituí-la, a pista se fecha novamente e todas voltam a brilhar juntas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante tocou na Lâmpada 1 imaginando que a primeira da fila é sempre a culpada",
+          "feedback": {
+            "title": "Inspecione o interior do vidro",
+            "explanation": "Olhe bem de perto para o pequeno arame dentro da Lâmpada 1. Ele está inteiro ou partido? Procure aquela que possui uma lacuna aberta no metal."
+          }
+        },
+        {
+          "condition_description": "O estudante tocou na Lâmpada 4 pensando que o problema estava no fim da linha",
+          "feedback": {
+            "title": "Verifique a integridade do fio",
+            "explanation": "O filamento da Lâmpada 4 forma uma ponte perfeita entre os contatos. Examine as lâmpadas anteriores para encontrar a que está partida."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Procure a fenda no filamento",
+        "explanation": "Toque na lâmpada cujo arame interno está rompido, abrindo o caminho da corrente."
+      }
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "lesson_id": "misturando-os-dois-mundos",
+  "title": "O Comando Geral da Casa",
+  "description": "Descubra como combinar circuitos em série e em paralelo para criar uma chave geral capaz de controlar lâmpadas que funcionam de modo independente.",
+  "steps": [
+    {
+      "step_id": "step-1-o-desafio-da-chave-geral",
+      "pedagogical_intent": "Compreender a necessidade prática de unir independência (paralelo) com controle unificado (série) em uma instalação real.",
+      "why_this_mechanic": "Uma introdução conceitual com diagrama claro situa o dilema cotidiano de desligar a casa toda ao sair sem perder a independência de cada cômodo no dia a dia.",
+      "step_type": "conceptual_screen",
+      "title": "O dilema de sair de casa",
+      "hook": "Em casa, cada lâmpada acende e apaga sozinha, mas na hora de viajar seria incrível desligar tudo com uma única chave.",
+      "instruction": "Observe como uma instalação real precisa combinar a liberdade de cada cômodo com uma segurança central.",
+      "initial_state_description": "Exibição do diagrama de uma casa com sala e quarto acesos é um quadro central de distribuição.",
+      "svg_specification": "ViewBox 0 0 480 260. Fundo transparente. À esquerda, caixa de força em tom ardósia cinza (#334155) com um interruptor principal. Dois caminhos elétricos em azul (#2563eb) saem da caixa e se bifurcam em direção a dois cômodos: a sala (com uma lâmpada amarela brilhante #f59e0b) e o quarto (com outra lâmpada amarela #f59e0b). As linhas mostram caminhos independentes após o ponto central.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Dois mundos em um só",
+        "explanation": "Você percebeu que precisamos de dois comportamentos opostos na mesma fiação: independência entre os cômodos e controle total na entrada."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Reflita sobre o caminho",
+        "explanation": "Pense no caminho que a corrente precisa percorrer desde a fonte até chegar a cada lâmpada."
+      }
+    },
+    {
+      "step_id": "step-2-posicionar-o-interruptor-geral",
+      "pedagogical_intent": "Deduzir indutivamente que para desligar todos os ramos ao mesmo tempo, o interruptor precisa estar na trilha principal antes da bifurcação.",
+      "why_this_mechanic": "A manipulação direta no circuito permite ao estudante experimentar onde posicionar o componente para afetar todo o sistema de uma só vez.",
+      "step_type": "svg_interactive",
+      "title": "Onde colocar o interruptor geral?",
+      "hook": "Se colocarmos a chave no lugar errado, ela vai desligar apenas uma lâmpada e esquecer da outra.",
+      "instruction": "Arraste o interruptor até o ponto do circuito onde ele conseguirá interromper a passagem de energia para as duas lâmpadas ao mesmo tempo.",
+      "initial_state_description": "Circuito com bateria à esquerda é dois ramos paralelos à direita (cada um com uma lâmpada). Três soquetes vazios marcados com contornos neutros: soquete A (no fio principal que sai da bateria), soquete B (apenas no ramo da lâmpada superior) e soquete C (apenas no ramo da lâmpada inferior). O interruptor inicia desencaixado na parte inferior.",
+      "svg_specification": "ViewBox 0 0 480 280. Fundo transparente. Bateria à esquerda (#1e293b e polos #2563eb). Fio principal que avança até uma bifurcação em T. No fio principal antes da bifurcação há o soquete A. Após a bifurcação, o fio superior leva à lâmpada 1 contendo o soquete B, e o fio inferior leva à lâmpada 2 contendo o soquete C. O interruptor arrastável tem base cinza (#475569) e alavanca móvel.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedSocket === 'socket-A'",
+      "correct_feedback": {
+        "title": "Bloqueio total no ponto certo",
+        "explanation": "Ao colocar o interruptor no tronco principal, antes de qualquer divisão, toda a corrente é obrigada a passar por ele antes de alcançar qualquer lâmpada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedSocket === 'socket-B'",
+          "feedback": {
+            "title": "Apenas um cômodo afetado",
+            "explanation": "Colocar o interruptor nesse ramo impede apenas a corrente que sobe para a primeira lâmpada. O caminho para a segunda lâmpada continua livre. Onde toda a corrente passa junta?"
+          }
+        },
+        {
+          "condition_description": "selectedSocket === 'socket-C'",
+          "feedback": {
+            "title": "Caminho alternativo ainda aberto",
+            "explanation": "Nessa posição inferior, a lâmpada de cima continuará acesa. Para ser uma chave geral, o corte precisa acontecer antes de a estrada se dividir."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Procure o tronco comum",
+        "explanation": "Imagine a corrente como a água de um rio. Onde você colocaria uma represa para secar os dois canais de uma vez só?"
+      }
+    },
+    {
+      "step_id": "step-3-testando-o-circuito-misto",
+      "pedagogical_intent": "Constatar visualmente o funcionamento prático do circuito misto: o interruptor geral controla ambos os ramos, enquanto os ramos mantêm a independência entre si.",
+      "why_this_mechanic": "O laboratório interativo permite ligar e desligar a chave geral e as lâmpadas individuais, comprovando o duplo efeito de controle conjunto e autonomia local.",
+      "step_type": "svg_interactive",
+      "title": "Testando a chave mestra",
+      "hook": "Com a montagem pronta, veja a mágica do circuito misto em ação.",
+      "instruction": "Clique na chave geral para abri-la e observe o comportamento simultâneo das duas lâmpadas em paralelo.",
+      "initial_state_description": "Circuito misto montado. A chave geral está fechada no fio principal e as duas lâmpadas em paralelo estão brilhando com luz amarela suave. Ao lado de cada lâmpada há um botão individual ligado.",
+      "svg_specification": "ViewBox 0 0 480 270. Fundo transparente. Bateria à esquerda conectada a um interruptor geral destacado em azul (#2563eb). Fio segue até a bifurcação em paralelo com lâmpada 1 (superior) e lâmpada 2 (inferior), ambas acesas com halos amarelos (#f59e0b). O interruptor geral possui uma alavanca tátil clicável que transita entre fechado (encostado nos contatos) e aberto (levantado em 45 graus).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "mainSwitchState === 'open' && lamp1State === 'off' && lamp2State === 'off'",
+      "correct_feedback": {
+        "title": "Apagão controlado",
+        "explanation": "Ao abrir a chave geral, o circuito foi interrompido logo no início. Nenhuma gota de corrente consegue sequer chegar à bifurcação, fazendo as duas lâmpadas apagarem juntas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "mainSwitchState === 'closed'",
+          "feedback": {
+            "title": "A chave ainda está fechada",
+            "explanation": "Com o contato fechado, a corrente continua fluindo normalmente da bateria. Clique na alavanca para abrir o circuito."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Interrompa a passagem",
+        "explanation": "Abra o contato do interruptor geral no tronco principal para testar o corte total de energia."
+      }
+    },
+    {
+      "step_id": "step-4-queima-de-uma-lampada-no-ramo",
+      "pedagogical_intent": "Diferenciar o papel da ligação em série da ligação em paralelo quando ocorre uma falha em um dos componentes terminais.",
+      "why_this_mechanic": "A múltipla escolha socrática confronta diretamente a confusão clássica de achar que o circuito inteiro para só porque existe um componente em série na entrada.",
+      "step_type": "multiple_choice",
+      "title": "E se uma lâmpada queimar?",
+      "hook": "O interruptor geral está fechado e tudo funciona bem, mas de repente a lâmpada da sala queima.",
+      "instruction": "O que acontece com a lâmpada do quarto enquanto a chave geral continua perfeitamente fechada?",
+      "initial_state_description": "Esquema ilustrado mostrando a lâmpada da sala com filamento rompido e o quarto intacto, com o interruptor geral fechado.",
+      "svg_specification": "ViewBox 0 0 480 220. Fundo transparente. Circuito com chave geral fechada. Na bifurcação, o ramo superior tem a lâmpada da sala com um pequeno X cinza indicando filamento partido. O ramo inferior com a lâmpada do quarto segue com fio contínuo e íntegro.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Ela também apaga imediatamente, porque o circuito tem uma parte em série."
+        },
+        {
+          "id": "opt-2",
+          "label": "Ela continua acesa normalmente, pois o caminho do seu próprio ramo permanece fechado e completo."
+        },
+        {
+          "id": "opt-3",
+          "label": "O interruptor geral abre sozinho como mecanismo de proteção."
+        },
+        {
+          "id": "opt-4",
+          "label": "Ela queima em seguida pelo excesso repentino de energia da bateria."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-2'",
+      "correct_feedback": {
+        "title": "Independência preservada",
+        "explanation": "Exatamente. As duas lâmpadas continuam em paralelo entre si. O rompimento de uma fecha apenas aquele braço, mas a corrente continua saindo da bateria, passando pela chave geral e descendo pelo outro braço livre."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "Lembre-se da bifurcação",
+            "explanation": "No pisca-pisca de Natal antigo, todas estavam no mesmo fio único. Aqui as lâmpadas estão em fios separados após a chave. A corrente ainda tem outro caminho para voltar à bateria?"
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "Pense nos caminhos",
+            "explanation": "A bateria oferece o mesmo caminho para o segundo ramo, independentemente de o primeiro estar aberto ou fechado. Não há queima em cadeia aqui."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Siga o trajeto da corrente",
+        "explanation": "Desenhe mentalmente a corrente saindo da bateria: ela passa pelo interruptor fechado e encontra a bifurcação. Ela consegue descer pelo fio da lâmpada do quarto?"
+      }
+    },
+    {
+      "step_id": "step-5-identificando-o-ponto-de-divisao",
+      "pedagogical_intent": "Localizar fisicamente no diagrama a fronteira entre a região onde a corrente viaja junta (em série) e a região onde ela se separa (em paralelo).",
+      "why_this_mechanic": "O clique direto na geometria do circuito treina o olhar do aluno para identificar nós de bifurcação, um salto conceitual fundamental para a análise de circuitos.",
+      "step_type": "hotspot_click",
+      "title": "Onde a corrente se divide?",
+      "hook": "Em um rio largo, a água flui junta até encontrar uma ilha de pedras e se separar em dois riachos.",
+      "instruction": "Toque no ponto exato do circuito onde a corrente deixa de caminhar em fila única e se divide em dois trajetos diferentes.",
+      "initial_state_description": "Circuito misto com quatro pontos clicáveis discretos indicados por círculos suaves neutros: ponto 1 (junto à bateria), ponto 2 (logo após o interruptor geral), ponto 3 (o nó onde o fio se ramifica em dois) e ponto 4 (dentro de uma das lâmpadas).",
+      "svg_specification": "ViewBox 0 0 480 260. Fundo transparente. Fio sai da bateria à esquerda, atravessa o interruptor geral e chega a uma junção em forma de T. Dessa junção saem dois ramos para as duas lâmpadas em paralelo. Quatro nós circulares neutros de toque (#94a3b8 com borda #64748b): spot-1 na saída da bateria, spot-2 entre o interruptor e a junção, spot-3 exatamente na bifurcação em T, e spot-4 na entrada da lâmpada de cima.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-3'",
+      "correct_feedback": {
+        "title": "O nó de distribuição",
+        "explanation": "Muito bem. É nesse nó que a corrente total que atravessou a chave geral se reparte entre os dois caminhos paralelos."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedHotspot === 'spot-2'",
+          "feedback": {
+            "title": "Ainda no caminho comum",
+            "explanation": "Nesse ponto, a corrente já passou pelo interruptor, mas o fio ainda é único. Ela ainda não se separou para cada lâmpada. Olhe um pouco mais à frente."
+          }
+        },
+        {
+          "condition_description": "selectedHotspot === 'spot-4'",
+          "feedback": {
+            "title": "A corrente já se dividiu",
+            "explanation": "Nesse ponto a corrente já está dentro do ramo individual da lâmpada. Onde ocorreu a divisão antes de ela chegar aí?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Procure a encruzilhada",
+        "explanation": "Procure o ponto em formato de T onde um único fio se transforma em dois caminhos separados."
+      }
+    },
+    {
+      "step_id": "step-6-associando-papeis-do-circuito-misto",
+      "pedagogical_intent": "Consolidar a síntese funcional das duas conexões: o papel do componente em série (controle global) versus o papel dos componentes em paralelo (autonomia de funcionamento).",
+      "why_this_mechanic": "O pareamento tátil fixa com precisão cirúrgica a relação entre a posição física do componente no circuito e sua função prática no mundo real.",
+      "step_type": "drag_match",
+      "title": "Cada peça em sua função",
+      "hook": "No circuito misto, juntamos as melhores qualidades do pisca-pisca e da fiação da casa.",
+      "instruction": "Arraste cada elemento do circuito até a função correspondente na instalação da casa.",
+      "initial_state_description": "Três cartões de conceitos na bandeja inicial: 'Interruptor no fio principal', 'Duas lâmpadas em ramos separados' e 'Bifurcação em nó'. Três slots de destino vazios aguardando a correspondência correta.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "pair1 === 'match' && pair2 === 'match' && pair3 === 'match'",
+      "correct_feedback": {
+        "title": "Mestres do circuito misto",
+        "explanation": "Sensacional. Você acabou de projetar o princípio que faz todo o quadro elétrico de uma casa moderna funcionar: chaves gerais em série para segurança de tudo e circuitos paralelos para o conforto de cada cômodo."
+      },
+      "common_errors": [
+        {
+          "condition_description": "interruptor_pareado_com_independencia",
+          "feedback": {
+            "title": "Pense no alcance da chave",
+            "explanation": "O interruptor colocado no tronco principal afeta tudo o que vem depois dele. Será que ele serve para garantir que as lâmpadas funcionem sozinhas ou para dar um comando geral?"
+          }
+        },
+        {
+          "condition_description": "ramos_separados_pareados_com_bloqueio_total",
+          "feedback": {
+            "title": "Observe os ramos",
+            "explanation": "Quando temos fios paralelos, um não depende do outro. Essa separação garante a autonomia dos aparelhos ou o desligamento conjunto?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Revise as conexões",
+        "explanation": "Lembre-se: ligação em série cria dependência total (um comanda todos); ligação em paralelo cria caminhos alternativos e independentes."
+      }
+    }
+  ]
+}

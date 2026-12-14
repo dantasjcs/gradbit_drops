@@ -1,0 +1,308 @@
+{
+  "lesson_id": "checagem-de-nivel-mestre-dos-circuitos",
+  "title": "Checagem de Nível: Mestre dos Circuitos",
+  "description": "Encare desafios realistas de montagem, manutenção e diagnóstico de circuitos completos para conquistar sua maestria.",
+  "steps": [
+    {
+      "step_id": "step-1-acolhimento-bancada-diagnostico",
+      "pedagogical_intent": "Acolher o estudante consolidando o papel de mestre eletricista capaz de analisar caminhos de corrente e identificar falhas em instalações do dia a dia.",
+      "why_this_mechanic": "Uma tela conceitual elegante com diagrama técnico limpo introduz o desafio integrador com dignidade, sem sobrecarregar com ações desnecessárias logo no início.",
+      "step_type": "conceptual_screen",
+      "title": "A Bancada do Mestre Eletricista",
+      "hook": "Você já desvendou o segredo do pisca-pisca, protegeu aparelhos domésticos em paralelo e dominou a chave geral.",
+      "instruction": "Compreenda como o fluxo de corrente se divide e se reúne em uma instalação mista antes de diagnosticar falhas reais.",
+      "initial_state_description": "Tela conceitual com diagrama de bancada estático mostrando uma fonte de energia, um disjuntor geral e ramos independentes de iluminação.",
+      "svg_specification": "viewBox='0 0 480 280' com fundo claro e linhas elegantes. À esquerda, uma fonte de alimentação estilizada com polos positivo e negativo em tons de azul e ardósia (#1e293b e #2563eb). Fios condutores correm horizontalmente até uma chave geral fechada. Após a chave, os fios se bifurcam em dois ramos paralelos com lâmpadas incandescentes bem delineadas. Pequenos indicadores visuais mostram o caminho completo sem ruído.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Tudo pronto para a bancada",
+        "explanation": "Você já compreende as bases da corrente contínua e dos circuitos residenciais. Vamos colocar suas habilidades de diagnóstico à prova."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Observe com calma",
+        "explanation": "Acompanhe o caminho que sai do polo positivo e veja por onde a eletricidade precisa passar até retornar ao polo oposto."
+      }
+    },
+    {
+      "step_id": "step-2-diagnostico-lampada-queimada",
+      "pedagogical_intent": "Distinguir na prática o efeito de uma lâmpada queimada em um ramo paralelo versus no circuito principal em série.",
+      "why_this_mechanic": "O hotspot permite que o estudante aponte diretamente na bancada qual componente interrompeu o funcionamento geral sem introduzir menus artificiais.",
+      "step_type": "hotspot_click",
+      "title": "Localizando a Interrupção Crítica",
+      "hook": "Em uma bancada de testes, três lâmpadas deveriam acender juntas, mas todas permanecem totalmente apagadas.",
+      "instruction": "Toque no componente com defeito que cortou a passagem de eletricidade para o circuito inteiro.",
+      "initial_state_description": "Diagrama de circuito no visor: bateria à esquerda, chave geral fechada, lâmpada de controle L1 colocada em série no fio principal, seguida por bifurcação com duas lâmpadas L2 e L3 em paralelo. L1 está com filamento visivelmente rompido. Três pontos clicáveis estão sobre L1, L2 e L3.",
+      "svg_specification": "viewBox='0 0 480 280' com fundo claro. À esquerda, bateria de 12V em tons de ardósia (#334155). Um fio sai do polo positivo e atravessa a lâmpada L1 (spot-1), cujo filamento interno tem uma fenda microscópica. Em seguida, o fio se divide em dois ramos paralelos contendo L2 (spot-2) e L3 (spot-3) com filamentos intactos. O circuito volta ao polo negativo. Todas as três lâmpadas estão desenhadas apagadas (bulbo cinza claro #cbd5e1).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "selectedHotspot === 'spot-1'",
+      "correct_feedback": {
+        "title": "Diagnóstico cirúrgico",
+        "explanation": "Como L1 está posicionada no caminho principal antes da bifurcação, qualquer quebra nela interrompe todo o fluxo de corrente da bateria para as demais lâmpadas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedHotspot === 'spot-2' || selectedHotspot === 'spot-3'",
+          "feedback": {
+            "title": "Pense nos caminhos alternativos",
+            "explanation": "Se apenas uma das lâmpadas da bifurcação estivesse queimada, a eletricidade ainda teria um caminho livre pelo outro ramo paralelo. O que causaria o apagão geral de todas elas?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Siga a corrente",
+        "explanation": "Procure a peça por onde todo o fluxo precisa obrigatoriamente passar antes de se dividir."
+      }
+    },
+    {
+      "step_id": "step-3-reparo-interativo-chave-independente",
+      "pedagogical_intent": "Construir a intuição de controle independente ao alternar interruptores em ramos paralelos sem afetar o circuito principal.",
+      "why_this_mechanic": "A simulação interativa direta no SVG permite que o estudante manuseie fisicamente os interruptores na tela e sinta a resposta imediata das lâmpadas.",
+      "step_type": "svg_interactive",
+      "title": "Controlando Cômodos Independentes",
+      "hook": "Um cliente quer que a luz da sala acenda para a leitura, mas a luz do quarto permaneça apagada para o descanso.",
+      "instruction": "Alterne as chaves do circuito na tela para deixar apenas a lâmpada da sala acesa, mantendo a chave geral ligada.",
+      "initial_state_description": "Circuito desenhado na tela com fonte de alimentação, chave geral (Chave Mestra) atualmente aberta, e duas chaves secundárias (Chave da Sala e Chave do Quarto) fechadas. Nenhuma lâmpada acesa.",
+      "svg_specification": "viewBox='0 0 480 280' com traçado nítido. Bateria na extrema esquerda conectada à Chave Mestra (SW-Geral). Após a chave mestra, a linha se divide em dois ramos: ramo superior com a Chave da Sala (SW-Sala) e lâmpada da sala; ramo inferior com a Chave do Quarto (SW-Quarto) e lâmpada do quarto. As chaves são alavancas táteis arrastáveis ou tocáveis diretamente no SVG (#2563eb). As lâmpadas brilham em amarelo vivo (#f59e0b) apenas quando o seu percurso fechado individual estiver completo com a chave mestra.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "swGeral === true && swSala === true && swQuarto === false",
+      "correct_feedback": {
+        "title": "Instalação perfeita",
+        "explanation": "A chave mestra permite que a corrente chegue à bifurcação, enquanto a chave individual da sala fecha o circuito apenas para o seu próprio bulbo, deixando o quarto isolado."
+      },
+      "common_errors": [
+        {
+          "condition_description": "swGeral === false",
+          "feedback": {
+            "title": "Falta energia no ponto de partida",
+            "explanation": "A chave mestra está no caminho comum de toda a casa. Se ela estiver aberta, nenhuma corrente consegue sequer alcançar as chaves individuais."
+          }
+        },
+        {
+          "condition_description": "swSala === true && swQuarto === true",
+          "feedback": {
+            "title": "Ambos os cômodos estão acesos",
+            "explanation": "O objetivo era iluminar apenas a sala sem perturbar o sono no quarto. Verifique a posição da chave do quarto."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Verifique os caminhos",
+        "explanation": "Garanta que a corrente consiga circular da bateria até a lâmpada da sala e voltar, mas que o caminho do quarto esteja interrompido."
+      }
+    },
+    {
+      "step_id": "step-4-causa-efeito-curto-circuito",
+      "pedagogical_intent": "Identificar o mecanismo físico e o perigo de um curto-circuito em comparação com a passagem regular por uma carga resistiva.",
+      "why_this_mechanic": "O controle deslizante antes/depois oferece a visão de raio-x imediata do que ocorre na fiação quando um fio direto contorna a lâmpada.",
+      "step_type": "before_after_slider",
+      "title": "O Perigo do Atalho Invisível",
+      "hook": "Um fio desencapado caiu acidentalmente entre os dois terminais de um lustre enquanto ele funcionava.",
+      "instruction": "Arraste o divisor para comparar o fluxo da corrente no funcionamento normal e no momento exato em que o atalho acidental se fecha.",
+      "initial_state_description": "Divisor centralizado na posição 50%. Do lado esquerdo, fluxo moderado de corrente passando pelo filamento da lâmpada, que brilha suavemente. Do lado direito, um fio de cobre une diretamente os polos, o filamento se apaga e os elétrons disparam pelo atalho com aquecimento da fiação.",
+      "svg_specification": "viewBox='0 0 480 280' com divisão vertical deslizante. Painel esquerdo (Antes): bateria de 12V conectada a uma lâmpada acesa (#f59e0b), fios em azul escuro (#1e40af), pequenas partículas azuis pontilhadas movendo-se com velocidade regular. Painel direito (Depois): o mesmo circuito, porém um fio vermelho direto cruza os terminais da lâmpada; a lâmpada apaga completamente e os fios principais ganham contorno avermelhado de aquecimento intenso com linhas de calor radiante.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderPosition >= 0.8 || userExploredComparison === true",
+      "correct_feedback": {
+        "title": "A corrente sempre escolhe o menor esforço",
+        "explanation": "Ao encontrar um caminho sem resistência, praticamente toda a corrente elétrica desvia pelo fio livre. Como não há lâmpada para frear o fluxo, a corrente sobe bruscamente e superaquece os condutores."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Examine a fiação",
+        "explanation": "Observe para onde os elétrons fogem quando o fio direto é colocado em paralelo com a lâmpada."
+      }
+    },
+    {
+      "step_id": "step-5-classificacao-de-comportamentos",
+      "pedagogical_intent": "Sintetizar as características invariantes de circuitos em série e em paralelo separando suas propriedades operacionais.",
+      "why_this_mechanic": "A classificação em categorias consolida os modelos mentais opostos (série vs paralelo), forçando o aluno a discriminar regras de corrente e tensão sem adivinhação.",
+      "step_type": "categorize_buckets",
+      "title": "Separando as Leis da Fiação",
+      "hook": "Cada tipo de ligação segue regras próprias sobre corrente, tensão e interrupções.",
+      "instruction": "Classifique cada comportamento prático no tipo de circuito correspondente.",
+      "initial_state_description": "Quatro cartões na bandeja inferior: 'Mesma corrente em todos os componentes', 'Tensão total da fonte em cada aparelho', 'Se uma lâmpada queimar todas se apagam' e 'Os aparelhos funcionam com independência total'. Dois baldes no topo: 'Circuito em Série' e 'Circuito em Paralelo'.",
+      "svg_specification": "",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "buckets['Circuito em Série'].includes('Mesma corrente em todos os componentes') && buckets['Circuito em Série'].includes('Se uma lâmpada queimar todas se apagam') && buckets['Circuito em Paralelo'].includes('Tensão total da fonte em cada aparelho') && buckets['Circuito em Paralelo'].includes('Os aparelhos funcionam com independência total')",
+      "correct_feedback": {
+        "title": "Classificação impecável",
+        "explanation": "Em série, existe apenas um trilho único para a corrente e a quebra afeta a todos. Em paralelo, cada ramo conecta-se diretamente aos polos da fonte, garantindo autonomia e a mesma voltagem."
+      },
+      "common_errors": [
+        {
+          "condition_description": "buckets['Circuito em Série'].includes('Os aparelhos funcionam com independência total')",
+          "feedback": {
+            "title": "Pense no trilho único",
+            "explanation": "Se os componentes estão um após o outro no mesmo fio, como eles poderiam funcionar sem depender da passagem de corrente pelos vizinhos?"
+          }
+        },
+        {
+          "condition_description": "buckets['Circuito em Paralelo'].includes('Se uma lâmpada queimar todas se apagam')",
+          "feedback": {
+            "title": "Lembre-se da sua casa",
+            "explanation": "Quando você apaga a lâmpada do banheiro na sua casa, a geladeira na cozinha desliga junto? Isso indica que o circuito paralelo mantém caminhos alternativos."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Reveja os caminhos",
+        "explanation": "Lembre-se: série significa caminho compartilhado único; paralelo significa pontes alternativas independentes."
+      }
+    },
+    {
+      "step_id": "step-6-analise-de-brilho-e-resistencia",
+      "pedagogical_intent": "Compreender indutivamente que adicionar lâmpadas em paralelo diminui a dificuldade total do circuito e puxa mais corrente da bateria.",
+      "why_this_mechanic": "Múltipla escolha reflexiva com distratores focados na ilusão intuitiva de que 'mais lâmpadas sempre enfraquecem o circuito'.",
+      "step_type": "multiple_choice",
+      "title": "O Efeito de Adicionar Mais Lâmpadas",
+      "hook": "Em uma casa com três lâmpadas ligadas em paralelo, o proprietário decide instalar uma quarta lâmpada idêntica em um novo ramo.",
+      "instruction": "O que acontece com o brilho das três lâmpadas que já estavam funcionando e com a corrente total fornecida pela fonte?",
+      "initial_state_description": "Ilustração no topo mostrando três lâmpadas em paralelo brilhando com intensidade constante, e uma quarta lâmpada sendo conectada ao lado.",
+      "svg_specification": "viewBox='0 0 480 220' com traçado nítido. Bateria de 12V à esquerda conectada a trilhos principais horizontais. Três lâmpadas idênticas verticais conectadas entre os trilhos com halos amarelos vibrantes (#f59e0b). Um quarto par de fios desce com um interruptor prestes a ser fechado sobre uma quarta lâmpada idêntica.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "O brilho das três lâmpadas permanece inalterado e a corrente total que sai da fonte aumenta."
+        },
+        {
+          "id": "opt-2",
+          "label": "O brilho das três lâmpadas originais diminui e a corrente da fonte cai."
+        },
+        {
+          "id": "opt-3",
+          "label": "As três lâmpadas originais apagam porque a quarta lâmpada rouba toda a carga."
+        },
+        {
+          "id": "opt-4",
+          "label": "O brilho de todas as lâmpadas aumenta porque a tensão da fonte se multiplica."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-1'",
+      "correct_feedback": {
+        "title": "Raciocínio de mestre",
+        "explanation": "Como cada lâmpada em paralelo recebe a tensão total da bateria, o fluxo de cada ramo continua exatamente o mesmo. Para alimentar o novo caminho aberto, a bateria precisa enviar mais corrente total."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-2'",
+          "feedback": {
+            "title": "Cuidado com a confusão da ligação em série",
+            "explanation": "O brilho só enfraqueceria se as lâmpadas estivessem em fila no mesmo fio (série), dividindo a tensão. Em paralelo, a nova lâmpada é apenas uma nova porta aberta para a eletricidade fluir da mesma bateria."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "A bateria não muda de voltagem",
+            "explanation": "A fonte continua fornecendo a mesma força elétrica (voltagem). Ela não multiplica sua tensão ao adicionar aparelhos."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense na independência dos ramos",
+        "explanation": "Lembre-se de que cada ramo paralelo está conectado diretamente aos mesmos dois polos da bateria."
+      }
+    },
+    {
+      "step_id": "step-7-calculo-intuitivo-corrente-nos-ramos",
+      "pedagogical_intent": "Deduzir numericamente que a corrente total da fonte é a soma exata das correntes que atravessam os ramos paralelos.",
+      "why_this_mechanic": "O preenchimento numérico direto exige que o aluno aplique a conservação da corrente por raciocínio lógico sem o suporte de opções pré-fabricadas.",
+      "step_type": "fill_in_the_blank",
+      "title": "A Conta do Amperímetro",
+      "hook": "A corrente total que sai da bateria se divide pelos ramos e depois se junta novamente antes de voltar ao polo negativo.",
+      "instruction": "Se o ramo da geladeira consome 3 amperes e o ramo do televisor consome 2 amperes, qual é a corrente total (em amperes) medida no fio principal que sai da bateria?",
+      "initial_state_description": "Diagrama com amperímetro principal no fio de saída marcando uma interrogação [? A], dividindo-se em dois ramos: ramo 1 com mostrador marcando 3 A e ramo 2 marcando 2 A.",
+      "svg_specification": "viewBox='0 0 480 240' com bancada didática. Bateria de 12V conectada a um mostrador digital com visor de cristal líquido onde se lê '? A'. O condutor se ramifica em duas linhas paralelas: na linha superior há um medidor circular marcando 3 A ao lado de um ícone de geladeira; na linha inferior há um medidor marcando 2 A ao lado de uma televisão. As linhas se reúnem em um único condutor de retorno.",
+      "interaction_options": [],
+      "fill_blank_target": "5",
+      "correct_condition": "normalizeText(userInput) === '5' || normalizeText(userInput) === '5a' || normalizeText(userInput) === '5 amperes'",
+      "correct_feedback": {
+        "title": "Balanço exato da corrente",
+        "explanation": "A corrente elétrica não se perde nem surge do nada. Todo elétron que flui pelos ramos deve ter saído da bateria e precisa retornar a ela: 3 A + 2 A = 5 A."
+      },
+      "common_errors": [
+        {
+          "condition_description": "normalizeText(userInput) === '1'",
+          "feedback": {
+            "title": "Subtração em vez de soma",
+            "explanation": "A bateria precisa alimentar os dois aparelhos ao mesmo tempo, e não apenas a diferença entre eles. Junte o consumo de ambos os caminhos."
+          }
+        },
+        {
+          "condition_description": "normalizeText(userInput) === '6'",
+          "feedback": {
+            "title": "Atenção à operação",
+            "explanation": "Os fluxos de elétrons dos dois fios simplesmente se encontram e somam seus volumes. Pense em dois canos de água desaguando no mesmo rio principal."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Pense no fluxo total",
+        "explanation": "Some a quantidade de corrente que passa por cada um dos ramos independentes para encontrar o total que sai da fonte."
+      }
+    },
+    {
+      "step_id": "step-8-diagnostico-final-do-mestre",
+      "pedagogical_intent": "Integrar todas as competências da lição (continuidade, proteção por chave geral e autonomia de ramos) para solucionar um cenário completo de manutenção predial.",
+      "why_this_mechanic": "Uma questão de múltipla escolha integradora e reflexiva encerra a checagem de nível, desafiando o aluno a agir como um verdadeiro engenheiro elétrico diante de um laudo técnico.",
+      "step_type": "multiple_choice",
+      "title": "O Desafio da Galeria de Arte",
+      "hook": "Em uma galeria, os holofotes das obras funcionam em paralelo, comandados por um disjuntor geral na entrada.",
+      "instruction": "O técnico precisa garantir que uma falha em qualquer holofote individual nunca apague as outras obras, mas que uma emergência desligue tudo instantaneamente. Qual montagem atende a esses requisitos?",
+      "initial_state_description": "Card com as opções técnicas de montagem para a instalação elétrica da galeria.",
+      "svg_specification": "",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "Ligar todos os holofotes em série entre si, colocando o disjuntor em paralelo com a fonte."
+        },
+        {
+          "id": "opt-2",
+          "label": "Ligar todos os holofotes em série e instalar um disjuntor exclusivo para cada um deles."
+        },
+        {
+          "id": "opt-3",
+          "label": "Ligar todos os holofotes em paralelo entre si, com o disjuntor geral instalado no fio principal antes da divisão."
+        },
+        {
+          "id": "opt-4",
+          "label": "Ligar os holofotes em paralelo, mas sem disjuntor, usando um fio direto para escoar o excesso de carga."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-3'",
+      "correct_feedback": {
+        "title": "Certificado de Mestre dos Circuitos",
+        "explanation": "Com os holofotes em paralelo, cada obra tem seu circuito próprio e continua brilhando se uma lâmpada queimar. E com o disjuntor geral em série no fio principal, basta um único acionamento para cortar toda a corrente da galeria em caso de emergência."
+      },
+      "common_errors": [
+        {
+          "condition_description": "selectedOption === 'opt-1'",
+          "feedback": {
+            "title": "O perigo do pisca-pisca antigo",
+            "explanation": "Se os holofotes estiverem em série, a queima de uma única lâmpada abriria o circuito e deixaria a galeria inteira às escuras. Além disso, disjuntor em paralelo com a fonte causaria um curto-circuito ao fechar."
+          }
+        },
+        {
+          "condition_description": "selectedOption === 'opt-4'",
+          "feedback": {
+            "title": "Cuidado com o curto-circuito",
+            "explanation": "Um fio direto ligando os polos sem passar pelos aparelhos criaria um perigoso curto-circuito com aquecimento extremo da instalação."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Combine os dois tipos de circuito",
+        "explanation": "Pense em qual ligação garante independência entre as lâmpadas e em qual posição uma chave consegue interromper todo o fluxo de corrente."
+      }
+    }
+  ]
+}

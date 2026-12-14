@@ -1,0 +1,209 @@
+{
+  "lesson_id": "duas-lampadas-uma-fila",
+  "title": "Duas Lâmpadas, Uma Fila",
+  "description": "Descubra o que acontece com a intensidade da luz quando conectamos uma segunda lâmpada no mesmo caminho elétrico.",
+  "steps": [
+    {
+      "step_id": "step-1-uma-lampada-brilhante",
+      "pedagogical_intent": "Construir a linha de base intuitiva de que uma única lâmpada ligada à pilha recebe todo o impulso do circuito e brilha com intensidade máxima.",
+      "why_this_mechanic": "A manipulação tátil de fechar a chave de contato no próprio circuito permite ao estudante sentir causa e efeito imediato, fixando o brilho inicial como padrão de referência.",
+      "step_type": "svg_interactive",
+      "title": "O brilho de uma lâmpada",
+      "hook": "Uma lâmpada conectada sozinha a uma pilha brilha com força total.",
+      "instruction": "Arraste a ponta do fio solto até o terminal da lâmpada para fechar o circuito e observar a luz.",
+      "initial_state_description": "O circuito exibe uma pilha de 9V à esquerda conectada por fios azuis a uma lâmpada com filamento apagado. A ponta superior direita do fio está levantada, com uma alça circular de contato desencaixada do polo da lâmpada.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo transparente. À esquerda, uma pilha cilíndrica com polos identificados. Fios condutores com cantos arredondados contornam a bancada. À direita, soquete cinza com bulbo de vidro transparente e filamento metálico. Uma ponta de fio móvel possui uma alça de contato arrastável. Ao conectar, o bulbo ganha um halo amarelo (#facc15) e linhas sutis de irradiação.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "contactAttached === true",
+      "correct_feedback": {
+        "title": "Caminho fechado com sucesso",
+        "explanation": "Com o caminho contínuo, a pilha empurra a corrente por toda a volta sem interrupções, fazendo a lâmpada acender com seu brilho total."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante soltou o fio longe do terminal da lâmpada.",
+          "feedback": {
+            "title": "Circuito ainda aberto",
+            "explanation": "A eletricidade só consegue fluir se houver uma trilha metálica sem nenhum corte. O que falta para fechar a volta completa até a lâmpada?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a conexão",
+        "explanation": "Aproxime a extremidade do fio diretamente do ponto de encaixe da lâmpada para estabelecer contato."
+      }
+    },
+    {
+      "step_id": "step-2-adicionando-segunda-lampada",
+      "pedagogical_intent": "Promover a virada de chave fundamental: ao colocar uma segunda lâmpada na mesma fila, o brilho de ambas diminui simultaneamente de forma perceptível.",
+      "why_this_mechanic": "O ato tátil de encaixar fisicamente uma segunda lâmpada no meio da fila única faz o aluno testemunhar ativamente a perda mútua de brilho, eliminando a ideia de que a primeira lâmpada rouba toda a luz.",
+      "step_type": "svg_interactive",
+      "title": "Abrindo espaço na fila",
+      "hook": "O que acontece se colocarmos uma segunda lâmpada exatamente no mesmo caminho?",
+      "instruction": "Arraste a lâmpada da bandeja e encaixe-a no soquete vazio no meio do circuito.",
+      "initial_state_description": "O circuito da etapa anterior agora possui um vão aberto no topo com um soquete vazio. Na parte inferior há uma bandeja com uma lâmpada idêntica disponível para arrasto. A lâmpada da direita está temporariamente apagada pelo corte no circuito.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo transparente. Bancada com pilha à esquerda, fios em trilha retangular. No topo há um soquete com contatos metálicos esperando a peça. Na parte inferior, uma lâmpada arrastável com corpo de vidro e filamento visível. Ao soltar no soquete, o circuito se fecha e ambas as lâmpadas acendem com um brilho suave e reduzido (#fef08a, halo menor que o anterior).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "secondBulbInserted === true",
+      "correct_feedback": {
+        "title": "Ambas estão acesas, mas diferentes",
+        "explanation": "Repare com atenção no brilho: nenhuma das duas lâmpadas brilha tanto quanto a primeira brilhava sozinha. As duas dividem o mesmo caminho e a mesma fonte de energia."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante arrastou a lâmpada para fora do soquete do circuito.",
+          "feedback": {
+            "title": "Fora da trilha",
+            "explanation": "Para que a eletricidade atravesse a nova lâmpada, ela precisa ser encaixada diretamente no vão aberto entre os fios."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Posicione no soquete",
+        "explanation": "Encaixe a lâmpada no conector do topo para restabelecer a passagem contínua da corrente."
+      }
+    },
+    {
+      "step_id": "step-3-comparando-brilho",
+      "pedagogical_intent": "Consolidar a evidência empírica comparando lado a lado a diferença dramática de intensidade entre o circuito com uma lâmpada e o circuito com duas lâmpadas na mesma fila.",
+      "why_this_mechanic": "O slider de antes e depois permite deslizar a divisória continuamente para confrontar o brilho forte original com o brilho atenuado das duas lâmpadas gêmeas, treinando a acuidade de observação.",
+      "step_type": "before_after_slider",
+      "title": "Forte contra suave",
+      "hook": "A diferença salta aos olhos quando colocamos as duas situações lado a lado.",
+      "instruction": "Deslize o controle central para a esquerda e para a direita para comparar o brilho de uma lâmpada sozinha com o de duas lâmpadas na mesma fila.",
+      "initial_state_description": "O comparador começa na posição central (50%). À esquerda vê-se o circuito com apenas uma lâmpada emitindo brilho intenso. À direita vê-se o circuito com duas lâmpadas emitindo brilho fraco e equilibrado.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo transparente. Divisória vertical móvel com linha cinza (#94a3b8) e manípulo circular central arrastável. Lado esquerdo exibe circuito com 1 lâmpada, halo grande amarelo vívido (#eab308). Lado direito exibe o circuito com 2 lâmpadas em série, halos visivelmente menores e amarelos claros (#fef08a).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "sliderMovedLeft === true && sliderMovedRight === true",
+      "correct_feedback": {
+        "title": "Contraste evidente",
+        "explanation": "Quando uma segunda lâmpada entra na fila única, cada lâmpada passa a brilhar com metade da intensidade que tinha antes."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante não moveu o controle para investigar os dois lados.",
+          "feedback": {
+            "title": "Explore os dois lados",
+            "explanation": "Arraste o manípulo para as extremidades para observar bem a mudança na força da luz em cada caso."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Observe a transição",
+        "explanation": "Deslize a divisória para comparar a intensidade luminosa em cada um dos arranjos."
+      }
+    },
+    {
+      "step_id": "step-4-desconstruindo-o-mito",
+      "pedagogical_intent": "Desconstruir a falsa intuição comum de que a primeira lâmpada consome a eletricidade antes e deixa a segunda mais fraca, mostrando que ambas enfraquecem por igual porque formam uma fila única.",
+      "why_this_mechanic": "Uma questão de múltipla escolha reflexiva confronta diretamente essa concepção errônea recorrente, forçando o estudante a avaliar a simetria do brilho nas lâmpadas.",
+      "step_type": "multiple_choice",
+      "title": "Quem ficou mais fraca?",
+      "hook": "Olhando atentamente para as duas lâmpadas acesas na mesma fila, uma dúvida surge: quem perdeu mais brilho?",
+      "instruction": "Selecione a opção que descreve corretamente o comportamento das duas lâmpadas conectadas nessa fila.",
+      "initial_state_description": "Quatro opções conceituais são apresentadas em formato vertical logo abaixo de um esquema resumido das duas lâmpadas brilhando igualmente.",
+      "svg_specification": "viewBox='0 0 480 220'. Fundo transparente. Desenho esquemático com a pilha à esquerda conectada a duas lâmpadas idênticas dispostas em fila na trilha superior. Ambas possuem filamentos emitindo feixes de luz idênticos e proporcionais, destacando o equilíbrio entre elas.",
+      "interaction_options": [
+        {
+          "id": "opt-1",
+          "label": "A primeira lâmpada brilha forte e a segunda fica quase apagada porque a energia foi gasta no início."
+        },
+        {
+          "id": "opt-2",
+          "label": "Apenas a segunda lâmpada brilha com força, pois recebe a energia comprimida pela primeira."
+        },
+        {
+          "id": "opt-3",
+          "label": "O brilho de ambas aumenta, pois duas lâmpadas puxam o dobro de força da pilha."
+        },
+        {
+          "id": "opt-4",
+          "label": "As duas lâmpadas ficam exatamente com o mesmo brilho enfraquecido, dividindo o esforço do circuito."
+        }
+      ],
+      "fill_blank_target": "",
+      "correct_condition": "selectedOption === 'opt-4'",
+      "correct_feedback": {
+        "title": "Percepção afiada",
+        "explanation": "A eletricidade não é consumida como comida em um prato. Ela flui em fila única: o que passa por uma precisa passar pela outra no mesmo ritmo, por isso ambas compartilham a mesma intensidade moderada."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante escolheu a opção 1 achando que a primeira lâmpada gasta a energia antes.",
+          "feedback": {
+            "title": "Pense no fluxo contínuo",
+            "explanation": "Se a primeira lâmpada guardasse a eletricidade só para ela, a fila pararia. Olhe novamente para os halos de luz na imagem: eles não parecem ter exatamente o mesmo tamanho?"
+          }
+        },
+        {
+          "condition_description": "O estudante escolheu a opção 4 achando que adicionar lâmpadas aumenta a luz.",
+          "feedback": {
+            "title": "Lembre-se do que você viu",
+            "explanation": "Na comparação anterior com o controle deslizante, o brilho aumentou ou diminuiu quando colocamos a segunda lâmpada na mesma trilha?"
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Análise com calma",
+        "explanation": "Considere que as duas lâmpadas são perfeitamente idênticas e estão no mesmo fio sem desvios."
+      }
+    },
+    {
+      "step_id": "step-5-testando-a-terceira-lampada",
+      "pedagogical_intent": "Generalizar a regra indutiva: cada lâmpada extra adicionada na mesma fila aumenta a dificuldade para o circuito inteiro, enfraquecendo ainda mais todas as lâmpadas.",
+      "why_this_mechanic": "Um controle numérico de lâmpadas na mesma trilha permite ao estudante testar a hipótese em tempo real, vendo o brilho atenuar progressivamente de 1 para 2 e de 2 para 3 lâmpadas.",
+      "step_type": "svg_interactive",
+      "title": "A fila não para de crescer",
+      "hook": "Se duas lâmpadas já dividem a força da pilha, o que acontecerá se enfileirarmos uma terceira lâmpada?",
+      "instruction": "Use o botão circular com o sinal de adição sobre a trilha para adicionar a 3ª lâmpada e observe o que acontece com a intensidade de todas.",
+      "initial_state_description": "O circuito inicia com 2 lâmpadas acesas na trilha superior emitindo brilho moderado. Um botão com o símbolo '+' está posicionado no segmento de fio entre a segunda lâmpada e a pilha.",
+      "svg_specification": "viewBox='0 0 480 280'. Fundo transparente. Circuito com pilha de 9V à esquerda. No topo, lâmpadas conectadas em sequência. Ao tocar no botão '+', uma terceira lâmpada se materializa na linha e o halo de todas as lâmpadas reduz em tempo real para um amarelo bem sutil e suave (#fef9c3), demonstrando a desaceleração geral do fluxo.",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "lampCount === 3",
+      "correct_feedback": {
+        "title": "Padrão comprovado",
+        "explanation": "Quanto mais lâmpadas colocamos no mesmo caminho único, mais difícil fica para a pilha empurrar a corrente. O resultado é visível: todas as lâmpadas da fila ficam ainda mais fracas juntas."
+      },
+      "common_errors": [
+        {
+          "condition_description": "O estudante clicou em verificar sem adicionar a terceira lâmpada.",
+          "feedback": {
+            "title": "Adicione o terceiro elemento",
+            "explanation": "Toque no botão de adição na bancada para inserir mais uma lâmpada na fila antes de concluir."
+          }
+        }
+      ],
+      "generic_error_feedback": {
+        "title": "Experimente a mudança",
+        "explanation": "Adicione a lâmpada extra na trilha para comprovar como o brilho do conjunto reage."
+      }
+    },
+    {
+      "step_id": "step-6-sintese-da-fila-unica",
+      "pedagogical_intent": "Sintetizar o modelo mental de circuito em série: um único caminho onde todos os componentes compartilham a mesma corrente e a energia disponível da pilha é rateada.",
+      "why_this_mechanic": "Uma tela conceitual elegante com um esquema visual em camadas organiza e ancora a descoberta experimental antes do próximo desafio, sem atritos mecânicos desnecessários.",
+      "step_type": "conceptual_screen",
+      "title": "A regra da fila única",
+      "hook": "Em uma trilha sem desvios, ninguém anda sozinho.",
+      "instruction": "Compreenda como os dois fatores centrais da ligação em fila definem o brilho de cada lâmpada.",
+      "initial_state_description": "Tela conceitual com dois cartões informativos integrados a um esquema limpo da fila única de lâmpadas.",
+      "svg_specification": "viewBox='0 0 480 240'. Fundo transparente. Diagrama em estilo vetorial limpo. À esquerda, a pilha com setas suaves indicando o sentido do percurso. Na parte superior, três lâmpadas enfileiradas com legendas destacadas: 'Mesmo Caminho' e 'Energia Compartilhada'. Tons de azul ardósia (#334155), toques de amarelo suave (#facc15) e linhas condutoras nítidas (#2563eb).",
+      "interaction_options": [],
+      "fill_blank_target": "",
+      "correct_condition": "Leitura e compreensão conceitual.",
+      "correct_feedback": {
+        "title": "Fundamento dominado",
+        "explanation": "Você descobriu na prática o coração dos circuitos em série: quando há apenas um caminho, cada novo componente adiciona um obstáculo e divide a energia da fonte com os outros."
+      },
+      "common_errors": [],
+      "generic_error_feedback": {
+        "title": "Aprofunde a leitura",
+        "explanation": "Revise o diagrama e os pontos destacados para fixar o princípio da fila única."
+      }
+    }
+  ]
+}
